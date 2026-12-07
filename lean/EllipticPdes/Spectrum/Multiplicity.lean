@@ -12,9 +12,9 @@ public import Mathlib.Analysis.InnerProductSpace.Spectrum
 /-!
 # Positivity and finite multiplicity of the Dirichlet eigenvalues
 
-The spectral theorem `EllipticPdes.Sobolev.solOp_spectral` produces the eigenspaces and says
-nothing about where the eigenvalues sit or how large the eigenspaces are. Both follow from what
-is already at hand.
+The spectral theorem `EllipticPdes.Sobolev.solOp_spectral` produces the eigenspaces. Where
+the eigenvalues sit and how large the eigenspaces are both follow from what is already at
+hand.
 
 Positivity is the Rayleigh bound: `principalEigenvalue_le_of_weak_eigenvector` places every weak
 eigenvalue above `λ₁`, and `principalEigenvalue_pos` places `λ₁` above the coercivity constant.

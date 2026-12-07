@@ -9,7 +9,7 @@ program does that. Between them sits a band that is decidable and was where
 every defect of 2026-09-10 lived:
 
 * ``clauses_are_named``
-  The cited statement enumerates clauses and the claim is silent about which it
+  The cited statement enumerates clauses, and the claim must name the ones it
   covers. A claim saying "in full", "the three clauses at once" or "the local
   half" has said it without naming a marker, and counts. Evans §6.2.2
   Theorem 2 states boundedness and the Garding inequality; `garding` gives the
@@ -25,7 +25,7 @@ every defect of 2026-09-10 lived:
 * ``hypotheses_are_accounted_for``
   A hypothesis the cited statement carries in its own words, absent from both
   the Lean signature and the claim. `interior_H2_estimate` takes the solution in
-  `H_0^1` where Evans asks `H^1`, and its claim said nothing. This one is a
+  `H_0^1` where Evans asks `H^1`, and its claim omitted the difference. This one is a
   heuristic over notation, so it reports for reading rather than failing.
 
 The point of the packets is that a reading is what settles the rest, and a

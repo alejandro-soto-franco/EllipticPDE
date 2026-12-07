@@ -6,9 +6,9 @@ Every check here comes from PalomarPolicy `CONTRIBUTING.md` sections 2 and 3, pl
 toolchain floor and taxonomy snapshots in PalomarSubmission. A submission that fails one
 of them fails verification after intake has spent a proof, so it is worth a minute here.
 
-Three things this cannot check, because they need Palomar's own verifier: the licence
-detector's SPDX verdict, whether Mathlib's manifest URL with a `.git` suffix satisfies the
-URL rule, and the editorial judgement. Those are reported as notes rather than results.
+Three things need Palomar's own verifier and are reported as notes: the licence detector's
+SPDX verdict, whether Mathlib's manifest URL with a `.git` suffix satisfies the URL rule, and
+the editorial judgement.
 
 It also prints the request body the submission takes. The Lean project sits in `lean/`
 rather than at the repository root, so `project_path` has to be sent: omitting it once

@@ -28,8 +28,8 @@ list `ℓ :: α` reads the order-`k` family built for the `ℓ`-derivative.
 No Leibniz formula over subsets of the index list appears, and none is needed. Naming the
 derivative of each order through the recursion avoids the combinatorial statement altogether,
 with a constant that is existentially quantified rather than computed. The estimate
-of Evans §6.3.1 Theorem 2 quantifies its constant before the solution and the datum and says nothing
-about its size, so nothing is lost.
+of Evans §6.3.1 Theorem 2 quantifies its constant before the solution and the datum and asserts only
+that it exists, so the existential form matches it.
 
 ## Main declarations
 
