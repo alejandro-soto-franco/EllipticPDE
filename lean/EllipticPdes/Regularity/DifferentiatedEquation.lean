@@ -15,9 +15,9 @@ public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 /-!
 # Calculus of test functions and the weak Leibniz rule for a `C¹` weight
 
-The partial derivative of a smooth compactly supported function is again smooth and compactly
-supported, so `∂ⱼφ` is an admissible test function wherever `φ` is. The mixed partials of a
-smooth function agree, and a class in `L²(V)` is integrable against a test function.
+Since the partial derivative of a smooth compactly supported function is again smooth and compactly
+supported, `∂ⱼφ` is an admissible test function wherever `φ` is. The mixed partials of a
+smooth function agree. A class in `L²(V)` is integrable against a test function.
 
 ## Main declarations
 
@@ -52,8 +52,8 @@ theorem integrable_mul_testFn {V : Set (EuclideanSpace ℝ (Fin d))} (F : L2D V)
 
 /-- **Mixed-partial symmetry for smooth functions.** `∂_ℓ ∂ⱼφ = ∂ⱼ ∂_ℓφ`.
 
-`partialD ℓ φ` is `fun y => fderiv ℝ φ y (eℓ)`, so `fderiv_clm_apply` reads its derivative off
-the second Fréchet derivative, and `ContDiffAt.isSymmSndFDerivAt` swaps the two arguments. -/
+Since `partialD ℓ φ` is `fun y => fderiv ℝ φ y (eℓ)`, `fderiv_clm_apply` reads its derivative off
+the second Fréchet derivative and `ContDiffAt.isSymmSndFDerivAt` swaps the two arguments. -/
 lemma partialD_partialD_swap {φ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (j ℓ : Fin d) :
     partialD ℓ (partialD j φ) = partialD j (partialD ℓ φ) := by

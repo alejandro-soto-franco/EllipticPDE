@@ -23,9 +23,8 @@ term where the derivative lands on the cutoff and a term where it lands on the s
 only the second meets the differentiated equation.
 
 The Leibniz rule across the cutoff supplies the candidate, and uniqueness of the whole-space
-weak derivative identifies it with the coordinate. `HasWeakDeriv.unique` is the whole-space
-statement, which is why `hasWeakDeriv_extend_mulTest` is stated on the whole space rather than
-on `Ω`.
+weak derivative identifies it with the coordinate. Since `HasWeakDeriv.unique` is the whole-space
+statement, `hasWeakDeriv_extend_mulTest` is stated on the whole space rather than on `Ω`.
 
 ## Main declarations
 
@@ -66,9 +65,9 @@ theorem extendL2_restrictL2_extendL2_ae {Ω W : Set (EuclideanSpace ℝ (Fin d))
 
 /-- **Cut-off class as the cut-off restriction.** For a cutoff supported in `W ⊆ Ω`, the
 whole-space extension of `ξ·g` is the whole-space extension of `ξ` against the restriction of
-`g` to `W`. The cutoff kills everything outside `W`, so nothing is lost.
+`g` to `W`. Since the cutoff kills everything outside `W`, nothing is lost.
 
-This is the function coordinate of `extendL2_cutoffGrad_eq`, stated on its own because the
+This lemma is the function coordinate of `extendL2_cutoffGrad_eq`, stated on its own because the
 zeroth-order block of the induction step needs exactly it. -/
 theorem extendL2_mulTest_eq {Ω W : Set (EuclideanSpace ℝ (Fin d))}
     (hΩm : MeasurableSet Ω) (hWm : MeasurableSet W) (hWΩ : W ⊆ Ω)
@@ -105,9 +104,9 @@ element whose function coordinate is `ξ·g` and whose gradient coordinates are 
 derivatives of that product. Then each gradient coordinate is `(∂ᵢξ)·g + ξ·(∂ᵢg)`.
 
 The Leibniz rule across the cutoff (`hasWeakDeriv_extend_mulTest`) shows the right-hand side to
-be a weak `i`-derivative of `ξ·g`, and the coordinate is one by hypothesis, so
-`HasWeakDeriv.unique` identifies them. Both sides are extensions by zero from `W`, which is
-where the derivative of `g` is known and where the cutoff lives. -/
+be a weak `i`-derivative of `ξ·g`. Since the coordinate is one by hypothesis, `HasWeakDeriv.unique`
+identifies them. Both sides are extensions by zero from `W`, the set on which the derivative of `g`
+is known and the cutoff lives. -/
 theorem extendL2_cutoffGrad_eq {Ω W : Set (EuclideanSpace ℝ (Fin d))}
     (hΩm : MeasurableSet Ω) (hWm : MeasurableSet W) (hWΩ : W ⊆ Ω)
     {ξ : EuclideanSpace ℝ (Fin d) → ℝ} (hξΩ : IsTestFn Ω ξ) (hξW : IsTestFn W ξ)

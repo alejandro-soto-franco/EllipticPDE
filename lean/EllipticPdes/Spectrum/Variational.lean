@@ -20,25 +20,25 @@ of them. This file gives the first eigenvalue a formula: it is the infimum of th
 
 `λ₁ = inf { B[U, U] : U ∈ H₀¹(Ω), ‖U‖_{L²(Ω)} = 1 }`,
 
-the infimum is attained, and a minimiser is a weak eigenfunction at that eigenvalue. Every weak
-eigenvalue of `B` is at least `λ₁`, so the name is the theorem.
+the infimum is attained and a minimiser is a weak eigenfunction at that eigenvalue. Since every weak
+eigenvalue of `B` is at least `λ₁`, the name is the theorem.
 
 Everything up to the Dirichlet instance is stated for a bounded linear map `emb : V →L[ℝ] L`
-between real Hilbert spaces and a coercive form `B` on `V` (namespace
-`EllipticPdes.Variational`); the Euclidean names are the instance `emb = embL2 Ω`.
+between real Hilbert spaces and a coercive form `B` on `V` (namespace `EllipticPdes.Variational`).
+The Euclidean names are the instance `emb = embL2 Ω`.
 
 The proof is the direct method in the abstract setting. Coercivity bounds a minimising sequence in
-`H₀¹(Ω)`, `EllipticPdes.Analysis.exists_weakLimit` extracts a weak limit, and the Rellich compact
+`H₀¹(Ω)` and `EllipticPdes.Analysis.exists_weakLimit` extracts a weak limit. The Rellich compact
 embedding `embL2 Ω` takes the constraint to that limit along a further subsequence. Weak lower
 semicontinuity of the form is the expansion of `0 ≤ B[Uₖ - w, Uₖ - w]` together with
-`B[Uₖ, w] → B[w, w]`, which needs symmetry and nothing else. The Euler-Lagrange step is a
-one-variable argument: `t ↦ B[U + tV, U + tV] - λ₁‖U + tV‖²_{L²}` is a quadratic that vanishes at
-`t = 0` and is nonnegative everywhere, so its linear coefficient vanishes.
+`B[Uₖ, w] → B[w, w]`. That argument needs symmetry and nothing else. The Euler-Lagrange step is a
+one-variable argument: since `t ↦ B[U + tV, U + tV] - λ₁‖U + tV‖²_{L²}` is a quadratic that vanishes
+at `t = 0` and is nonnegative everywhere, its linear coefficient vanishes.
 
 `EllipticPdes.Embedding.exists_minimiser_of_lt` runs the same method at a subcritical `L^q`
 constraint, where the compactness comes from `rellichEmbL_isCompact_of_lt`. The two files differ in
-which compact embedding does the work and in whether the constraint is quadratic; at `q = 2` the
-constraint is quadratic and the minimiser satisfies a linear equation, which is this file.
+which compact embedding does the work and in whether the constraint is quadratic. This file is the
+case `q = 2`, where the constraint is quadratic and the minimiser satisfies a linear equation.
 
 ## Main declarations
 
@@ -49,8 +49,8 @@ constraint is quadratic and the minimiser satisfies a linear equation, which is 
 * `EllipticPdes.Sobolev.rayleigh_euler_lagrange`: a minimiser is a weak eigenfunction.
 * `EllipticPdes.Sobolev.exists_principal_eigenpair`: the two previous statements combined.
 * `EllipticPdes.Sobolev.principalEigenvalue_le_of_weak_eigen`: no weak eigenvalue is smaller.
-* `EllipticPdes.Sobolev.dirichlet_principal_eigenpair`: the instance at `-Δ` on a bounded
-  measurable domain, with the compact embedding discharged by `embL2_isCompact`.
+* `EllipticPdes.Sobolev.dirichlet_principal_eigenpair`: the instance at `-Δ` on a bounded measurable
+  domain, where the compact embedding is discharged by `embL2_isCompact`.
 
 ## References
 
@@ -133,8 +133,8 @@ theorem principalEigenvalue_mul_norm_sq_le (hco : IsCoercive B) (U : V) :
       _ = B U U := by field_simp
 
 omit [CompleteSpace V] [CompleteSpace L] in
-/-- Coercivity bounds the principal eigenvalue below: on the constraint set `1 = ‖emb U‖
-≤ ‖emb‖ ‖U‖`, so `C / ‖emb‖² ≤ C ‖U‖² ≤ B[U, U]`. -/
+/-- Coercivity bounds the principal eigenvalue below: on the constraint set
+`1 = ‖emb U‖ ≤ ‖emb‖ ‖U‖` and therefore `C / ‖emb‖² ≤ C ‖U‖² ≤ B[U, U]`. -/
 lemma le_principalEigenvalue_of_coercive (hne : ∃ W : V, emb W ≠ 0) {C : ℝ} (hC : 0 < C)
     (hcoer : ∀ U : V, C * ‖U‖ * ‖U‖ ≤ B U U) : C / ‖emb‖ ^ 2 ≤ principalEigenvalue emb B := by
   obtain ⟨W, hW⟩ := hne
@@ -251,7 +251,7 @@ lemma principalEigenvalue_le_eigenvalueOn (hco : IsCoercive B) {S : Set V}
 
 /-- **Attainment of the infimum of the Rayleigh quotient over a weakly closed set.** Coercivity
 bounds a minimising sequence, weak compactness supplies a limit, the constraint `S` passes to that
-limit by hypothesis, and the compact map `emb` takes the unit `emb`-norm to it. -/
+limit by hypothesis and the compact map `emb` takes the unit `emb`-norm to it. -/
 theorem exists_rayleigh_minimiser_on (hco : IsCoercive B) (hsymm : ∀ U W : V, B U W = B W U)
     (hRellich : IsCompactOperator (emb)) {S : Set V}
     (hSclosed : ∀ (u : ℕ → V) (w : V), (∀ k, u k ∈ S) →
@@ -324,7 +324,7 @@ theorem exists_rayleigh_minimiser (hco : IsCoercive B) (hsymm : ∀ U W : V, B U
   exact ⟨U, hU, by rwa [eigenvalueOn_univ] at hmin⟩
 
 /-- **Principal eigenpair.** For a symmetric coercive form with the compact map `emb`
-there is a `U` of unit `emb`-norm attaining the infimum of the Rayleigh quotient, and it solves the
+there is a `U` of unit `emb`-norm that attains the infimum of the Rayleigh quotient and solves the
 weak eigenvalue problem at that value. -/
 theorem exists_principal_eigenpair (hco : IsCoercive B) (hsymm : ∀ U W : V, B U W = B W U)
     (hRellich : IsCompactOperator (emb)) (hne : ∃ W : V, emb W ≠ 0) :
@@ -335,7 +335,7 @@ theorem exists_principal_eigenpair (hco : IsCoercive B) (hsymm : ∀ U W : V, B 
 
 omit [CompleteSpace V] [CompleteSpace L] in
 /-- **Minimality of the principal eigenvalue.** Any nonzero weak eigenfunction has eigenvalue
-at least `λ₁`. Coercivity rules out a nonzero element with vanishing image under `emb`, so the
+at least `λ₁`. Since coercivity rules out a nonzero element with vanishing image under `emb`, the
 Rayleigh bound applies. -/
 theorem principalEigenvalue_le_of_weak_eigenvector (hco : IsCoercive B) {lam : ℝ} {U : V}
     (hU : U ≠ 0) (heig : ∀ W : V, B U W = lam * ⟪emb U, emb W⟫) :
@@ -426,7 +426,7 @@ lemma principalEigenvalue_le_eigenvalueOn (hco : IsCoercive B) {S : Set (H01 Ω)
 
 /-- **Attainment of the infimum of the Rayleigh quotient over a weakly closed set.** Coercivity
 bounds a minimising sequence, weak compactness supplies a limit, the constraint `S` passes to that
-limit by hypothesis, and the Rellich compact embedding takes the unit `L²` norm to it. -/
+limit by hypothesis and the Rellich compact embedding takes the unit `L²` norm to it. -/
 theorem exists_rayleigh_minimiser_on (hco : IsCoercive B) (hsymm : ∀ U V : H01 Ω, B U V = B V U)
     (hRellich : IsCompactOperator (embL2 Ω)) {S : Set (H01 Ω)}
     (hSclosed : ∀ (u : ℕ → H01 Ω) (w : H01 Ω), (∀ k, u k ∈ S) →
@@ -442,7 +442,7 @@ theorem exists_rayleigh_minimiser (hco : IsCoercive B) (hsymm : ∀ U V : H01 Ω
   Variational.exists_rayleigh_minimiser (embL2 Ω) hco hsymm hRellich hne
 
 /-- **Principal eigenpair.** For a symmetric coercive form with the Rellich compact embedding
-there is a `U` of unit `L²` norm attaining the infimum of the Rayleigh quotient, and it solves the
+there is a `U` of unit `L²` norm that attains the infimum of the Rayleigh quotient and solves the
 weak eigenvalue problem at that value. -/
 theorem exists_principal_eigenpair (hco : IsCoercive B) (hsymm : ∀ U V : H01 Ω, B U V = B V U)
     (hRellich : IsCompactOperator (embL2 Ω)) (hne : ∃ V : H01 Ω, embL2 Ω V ≠ 0) :
@@ -459,8 +459,8 @@ theorem principalEigenvalue_le_of_weak_eigen (hco : IsCoercive B) {lam : ℝ} {U
 
 /-! ### The Dirichlet Laplacian on a bounded measurable domain -/
 
-/-- **Principal Dirichlet eigenvalue of `-Δ`** on a bounded measurable domain, with the compact
-embedding discharged by `embL2_isCompact`. The eigenvalue of `-Δ` itself is `λ₁ - 1`, since the
+/-- **Principal Dirichlet eigenvalue of `-Δ`** on a bounded measurable domain where the compact
+embedding is discharged by `embL2_isCompact`. The eigenvalue of `-Δ` itself is `λ₁ - 1`, since the
 graph norm on `H₀¹(Ω)` includes the function coordinate: the identity below reads
 `∫ ∇u · ∇v = (λ₁ - 1) ∫ u v` once `⟪U, V⟫_{H₀¹}` is split off. -/
 theorem dirichlet_principal_eigenpair (Ω : Set (EuclideanSpace ℝ (Fin d)))
@@ -509,10 +509,10 @@ theorem dirichlet_principalEigenvalue_pos (Ω : Set (EuclideanSpace ℝ (Fin d))
     0 < principalEigenvalue (laplaceBilin Ω) :=
   principalEigenvalue_pos (laplaceBilin_coercive Ω CP hCP hbase) hne
 
-/-- **Principal Dirichlet eigenpair on a bounded domain**, with no abstract Poincaré
-hypothesis: `EllipticPdes.Poincare.laplaceBilin_coercive_of_bounded` names the constant, so
-boundedness and measurability of `Ω` are the whole input. This is the statement Evans makes, and
-it includes the positivity of `λ₁`. -/
+/-- **Principal Dirichlet eigenpair on a bounded domain** without an abstract Poincaré hypothesis:
+since `EllipticPdes.Poincare.laplaceBilin_coercive_of_bounded` names the constant, boundedness and
+measurability of `Ω` are the whole input. The statement is the one Evans makes and includes the
+positivity of `λ₁`. -/
 theorem dirichlet_principal_eigenpair_of_bounded {n : ℕ}
     (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))) (hΩm : MeasurableSet Ω)
     (hΩb : Bornology.IsBounded Ω) (hne : ∃ V : H01 Ω, embL2 Ω V ≠ 0) :

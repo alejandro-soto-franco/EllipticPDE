@@ -24,7 +24,7 @@ norm of the difference between `f` and its translate `f(· + h)` is controlled b
 the displacement `‖h‖` and the `L²` norm of the gradient:
 `∫ x, (f (x + h) - f x) ^ 2 ≤ ‖h‖ ^ 2 * ∫ x, ‖fderiv ℝ f x‖ ^ 2`.
 
-This is the gradient-to-`L²` translation estimate, the equicontinuity input to the
+This result is the gradient-to-`L²` translation estimate, the equicontinuity input to the
 Fréchet-Kolmogorov precompactness criterion and hence to the Rellich-Kondrachov
 compact embedding.
 

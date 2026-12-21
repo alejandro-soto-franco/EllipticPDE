@@ -16,8 +16,8 @@ The Poincaré inequality, once established for every smooth compactly supported 
 function, extends to all of `H₀¹(Ω)` by density. The key structural facts (proved in
 `Sobolev/Basic.lean`) are that the test-function graphs already form a submodule
 (`span_testGraphSet`) and that `H₀¹(Ω)` is their topological closure. The Poincaré
-estimate is the condition `0 ≤ Φ` for a continuous function `Φ`, hence a closed
-condition; holding on the dense test functions, it passes to the closure.
+estimate is the condition `0 ≤ Φ` for a continuous function `Φ` and hence a closed condition. Since
+it holds on the dense test functions, it passes to the closure.
 
 The base estimate on test functions is taken as a hypothesis here (it is supplied by the
 domain Poincaré inequality `poincare_domain` rewritten through the `L²` norms). This keeps

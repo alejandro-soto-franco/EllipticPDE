@@ -13,7 +13,7 @@ public import EllipticPdes.Form.GeneralForm
 
 The coordinate operator `Lu = -Dⱼ(aᵢⱼDᵢu) + bᵢDᵢu + cu` on `H₀¹(Ω) ⊆ H1amb Ω`: the structure
 `FullEllipticOp d`, its transport and zeroth-order actions on `L²(Ω)`, the bounded bilinear
-forms `lowerBilin`, `fullBilin`, `zerothForm`, `shiftedBilin`, and the Gårding shift constant
+forms `lowerBilin`, `fullBilin`, `zerothForm`, `shiftedBilin` and the Gårding shift constant
 `gardingγ`. The Gårding inequality and the existence theorems are in `Existence.Garding`.
 -/
 

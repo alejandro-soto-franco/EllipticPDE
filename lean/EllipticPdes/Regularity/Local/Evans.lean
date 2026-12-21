@@ -16,30 +16,30 @@ Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 3 (p. 334): 
 PDE `Lu = f` in `U`. Then `u ∈ C^∞(U)`." The standing assumptions are those of §6.3.1 (`U ⊂ ℝⁿ`
 bounded and open, the uniform ellipticity of §6.1.1) and of §6.1.1 (`a^{ij} = a^{ji}`).
 
-This file states the theorem on plain functions. The coefficients are smooth and uniformly
-elliptic on the open set `U` with no bound (`SmoothOpOn`), the datum is smooth on `U`, and the
-solution is a function `u` square-integrable on each compact subset of `U` with a weak gradient
-`G`, square-integrable on each compact subset, satisfying the weak formulation against every
-test function supported in `U` (`LocalWeakSol`). That is Evans's `u ∈ H¹_loc(U)`, which
-`u ∈ H¹(U)` implies.
+This file states the theorem on plain functions. The coefficients are smooth and uniformly elliptic
+on the open set `U` with no bound (`SmoothOpOn`), the datum is smooth on `U` and the solution is a
+function `u` square-integrable on each compact subset of `U` with a weak gradient `G`
+square-integrable on each compact subset such that the weak formulation holds against every test
+function supported in `U` (`LocalWeakSol`). That condition is Evans's `u ∈ H¹_loc(U)` and follows
+from `u ∈ H¹(U)`.
 
 ## Weak formulation
 
 Evans defines a weak solution in §6.1.2 for coefficients in `L^∞(U)`, by `B[u, v] = (f, v)` for
 every `v ∈ H₀¹(U)`, and in Remark (ii) after Theorem 1 of §6.3.1 he reads the same identity
-against every `v ∈ C_c^∞(U)`. Coefficients smooth on `U` need not be bounded on `U`, and then
-`B[u, v]` need not be defined for `v ∈ H₀¹(U)`, while it is defined for every `v ∈ C_c^∞(U)`,
+against every `v ∈ C_c^∞(U)`. Coefficients smooth on `U` need not be bounded on `U`. Then `B[u, v]`
+need not be defined for `v ∈ H₀¹(U)`, yet is defined for every `v ∈ C_c^∞(U)`,
 since a smooth coefficient is bounded on the support of `v`. The statements here take the
 identity against `C_c^∞(U)`, the weaker hypothesis of the two: an `H₀¹(U)` weak solution is one.
 
 ## Proof
 
-The proof is local. For each closed ball `B ⊆ U`, `localise` supplies an open `W ⊇ B` with
-compact closure in `U`, a global operator agreeing with the given one on `W` and meeting every
-regularity mixin, and a smooth compactly supported datum agreeing with `f` on `W`; the
-restriction of `u` to `W` is then a local weak solution in `W12 W`
-(`isLocalWeakSolution_of_localWeakSol`), `interior_smooth_global_W12` gives a representative
-smooth on `W`, and `exists_contDiffOn_of_closedBall_ae` glues the balls. In dimension zero the
+The proof is local. For each closed ball `B ⊆ U`, `localise` supplies an open `W ⊇ B` with compact
+closure in `U`, a global operator agreeing with the given one on `W` and meeting every regularity
+mixin, and a smooth compactly supported datum agreeing with `f` on `W`. The restriction of `u` to
+`W` is then a local weak solution in `W12 W` (`isLocalWeakSolution_of_localWeakSol`). Next
+`interior_smooth_global_W12` gives a representative smooth on `W` and
+`exists_contDiffOn_of_closedBall_ae` glues the balls. In dimension zero the
 space is a point and every function is smooth.
 
 ## Main declarations
@@ -110,10 +110,10 @@ theorem exists_contDiffOn_of_localWeakSol_succ {U : Set (EuclideanSpace ℝ (Fin
 /-- **Infinite differentiability in the interior (Evans, *Partial Differential Equations* (2nd
 ed.), §6.3.1, Theorem 3, p. 334).** Let `U` be open, the coefficients `a^{ij}, b^i, c` smooth and
 uniformly elliptic on `U` (`P : SmoothOpOn`), and `f` smooth on `U`. If `u` is square-integrable
-on every compact subset of `U`, with a weak gradient `G` on `U` square-integrable on every compact
-subset, and `u` solves `L u = f` weakly against every test function supported in `U`, then `u`
-agrees almost everywhere on `U` with a function smooth on `U`. Every dimension is covered; in
-dimension zero the space is a point. -/
+on every compact subset of `U` with a weak gradient `G` on `U` square-integrable on every compact
+subset and `u` solves `L u = f` weakly against every test function supported in `U`, then `u` agrees
+almost everywhere on `U` with a function smooth on `U`. Every dimension is covered. In dimension
+zero the space is a point. -/
 theorem exists_contDiffOn_of_localWeakSol {d : ℕ} {U : Set (EuclideanSpace ℝ (Fin d))}
     (hU : IsOpen U) (P : SmoothOpOn d U)
     {f u : EuclideanSpace ℝ (Fin d) → ℝ} {G : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
@@ -130,7 +130,7 @@ theorem exists_contDiffOn_of_localWeakSol {d : ℕ} {U : Set (EuclideanSpace ℝ
       congrArg u (Subsingleton.elim x 0), Filter.EventuallyEq.rfl⟩
   | succ n => exact exists_contDiffOn_of_localWeakSol_succ hU P hf hu hG hgrad hsol
 
-/-- **Infinite differentiability in the interior, with the hypotheses of Evans, *Partial
+/-- **Infinite differentiability in the interior with the hypotheses of Evans, *Partial
 Differential Equations* (2nd ed.), §6.3.1, Theorem 3 (p. 334), verbatim.** `U ⊆ ℝᵈ` is bounded
 and open (§6.3.1), `a^{ij}, b^i, c, f ∈ C^∞(U)`, the operator is uniformly elliptic with a
 constant `θ > 0` for almost every `x ∈ U` (§6.1.1, (4)), `a^{ij} = a^{ji}` (§6.1.1), and
@@ -138,9 +138,8 @@ constant `θ > 0` for almost every `x ∈ U` (§6.1.1, (4)), `a^{ij} = a^{ji}` (
 `L u = f` in `U`, tested against every `v ∈ C_c^∞(U)` as in Remark (ii) after Theorem 1, then `u`
 agrees almost everywhere on `U` with a function in `C^∞(U)`.
 
-The boundedness of `U` and the symmetry of `a^{ij}` are hypotheses only because Evans assumes
-them; the proof uses neither, and `exists_contDiffOn_of_localWeakSol` is the statement without
-them. -/
+The boundedness of `U` and the symmetry of `a^{ij}` are hypotheses only because Evans assumes them.
+The proof uses neither and `exists_contDiffOn_of_localWeakSol` is the statement without them. -/
 @[nolint unusedArguments]
 theorem exists_contDiffOn_of_weakSolution_evans {d : ℕ} {U : Set (EuclideanSpace ℝ (Fin d))}
     (hU : IsOpen U) (_hUb : Bornology.IsBounded U)

@@ -13,15 +13,15 @@ public import EllipticPdes.Extension.EvenReflection
 # Extension across a `C¹` boundary chart
 
 Near a boundary point a domain with `C¹` boundary is, after relabelling the coordinates, the
-region above the graph of a `C¹` function `γ` of the remaining ones. This file extends a
-Sobolev class across that graph, which is the local half of the extension operator of Evans §5.4
+region above the graph of a `C¹` function `γ` of the remaining ones. This file extends a Sobolev
+class across that graph. The extension is the local half of the extension operator of Evans §5.4
 Theorem 1.
 
-The route is the composite of the three maps the chapter has built. The shear `S y = y + γ(y)eⱼ`
-inverts the flattening, so the flattening `T = S⁻¹` sends the region above the graph onto the
-half space; the class travels the other way, through `S`, and picks up the transpose of the
-shear's derivative on its gradient. The flattened class is then reflected across the interface,
-and the reflection returns through `T`.
+The route is the composite of the three maps the chapter has built. As the shear `S y = y + γ(y)eⱼ`
+inverts the flattening `T = S⁻¹`, the flattening sends the region above the graph onto the half
+space. The class travels the other way, through `S`, and picks up the transpose of the shear's
+derivative on its gradient. The flattened class is then reflected across the interface and the
+reflection returns through `T`.
 
 ## Main declarations
 
@@ -122,7 +122,7 @@ theorem partialD_neg {γ : EuclideanSpace ℝ (Fin d) → ℝ} (k : Fin d)
     (y : EuclideanSpace ℝ (Fin d)) : partialD k (fun z => -γ z) y = -partialD k γ y := by
   simp only [partialD, fderiv_fun_neg, _root_.neg_apply]
 
-/-- **Restriction of the shear to the half space**, preserving measure onto the region above
+/-- **Restriction of the shear to the half space** as a measure-preserving map onto the region above
 the graph. -/
 theorem measurePreserving_shear_halfSpace {j : Fin d} {γ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hγ : Differentiable ℝ γ) (hind : IndepCoord j γ) :
@@ -183,15 +183,15 @@ theorem eLpNorm_shearGrad_le {j : Fin d} {γ : EuclideanSpace ℝ (Fin d) → �
 
 /-! ### The extension -/
 
-/-- **Extension across a `C¹` boundary chart.** The chart is flattened by the shear, the
-flattened class is reflected across the interface, and the reflection returns through the
-inverse shear. -/
+/-- **Extension across a `C¹` boundary chart.** The chart is flattened by the shear. The flattened
+class is then reflected across the interface and the reflection returns through the inverse
+shear. -/
 def chartExt (j : Fin d) (γ u : EuclideanSpace ℝ (Fin d) → ℝ) :
     EuclideanSpace ℝ (Fin d) → ℝ :=
   fun y => evenExt j (fun x => u (shear j γ x)) (shear j (fun z => -γ z) y)
 
-/-- **Gradient of the extension across a `C¹` boundary chart.** The second term is the shear's
-own contribution, with the sign of the inverse chart. -/
+/-- **Gradient of the extension across a `C¹` boundary chart.** The second term is the shear's own
+contribution and has the sign of the inverse chart. -/
 def chartExtGrad (j : Fin d) (γ : EuclideanSpace ℝ (Fin d) → ℝ)
     (g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ) (k : Fin d) : EuclideanSpace ℝ (Fin d) → ℝ :=
   shearGrad j (fun z => -γ z) (evenExtGrad j (shearGrad j γ g)) k
@@ -210,10 +210,10 @@ def chartOp (j : Fin d) (γ : EuclideanSpace ℝ (Fin d) → ℝ) : SobolevPair 
 theorem chartOp_apply (j : Fin d) (γ : EuclideanSpace ℝ (Fin d) → ℝ) (w : SobolevPair d) :
     chartOp j γ w = (chartExt j γ w.1, fun k => chartExtGrad j γ w.2 k) := rfl
 
-/-- **Weak gradient of the extension across a `C¹` boundary chart**, on the whole space. The
-class travels through the shear onto the half space, the reflection extends it across the
-interface, and the inverse shear returns it, each of the three steps supplying its own half of
-the gradient. -/
+/-- **Weak gradient of the extension across a `C¹` boundary chart**, on the whole space. The class
+travels through the shear onto the half space, is extended across the interface by the reflection
+and is returned by the inverse shear. Each of the three steps supplies its own half of the
+gradient. -/
 theorem hasWeakGradOn_chartExt {j : Fin d} {γ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hγ : ContDiff ℝ 1 γ) (hind : IndepCoord j γ) {M : ℝ}
     (hγb : ∀ (k : Fin d) (y : EuclideanSpace ℝ (Fin d)), ‖partialD k γ y‖ ≤ M)
@@ -269,8 +269,8 @@ theorem integrable_chartExtGrad {j : Fin d} {γ : EuclideanSpace ℝ (Fin d) →
     (integrableOn_univ.mpr (hback j)) (hγ.neg.continuous_partialD one_ne_zero k)
     (fun y => by rw [partialD_neg, norm_neg]; exact hγb k y)))
 
-/-- **Bound on the extension in every `Lᵖ` seminorm.** Both shears preserve measure and the
-reflection doubles, so the extension over the whole space is bounded by twice the seminorm over
+/-- **Bound on the extension in every `Lᵖ` seminorm.** Since both shears preserve measure and the
+reflection doubles, the extension over the whole space is bounded by twice the seminorm over
 the region above the graph. -/
 theorem eLpNorm_chartExt_le {j : Fin d} {γ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hγ : Differentiable ℝ γ) (hind : IndepCoord j γ) {p : ℝ≥0∞} (hp : 1 ≤ p)

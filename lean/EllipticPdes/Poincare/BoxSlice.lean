@@ -57,7 +57,7 @@ lemma isOpen_euclBox (a b : Fin (n + 1) → ℝ) : IsOpen (euclBox a b) := by
 
 /-- **Per-direction Poincaré bound on an open box** (the slice bound `hslice`). For a test
 function `φ` supported in the open box `∏ₖ (aₖ, bₖ)` of `EuclideanSpace ℝ (Fin (n+1))`,
-`∫ φ² ≤ (bᵢ - aᵢ)² / 2 · ∫ (∂ᵢφ)²`. The box lies in the slab `aᵢ < xᵢ < bᵢ`, so this is
+`∫ φ² ≤ (bᵢ - aᵢ)² / 2 · ∫ (∂ᵢφ)²`. Since the box lies in the slab `aᵢ < xᵢ < bᵢ`, the bound is
 `integral_sq_le_of_tsupport_subset_slab` for the coordinate functional `xᵢ`. -/
 theorem slice_bound_euclBox (a b : Fin (n + 1) → ℝ) (_hab : ∀ k, a k ≤ b k)
     {φ : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} (h : IsTestFn (euclBox a b) φ) (i : Fin (n + 1)) :
@@ -153,10 +153,9 @@ by `L`,
 
   `‖u‖²_{L²(Ω)} ≤ L² / (2 (n + 1)) · ‖∇u‖²_{L²(Ω)}`,
 
-i.e. `‖u‖_{L²} ≤ C_P ‖∇u‖_{L²}` with `C_P = L / √(2 (n + 1))`; taking `L` the maximal
-side length gives the diameter-based constant. In the graph encoding the function part is
-`U 0` and the gradient components are `U i.succ`. This is
-`poincare_H01_of_subset_euclBox` for the box itself. -/
+i.e. `‖u‖_{L²} ≤ C_P ‖∇u‖_{L²}` with `C_P = L / √(2 (n + 1))`. Taking `L` the maximal side length
+gives the diameter-based constant. In the graph encoding the function part is `U 0` and the gradient
+components are `U i.succ`. The statement is `poincare_H01_of_subset_euclBox` for the box itself. -/
 theorem poincare_H01_euclBox {a b : Fin (n + 1) → ℝ} (hab : ∀ k, a k ≤ b k)
     {L : ℝ} (hL : ∀ i, b i - a i ≤ L)
     {U : H1amb (euclBox a b)} (hU : U ∈ H01 (euclBox a b)) :

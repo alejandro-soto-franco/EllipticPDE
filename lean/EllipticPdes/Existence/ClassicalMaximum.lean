@@ -27,24 +27,24 @@ The weak maximum principle for a `C²` subsolution of a non-divergence-form elli
 on a bounded open set: the maximum over the closure is attained on the boundary.
 
 The results are stated on a finite-dimensional real inner product space `E` for the operator
-`L u = -tr (A D²u) + D u (b) + c u` defined below, with `A x` a
-symmetric uniformly elliptic endomorphism field and `b` bounded along a unit vector `e`. At an
-interior maximum of a `C²` function the gradient vanishes and the Hessian is negative
-semidefinite, so the principal part is nonnegative there; a strict subsolution therefore has no
-interior maximum. The general case perturbs by `ε exp(λ ⟪e, x⟫)`, a strict subsolution for `λ`
+`L u = -tr (A D²u) + D u (b) + c u` defined below, where `A x` is a symmetric uniformly elliptic
+endomorphism field and `b` is bounded along a unit vector `e`. Since the gradient vanishes and the
+Hessian is negative semidefinite at an interior maximum of a `C²` function, the principal part is
+nonnegative there. A strict subsolution therefore has no interior maximum. The general case perturbs
+by `ε exp(λ ⟪e, x⟫)`, a strict subsolution for `λ`
 large, and lets `ε` tend to zero. The Euclidean statements with a coefficient matrix and the
 operator `nondivOp` follow from the general ones through the dictionary at the end of the file.
 
 The coefficients are asked to be symmetric, uniformly elliptic and, for the transport term,
-bounded on the set; the sources also ask for continuity, which the proof does not use.
+bounded on the set. The sources also ask for continuity. The proof does not use it.
 
 ## Main declarations
 
 * `IsLocalMax.fderiv_fderiv_nonpos`: the Hessian is negative semidefinite at a local maximum.
 * `EllipticPdes.Classical.traceHessian`: `tr (A D²u(x))`, the contraction of the Hessian against an
-  endomorphism, defined through the canonical tensor and independent of any basis;
+  endomorphism, defined through the canonical tensor and independent of any basis. The lemma
   `traceHessian_nonpos` is the trace inequality.
-* `EllipticPdes.Classical.nondivOperator`: the operator `L`, with its linearity lemmas.
+* `EllipticPdes.Classical.nondivOperator`: the operator `L` together with its linearity lemmas.
 * `EllipticPdes.Classical.IsUniformlyElliptic`: the symmetric uniformly elliptic coefficient.
 * `EllipticPdes.Classical.expInner`: the perturbation `exp (λ ⟪e, x⟫)` and its image under `L`.
 * `EllipticPdes.Classical.weak_maximum_principle`: the weak maximum principle for a
@@ -53,8 +53,8 @@ bounded on the set; the sources also ask for continuity, which the proof does no
 * `EllipticPdes.Classical.weak_maximum_principle_of_nonneg`: the weak maximum principle with
   nonnegative zeroth-order coefficient, through the positive part on the boundary.
 * `EllipticPdes.Classical.comparison_principle`, `dirichlet_unique`: the corollaries.
-* `EllipticPdes.Classical.nondivOp`: the Euclidean operator with a coefficient matrix, and
-  the Euclidean forms of the principles above.
+* `EllipticPdes.Classical.nondivOp`: the Euclidean operator with a coefficient matrix and the
+  Euclidean forms of the principles above.
 
 ## References
 
@@ -156,8 +156,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-- The contraction `tr (A D²u(x))` of the Hessian of `u` at `x` against an endomorphism `A`,
 that is `∑ᵢ D²u(x)(A vᵢ, vᵢ)` for any orthonormal basis `v`
-(`traceHessian_eq_sum`). It is the second-order part of a non-divergence-form operator, and
-`traceHessian 1 u` is the Laplacian. -/
+(`traceHessian_eq_sum`). The contraction is the second-order part of a non-divergence-form operator
+and `traceHessian 1 u` is the Laplacian. -/
 noncomputable def traceHessian (A : E →L[ℝ] E) (u : E → ℝ) (x : E) : ℝ :=
   tensorIteratedFDerivTwo ℝ u x
     (TensorProduct.map A.toLinearMap LinearMap.id (canonicalCovariantTensor E))
@@ -170,7 +170,7 @@ theorem traceHessian_eq_sum {ι : Type*} [Fintype ι] (v : OrthonormalBasis ι �
     tensorIteratedFDerivTwo_eq_iteratedFDeriv,
     iteratedFDeriv_two_apply, map_sum]
 
-/-- `tr (A D²u(x))` in terms of the iterated derivative. -/
+/-- `tr (A D²u(x))` written with the iterated derivative. -/
 theorem traceHessian_eq_sum_iteratedFDeriv {ι : Type*} [Fintype ι] (v : OrthonormalBasis ι ℝ E)
     (A : E →L[ℝ] E) (u : E → ℝ) (x : E) :
     traceHessian A u x = ∑ i, iteratedFDeriv ℝ 2 u x ![A (v i), v i] := by
@@ -226,8 +226,8 @@ noncomputable def nondivOperator (A : E → E →L[ℝ] E) (b : E → E) (c : E 
     (x : E) : ℝ :=
   -traceHessian (A x) u x + fderiv ℝ u x (b x) + c x * u x
 
-/-- **Operator at an interior local maximum.** The gradient vanishes and the Hessian
-contraction is nonpositive, so `L u ≥ c u` there. -/
+/-- **Operator at an interior local maximum.** Since the gradient vanishes and the Hessian
+contraction is nonpositive, `L u ≥ c u` there. -/
 theorem le_nondivOperator_of_isLocalMax {A : E → E →L[ℝ] E} {b : E → E} {c : E → ℝ} {x : E}
     (hsymm : (A x : E →ₗ[ℝ] E).IsSymmetric) (hpsd : ∀ ξ, 0 ≤ ⟪A x ξ, ξ⟫) {u : E → ℝ}
     (hu : ContDiffAt ℝ 2 u x) (hmax : IsLocalMax u x) : c x * u x ≤ nondivOperator A b c u x := by
@@ -432,8 +432,8 @@ section MatrixTrace
 open Matrix
 
 /-- **Trace inequality.** For `A` positive semidefinite and `-H` positive semidefinite,
-`∑ᵢⱼ Aᵢⱼ Hᵢⱼ ≤ 0`. Through the spectral theorem `A = U D U*`, the sum is the trace of `A H`,
-which is the trace of `D (U* H U)`, a sum of nonnegative eigenvalues times the nonpositive
+`∑ᵢⱼ Aᵢⱼ Hᵢⱼ ≤ 0`. Through the spectral theorem `A = U D U*`, the sum is the trace of `A H`. This
+trace equals the trace of `D (U* H U)`, a sum of nonnegative eigenvalues times the nonpositive
 diagonal entries of `U* H U`. -/
 theorem Matrix.PosSemidef.sum_mul_le_zero {n : Type*} [Fintype n]
     {A H : Matrix n n ℝ} (hA : A.PosSemidef) (hH : (-H).PosSemidef) :
@@ -493,8 +493,8 @@ theorem expInner_neg (hA : IsUniformlyElliptic A U θ) {e : E} (he : ‖e‖ = 1
 /-- **Weak maximum principle** (Evans §6.4.1 Theorem 1(i), Gilbarg and Trudinger Theorem 3.1). Let
 `U` be a bounded open nonempty subset of a finite-dimensional real
 inner product space, `L` a non-divergence-form operator with symmetric uniformly elliptic
-coefficient, no zeroth-order term and transport `b` with `⟪b, e⟫ ≤ B` along a unit vector `e`, and
-`u` a function `C²` on `U` and continuous on its closure with `L u ≤ 0` on `U`. Then the maximum
+coefficient, no zeroth-order term and transport `b` with `⟪b, e⟫ ≤ B` along a unit vector `e`. Let
+`u` be a function `C²` on `U` and continuous on its closure with `L u ≤ 0` on `U`. Then the maximum
 of `u` over the closure is attained on the boundary. -/
 theorem weak_maximum_principle (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hUne : U.Nonempty)
     (hA : IsUniformlyElliptic A U θ) {e : E} (he : ‖e‖ = 1) (hb : ∀ x ∈ U, ⟪b x, e⟫ ≤ B)
@@ -589,8 +589,8 @@ theorem weak_maximum_principle_of_nonneg (hU : IsOpen U) (hUb : Bornology.IsBoun
   linarith [hy'max x hxV]
 
 /-- **Strict maximum principle** (first step of the proof of Gilbarg and Trudinger Theorem 3.1). A
-strict subsolution, meaning `L u < 0` at
-a point, has no local maximum there whenever `c u ≥ 0` at the point. -/
+strict subsolution (`L u < 0` at a point) has no local maximum there whenever `c u ≥ 0` at the
+point. -/
 theorem not_isLocalMax_of_neg {x₀ : E} (hsymm : (A x₀ : E →ₗ[ℝ] E).IsSymmetric)
     (hpsd : ∀ ξ, 0 ≤ ⟪A x₀ ξ, ξ⟫) {u : E → ℝ} (hu : ContDiffAt ℝ 2 u x₀)
     (hcu : 0 ≤ c x₀ * u x₀) (hstrict : nondivOperator A b c u x₀ < 0) : ¬ IsLocalMax u x₀ :=
@@ -811,7 +811,7 @@ theorem exists_unit_inner_le (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
     simpa using (abs_le.mp (hb x hx ⟨0, hd⟩)).2⟩
 
 /-- The Euclidean hypotheses on the coefficients give the coordinate-free ones: the matrix is
-uniformly elliptic as an endomorphism field, and `⟪b, e⟫ ≤ B` for the first basis vector. -/
+uniformly elliptic as an endomorphism field and `⟪b, e⟫ ≤ B` for the first basis vector. -/
 theorem euclid_data (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
     {a : EuclideanSpace ℝ (Fin d) → Fin d → Fin d → ℝ}
     {b : EuclideanSpace ℝ (Fin d) → Fin d → ℝ} {θ B : ℝ} (hθ : 0 < θ)
@@ -845,8 +845,8 @@ theorem norm_toLp_le {v : Fin d → ℝ} {B : ℝ} (hv : ∀ i, |v i| ≤ B) :
 /-- **Weak maximum principle** (Evans §6.4.1 Theorem 1(i), Gilbarg and Trudinger Theorem 3.1). Let
 `U` be a bounded open nonempty set, `L` a non-divergence-form
 operator with symmetric uniformly elliptic coefficients, bounded transport coefficients and no
-zeroth-order term, and `u` a function `C²` on `U` and continuous on its closure with `L u ≤ 0`
-on `U`. Then the maximum of `u` over the closure is attained on the boundary. -/
+zeroth-order term. Let `u` be a function `C²` on `U` and continuous on its closure with `L u ≤ 0` on
+`U`. Then the maximum of `u` over the closure is attained on the boundary. -/
 theorem weak_maximum_principle (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
     (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hUne : U.Nonempty)
     {a : EuclideanSpace ℝ (Fin d) → Fin d → Fin d → ℝ} {b : EuclideanSpace ℝ (Fin d) → Fin d → ℝ}
@@ -916,10 +916,9 @@ theorem weak_minimum_principle_of_nonneg (hd : 0 < d) {U : Set (EuclideanSpace �
       exact hsup x hx
 
 /-- **Strict maximum principle** (first step of the proof of Gilbarg and Trudinger Theorem 3.1). A
-strict subsolution, meaning
-`L u < 0` at a point, has no local maximum at that point whenever `c u ≥ 0` there: in
-particular when `c = 0`, when `c ≥ 0` and the maximum is nonnegative, and when the maximum is
-zero. -/
+strict subsolution (`L u < 0` at a point) has no local maximum at that point whenever `c u ≥ 0`
+there: in particular when `c = 0`, when `c ≥ 0` and the maximum is nonnegative, and when the maximum
+is zero. -/
 theorem not_isLocalMax_of_nondivOp_neg {a : EuclideanSpace ℝ (Fin d) → Fin d → Fin d → ℝ}
     {b : EuclideanSpace ℝ (Fin d) → Fin d → ℝ} {c : EuclideanSpace ℝ (Fin d) → ℝ}
     {x₀ : EuclideanSpace ℝ (Fin d)} (hsymm : ∀ i j, a x₀ i j = a x₀ j i)

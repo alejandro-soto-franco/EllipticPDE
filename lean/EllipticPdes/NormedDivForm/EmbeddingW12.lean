@@ -19,7 +19,7 @@ public import EllipticPdes.NormedDivForm.Maximum
 For a bounded open set with `C¹` boundary in a finite-dimensional real normed space with an
 additive Haar measure, the embedding `W^{1,2}(Ω) ↪ L²(Ω)` is compact. `graphTransfer` sends
 `W^{1,2}(Ω)` into `W^{1,2}` of the Euclidean image, whose boundary is `C¹` by the definition of
-`Extension.HasC1BoundaryNormed`, and `H1Graph.embW12G_isCompact_haar` applies there.
+`Extension.HasC1BoundaryNormed`. The result `H1Graph.embW12G_isCompact_haar` applies there.
 
 ## Main declarations
 

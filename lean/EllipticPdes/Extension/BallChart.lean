@@ -14,17 +14,17 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 # `C¹` boundary of the unit ball
 
 Every theorem of this development on a bounded domain with `C¹` boundary has, until this file,
-only the half space as an instance of its boundary hypothesis, and the half space is
-unbounded. This file supplies the unit ball, so that the extension operator, the embeddings of
-order `k`, global approximation, Rellich-Kondrachov on `H¹(Ω)` and the Poincaré inequality
-with the mean subtracted all have a domain to be applied to.
+only the half space as an instance of its boundary hypothesis. The half space is unbounded. This
+file supplies the unit ball as a domain to which the extension operator, the embeddings of order
+`k`, global approximation, Rellich-Kondrachov on `H¹(Ω)` and the Poincaré inequality with the mean
+subtracted all apply.
 
-The chart at a boundary point is the reflection in the hyperplane bisecting the point and the
-south pole, which is a linear isometry sending the point to the pole and the ball to itself,
-together with the graph of the lower hemisphere, cut off in the tangential directions so that
+The chart at a boundary point is the linear isometry that sends the point to the pole and the ball
+to itself, namely the reflection in the hyperplane bisecting the point and the south pole, together
+with the graph of the lower hemisphere, cut off in the tangential directions so that
 it is `C¹` on the whole space and independent of the vertical coordinate. On the ball of radius
-one half about the pole every point has vertical coordinate below one half and tangential part
-of norm below one half, so the cutoff is inactive, and the ball is the region above the graph
+one half about the pole every point has vertical coordinate below one half and tangential part of
+norm below one half. The cutoff is therefore inactive and the ball is the region above the graph
 there because `‖y‖² = ‖y'‖² + y_d²` with `y_d < 0`.
 
 ## Main declarations
@@ -189,8 +189,8 @@ theorem ballChart_fits (hd : 0 < d) {x : EuclideanSpace ℝ (Fin d)} (hx : ‖x�
     rw [neg_sq] at this
     linarith
 
-/-- **`C¹` boundary of the unit ball.** Its boundary is the unit sphere, and every point of
-the sphere has the chart above. -/
+/-- **`C¹` boundary of the unit ball.** Its boundary is the unit sphere and every point of the
+sphere has the chart above. -/
 theorem hasC1Boundary_ball (hd : 0 < d) :
     HasC1Boundary (ball (0 : EuclideanSpace ℝ (Fin d)) 1) := by
   intro x hx

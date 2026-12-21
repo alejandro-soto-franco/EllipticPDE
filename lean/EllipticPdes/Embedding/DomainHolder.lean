@@ -15,28 +15,28 @@ The second case of the Sobolev embedding at order `k` reads the Hölder exponent
 inequality at the exponent the ladder reaches, and states it on the closure of the domain. This
 file proves that statement.
 
-The chain has three links. The ladder of `EllipticPdes.Embedding.DomainLadder` puts the member
-and its first derivatives in `L^P(Ω)` for a `P` above the dimension;
-`EllipticPdes.Extension.exists_extension_subset_bound` puts them on the whole space with the
-same bound; and `morrey_ball` on a ball containing the closure of the domain produces the
+The chain has three links. The ladder of `EllipticPdes.Embedding.DomainLadder` puts the member and
+its first derivatives in `L^P(Ω)` for a `P` above the dimension. Then
+`EllipticPdes.Extension.exists_extension_subset_bound` puts them on the whole space with the same
+bound. Finally `morrey_ball` on a ball containing the closure of the domain produces the
 continuous representative, whose Hölder seminorm is bounded by the `L^P` norms of the extended
-gradient. Restricting the representative to the closure of the domain is the last step, and it
-is where the conclusion reaches the boundary, which the interior statements of
-`EllipticPdes.Embedding.HolderGeneral` do not.
+gradient. Restricting the representative to the closure of the domain is the last step and brings
+the conclusion to the boundary. The interior statements of `EllipticPdes.Embedding.HolderGeneral` do
+not reach it.
 
 ## Supremum as well as seminorm
 
-The `C^{0,γ}` norm of the cited statement is the supremum plus the Hölder seminorm, and Morrey
-supplies the seminorm alone. The supremum comes from the support clause of the extension: the
-extension vanishes outside a ball the closure of the domain sits inside, the representative is
-therefore zero somewhere in the larger ball Morrey runs on, and the estimate against that point
-bounds the representative everywhere by the seminorm times a power of the diameter. That power
-depends on the two radii and the exponent alone, so one constant states both halves.
+The `C^{0,γ}` norm of the cited statement is the supremum plus the Hölder seminorm. Morrey supplies
+the seminorm alone. The supremum comes from the support clause of the extension. Since the extension
+vanishes outside a ball the closure of the domain sits inside, the representative is zero somewhere
+in the larger ball Morrey runs on. The estimate against that point therefore bounds the
+representative everywhere by the seminorm times a power of the diameter. Since that power depends on
+the two radii and the exponent alone, one constant states both halves.
 
 ## Main declarations
 
 * `EllipticPdes.Embedding.exists_const_holderOnWith_of_gradClosed_domain`: clause (ii) of the
-  embedding on the closure of the domain, with a constant taken before the family.
+  embedding on the closure of the domain with a constant taken before the family.
 
 ## References
 
@@ -77,9 +77,9 @@ theorem exists_apply_eq_zero_of_ae_eq_zero {E : Type*} [TopologicalSpace E] {m :
 /-- **Hölder representative of an extended class.** For `P > d` there is one constant such that a
 class `u` on a bounded domain with `C¹` boundary, whose weak gradient `g` has all of `u` and `gₖ`
 bounded by `B` in `L^P(Ω)`, has a representative that is bounded by `C B` and Hölder with
-constant `C B` on the closure of the domain. The class is extended across the boundary into a ball,
-Morrey runs on a larger ball, and the extension vanishes somewhere in the annulus, which bounds
-the representative by its seminorm times a power of the diameter. -/
+constant `C B` on the closure of the domain. The class is extended across the boundary into a ball
+and Morrey runs on a larger ball. The vanishing of the extension somewhere in the annulus bounds the
+representative by its seminorm times a power of the diameter. -/
 theorem exists_holderOnWith_of_extension (hd : 0 < d) {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (hC1 : HasC1Boundary Ω) {P : ℝ≥0}
     (hP1 : 1 ≤ P) (hPd : (d : ℝ) < (P : ℝ)) :
@@ -144,11 +144,11 @@ theorem exists_holderOnWith_of_extension (hd : 0 < d) {Ω : Set (EuclideanSpace 
   · exact (hhol.mono (hcl.trans (ball_subset_ball hrbb'.le))).mono_const
       (mul_le_mul_left le_self_add _)
 
-/-- **Clause (ii) of the embedding on a bounded domain with `C¹` boundary.** One constant,
-depending on the domain, the dimension, the base exponent, the rung count and the landing
-exponent, bounds both the supremum and the Hölder seminorm on the closure of the domain of a
+/-- **Clause (ii) of the embedding on a bounded domain with `C¹` boundary.** One constant that
+depends on the domain, the dimension, the base exponent, the rung count and the landing exponent
+bounds both the supremum and the Hölder seminorm on the closure of the domain of a
 representative of every member by a uniform `L^{p₀}` bound on the family. The Hölder exponent is
-Morrey's `1 - d/P`, which `EllipticPdes.Embedding.morreyExponent_eq_ladder` identifies with the
+Morrey's `1 - d/P` and `EllipticPdes.Embedding.morreyExponent_eq_ladder` identifies it with the
 `⌊n/p⌋ + 1 - n/p` of the cited statement at the landing exponent. -/
 theorem exists_const_holderOnWith_of_gradClosed_domain (hd : 1 < d)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)

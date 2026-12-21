@@ -14,14 +14,14 @@ public import EllipticPdes.Existence.Garding
 `EllipticPdes.Regularity.localWeakForm_of_fullBilin` reads a localised identity off the
 weak formulation `∀ w : H₀¹(Ω), B[u, w] = ⟪f, w₀⟫`. The induction in the proof of Evans, *Partial
 Differential Equations* (2nd ed.), §6.3.1 Theorem 2 needs
-the converse: the differentiated equation is produced against test functions, and the
-induction hypothesis consumes an identity quantified over every `w : H₀¹(Ω)`.
+the converse: the differentiated equation is produced against test functions. The induction
+hypothesis consumes an identity quantified over every `w : H₀¹(Ω)`.
 
-The passage is density. `H₀¹(Ω)` is by definition the closure of the test-function graphs
-inside the ambient graph space, and both sides of the identity are continuous linear in
-`w`, so agreement on the graphs is agreement everywhere. The datum side is continuous
+The passage is density. Since `H₀¹(Ω)` is by definition the closure of the test-function graphs
+inside the ambient graph space and both sides of the identity are continuous linear in `w`,
+agreement on the graphs is agreement everywhere. The datum side is continuous
 because it is an inner product against a fixed vector: `⟪f, w₀⟫ = ⟪single 0 f, w⟫` by
-`EllipticPdes.Sobolev.inner_single_left`, which is what `datumL` records.
+`EllipticPdes.Sobolev.inner_single_left`. The definition `datumL` records that identity.
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ open EllipticPdes.Sobolev
 
 variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
-/-- A test function's graph lies in `H₀¹(Ω)`, being one of the vectors whose span is
+/-- A test function's graph lies in `H₀¹(Ω)` since it is one of the vectors whose span is
 closed to form it. -/
 theorem testGraph_mem_H01 {v : EuclideanSpace ℝ (Fin d) → ℝ} (hv : IsTestFn Ω v) :
     hv.testGraph ∈ H01 Ω :=
@@ -66,9 +66,9 @@ theorem datumL_apply (f : L2D Ω) (w : H01 Ω) :
   rw [inner_single_left, L2.inner_def]
   exact integral_congr_ae (Filter.Eventually.of_forall fun a => Real.inner_apply _ _)
 
-/-- **Test-function graphs determine a continuous functional on `H₀¹(Ω)`.** Their span is
-dense by the definition of `H₀¹(Ω)` as a topological closure, so a sequence of graphs
-converges to any given `w`, and continuity keeps the agreement across the limit. -/
+/-- **Test-function graphs determine a continuous functional on `H₀¹(Ω)`.** Since their span is
+dense by the definition of `H₀¹(Ω)` as a topological closure, a sequence of graphs converges to any
+given `w` and continuity keeps the agreement across the limit. -/
 theorem eq_of_eq_on_testGraphs (F G : H01 Ω →L[ℝ] ℝ)
     (h : ∀ (v : EuclideanSpace ℝ (Fin d) → ℝ) (hv : IsTestFn Ω v),
       F ⟨hv.testGraph, testGraph_mem_H01 hv⟩ = G ⟨hv.testGraph, testGraph_mem_H01 hv⟩)
@@ -101,16 +101,16 @@ theorem eq_of_eq_on_testGraphs (F G : H01 Ω →L[ℝ] ℝ)
   simpa only [hFG] using h1
 
 /-- **Bilinear pairing against a test-function graph as plain integrals.** Each block of
-`Op.fullBilin` is an inner product of a coefficient action against a coordinate of the graph,
-and each such inner product is an integral over `Ω` of the coefficient against the two
-representatives. The gradient coordinate of a test function's graph is the classical partial
-derivative and the function coordinate is the function, so no weak derivative survives on the
-test side.
+`Op.fullBilin` is an inner product of a coefficient action against a coordinate of the graph. Each
+such inner product is an integral over `Ω` of the coefficient against the two
+representatives. Since the gradient coordinate of a test function's graph is the classical partial
+derivative and the function coordinate is the function, no weak derivative survives on the test
+side.
 
 `EllipticPdes.Regularity.localWeakForm_of_fullBilin` reads the same unfolding on a measurable
 `V ⊆ Ω` for a solution known to satisfy the weak formulation. Here nothing is assumed of `U`.
-The converse direction needs exactly that: `weakForm_of_testFn` asks for the pairing against
-every test graph, and a differentiated equation produces plain integrals. -/
+The converse direction needs exactly that: `weakForm_of_testFn` asks for the pairing against every
+test graph. A differentiated equation produces plain integrals. -/
 theorem fullBilin_testGraph_eq (Op : FullEllipticOp d) (U : H01 Ω)
     {v : EuclideanSpace ℝ (Fin d) → ℝ} (hv : IsTestFn Ω v) :
     Op.fullBilin Ω U ⟨hv.testGraph, testGraph_mem_H01 hv⟩
@@ -160,9 +160,9 @@ theorem fullBilin_testGraph_eq (Op : FullEllipticOp d) (U : H01 Ω)
   ring
 
 /-- **Weak formulation from test functions to `H₀¹(Ω)`.** An identity `B[u, φ] = ∫_Ω f φ`
-valid for every test function extends to every `w ∈ H₀¹(Ω)`. This is the shape
-`InteriorRegularityAt` consumes, and the shape the differentiated equation does not directly
-produce, since a differentiated equation is derived by testing. -/
+valid for every test function extends to every `w ∈ H₀¹(Ω)`. This shape is the one
+`InteriorRegularityAt` uses and the differentiated equation does not directly produce it, since a
+differentiated equation is derived by testing. -/
 theorem weakForm_of_testFn (Op : FullEllipticOp d) (u : H01 Ω) (f : L2D Ω)
     (h : ∀ (v : EuclideanSpace ℝ (Fin d) → ℝ) (hv : IsTestFn Ω v),
       Op.fullBilin Ω u ⟨hv.testGraph, testGraph_mem_H01 hv⟩ = ∫ x in Ω, (f x : ℝ) * v x)

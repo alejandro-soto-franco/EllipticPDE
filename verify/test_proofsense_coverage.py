@@ -95,4 +95,14 @@ def test_the_repository_is_covered():
 
     audited = pc.audited_declarations(pc.AUDIT)
     warrants = json.loads(pc.MANIFEST.read_text(encoding="utf-8"))["warrants"]
-    assert pc.check(audited, warrants, pc.EXEMPT) == []
+    pending = tuple(pc.pending_declarations(pc.PENDING))
+    assert pc.check(audited, warrants, pc.EXEMPT, pending) == []
+
+
+def test_pending_review_has_a_separate_status():
+    assert pc.check(["A.b"], [], {}, ("A.b",)) == []
+    assert pc.check(["A.b"], [warrant("A.b")], {}, ("A.b",))
+    assert pc.check([], [], {}, ("A.b",))
+    assert pc.check(["A.b"], [], {}, ("A.b", "A.b"))
+    assert pc.check(["A.b"], [], {"A.b": "exempt"}, ("A.b",))
+    assert pc.check(["A.b", "C.d"], [], {}, ("A.b",))

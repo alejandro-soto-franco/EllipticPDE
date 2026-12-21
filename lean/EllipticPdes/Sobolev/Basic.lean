@@ -21,9 +21,9 @@ public import Mathlib.Analysis.Distribution.TestFunction
 
 We realise `W^{1,2}(Ω)` as the **graph of the weak-gradient operator** inside the Hilbert space
 `L²(Ω) × (L²(Ω))ᵈ` (encoded as `PiLp 2` over `Fin (d+1)`: coordinate `0` is the function,
-coordinate `i.succ` the `i`-th weak partial). The weak-gradient relation is orthogonality to a
-family of explicit "constraint vectors", so `W^{1,2}` is an orthogonal complement: closed,
-complete, and a real Hilbert space with no further work.
+coordinate `i.succ` the `i`-th weak partial). Since the weak-gradient relation is orthogonality to a
+family of explicit "constraint vectors", `W^{1,2}` is an orthogonal complement: closed, complete and
+a real Hilbert space with no further work.
 -/
 
 @[expose] public section
@@ -67,8 +67,8 @@ abbrev L2D (Ω : Set (EuclideanSpace ℝ (Fin d))) : Type :=
   Lp ℝ 2 (volume.restrict Ω)
 
 /-- Ambient Hilbert space for the graph encoding: a function value together with `d` gradient
-components, with the ℓ² (H¹) inner product. Coordinate `0` is the function; coordinate `i.succ`
-is the `i`-th weak partial derivative. -/
+components with the ℓ² (H¹) inner product. Coordinate `0` is the function. Coordinate `i.succ` is
+the `i`-th weak partial derivative. -/
 abbrev H1amb (Ω : Set (EuclideanSpace ℝ (Fin d))) : Type :=
   PiLp 2 (fun _ : Fin (d + 1) => L2D Ω)
 
@@ -162,7 +162,7 @@ lemma partialD_zero (i : Fin d) :
   funext x; simp [partialD]
 
 /-- The topological support of a partial derivative sits inside the support of the
-function: off `tsupport φ` the function is locally zero, so `fderiv` vanishes. -/
+function: off `tsupport φ` the function is locally zero and therefore `fderiv` vanishes. -/
 lemma tsupport_partialD_subset (i : Fin d) (φ : EuclideanSpace ℝ (Fin d) → ℝ) :
     tsupport (partialD i φ) ⊆ tsupport φ :=
   tsupport_fderiv_apply_subset (𝕜 := ℝ) (f := φ) (EuclideanSpace.single i 1)
@@ -362,7 +362,7 @@ orthogonal complement it is automatically a closed, complete, real Hilbert space
 def W12 (Ω : Set (EuclideanSpace ℝ (Fin d))) : Submodule ℝ (H1amb Ω) :=
   (Submodule.span ℝ (constraintSet Ω))ᗮ
 
-/-- `W^{1,2}(Ω)` is complete, being an orthogonal complement in a Hilbert space. -/
+/-- `W^{1,2}(Ω)` is complete as an orthogonal complement in a Hilbert space. -/
 instance instCompleteSpaceW12 (Ω : Set (EuclideanSpace ℝ (Fin d))) :
     CompleteSpace (W12 Ω) :=
   inferInstanceAs (CompleteSpace (Submodule.span ℝ (constraintSet Ω))ᗮ)
@@ -390,8 +390,8 @@ lemma norm_sq_eq (U : W12 Ω) : ‖U‖ ^ 2 = ‖fn U‖ ^ 2 + ∑ i, ‖grad U 
 end W12
 
 /-- Membership in `W^{1,2}(Ω)` is exactly the weak-gradient relation tested against every
-test function: `⟪U₀, [∂ᵢφ]⟫ + ⟪U_{i+1}, [φ]⟫ = 0`. This is what makes an element of `W12`
-a function (`U 0`) together with its weak `L²` gradient (`U ∘ Fin.succ`). -/
+test function: `⟪U₀, [∂ᵢφ]⟫ + ⟪U_{i+1}, [φ]⟫ = 0`. The relation makes an element of `W12` a function
+(`U 0`) together with its weak `L²` gradient (`U ∘ Fin.succ`). -/
 lemma mem_W12_iff {Ω : Set (EuclideanSpace ℝ (Fin d))} (U : H1amb Ω) :
     U ∈ W12 Ω ↔ ∀ (φ : EuclideanSpace ℝ (Fin d) → ℝ) (h : IsTestFn Ω φ) (i : Fin d),
       ⟪h.partialCls i, U 0⟫ + ⟪h.testCls, U i.succ⟫ = 0 := by
@@ -416,7 +416,7 @@ def testGraphSet (Ω : Set (EuclideanSpace ℝ (Fin d))) : Set (H1amb Ω) :=
   { U | ∃ (φ : EuclideanSpace ℝ (Fin d) → ℝ) (h : IsTestFn Ω φ), U = h.testGraph }
 
 /-- The test-function graphs already form a submodule: smooth compactly supported
-functions are closed under sums and scalar multiples, and the graph embedding is linear.
+functions are closed under sums and scalar multiples and the graph embedding is linear.
 This identifies `Submodule.span ℝ (testGraphSet Ω)` with `testGraphSet Ω` itself. -/
 def testGraphSubmodule (Ω : Set (EuclideanSpace ℝ (Fin d))) : Submodule ℝ (H1amb Ω) where
   carrier := testGraphSet Ω
@@ -439,7 +439,7 @@ complete, real Hilbert space. -/
 def H01 (Ω : Set (EuclideanSpace ℝ (Fin d))) : Submodule ℝ (H1amb Ω) :=
   (Submodule.span ℝ (testGraphSet Ω)).topologicalClosure
 
-/-- `H₀¹(Ω)` is complete, being a topological closure in a Hilbert space. -/
+/-- `H₀¹(Ω)` is complete as a topological closure in a Hilbert space. -/
 instance instCompleteSpaceH01 (Ω : Set (EuclideanSpace ℝ (Fin d))) :
     CompleteSpace (H01 Ω) :=
   inferInstanceAs (CompleteSpace (Submodule.span ℝ (testGraphSet Ω)).topologicalClosure)
@@ -495,7 +495,7 @@ private lemma integrable_mul_of_compactSupport
   (hu.mul hw).integrable_of_hasCompactSupport (hws.mul_left)
 
 /-- **Classical gradient of a test function as a weak gradient.** Hence every test
-function's graph lies in `W^{1,2}(Ω)`. This is the integration-by-parts step (no boundary
+function's graph lies in `W^{1,2}(Ω)`. The statement is the integration-by-parts step (no boundary
 term, by compact support). -/
 lemma testGraph_mem_W12 {Ω : Set (EuclideanSpace ℝ (Fin d))}
     {φ : EuclideanSpace ℝ (Fin d) → ℝ} (h : IsTestFn Ω φ) :
@@ -523,11 +523,10 @@ lemma testGraph_mem_W12 {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- `H₀¹(Ω) ⊆ W^{1,2}(Ω)`: every element of `H₀¹` is a function with a weak `L²` gradient.
 
-Public because it is the bridge between the two solution spaces the library uses. The
-interior regularity chain quantifies over `H01 Ω`, while Evans §6.3.1 Theorem 1 and
-Fernández-Real and Ros-Oton both state the interior theory over the ambient Sobolev space,
-so a generalisation of that chain runs through `W12 Ω` and needs this inclusion from outside
-this file. -/
+Public because it is the bridge between the two solution spaces the library uses. Whereas the
+interior regularity chain quantifies over `H01 Ω`, Evans §6.3.1 Theorem 1 and Fernández-Real and
+Ros-Oton both state the interior theory over the ambient Sobolev space. A generalisation of that
+chain therefore runs through `W12 Ω` and needs this inclusion from outside this file. -/
 lemma H01_le_W12 (Ω : Set (EuclideanSpace ℝ (Fin d))) : H01 Ω ≤ W12 Ω := by
   apply Submodule.topologicalClosure_minimal
   · rw [Submodule.span_le]

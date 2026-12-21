@@ -12,15 +12,15 @@ public import EllipticPdes.Sobolev.WeakDerivClassical
 /-!
 # Continuous weak gradient as a classical gradient
 
-The Sobolev ladder puts a solution and its weak derivatives in a Hölder class, so both are
+The Sobolev ladder puts a solution and its weak derivatives in a Hölder class and both are therefore
 continuous. Continuity is what turns them back into classical derivatives: a function with a
-continuous weak gradient on an open set is Fréchet differentiable there, with that gradient.
+continuous weak gradient on an open set is Fréchet differentiable there and has that gradient.
 
 The statement here is the coordinate form, on `EuclideanSpace ℝ (Fin d)`, of
-`EllipticPdes.HasWeakFDerivOn.hasFDerivAt`, which holds on any finite-dimensional real normed
-space for any Banach-valued function: a gradient tuple `g` is read as the functional
-`gradCLM g`, the Riesz dual of `(g k ·)ₖ`, and `hasWeakGradOn_iff_hasWeakFDerivOn` identifies
-the two notions of weak derivative.
+`EllipticPdes.HasWeakFDerivOn.hasFDerivAt`. That lemma holds on any finite-dimensional real normed
+space for any Banach-valued function. A gradient tuple `g` is read as the functional `gradCLM g`,
+the Riesz dual of `(g k ·)ₖ`. The lemma `hasWeakGradOn_iff_hasWeakFDerivOn` identifies the two
+notions of weak derivative.
 
 ## Main declarations
 
@@ -37,10 +37,10 @@ namespace EllipticPdes.Embedding
 
 variable {d : ℕ}
 
-/-- **Continuous weak gradient as a classical derivative.** On an open region, a function that
-is continuous and integrable, with a weak gradient that is continuous and integrable, is Fréchet
-differentiable at every point, with derivative the functional the gradient names. This is
-`EllipticPdes.HasWeakFDerivOn.hasFDerivAt` through `hasWeakGradOn_iff_hasWeakFDerivOn`. -/
+/-- **Continuous weak gradient as a classical derivative.** On an open region, a function that is
+continuous and integrable and has a weak gradient that is continuous and integrable is Fréchet
+differentiable at every point and its derivative is the functional the gradient names. The statement
+is `EllipticPdes.HasWeakFDerivOn.hasFDerivAt` through `hasWeakGradOn_iff_hasWeakFDerivOn`. -/
 theorem hasFDerivAt_of_continuousOn_hasWeakGradOn
     {B : Set (EuclideanSpace ℝ (Fin d))} (_hBm : MeasurableSet B) (hBo : IsOpen B)
     {u : EuclideanSpace ℝ (Fin d) → ℝ} {g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}

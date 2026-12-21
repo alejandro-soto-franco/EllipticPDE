@@ -15,8 +15,8 @@ public import EllipticPdes.Sobolev.WeakDeriv
 `HasWeakDeriv k g g'` (`EllipticPdes.Regularity.DiffQuotientBound`) pins `g'` only through
 its integrals against smooth compactly supported test functions. Those integrals determine
 `g'` as an `L²` class, because the test classes are dense in `L²(ℝᵈ)`
-(`MeasureTheory.Lp.dense_hasCompactSupport_contDiff`), so two weak `k`-derivatives of the same
-class agree.
+(`MeasureTheory.Lp.dense_hasCompactSupport_contDiff`). Two weak `k`-derivatives of the same class
+therefore agree.
 
 The identification steps of higher interior regularity (Evans, *Partial Differential
 Equations* (2nd ed.), §6.3.1, Theorem 2) produce a second derivative twice, once as a limit
@@ -44,8 +44,8 @@ open EllipticPdes.Sobolev (partialD)
 
 variable {d : ℕ}
 
-/-- **Vanishing of an `L²` class orthogonal to every test class.** The classes of smooth compactly
-supported functions are dense in `L²(ℝᵈ)`, and `y ↦ ⟪w, y⟫` is continuous, so a pairing that
+/-- **Vanishing of an `L²` class orthogonal to every test class.** Since the classes of smooth
+compactly supported functions are dense in `L²(ℝᵈ)` and `y ↦ ⟪w, y⟫` is continuous, a pairing that
 vanishes on that family vanishes everywhere, in particular against `w` itself. -/
 theorem annihilates_of_forall_testCls {w : EucL2 d}
     (hw : ∀ ρ : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ (⊤ : ℕ∞) ρ → HasCompactSupport ρ →

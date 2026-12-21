@@ -13,8 +13,8 @@ public import EllipticPdes.Spectrum.RellichHaar
 # Sobolev inequality on `H₀¹` for any additive Haar measure
 
 `H1Graph.exists_eLpNorm_le_of_mem_H01` is stated for the canonical volume. An additive Haar measure
-is `c • volume`. Under the identity on representatives the `L^q` seminorm scales by `c^(1/q)` and
-the `L²` norm of the gradient by `√c`, so the inequality holds for `c • volume` with the constant
+is `c • volume`. Since under the identity on representatives the `L^q` seminorm scales by `c^(1/q)`
+and the `L²` norm of the gradient by `√c`, the inequality holds for `c • volume` with the constant
 multiplied by `c^(1/q) / √c`.
 
 ## Main declarations
@@ -106,7 +106,7 @@ lemma Internal.eLpNorm_le_smul {q : ℝ≥0} {C : ℝ} (hc : c ≠ 0)
         ring
 
 /-- **Sobolev inequality on `H₀¹` for any additive Haar measure.** In dimension at least two, on a
-bounded measurable set, `H₀¹(Ω)` embeds into `L^q(Ω)` for some `q > 2`, with
+bounded measurable set, `H₀¹(Ω)` embeds into `L^q(Ω)` for some `q > 2` with the bound
 `‖v‖_q ≤ C ‖∇v‖₂`. -/
 theorem exists_eLpNorm_le_of_mem_H01_haar (μ : Measure E) [μ.IsAddHaarMeasure]
     (hn : 2 ≤ Module.finrank ℝ E) (hΩm : MeasurableSet Ω) (hΩb : Bornology.IsBounded Ω) :

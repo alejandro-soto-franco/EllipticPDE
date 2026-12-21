@@ -12,7 +12,7 @@ public import EllipticPdes.Sobolev.GraphIsometry
 /-!
 # Transport of divergence-form operators along a linear isometry
 
-A linear isometry equivalence `e : E ≃ₗᵢ[ℝ] E'` preserves the canonical volume, so an operator
+Since a linear isometry equivalence `e : E ≃ₗᵢ[ℝ] E'` preserves the canonical volume, an operator
 `Op : FullEllipticOp (volume : Measure E)` has a transported operator on `E'` with coefficients
 `y ↦ e ∘ a (e.symm y) ∘ e.symm`, `y ↦ e (b (e.symm y))` and `y ↦ c (e.symm y)`. The forms
 correspond under the graph transport `H1Graph.mapIsometry`.
@@ -96,7 +96,7 @@ lemma continuous_conjIso (e : E ≃ₗᵢ[ℝ] E') : Continuous (conjIso e) :=
   continuous_const.clm_comp (continuous_id.clm_comp continuous_const)
 
 /-- **Transport of an operator along a linear isometry.** The coefficients are
-`y ↦ e ∘ a (e.symm y) ∘ e.symm`, `y ↦ e (b (e.symm y))` and `y ↦ c (e.symm y)`, with the same
+`y ↦ e ∘ a (e.symm y) ∘ e.symm`, `y ↦ e (b (e.symm y))` and `y ↦ c (e.symm y)` with the same
 constants. -/
 def FullEllipticOp.mapIsometry (e : E ≃ₗᵢ[ℝ] E') (Op : FullEllipticOp (volume : Measure E)) :
     FullEllipticOp (volume : Measure E') where

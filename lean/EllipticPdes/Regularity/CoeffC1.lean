@@ -37,7 +37,7 @@ variable {d : ℕ}
 
 /-- A `C¹` ellipticity bundle: the coefficient matrix is continuously differentiable with a
 global bound `A₁` on the first derivatives of every entry. Faithful to `aᵢⱼ ∈ C¹` for the
-interior estimate, where only `a ∈ C¹(closure W)` with `W ⋐ Ω` bounded matters, so
+interior estimate, where only `a ∈ C¹(closure W)` with `W ⋐ Ω` bounded matters and for this reason
 `A₁ < ∞`. -/
 structure IsC1Coeff (A : EllipticCoeff d) where
   /-- Every coefficient entry is continuously differentiable. -/
@@ -61,7 +61,7 @@ theorem abs_diffQuot_le_of_lipschitzWith {f : EuclideanSpace ℝ (Fin d) → ℝ
   exact this
 
 /-- The coefficient difference quotient is uniformly bounded: for the `(i, j)` coefficient
-entry, `|Dₖʰ aᵢⱼ(x)| ≤ A₁` for every `x` and every `h ≠ 0`. This is the pointwise
+entry, `|Dₖʰ aᵢⱼ(x)| ≤ A₁` for every `x` and every `h ≠ 0`. This inequality is the pointwise
 commutator bound used in the master interior estimate to control the coefficient-
 difference-quotient term `∑ ∫ (Dₖʰ aᵢⱼ) ∂ᵢu · ∂ⱼ(ζ² Dₖʰ u)` (Evans, *Partial Differential
 Equations* (2nd ed.), §6.3.1). -/

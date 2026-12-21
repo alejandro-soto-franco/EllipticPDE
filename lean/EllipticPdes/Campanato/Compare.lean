@@ -16,19 +16,19 @@ ball `B(z, σ)` sits inside both `B(x, r)` and `B(y, t)`, then averaging the ele
 
   `(a - b)² ≤ 2 (u - a)² + 2 (u - b)²`
 
-over `B(z, σ)` turns the two Campanato integrals into a bound on `(u_{x,r} - u_{y,t})²`, with the
-volume of the common ball in the denominator. That is `sq_ballAverage_sub_le`, and no Hölder or
-Cauchy-Schwarz inequality enters: the left-hand side is a constant, so its mean over `B(z, σ)` is
-itself.
+over `B(z, σ)` turns the two Campanato integrals into a bound on `(u_{x,r} - u_{y,t})²` with the
+volume of the common ball in the denominator. The lemma `sq_ballAverage_sub_le` states this bound.
+No Hölder or Cauchy-Schwarz inequality enters, since the left-hand side is a constant and its mean
+over `B(z, σ)` is itself.
 
 Three instances follow, each with the single constant `campanatoConst E = √(2^{d+4} / |B(0,1)|)`.
 
 * `abs_ballAverage_sub_le_of_le`: two concentric balls of comparable radii, `s ≤ r ≤ 2 s`.
-* `abs_ballAverage_sub_half_le`: the dyadic step `s = r / 2`, which drives the telescoping.
+* `abs_ballAverage_sub_half_le`: the dyadic step `s = r / 2` that drives the telescoping.
 * `abs_ballAverage_sub_of_dist_le`: two centres at distance at most `r / 2`, at the same radius.
 
-This is the computational core of property (H3) of Fernández-Real and Ros-Oton, *Regularity
-Theory for Elliptic PDE*.
+This comparison is the computational core of property (H3) of Fernández-Real and Ros-Oton,
+*Regularity Theory for Elliptic PDE*.
 -/
 
 @[expose] public section
@@ -179,7 +179,7 @@ theorem abs_ballAverage_sub_le_of_le {Ω : Set (E)}
     _ = (campanatoConst E * M * r ^ α) ^ 2 * (s ^ (𝔡 : ℝ) * unitBallVolume E) := by ring
 
 /-- **Dyadic step.** Halving the radius moves the mean by at most
-`campanatoConst E · M · r^α`. This is the estimate the telescoping sums. -/
+`campanatoConst E · M · r^α`. The telescoping argument sums this estimate. -/
 theorem abs_ballAverage_sub_half_le {Ω : Set (E)}
     {u : E → ℝ} {α M : ℝ} (hα : 0 ≤ α) (hM : 0 ≤ M)
     (hu : MemLp u 2 (volume.restrict Ω)) (hcamp : CampanatoOn Ω u α M)

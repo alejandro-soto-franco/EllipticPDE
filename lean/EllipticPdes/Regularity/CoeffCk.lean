@@ -13,21 +13,21 @@ public import EllipticPdes.Regularity.CoeffC2
 # `Cᵏ` coefficients indexed by the derivative order
 
 Higher interior regularity (Evans, *Partial Differential Equations* (2nd ed.), §6.3.1,
-Theorem 2) runs by induction on `m`, and its hypothesis moves with the induction: reaching
-`u ∈ H^{m+2}_loc` asks for `aᵢⱼ ∈ C^{m+1}`. A hypothesis whose derivative order is fixed by
-the name of the structure cannot be the induction hypothesis of that argument, so
-`IsC1Coeff` and `IsC2Coeff` each state one instance of a family and neither states the
+Theorem 2) runs by induction on `m` and its hypothesis moves with the induction: reaching
+`u ∈ H^{m+2}_loc` asks for `aᵢⱼ ∈ C^{m+1}`. Since a hypothesis whose derivative order is fixed by
+the name of the structure cannot be the induction hypothesis of that argument, `IsC1Coeff` and
+`IsC2Coeff` each state one instance of a family and neither states the
 family. This file gives the family.
 
 `IsCkCoeff A k` bundles `ContDiff ℝ k` on every entry together with a uniform bound on each
-iterated derivative of order `1 ≤ m ≤ k`. Orders start at one because order zero is already
-supplied by `EllipticCoeff.Λ`, so the mixin adds exactly the derivative data and nothing that
+iterated derivative of order `1 ≤ m ≤ k`. Orders start at one because order zero is already supplied
+by `EllipticCoeff.Λ`. The mixin therefore adds exactly the derivative data and nothing that
 the bundle beneath it already supplies.
 
-The bounds are collected as a single function `bound : ℕ → ℝ` rather than as one field per
-order. A `Fin (k+1)`-indexed family would record the order in its type and force a cast at every
-use; the constraint `1 ≤ m ≤ k` in `iteratedFDeriv_bdd` says which values of the function are
-meaningful, and `mono` then restricts to a lower order without touching it.
+The bounds are collected as a single function `bound : ℕ → ℝ`. A `Fin (k+1)`-indexed family would
+record the order in its type and force a cast at every use. The constraint `1 ≤ m ≤ k` in
+`iteratedFDeriv_bdd` says which values of the function are meaningful and `mono` then restricts to a
+lower order without touching it.
 
 Derivatives are taken as `iteratedFDeriv`, where `IsC2Coeff` nests `fderiv` inside `fderiv`.
 The two agree at order two (`norm_fderiv_fderiv_eq` below, from Mathlib's
@@ -41,8 +41,8 @@ a statement at a general order.
 * `IsCkCoeff.toIsC1Coeff`, `IsC1Coeff.toIsCkCoeff`: the round trip at order one.
 * `IsCkCoeff.toIsC2Coeff`, `IsC2Coeff.toIsCkCoeff`: the round trip at order two.
 
-Both existing structures are left in place and unchanged, so every current consumer of
-`IsC1Coeff` and `IsC2Coeff` is untouched, and a consumer written against the family can be
+Since both existing structures are left in place and unchanged, every current consumer of
+`IsC1Coeff` and `IsC2Coeff` is untouched and a consumer written against the family can be
 fed from either by the conversions above.
 -/
 
@@ -59,7 +59,7 @@ open EllipticPdes.Sobolev
 variable {d : ℕ}
 
 /-- The second derivative read as a nested `fderiv` and as `iteratedFDeriv` have the same
-norm. This is the bridge between `IsC2Coeff.hess_bdd` and `IsCkCoeff.iteratedFDeriv_bdd`
+norm. This identity is the bridge between `IsC2Coeff.hess_bdd` and `IsCkCoeff.iteratedFDeriv_bdd`
 at order two. -/
 theorem norm_fderiv_fderiv_eq (f : EuclideanSpace ℝ (Fin d) → ℝ)
     (x : EuclideanSpace ℝ (Fin d)) :
@@ -67,9 +67,9 @@ theorem norm_fderiv_fderiv_eq (f : EuclideanSpace ℝ (Fin d) → ℝ)
   rw [← norm_iteratedFDeriv_one, norm_iteratedFDeriv_fderiv]
 
 /-- A `Cᵏ` ellipticity bundle: every coefficient entry is `k` times continuously
-differentiable, with a uniform bound `bound m` on the iterated derivative of each order
+differentiable and has a uniform bound `bound m` on the iterated derivative of each order
 `1 ≤ m ≤ k`. A mixin on top of `EllipticCoeff`, in the manner of `IsC1Coeff`, indexed by the
-order so that it can serve as the induction hypothesis of Evans §6.3.1, Theorem 2. -/
+order so that it can be used as the induction hypothesis of Evans §6.3.1, Theorem 2. -/
 structure IsCkCoeff (A : EllipticCoeff d) (k : ℕ) where
   /-- Every coefficient entry is `k` times continuously differentiable. -/
   contDiff : ∀ i j, ContDiff ℝ k (fun x => A.a x i j)

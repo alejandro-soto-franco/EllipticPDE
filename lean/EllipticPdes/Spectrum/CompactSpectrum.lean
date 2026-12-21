@@ -13,13 +13,13 @@ public import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
 # Spectrum of a compact operator
 
 Evans Appendix D.5, Theorem 6: the spectrum of a compact operator `K` on a real Hilbert space.
-`0 ∈ σ(K)` when the space is infinite-dimensional; away from zero the spectrum consists of
-eigenvalues (mathlib's Fredholm alternative); and the eigenvalues cannot accumulate away from
-zero: for every `δ > 0` only finitely many eigenvalues have `|μ| ≥ δ`, so `σ(K) \ {0}` is
-countable. The accumulation argument is the classical eigenvector chain: distinct eigenvalues
-give a strictly increasing chain of spans `Eₙ`, Hilbert geometry provides unit vectors
-`uₙ ∈ Eₙ₊₁ ∩ Eₙᗮ`, and `(μₙ - K)Eₙ₊₁ ⊆ Eₙ` forces `‖K(uₙ/μₙ) - K(uₘ/μₘ)‖ ≥ 1` for `m < n`,
-contradicting the compactness of `K` on the bounded sequence `uₙ/μₙ`.
+`0 ∈ σ(K)` when the space is infinite-dimensional. Away from zero the spectrum consists of
+eigenvalues (mathlib's Fredholm alternative). The eigenvalues cannot accumulate away from zero: for
+every `δ > 0` only finitely many eigenvalues have `|μ| ≥ δ`. Hence `σ(K) \ {0}` is countable. The
+accumulation argument is the classical eigenvector chain: distinct eigenvalues give a strictly
+increasing chain of spans `Eₙ` and Hilbert geometry provides unit vectors `uₙ ∈ Eₙ₊₁ ∩ Eₙᗮ`. Then
+`(μₙ - K)Eₙ₊₁ ⊆ Eₙ` forces `‖K(uₙ/μₙ) - K(uₘ/μₘ)‖ ≥ 1` for `m < n`. The bound contradicts the
+compactness of `K` on the bounded sequence `uₙ/μₙ`.
 -/
 
 @[expose] public section
@@ -99,8 +99,8 @@ theorem IsCompactOperator.exists_norm_sub_lt_one {F : Type*} [NormedAddCommGroup
     by simpa [dist_eq_norm, Function.comp] using hN (N + 1) N.le_succ N le_rfl⟩
 
 /-- The eigenvector flag of an injective sequence of eigenvalues: the span of the first `n`
-eigenvectors is `K`-invariant, and `μ n - K` maps the span of the first `n + 1` into the span of
-the first `n`. -/
+eigenvectors is `K`-invariant. The operator `μ n - K` maps the span of the first `n + 1` into the
+span of the first `n`. -/
 theorem Module.End.span_flag_of_hasEigenvector {K : E →ₗ[𝕜] E} {μ : ℕ → 𝕜} {e : ℕ → E}
     (he : ∀ n, Module.End.HasEigenvector K (μ n) (e n)) (n : ℕ) :
     (∀ x ∈ Submodule.span 𝕜 (e '' Set.Iio n), K x ∈ Submodule.span 𝕜 (e '' Set.Iio n)) ∧
@@ -124,8 +124,8 @@ theorem Module.End.span_flag_of_hasEigenvector {K : E →ₗ[𝕜] E} {μ : ℕ 
     · simp
 
 /-- **Eigenvalues of a compact operator do not accumulate away from zero**: for every
-`δ > 0` there are only finitely many eigenvalues `μ` with `δ ≤ ‖μ‖`. The classical
-eigenvector-chain argument, with the Riesz lemma replaced by Hilbert orthogonality. -/
+`δ > 0` there are only finitely many eigenvalues `μ` with `δ ≤ ‖μ‖`. The classical eigenvector-chain
+argument with the Riesz lemma replaced by Hilbert orthogonality. -/
 theorem IsCompactOperator.finite_setOf_hasEigenvalue_norm_ge {K : E →L[𝕜] E}
     (hK : IsCompactOperator K) {δ : ℝ} (hδ : 0 < δ) :
     {μ : 𝕜 | Module.End.HasEigenvalue K.toLinearMap μ ∧ δ ≤ ‖μ‖}.Finite := by
@@ -192,10 +192,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
 variable {K : E →L[ℝ] E}
 
 /-- **Spectrum of a compact operator (Evans Appendix D.5, Theorem 6).** On an
-infinite-dimensional real Hilbert space, a compact operator `K` has `0` in its real
-spectrum; away from zero the spectrum consists exactly of the eigenvalues; the nonzero
-spectrum is countable; and only finitely many spectral points have `|μ| ≥ δ` for each
-`δ > 0`, so an enumeration of the nonzero spectrum converges to `0`. -/
+infinite-dimensional real Hilbert space, a compact operator `K` has `0` in its real spectrum and its
+spectrum away from zero consists exactly of the eigenvalues. The nonzero spectrum is countable and
+only finitely many spectral points have `|μ| ≥ δ` for each `δ > 0`. An enumeration of the nonzero
+spectrum therefore converges to `0`. -/
 theorem spectrum_compact_operator (hK : IsCompactOperator K)
     (hinf : ¬ FiniteDimensional ℝ E) :
     (0 : ℝ) ∈ spectrum ℝ K

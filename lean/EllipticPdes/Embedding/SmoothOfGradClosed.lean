@@ -13,15 +13,15 @@ public import EllipticPdes.Embedding.ClassicalDeriv
 # Smoothness of a family closed under differentiation
 
 Put the two halves together. The Sobolev ladder raises every member of a family closed under weak
-differentiation from `L²` to `L^{2d}` on an inner ball, Morrey turns that into a Hölder
-representative, and the representatives inherit the weak gradients of the members they represent.
-A continuous function with a continuous weak gradient is classically differentiable, so each
-representative is differentiable with its derivative again in the family, and an induction on the
-order reads that as `C^∞`.
+differentiation from `L²` to `L^{2d}` on an inner ball. Morrey turns that into a Hölder
+representative and the representatives inherit the weak gradients of the members they represent.
+Since a continuous function with a continuous weak gradient is classically differentiable, each
+representative is differentiable with its derivative again in the family. An induction on the order
+reads that as `C^∞`.
 
-Only one ball is lost, at the Morrey step. The ladder shrinks internally between the two radii
-it is given, and the differentiability argument runs on the inner ball itself, since the
-derivative of a representative is a representative. Were the derivative to force a further
+Only one ball is lost, at the Morrey step. The ladder shrinks internally between the two radii it is
+given. The differentiability argument runs on the inner ball itself since the derivative of a
+representative is a representative. Were the derivative to force a further
 shrinking, no fixed ball would serve every order.
 
 ## Main declarations
@@ -43,9 +43,9 @@ variable {d : ℕ}
 
 /-- **Classical derivatives of continuous representatives of a family.** Let `v i` represent
 `F i` on the open set `B`, let `F i` have its weak gradient in the family, and let `Good n i` say
-that `n` more orders are available at `i`, so that the derivative of a member that has `n + 1`
+that `n` more orders are available at `i` so that the derivative of a member that has `n + 1`
 has `n`. If every `v i` with `Good n i` is continuous, then each `v i` with `Good (n + 1) i` is
-differentiable on `B` with the next members as its partial derivatives, and each `v i` with
+differentiable on `B` with the next members as its partial derivatives and each `v i` with
 `Good n i` is `C^n`. -/
 theorem contDiffOn_of_ae_eq_family {B : Set (EuclideanSpace ℝ (Fin d))} (hBo : IsOpen B)
     {ι : Type*} {F v : ι → EuclideanSpace ℝ (Fin d) → ℝ} {nxt : ι → Fin d → ι}

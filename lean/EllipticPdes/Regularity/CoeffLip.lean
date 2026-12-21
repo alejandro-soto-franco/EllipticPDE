@@ -13,11 +13,11 @@ public import EllipticPdes.Regularity.CoeffC1
 
 Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 1 asks `aᵢⱼ ∈ C¹` for the
 interior `H²` estimate, where Gilbarg and Trudinger Theorem 8.8 asks `aᵢⱼ` uniformly Lipschitz, the
-class `W^{1,∞}`. On `ℝᵈ` a `W^{1,∞}` function is one with a Lipschitz representative, so in its
-pointwise form the hypothesis is the Lipschitz estimate of `IsLipCoeff` below.
+class `W^{1,∞}`. Since a `W^{1,∞}` function on `ℝᵈ` is one with a Lipschitz representative, the
+hypothesis in its pointwise form is the Lipschitz estimate of `IsLipCoeff` below.
 
-The estimate consumes the hypothesis through `abs_diffQuot_coeff_le` alone, which
-`IsC1Coeff` supplies by the mean value inequality and a Lipschitz coefficient supplies
+The estimate consumes the hypothesis through `abs_diffQuot_coeff_le` alone. The structure
+`IsC1Coeff` supplies that bound by the mean value inequality and a Lipschitz coefficient supplies it
 outright. `IsC1Coeff.toIsLipCoeff` is therefore what makes the `C¹` statement the instance:
 the interior estimate, higher interior regularity and interior smoothness all run over
 `IsLipCoeff` and no step of them asks a principal coefficient to be differentiable.
@@ -32,8 +32,8 @@ the interior estimate, higher interior regularity and interior smoothness all ru
 
 `IsLipCoeff.toIsWkInftyCoeff` (in `CoeffLipWeakGrad`) shows a Lipschitz coefficient to be a
 `W^{1,∞}` coefficient, through Rademacher's theorem and integration by parts for Lipschitz
-functions. The converse, that a `W^{1,∞}` function has a Lipschitz representative, is not in
-Mathlib, so `interior_smooth` asks `IsLipCoeff` beside its `W^{k,∞}` bundles.
+functions. Since the converse, that a `W^{1,∞}` function has a Lipschitz representative, is not in
+Mathlib, `interior_smooth` asks `IsLipCoeff` beside its `W^{k,∞}` bundles.
 -/
 
 @[expose] public section
@@ -50,7 +50,7 @@ open EllipticPdes.Sobolev
 variable {d : ℕ}
 
 /-- A `W^{1,∞}` ellipticity bundle in pointwise form: every entry of the coefficient matrix
-satisfies the Lipschitz estimate with one constant `A₁`, and no entry is asked to be
+satisfies the Lipschitz estimate with one constant `A₁` and no entry is asked to be
 differentiable. -/
 structure IsLipCoeff (A : EllipticCoeff d) where
   /-- The uniform Lipschitz constant of the entries. -/
@@ -60,8 +60,8 @@ structure IsLipCoeff (A : EllipticCoeff d) where
   /-- Every entry is Lipschitz with constant `A1`. -/
   lip : ∀ i j, ∀ x y : EuclideanSpace ℝ (Fin d), |A.a x i j - A.a y i j| ≤ A1 * ‖x - y‖
 
-/-- The Lipschitz estimate of `IsLipCoeff` as a `LipschitzWith` statement, which is what
-Rademacher's theorem and the bound on the derivative are stated for. -/
+/-- The Lipschitz estimate of `IsLipCoeff` as a `LipschitzWith` statement, the form in which
+Rademacher's theorem and the bound on the derivative are stated. -/
 theorem IsLipCoeff.lipschitzWith {A : EllipticCoeff d} (hA : IsLipCoeff A) (i j : Fin d) :
     LipschitzWith (Real.toNNReal hA.A1) (fun y => A.a y i j) := by
   refine LipschitzWith.of_dist_le_mul fun x y => ?_
@@ -70,10 +70,10 @@ theorem IsLipCoeff.lipschitzWith {A : EllipticCoeff d} (hA : IsLipCoeff A) (i j 
   exact h
 
 /-- The coefficient difference quotient is uniformly bounded: for the `(i, j)` coefficient
-entry, `|Dₖʰ aᵢⱼ(x)| ≤ A₁` for every `x` and every `h ≠ 0`. This is the pointwise
+entry, `|Dₖʰ aᵢⱼ(x)| ≤ A₁` for every `x` and every `h ≠ 0`. This inequality is the pointwise
 commutator bound used in the master interior estimate to control the coefficient-
 difference-quotient term `∑ ∫ (Dₖʰ aᵢⱼ) ∂ᵢu · ∂ⱼ(ζ² Dₖʰ u)` (Evans, *Partial Differential
-Equations* (2nd ed.), §6.3.1), and it is the whole of what that estimate asks of the
+Equations* (2nd ed.), §6.3.1) and is the whole of what that estimate asks of the
 principal coefficients beyond their bounds. -/
 theorem IsLipCoeff.abs_diffQuot_coeff_le {A : EllipticCoeff d} (hA : IsLipCoeff A)
     (i j k : Fin d) {h : ℝ} (hh : h ≠ 0) (x : EuclideanSpace ℝ (Fin d)) :
@@ -82,9 +82,9 @@ theorem IsLipCoeff.abs_diffQuot_coeff_le {A : EllipticCoeff d} (hA : IsLipCoeff 
     abs_diffQuot_le_of_lipschitzWith (hA.lipschitzWith i j) k hh x
 
 /-- **A `C¹` bundle is a `W^{1,∞}` bundle.** The segment mean value inequality turns the
-pointwise bound on the first derivatives into the Lipschitz estimate with the same constant,
-so a result proved under `IsLipCoeff` applies to a `C¹` coefficient and the `W^{1,∞}` hypothesis is
-no stronger than Evans's as far as the principal coefficients go. -/
+pointwise bound on the first derivatives into the Lipschitz estimate with the same constant. A
+result proved under `IsLipCoeff` therefore applies to a `C¹` coefficient and the `W^{1,∞}`
+hypothesis is no stronger than Evans's as far as the principal coefficients go. -/
 def IsC1Coeff.toIsLipCoeff {A : EllipticCoeff d} (hA : IsC1Coeff A) : IsLipCoeff A where
   A1 := hA.A1
   A1_nonneg := hA.A1_nonneg

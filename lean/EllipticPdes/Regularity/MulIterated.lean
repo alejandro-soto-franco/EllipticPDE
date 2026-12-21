@@ -15,15 +15,15 @@ public import EllipticPdes.Regularity.HigherWeakDeriv
 The datum of the differentiated equation is a sum of products, each a coefficient against a
 derivative of the solution. Feeding that datum back into the induction in the proof of Evans,
 *Partial Differential Equations* (2nd ed.), §6.3.1 Theorem 2 needs weak
-derivatives of the product up to order `k`, with a bound. This file supplies them.
+derivatives of the product up to order `k` with a bound. This file supplies them.
 
 ## Recursion
 
-`HasWeakDerivOn.mul_isWkInfty_left` gives one derivative of `a·g`, namely `(∂_ℓ a)·g + a·(∂_ℓ
-g)`. Both summands are again products of a `W^{k,∞}` weight with a function with `k` weak
-derivatives, so the statement recurses on its own conclusion. The family for `a·g` at order `k +
-1` is therefore assembled rather than written down: the empty list is the product itself, and a
-list `ℓ :: α` reads the order-`k` family built for the `ℓ`-derivative.
+`HasWeakDerivOn.mul_isWkInfty_left` gives one derivative of `a·g`, namely `(∂_ℓ a)·g + a·(∂_ℓ g)`.
+Since both summands are again products of a `W^{k,∞}` weight with a function with `k` weak
+derivatives, the statement recurses on its own conclusion. The family for `a·g` at order `k + 1` is
+therefore assembled: the empty list is the product itself and a list `ℓ :: α` reads the order-`k`
+family built for the `ℓ`-derivative.
 
 No Leibniz formula over subsets of the index list appears, and none is needed. Naming the
 derivative of each order through the recursion avoids the combinatorial statement altogether,
@@ -35,7 +35,7 @@ that it exists, so the existential form matches it.
 
 * `HasWeakDerivOn.add`, `HasIteratedWeakDerivOn.add`: sums.
 * `mulL2`: a bounded measurable weight acting on an `L²(V)` class.
-* `exists_iteratedWeakDeriv_mul`: the product has `k` weak derivatives, with a bound linear in
+* `exists_iteratedWeakDeriv_mul`: the product has `k` weak derivatives with a bound linear in
   the bound on the family of `g`.
 -/
 
@@ -92,8 +92,8 @@ def HasIteratedWeakDerivOn.add {V : Set (EuclideanSpace ℝ (Fin d))} {k : ℕ} 
 
 /-! ### Bounded weight acting on an `L²` class -/
 
-/-- **Bounded measurable weight acting on `L²(V)`.** The bound is asked on the whole space
-rather than on `V`, which is the form every `W^{k,∞}` bundle has. -/
+/-- **Bounded measurable weight acting on `L²(V)`.** The bound is asked on the whole space rather
+than on `V`. Every `W^{k,∞}` bundle has the bound in that form. -/
 def mulL2 {V : Set (EuclideanSpace ℝ (Fin d))} {a : EuclideanSpace ℝ (Fin d) → ℝ}
     (ham : Measurable a) {M : ℝ}
     (haM : ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), |a x| ≤ M) (g : L2D V) :
@@ -107,8 +107,8 @@ theorem mulL2_coeFn {V : Set (EuclideanSpace ℝ (Fin d))} {a : EuclideanSpace �
     mulL2 ham haM g =ᵐ[volume.restrict V] fun x => a x * (g x : ℝ) :=
   mulCoeffL_coeFn ham (ae_restrict_of_ae haM) g
 
-/-- **Any class representing the product is bounded by the weight's bound.** Stated for an
-arbitrary representative rather than for `mulL2` itself, because the consumers of the product
+/-- **Any class representing the product is bounded by the weight's bound.** Stated for an arbitrary
+representative rather than for `mulL2` itself, because the consumers of the product
 rule name their own class. -/
 theorem norm_le_of_ae_mul {V : Set (EuclideanSpace ℝ (Fin d))}
     {a : EuclideanSpace ℝ (Fin d) → ℝ} (ham : Measurable a) {M : ℝ}
@@ -125,7 +125,7 @@ theorem norm_le_of_ae_mul {V : Set (EuclideanSpace ℝ (Fin d))}
 /-! ### Product rule at every order -/
 
 /-- **Preservation of `k` weak derivatives by a `W^{k,∞}` weight.** For `a ∈ W^{k,∞}` there is a
-constant `K`, depending on the bundle alone, such that whenever `g` has weak derivatives to order
+constant `K` depending on the bundle alone such that whenever `g` has weak derivatives to order
 `k` on `V` bounded by `M`, every class representing `a·g` has weak derivatives to order `k`
 bounded by `K·M`.
 

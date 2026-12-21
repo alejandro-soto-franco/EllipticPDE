@@ -11,24 +11,24 @@ public import EllipticPdes.Extension.Operator
 /-!
 # Extension operator as a linear map
 
-The proof of Evans §5.4 Theorem 1 produces an extension of each class, and the theorem states a
-bounded linear operator. This file packages it that way: the partition, the charts, the truncated
-graphs, the radii and the cutoffs are all chosen from the domain alone, before any class appears,
-so the assembled extension is a formula in the class, and every step of that formula is
-multiplication by a fixed function, precomposition with a fixed map, or a finite sum. The map
-`extOp` is built from those linear steps, so its linearity needs no proof.
+The proof of Evans §5.4 Theorem 1 produces an extension of each class. The theorem states a bounded
+linear operator. This file packages it that way. Since the partition, the charts, the truncated
+graphs, the radii and the cutoffs are all chosen from the domain alone before any class appears, the
+assembled extension is a formula in the class in which every step is multiplication by a fixed
+function, precomposition with a fixed map, or a finite sum. The map `extOp` is built from those
+linear steps and its linearity needs no proof.
 
-The domain of the operator is the pair of a class and its gradient, which is what the weak
-gradient of this development relates; the bound of clause (iii) is stated on that pair, so the
-operator is bounded in the sense the theorem asserts at every exponent, and not only at `2`.
+The domain of the operator is the pair of a class and its gradient that the weak gradient of this
+development relates. Since the bound of clause (iii) is stated on that pair, the operator is bounded
+in the sense the theorem asserts at every exponent and not only at `2`.
 
 ## Main declarations
 
 * `EllipticPdes.Extension.extLinear`: the extension operator, as an `ℝ`-linear map.
 * `EllipticPdes.Extension.extLinear_spec`: the three clauses of the theorem, stated for that
   map with a constant quantified before the class.
-* `EllipticPdes.Extension.exists_extLinear`: the theorem as Evans states it, with the operator
-  and the constant produced together.
+* `EllipticPdes.Extension.exists_extLinear`: the theorem as Evans states it with the operator and
+  the constant produced together.
 
 ## References
 
@@ -50,7 +50,7 @@ open EllipticPdes.Sobolev (partialD)
 variable {d : ℕ} {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- **Extension operator.** A class and its gradient go to the extension and its gradient.
-The partition, the charts, the graphs, the radii and the cutoff are fixed before the class, so
+Since the partition, the charts, the graphs, the radii and the cutoff are fixed before the class,
 the map is linear. -/
 def extLinear (P : BoundaryPartition d Ω) (χ : EuclideanSpace ℝ (Fin d) → ℝ) :
     SobolevPair d →ₗ[ℝ] SobolevPair d :=
@@ -70,8 +70,8 @@ def extLinear (P : BoundaryPartition d Ω) (χ : EuclideanSpace ℝ (Fin d) → 
   simp only [extLinear, LinearMap.comp_apply, extOp_apply]
   rfl
 
-/-- **Three clauses of the theorem for the operator.** The constant is quantified before
-the class, so the map is bounded in the sense clause (iii) asserts. -/
+/-- **Three clauses of the theorem for the operator.** Since the constant is quantified before the
+class, the map is bounded in the sense clause (iii) asserts. -/
 theorem extLinear_spec (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     (P : BoundaryPartition d Ω) {χ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hχc : ContDiff ℝ (⊤ : ℕ∞) χ) (hχcs : HasCompactSupport χ) (hχs : tsupport χ ⊆ Ω')
@@ -97,8 +97,8 @@ theorem extLinear_spec (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
 /-- **Evans's extension operator** (§5.4 Theorem 1, p. 268). On a bounded domain with `C¹`
 boundary, and for any open set the closure of the domain sits in, there is one `ℝ`-linear map
 and one constant such that every class with a weak gradient on the domain goes to a class with
-a weak gradient on the whole space, agreeing with it on the domain, supported inside that open
-set, and bounded together with its gradient in every `Lᵖ` seminorm. -/
+a weak gradient on the whole space that agrees with it on the domain, is supported inside that open
+set and is bounded together with its gradient in every `Lᵖ` seminorm. -/
 theorem exists_extLinear (hd : 0 < d) (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     (hC1 : HasC1Boundary Ω) (hΩ'open : IsOpen Ω') (hsub : closure Ω ⊆ Ω')
     {p : ℝ≥0∞} (hp : 1 ≤ p) :

@@ -14,12 +14,12 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 
 The graph space `H1Graph μ Ω` depends on `μ` through the `L²` spaces of `μ.restrict Ω`. For a
 positive scalar `c` the identity on representatives is a continuous linear equivalence
-`H1Graph (c • μ) Ω ≃L[ℝ] H1Graph μ Ω` (`smulMeasureEquiv`), and it carries the graph of a test
-function to the graph of the same test function (`smulMeasureL_testGraphₗ`). Hence it maps
+`H1Graph (c • μ) Ω ≃L[ℝ] H1Graph μ Ω` (`smulMeasureEquiv`) that carries the graph of a test function
+to the graph of the same test function (`smulMeasureL_testGraphₗ`). Hence it maps
 `H₀¹` to `H₀¹`.
 
-An additive Haar measure on a finite-dimensional real inner product space is a positive multiple
-of `volume` (`MeasureTheory.Measure.isAddLeftInvariant_eq_smul`), so the results proved for
+Since an additive Haar measure on a finite-dimensional real inner product space is a positive
+multiple of `volume` (`MeasureTheory.Measure.isAddLeftInvariant_eq_smul`), the results proved for
 `volume` pass to every additive Haar measure.
 
 ## Main declarations

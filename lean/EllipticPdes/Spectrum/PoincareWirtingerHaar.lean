@@ -28,7 +28,7 @@ the constant closest to `f`.
 
 * `EllipticPdes.norm_sub_proj_le`: projection onto a line minimises distance.
 * `EllipticPdes.L2Mean.one`, `EllipticPdes.L2Mean.mean`: the constant one and the mean in
-  `L²(ρ)`, with `L2Mean.mean_eq` reading the mean as an integral.
+  `L²(ρ)`. The lemma `L2Mean.mean_eq` reads the mean as an integral.
 * `EllipticPdes.H1Graph.poincare_wirtinger_haar`: the inequality in the graph space for any
   additive Haar measure on `ℝᵈ`.
 -/

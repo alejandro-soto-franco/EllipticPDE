@@ -12,14 +12,14 @@ public import EllipticPdes.Embedding.GagliardoNirenberg
 /-!
 # Weak gradient through a shear
 
-Flattening a `C¹` boundary is a shear, and a Sobolev class has to travel through it. The test
-function travels the other way, and a smooth test function pulled back through a `C¹` shear is
-`C¹` and no better, which is the class `hasWeakGradOn_contDiffOne` integrates by parts against.
+Flattening a `C¹` boundary is a shear and a Sobolev class has to travel through it. The test
+function travels the other way. A smooth test function pulled back through a `C¹` shear is `C¹` and
+no better. The resulting class is the one `hasWeakGradOn_contDiffOne` integrates by parts against.
 
-One term of the chain rule asks for more. The pull-back multiplies the test function by a
-partial derivative of the chart, which for a `C¹` chart is continuous and no better, so the
-product sits outside the `C¹` class. That factor does not depend on the `j`-th coordinate,
-mollification preserves that independence, and a mollified factor is smooth, so the product rule
+One term of the chain rule asks for more. The pull-back multiplies the test function by a partial
+derivative of the chart. Since for a `C¹` chart that derivative is continuous and no better, the
+product sits outside the `C¹` class. That factor does not depend on the `j`-th coordinate and
+mollification preserves that independence. Since a mollified factor is smooth, the product rule
 in the `j`-th direction leaves only the term the weak gradient names. Dominated convergence
 returns the identity as the mollification shrinks.
 
@@ -55,10 +55,10 @@ variable {d : ℕ}
 
 local notation "Lsm" => ContinuousLinearMap.lsmul ℝ ℝ (E := ℝ)
 
-/-! ### Independence of a coordinate, under differentiation and under mollification -/
+/-! ### Independence of a coordinate under differentiation and under mollification -/
 
-/-- **Independence of the `j`-th coordinate passes to a partial derivative.** Translating along
-`eⱼ` leaves the chart alone, so it leaves the derivative alone. -/
+/-- **Independence of the `j`-th coordinate passes to a partial derivative.** Since translating
+along `eⱼ` leaves the chart alone, it leaves the derivative alone. -/
 theorem fderiv_eq_of_indepCoord {j : Fin d} {γ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hγ : Differentiable ℝ γ) (hind : IndepCoord j γ) (y : EuclideanSpace ℝ (Fin d)) (t : ℝ) :
     fderiv ℝ γ (y + t • EuclideanSpace.single j (1 : ℝ)) = fderiv ℝ γ y := by
@@ -94,9 +94,9 @@ theorem indepCoord_convolution {j : Fin d} {c : EuclideanSpace ℝ (Fin d) → �
 
 /-- **Integration by parts against a bounded factor independent of the `j`-th coordinate.** The
 identity of a weak gradient in the `j`-th direction survives multiplication of the test function
-by such a factor, which need only be continuous. Mollification makes the factor smooth and
-leaves it independent of the `j`-th coordinate, so the product rule contributes nothing beyond
-the term the identity names, and dominated convergence takes the mollification away. -/
+by such a factor that need only be continuous. Since mollification makes the factor smooth and
+leaves it independent of the `j`-th coordinate, the product rule contributes nothing beyond the term
+the identity names and dominated convergence takes the mollification away. -/
 theorem integral_mul_indepCoord {B : Set (EuclideanSpace ℝ (Fin d))} (hBopen : IsOpen B)
     {u : EuclideanSpace ℝ (Fin d) → ℝ} {g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
     (hu : IntegrableOn u B volume) (hgi : ∀ k, IntegrableOn (g k) B volume)
@@ -152,13 +152,13 @@ theorem exists_shear_pullback {B : Set (EuclideanSpace ℝ (Fin d))} {j : Fin d}
   simpa [shearHomeomorph, shear_neg_shear hind x] using hφs hx
 
 /-- **Weak gradient through a shear.** If `u` has weak gradient `g` on `B`, then `u ∘ S` has
-weak gradient `k ↦ gₖ ∘ S + (g_j ∘ S) ∂ₖγ` on the preimage of `B`, which is the transpose of the
-shear's derivative applied to the gradient.
+weak gradient `k ↦ gₖ ∘ S + (g_j ∘ S) ∂ₖγ` on the preimage of `B`. The formula is the transpose of
+the shear's derivative applied to the gradient.
 
-A smooth test function pulled back through the inverse shear is `C¹`, and the chain rule splits
-the identity in two. The first half is the weak gradient tested against that pull-back. The
-second has the chart's `k`-th partial as a factor on the test function, and that factor is
-independent of the `j`-th coordinate, which is what `integral_mul_indepCoord` asks of it. -/
+A smooth test function pulled back through the inverse shear is `C¹` and the chain rule splits the
+identity in two. The first half is the weak gradient tested against that pull-back. The
+second has the chart's `k`-th partial as a factor on the test function. That factor is independent
+of the `j`-th coordinate, as `integral_mul_indepCoord` requires. -/
 theorem hasWeakGradOn_comp_shear {B : Set (EuclideanSpace ℝ (Fin d))} (hBopen : IsOpen B)
     {u : EuclideanSpace ℝ (Fin d) → ℝ} {g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
     (hu : IntegrableOn u B volume) (hgi : ∀ k, IntegrableOn (g k) B volume)

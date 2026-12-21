@@ -13,8 +13,8 @@ public import EllipticPdes.Embedding.GagliardoNirenberg
 
 One Gagliardo-Nirenberg-Sobolev rung raises the exponent from `p` to `p'` with
 `1/p' = 1/p - 1/d`. Iterating it `s` times from `p₀` lands on `1/p₀ - s/d`, the exponent of
-Evans §5.6.3 Theorem 6, and `EllipticPdes.Embedding.morrey_ball`
-asks for an exponent above `d`.
+Evans §5.6.3 Theorem 6. The lemma `EllipticPdes.Embedding.morrey_ball` asks for an exponent above
+`d`.
 
 The iteration is stated once, over an abstract conclusion `G s q x`, in
 `EllipticPdes.Embedding.ladder_induction`. It contains all of the exponent arithmetic: the
@@ -27,15 +27,15 @@ rung from `p₀` that overshoots it, after which the exponent is lowered onto th
 The family that pays for the rungs is an index type `ι`, a function `F i` for each index, a
 successor `nxt i k` naming a weak `k`-derivative of `F i`, and a depth `dep i` with
 `dep (nxt i k) ≤ dep i + 1`. The supply is `m`: indices of depth below `m` have their weak
-gradient in the family, and running `s` rungs on `F i` consumes `s` of the orders above `dep i`,
-so the conclusion is for those `i` with `dep i + s ≤ m`. A family closed at every order is the
+gradient in the family. Since running `s` rungs on `F i` consumes `s` of the orders above `dep i`,
+the conclusion is for those `i` with `dep i + s ≤ m`. A family closed at every order is the
 case `dep = 0`.
 
 `EllipticPdes.Embedding.FamilyBound` states the conclusion with its constant: one constant,
 chosen before the family, takes a uniform `L^{p₀}` bound over the data domain to an `Lq` bound on
 the target domain. `EllipticPdes.Embedding.exists_const_ladder` proves it for any family of
-domains on which a rung is available. A ball inside a ball, with the cutoff of the whole-space
-inequality shrinking the ball at each rung, is the case of this file; a bounded domain with `C¹`
+domains on which a rung is available. A ball inside a ball, where the cutoff of the whole-space
+inequality shrinks the ball at each rung, is the case of this file. A bounded domain with `C¹`
 boundary, where an extension operator supplies the cutoff once, is the case of
 `EllipticPdes.Embedding.exists_const_memLp_of_gradClosed_domain`.
 
@@ -46,7 +46,7 @@ boundary, where an extension operator supplies the cutoff once, is the case of
 * `EllipticPdes.Embedding.memLp_of_gradClosed_general`: the ladder on balls from a general base
   exponent.
 * `EllipticPdes.Embedding.memLp_two_mul_of_gradClosed_fullStep`: the ladder from `L²` run to
-  `L^{2d}`, which is what `EllipticPdes.Embedding.morrey_ball` consumes.
+  `L^{2d}` that `EllipticPdes.Embedding.morrey_ball` consumes.
 
 ## References
 
@@ -94,7 +94,7 @@ theorem exists_rung_exponent {p₀ : ℝ≥0} (hp₀ : 1 ≤ p₀) (hd : 0 < d) 
   linarith
 
 /-- **Exponents of a rung onto a target at or above the conjugate exponent.** The rung below has
-exponent `Q`, with `1/Q = 1/p₀ - s/d`, and the inequality is applied at `p ≤ Q` with
+exponent `Q` with `1/Q = 1/p₀ - s/d`. The inequality is applied at `p ≤ Q` with
 `1/q = 1/p - 1/d`. -/
 theorem exists_ladder_exponents {p₀ q : ℝ≥0} (hp₀ : 1 ≤ p₀) {s : ℕ} (hd : 0 < d)
     (hsd : (p₀ : ℝ) * (s + 1) ≤ d) (hpq : p₀ ≤ q)
@@ -175,8 +175,8 @@ def IsSobolevRung (d : ℕ) (D D' : Set (EuclideanSpace ℝ (Fin d))) : Prop :=
   ∀ p q p' : ℝ≥0, 1 ≤ p → p ≤ q → (p' : ℝ)⁻¹ = (p : ℝ)⁻¹ - (d : ℝ)⁻¹ →
     ∃ K : ℝ≥0, RungBound D D' q p' K
 
-/-- **Uniform bound along a family.** For every family `F` closed under weak differentiation as
-far as the supply `m`, with weak gradients over `D₀`, every member of depth at most `m` in
+/-- **Uniform bound along a family.** For every family `F` closed under weak differentiation as far
+as the supply `m` with weak gradients over `D₀`, every member of depth at most `m` in
 `L^{p₀}(D₀)` and the `L^{p₀}(D₀)` seminorms of the members of depth at most `m` bounded by `M`,
 the member `F i` with `dep i + s ≤ m` is in `Lq(D)` with seminorm at most `K * M`. -/
 def FamilyBound (ι : Type*) (D₀ D : Set (EuclideanSpace ℝ (Fin d))) (p₀ q : ℝ≥0) (s : ℕ)
@@ -272,8 +272,8 @@ theorem ofReal_two_mul_natCast (d : ℕ) :
 
 /-! ### The ladder on balls -/
 
-/-- **The ladder with its constant on concentric balls.** On `Metric.ball c R` the family is given;
-each rung shrinks the ball, because the whole-space inequality is fed through a cutoff, and the
+/-- **The ladder with its constant on concentric balls.** On `Metric.ball c R`, where the family is
+given, each rung shrinks the ball because the whole-space inequality is fed through a cutoff. The
 conclusion is on `Metric.ball c r` for any `r < R`. -/
 theorem exists_const_ladder_ball (hd : 0 < d) (c : EuclideanSpace ℝ (Fin d)) (ι : Type*)
     {p₀ : ℝ≥0} (hp₀ : 1 ≤ p₀) {r R : ℝ} (hr : 0 < r) (hrR : r < R) (s : ℕ) {q : ℝ≥0}
@@ -306,9 +306,9 @@ theorem memLp_of_gradClosed_general (hd : 1 < d) (c : EuclideanSpace ℝ (Fin d)
   obtain ⟨K, hK⟩ := exists_const_ladder_ball (by omega) c ι hp₀ hr hrR s (fun _ => hd) hsd hpq hqs
   exact (hK hdep hgrad hmem ⊤ (fun _ _ => le_top) i hi).1
 
-/-- **Ladder at the exponent case (i) names.** Under the strict rung condition
-`p₀ s < d`, which is the `k < n/p` of Evans §5.6.3 Theorem 6, the reciprocal `1/p₀ - s/d` is
-positive and names a finite exponent; the ladder lands on it. -/
+/-- **Ladder at the exponent case (i) names.** Under the strict rung condition `p₀ s < d`
+(equivalently the `k < n/p` of Evans §5.6.3 Theorem 6), the reciprocal `1/p₀ - s/d` is positive and
+names a finite exponent. The ladder lands on it. -/
 theorem memLp_of_gradClosed_general_ideal (hd : 1 < d) (c : EuclideanSpace ℝ (Fin d))
     {ι : Type*} {F : ι → EuclideanSpace ℝ (Fin d) → ℝ} {nxt : ι → Fin d → ι}
     {dep : ι → ℕ} {m : ℕ} {p₀ : ℝ≥0} (hp₀ : 1 ≤ p₀)
@@ -327,7 +327,7 @@ theorem memLp_of_gradClosed_general_ideal (hd : 1 < d) (c : EuclideanSpace ℝ (
 
 /-- **Sobolev bootstrap at the full step to bounded depth.** Let `F` assign a function to each
 index of `ι`, let `nxt i k` name a weak `k`-derivative of `F i` on `Metric.ball c R`, and let
-`dep` record how far an index sits above the root, so that differentiating adds at most one. If
+`dep` record how far an index sits above the root so that differentiating adds at most one. If
 every index of depth at most `m` lies in `L²` there and every index of depth below `m` has its
 weak gradient in the family, then at step `s` with `2 * s ≤ d` every index of depth at most
 `m - s` lies in `Lq` on `Metric.ball c r`, for any exponent `q ≥ 2` whose reciprocal is at least
@@ -350,8 +350,8 @@ closed under weak differentiation as far as `m`, with every member of depth at m
 on `Metric.ball c R`, lies in `L^{2d}` on any smaller concentric ball. Since `2d > d`, this is
 the exponent `EllipticPdes.Embedding.morrey_ball` asks for, in every dimension.
 
-The rung count is `⌊d/2⌋`, and the reciprocal it lands on is `1/2 - ⌊d/2⌋/d`, which is `0` when
-`d` is even and `1/(2d)` when `d` is odd. Both are at most `1/(2d)`. -/
+The rung count is `⌊d/2⌋` and the reciprocal it lands on is `1/2 - ⌊d/2⌋/d`. That reciprocal is `0`
+when `d` is even and `1/(2d)` when `d` is odd. Both are at most `1/(2d)`. -/
 theorem memLp_two_mul_of_gradClosed_fullStep (hd : 0 < d) (c : EuclideanSpace ℝ (Fin d))
     {ι : Type*} {F : ι → EuclideanSpace ℝ (Fin d) → ℝ} {nxt : ι → Fin d → ι}
     {dep : ι → ℕ} {m : ℕ} (hdep : ∀ i k, dep (nxt i k) ≤ dep i + 1)
@@ -374,8 +374,8 @@ theorem memLp_two_mul_of_gradClosed_fullStep (hd : 0 < d) (c : EuclideanSpace �
     rw [this]
     exact mul_nonneg (by linarith) (by positivity)
 
-/-- **Full-step ladder with a constant.** One constant, depending on the dimension, the rung
-count, the exponent and the two radii alone, takes a uniform `L²` bound on the family over the
+/-- **Full-step ladder with a constant.** One constant that depends on the dimension, the rung
+count, the exponent and the two radii alone takes a uniform `L²` bound on the family over the
 outer ball to an `L^q` bound on the inner one, at every index the rungs reach.
 
 The estimate `‖u‖_{L^q} ≤ C‖u‖_{W^{k,p}}` of Evans §5.6.3 Theorem 6 at `p = 2` is this one: the

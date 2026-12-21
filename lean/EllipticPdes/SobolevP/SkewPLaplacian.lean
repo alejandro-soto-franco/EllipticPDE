@@ -15,12 +15,12 @@ public import EllipticPdes.SobolevP.PLaplacian
 For `2 ≤ p`, a set `Ω` of finite measure, `0 < c` and a bounded strongly measurable field `S` of
 bilinear forms on `E` with `S x ξ ξ = 0`, the operator
 `u ↦ -div (|∇u|^{p-2} ∇u) + c |u|^{p-2} u - div (S ∇u)` on `W₀^{1,p}(Ω)` is strictly monotone,
-hemicontinuous and coercive. It is therefore a bijection onto the dual by the Browder–Minty
-theorem. The gradient is read in `E` by the Riesz isometry `PLap.dualE`, as in `pForm`. The skew
-part `skewForm` is a bounded bilinear form with `skewForm u u = 0`. A nonzero `S` makes
-`skewForm` antisymmetric and nonzero. The operator is then not a potential operator. For `S` built
-from a stream function it is a divergence-free drift. The hypothesis `2 ≤ p` puts `∇u` in `L²` on
-a set of finite measure. This bounds `skewForm`.
+hemicontinuous and coercive. Therefore the operator is a bijection onto the dual by the
+Browder–Minty theorem. The gradient is read in `E` by the Riesz isometry `PLap.dualE`, as in
+`pForm`. The skew part `skewForm` is a bounded bilinear form with `skewForm u u = 0`. A nonzero `S`
+makes `skewForm` antisymmetric and nonzero. The operator is then not a potential operator. For `S`
+built from a stream function it is a divergence-free drift. The hypothesis `2 ≤ p` puts `∇u` in `L²`
+on a set of finite measure. This bounds `skewForm`.
 
 Hemicontinuity of the `p`-Laplacian part follows from convexity of its energy alone: the Gateaux
 derivative of a convex continuous functional is continuous along lines
@@ -29,7 +29,7 @@ derivative of a convex continuous functional is continuous along lines
 ## Main declarations
 
 * `EllipticPdes.skewForm`: the bilinear form `∫_Ω S ∇u ∇v`.
-* `EllipticPdes.skewCLM`: `skewForm` as a continuous bilinear map, with `skewCLM_apply`.
+* `EllipticPdes.skewCLM`: `skewForm` as a continuous bilinear map together with `skewCLM_apply`.
 * `EllipticPdes.skewForm_self`: `skewForm u u = 0`.
 * `EllipticPdes.continuous_apply_add_smul_of_convex_gateaux`: continuity of the derivative of a
   convex potential along a line.
@@ -57,7 +57,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {J : X → ℝ}
 /-- **Continuity of a convex derivative along a line.** If `J` is convex and continuous with
 Gateaux derivative `A`, then `t ↦ ⟨A (x + t y), w⟩` is continuous. The gradient inequality bounds
 `⟨A z, w⟩` above by the continuous difference quotient `(J (z + h w) - J z) / h` and below by
-`(J z - J (z - h w)) / h`; both quotients tend to `⟨A z₀, w⟩` as `h → 0` at the base point. -/
+`(J z - J (z - h w)) / h`. Both quotients tend to `⟨A z₀, w⟩` as `h → 0` at the base point. -/
 theorem continuous_apply_add_smul_of_convex_gateaux (hJc : ConvexOn ℝ univ J)
     (hJ0 : Continuous J)
     (hJ : ∀ u v, HasDerivAt (fun t : ℝ => J (u + t • v)) (A u v) 0) (x y w : X) :
@@ -142,8 +142,8 @@ variable {α : Type*} [MeasurableSpace α] {ν : Measure α} [IsFiniteMeasure ν
 variable {F : Type*} [NormedAddCommGroup F]
 
 /-- **`L²` bound on a finite measure space.** For `2 ≤ p` and `G`, `H` in `L^p`, the product
-`‖G‖ ‖H‖` is integrable and `∫ ‖G‖ ‖H‖ ≤ ν(univ)^{1 - 2/p} ‖G‖_p ‖H‖_p`. This is Cauchy–Schwarz
-after the embedding `L^p ⊆ L²` on a finite measure space. -/
+`‖G‖ ‖H‖` is integrable and `∫ ‖G‖ ‖H‖ ≤ ν(univ)^{1 - 2/p} ‖G‖_p ‖H‖_p`. This estimate is
+Cauchy–Schwarz after the embedding `L^p ⊆ L²` on a finite measure space. -/
 private theorem integral_norm_mul_le_of_two_le {p : ℝ} (hp : 2 ≤ p) [Fact (1 ≤ ENNReal.ofReal p)]
     (G H : Lp F (ENNReal.ofReal p) ν) :
     Integrable (fun x => ‖G x‖ * ‖H x‖) ν ∧
@@ -402,10 +402,10 @@ inner-product space with an additive Haar measure `μ`, `Ω` a set of finite mea
 and `0 < c`. Let `S` be a bounded strongly measurable field of bilinear forms on `E` with
 `S x ξ ξ = 0`. For every `f` in the dual of `W₀^{1,p}(Ω)` there is a unique `u` with
 `∫ ‖∇u‖^{p-2} ⟪∇u, ∇v⟫ + c ∫ |u|^{p-2} u v + ∫ S ∇u ∇v = f v` for all `v`. The operator is the
-screened `p`-Laplacian plus `-div (S ∇u)`. It is strictly monotone, hemicontinuous and coercive
-on the reflexive space `W₀^{1,p}(Ω)`, hence bijective by the Browder–Minty theorem (Brezis,
-Theorem 5.16, p. 145). It is not a potential operator in general. Callers supply
-`[Fact (1 ≤ ENNReal.ofReal p)]` with `fact_one_le_ofReal`. -/
+screened `p`-Laplacian plus `-div (S ∇u)`. This operator is strictly monotone, hemicontinuous and
+coercive on the reflexive space `W₀^{1,p}(Ω)` and is therefore bijective by the Browder–Minty
+theorem (Brezis, Theorem 5.16, p. 145). The operator is not a potential operator in general. Callers
+supply `[Fact (1 ≤ ENNReal.ofReal p)]` with `fact_one_le_ofReal`. -/
 theorem existsUnique_weakSolution_skewPLaplacian (hΩ : μ Ω ≠ ∞) (hp : 2 ≤ p) {c : ℝ}
     (hc : 0 < c) (hS : StronglyMeasurable S) {M : ℝ} (hM : ∀ x, ‖S x‖ ≤ M)
     (hskew : ∀ x ξ, S x ξ ξ = 0) (f : StrongDual ℝ (W1p0 (ENNReal.ofReal p) μ Ω)) :

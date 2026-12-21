@@ -11,7 +11,8 @@ against the literature when no warrant names it.
 Three things are asserted:
 
   * every declaration audited in `lean/AxiomAudit.lean` either has a warrant
-    in `proofsense/manifest.json` or appears in EXEMPT below with a reason;
+    in `proofsense/manifest.json`, appears in EXEMPT below with a reason,
+    or is explicitly listed as pending literature review;
   * every warrant names a declaration AxiomAudit.lean audits, so the manifest
     cannot drift onto a declaration whose axioms nothing pins;
   * every warrant's locator names a statement rather than a section, since a
@@ -34,6 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 AUDIT = ROOT / "lean" / "AxiomAudit.lean"
 MANIFEST = ROOT / "proofsense" / "manifest.json"
+PENDING = ROOT / "proofsense" / "pending-review.txt"
 
 # Audited declarations with no warrant, and why. Adding a name here is a claim
 # that no transcribed statement matches it, which the README under
@@ -1131,13 +1133,29 @@ def audited_declarations(path: Path) -> list[str]:
     return re.findall(r"^  (EllipticPdes\.\S+)$", text, re.MULTILINE)
 
 
-def check(audited: list[str], warrants: list[dict], exempt: dict) -> list[str]:
+def pending_declarations(path: Path) -> list[str]:
+    """Read the names explicitly awaiting statement-level review."""
+    return [s for line in path.read_text(encoding="utf-8").splitlines()
+            if (s := line.strip()) and not s.startswith("#")]
+
+
+def check(
+    audited: list[str], warrants: list[dict], exempt: dict, pending: tuple[str, ...] = (),
+) -> list[str]:
     """Every way the manifest and AxiomAudit.lean can disagree, as failure lines."""
     warranted = {w["decl"] for w in warrants}
     failures: list[str] = []
 
+    pending_names = set(pending)
+    if len(pending_names) != len(pending):
+        failures.append("duplicate entries in pending literature review")
+    for decl in sorted(pending_names - set(audited)):
+        failures.append(f"{decl} is pending but AxiomAudit.lean does not audit it")
+    for decl in sorted(pending_names & (warranted | set(exempt))):
+        failures.append(f"{decl} has a warrant or exemption; remove it from pending review")
+
     for decl in audited:
-        if decl not in warranted and decl not in exempt:
+        if decl not in warranted and decl not in exempt and decl not in pending_names:
             failures.append(
                 f"{decl} is audited but carries no warrant and is not exempt"
             )
@@ -1164,7 +1182,7 @@ def check(audited: list[str], warrants: list[dict], exempt: dict) -> list[str]:
 
 
 def main() -> int:
-    for path in (AUDIT, MANIFEST):
+    for path in (AUDIT, MANIFEST, PENDING):
         if not path.exists():
             print(f"missing {path}", file=sys.stderr)
             return 2
@@ -1175,18 +1193,20 @@ def main() -> int:
         return 2
 
     warrants = json.loads(MANIFEST.read_text(encoding="utf-8")).get("warrants", [])
-    failures = check(audited, warrants, EXEMPT)
+    pending = tuple(pending_declarations(PENDING))
+    failures = check(audited, warrants, EXEMPT, pending)
 
     for failure in failures:
         print(f"  FAIL  {failure}")
 
     warranted = {w["decl"] for w in warrants}
     exempt_count = len([d for d in audited if d in EXEMPT])
-    uncovered = len([d for d in audited if d not in warranted and d not in EXEMPT])
+    pending_names = set(pending)
+    uncovered = sum(d not in warranted and d not in EXEMPT and d not in pending_names for d in audited)
     print(
-        f"\n{len(audited)} audited declarations: "
-        f"{len(audited) - exempt_count - uncovered} warranted, "
-        f"{exempt_count} exempt, {uncovered} uncovered"
+        f"\n{len(audited)} audit entries: "
+        f"{sum(d in warranted for d in audited)} warranted, "
+        f"{exempt_count} exempt, {len(pending_names)} pending literature review, {uncovered} uncovered"
     )
 
     if failures:

@@ -95,8 +95,8 @@ theorem IsMonotoneOp.exists_le_pairing_sum_smul {K : Set X} {A : X → StrongDua
   linarith
 
 /-- **Debrunner–Flor inequality on a polytope.** A monotone operator `A` on the convex hull `C` of a
-nonempty finite set has a point `u ∈ C` with `0 ≤ ⟨A v, v - u⟩` for every `v ∈ C`. This is the
-finite-dimensional step in the proof of Ferreira–Gomes–Üçer, Theorem 2.16 (p. 11). -/
+nonempty finite set has a point `u ∈ C` with `0 ≤ ⟨A v, v - u⟩` for every `v ∈ C`. This statement is
+the finite-dimensional step in the proof of Ferreira–Gomes–Üçer, Theorem 2.16 (p. 11). -/
 theorem exists_minty_convexHull_finset {S : Finset X} (hS : S.Nonempty) {A : X → StrongDual ℝ X}
     (hA : IsMonotoneOp (convexHull ℝ (↑S : Set X)) A) :
     ∃ u ∈ convexHull ℝ (↑S : Set X), ∀ v ∈ convexHull ℝ (↑S : Set X), 0 ≤ A v (v - u) := by

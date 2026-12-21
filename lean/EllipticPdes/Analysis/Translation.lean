@@ -14,7 +14,7 @@ public import EllipticPdes.Sobolev.Basic
 /-!
 # Translation on `L²(ℝⁿ)`
 
-`transL2 h` is translation by `h` as a linear isometry of `L²(ℝⁿ)`. It is the action of
+`transL2 h` is translation by `h` as a linear isometry of `L²(ℝⁿ)`. This map is the action of
 `DomAddAct.mk h` on `Lp`, bundled as a linear isometry.
 
 ## Main declarations

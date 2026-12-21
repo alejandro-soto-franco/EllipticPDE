@@ -12,7 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 /-!
 # Interpolation of `Lᵖ` seminorms
 
-For an exponent `q` between `r` and `s`, with `1/q = θ/r + (1-θ)/s` and `θ ∈ (0,1)`, the `L^q`
+For an exponent `q` between `r` and `s` with `1/q = θ/r + (1-θ)/s` and `θ ∈ (0,1)`, the `L^q`
 seminorm is bounded by the geometric mean
 
 `‖f‖_q ≤ ‖f‖_r^θ ‖f‖_s^{1-θ}`.
@@ -24,13 +24,13 @@ Mathlib's `Mathlib/MeasureTheory/Function/LpSeminorm/CompareExp.lean` supplies H
 and the bounds that compare two exponents on a finite measure, and stops short of this one.
 
 The consumer is compactness of the Sobolev embedding below the critical exponent: a sequence
-converging in `L²` and bounded in `L^{2⋆}` converges at every exponent between them, which is the
-step the proof of Evans §5.7 Theorem 1 (Rellich-Kondrachov) takes between `L¹` and `L^{p⋆}`.
+converging in `L²` and bounded in `L^{2⋆}` converges at every exponent between them. The proof of
+Evans §5.7 Theorem 1 (Rellich-Kondrachov) takes this step between `L¹` and `L^{p⋆}`.
 
 ## Main declarations
 
 * `EllipticPdes.Analysis.eLpNorm_le_rpow_mul_rpow`: the interpolation inequality.
-* `EllipticPdes.Analysis.eLpNorm_le_of_le_of_le`: the form the compactness argument uses, bounding
+* `EllipticPdes.Analysis.eLpNorm_le_of_le_of_le`: the form the compactness argument uses. It bounds
   the `L^q` seminorm by a bound at each end.
 
 ## References

@@ -17,9 +17,9 @@ public import EllipticPdes.Existence.DivFormMaximum
 The weak maximum principle of `DivFormMaximum.lean` for a divergence-form operator on a
 finite-dimensional real normed space `E` with an additive Haar measure `μ`, proved by transfer
 along `toEuclidean`. `weak_maximum_principle` takes a subsolution in the normed `W^{1,2}(Ω)` and a
-boundary bound `k`; `weak_maximum_principle_H01` takes a subsolution in `W₀^{1,2}(Ω)`, the space on
-which `Op.formOn` is defined. `transferEquiv_posPart` states that the transfer commutes with the
-truncation `(u - k)⁺`. The proofs use that `toEuclidean.symm` is measure-preserving.
+boundary bound `k`. The theorem `weak_maximum_principle_H01` takes a subsolution in `W₀^{1,2}(Ω)`,
+the space on which `Op.formOn` is defined. `transferEquiv_posPart` states that the transfer commutes
+with the truncation `(u - k)⁺`. The proofs use that `toEuclidean.symm` is measure-preserving.
 
 ## Main declarations
 
@@ -131,8 +131,8 @@ lemma Internal.gradL_posPart_pullback (v w : W1p0 2 μ Ω) {k : ℝ}
   split_ifs <;> simp
 
 /-- **Truncation in `W₀^{1,2}` on a normed space.** For `v ∈ W₀^{1,2}(Ω)` and `k ≥ 0`, the
-truncation `(v - k)⁺` is the function part of an element of `W₀^{1,2}(Ω)` whose gradient is `∇v` on
-`{v > k}` and `0` elsewhere. -/
+truncation `(v - k)⁺` equals the function part of an element of `W₀^{1,2}(Ω)` whose gradient is `∇v`
+on `{v > k}` and `0` elsewhere. -/
 theorem exists_mem_W1p0_posPart_sub_const (hΩ : IsOpen Ω) (v : W1p0 2 μ Ω) {k : ℝ}
     (hk : 0 ≤ k) :
     ∃ w : W1p0 2 μ Ω, ⇑(W1p0.fnL w) =ᵐ[μ.restrict Ω] (fun x => max (W1p0.fnL v x - k) 0) ∧
@@ -222,10 +222,10 @@ variable (Op : FullEllipticOp μ) {Ω : Set E}
 
 /-- **Weak maximum principle** (Gilbarg and Trudinger Theorem 8.1, in the transport-free case),
 on a finite-dimensional real normed space. Let `Ω` be a bounded open set in a nontrivial space,
-`L` a divergence-form operator with no transport term and nonnegative zeroth-order coefficient,
-and `U ∈ W^{1,2}(Ω)` a weak subsolution, meaning the bilinear pairing of `U` against every
-nonnegative `V ∈ W₀^{1,2}(Ω)` is nonpositive. If `k ≥ 0` and `(u - k)⁺` is the function part of
-some element of `W₀^{1,2}(Ω)`, then `u ≤ k` almost everywhere on `Ω`. -/
+`L` a divergence-form operator with no transport term and nonnegative zeroth-order coefficient. Let
+`U ∈ W^{1,2}(Ω)` be a weak subsolution. Here weak subsolution means that the bilinear pairing of `U`
+against every nonnegative `V ∈ W₀^{1,2}(Ω)` is nonpositive. If `k ≥ 0` and `(u - k)⁺` equals the
+function part of some element of `W₀^{1,2}(Ω)`, then `u ≤ k` almost everywhere on `Ω`. -/
 theorem weak_maximum_principle [Nontrivial E] (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     (hb : ∀ x, Op.b x = 0) (hc : ∀ᵐ x ∂μ, 0 ≤ Op.c x) {U : W1pGraph 2 μ Ω}
     (hU : U ∈ W1pGraph.W12 μ Ω)
@@ -245,10 +245,10 @@ theorem weak_maximum_principle [Nontrivial E] (hΩ : IsOpen Ω) (hΩb : Bornolog
 
 /-- **Weak maximum principle with a transport term** (Gilbarg and Trudinger Theorem 8.1, in
 dimension at least two), on a finite-dimensional real normed space. Let `Ω` be a bounded open set,
-`L` a divergence-form operator with bounded transport term and nonnegative zeroth-order
-coefficient, and `U ∈ W^{1,2}(Ω)` a weak subsolution, meaning the bilinear pairing of `U` against
-every nonnegative `V ∈ W₀^{1,2}(Ω)` is nonpositive. If `k ≥ 0` and `(u - k)⁺` is the function part
-of some element of `W₀^{1,2}(Ω)`, then `u ≤ k` almost everywhere on `Ω`. -/
+`L` a divergence-form operator with bounded transport term and nonnegative zeroth-order coefficient.
+Let `U ∈ W^{1,2}(Ω)` be a weak subsolution. Here weak subsolution means that the bilinear pairing of
+`U` against every nonnegative `V ∈ W₀^{1,2}(Ω)` is nonpositive. If `k ≥ 0` and `(u - k)⁺` equals the
+function part of some element of `W₀^{1,2}(Ω)`, then `u ≤ k` almost everywhere on `Ω`. -/
 theorem weak_maximum_principle_transport (hn : 2 ≤ finrank ℝ E) (hΩ : IsOpen Ω)
     (hΩb : Bornology.IsBounded Ω) (hc : ∀ᵐ x ∂μ, 0 ≤ Op.c x) {U : W1pGraph 2 μ Ω}
     (hU : U ∈ W1pGraph.W12 μ Ω)

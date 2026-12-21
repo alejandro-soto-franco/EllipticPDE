@@ -23,16 +23,17 @@ public import EllipticPdes
 one open. This module states the same six statements, under the same names, and proves them from
 `EllipticPdes`.
 
-Comparator looks a theorem up by name in both modules and compares the two statements, so
-this module restates the definitions rather than importing `Challenge`. Everything above
-`toFullEllipticOp` is character-for-character the text of `Challenge.lean`, which
-`verify/palomar_sync.py` checks.
+Since Comparator looks a theorem up by name in both modules and compares the two statements, this
+module restates the definitions rather than importing `Challenge`. The script
+`verify/palomar_sync.py` checks that everything above `toFullEllipticOp` is character-for-character
+the text of `Challenge.lean`.
 
 Three identifications take the statements across.
 
-* `Palomar.H01` unfolds to `EllipticPdes.Sobolev.H01`, so the two quantify over the same space.
-* `Palomar.EllipticOperator` has the fields of `EllipticPdes.Sobolev.FullEllipticOp` flattened,
-  and `toFullEllipticOp` rebundles them.
+* `Palomar.H01` unfolds to `EllipticPdes.Sobolev.H01` and the two therefore quantify over the same
+  space.
+* `Palomar.EllipticOperator` has the fields of `EllipticPdes.Sobolev.FullEllipticOp` flattened and
+  `toFullEllipticOp` rebundles them.
 * `weakForm_eq`, `zerothPairing_eq` and `datumPairing_eq` identify the sums of integrals with
   `FullEllipticOp.fullBilin`, `FullEllipticOp.zerothForm` and the `L²` pairing, whose principal
   and lower-order parts are inner products of coefficient actions on `L²`.
@@ -55,9 +56,9 @@ variable {d : ℕ}
 abbrev L2D (Ω : Set (EuclideanSpace ℝ (Fin d))) : Type :=
   Lp ℝ 2 (volume.restrict Ω)
 
-/-- Ambient Hilbert space for the graph encoding: a function value together with `d` gradient
-components, with the ℓ² (`H¹`) inner product. Coordinate `0` is the function; coordinate
-`i.succ` is the `i`-th weak partial derivative. -/
+/-- Ambient Hilbert space for the graph encoding with the ℓ² (`H¹`) inner product: a function value
+together with `d` gradient components. Coordinate `0` is the function and coordinate `i.succ` is the
+`i`-th weak partial derivative. -/
 abbrev H1amb (Ω : Set (EuclideanSpace ℝ (Fin d))) : Type :=
   PiLp 2 (fun _ : Fin (d + 1) => L2D Ω)
 
@@ -218,8 +219,8 @@ lemma H01_eq (Ω : Set (EuclideanSpace ℝ (Fin d))) :
 
 /-- The sum of integrals is the library's bilinear form. The principal part is
 `∑ᵢⱼ ⟪aᵢⱼ ∂ᵢu, ∂ⱼv⟫`, the transport part `∑ᵢ ⟪bᵢ ∂ᵢu, v⟫` and the zeroth-order part
-`⟪c u, v⟫`, and each inner product of a coefficient action against an `L²` class is the
-integral of the triple product. -/
+`⟪c u, v⟫`. Each inner product of a coefficient action against an `L²` class is the integral of the
+triple product. -/
 lemma weakForm_eq (Op : EllipticOperator d) (Ω : Set (EuclideanSpace ℝ (Fin d)))
     (U V : H01 Ω) :
     weakForm Op Ω U V = (toFullEllipticOp Op).fullBilin Ω U V := by
@@ -316,7 +317,7 @@ theorem solvable_iff_orthogonal_transpose (Op : EllipticOperator d)
 /-! ### Discrete set of exceptional shifts -/
 
 /-- **Third Existence Theorem for weak solutions** (Evans, §6.2.3, Theorem 5, p. 323).
-`L u = μ u + f`, so the weak form reads `B[u, v] = μ ⟨u, v⟩ + ⟨f, v⟩`. -/
+Since the equation is `L u = μ u + f`, the weak form reads `B[u, v] = μ ⟨u, v⟩ + ⟨f, v⟩`. -/
 theorem existence_three (Op : EllipticOperator d)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) (hΩo : IsOpen Ω)
     (hΩb : Bornology.IsBounded Ω) :
@@ -383,8 +384,8 @@ theorem laplacian_hyps (n : ℕ) {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} :
       ∧ ∀ᵐ x ∂(volume.restrict Ω), 0 ≤ (laplacian (n + 1)).c x :=
   ⟨fun _ => ae_of_all _ fun _ => rfl, ae_of_all _ fun _ => le_rfl⟩
 
-/-- `H₀¹` of the unit ball has a nonzero element in every positive dimension, which makes the
-solution spaces of the compared theorems nontrivial on that domain. -/
+/-- `H₀¹` of the unit ball has a nonzero element in every positive dimension. The solution spaces of
+the compared theorems are therefore nontrivial on that domain. -/
 theorem H01_ball_ne_bot (hd : 0 < d) :
     ∃ u : H01 (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1), u ≠ 0 := by
   obtain ⟨V, hV⟩ := EllipticPdes.Sobolev.exists_embL2_ne_zero_ball_of_pos hd

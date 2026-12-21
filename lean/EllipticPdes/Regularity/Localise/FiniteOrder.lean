@@ -12,22 +12,22 @@ public import EllipticPdes.Regularity.Localise.Datum
 # Localising coefficients of finite order on an open set
 
 Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 1 (p. 327) assumes
-`a^{ij} ∈ C¹(U)` and `b^i, c ∈ L^∞(U)`, and Theorem 2 (p. 332) assumes
+`a^{ij} ∈ C¹(U)` and `b^i, c ∈ L^∞(U)`. Theorem 2 (p. 332) assumes
 `a^{ij}, b^i, c ∈ C^{m+1}(U)`. Neither asks a bound on `a^{ij}` over `U`, and neither asks anything
 of a coefficient off `U`. `Localise/LocalOp.lean` blends a principal part of class `C^m` on `U`
-into a `FullEllipticOp` (`PrincipalOn`, `blendOp`); this file supplies the lower-order
+into a `FullEllipticOp` (`PrincipalOn`, `blendOp`). This file supplies the lower-order
 coefficients at finite order, including coefficients that are only essentially bounded and
 almost everywhere strongly measurable on `U`.
 
 ## Blend
 
 For a test function `χ` of `U` valued in `[0, 1]`, the principal part is
-`a_χ = λ I + χ (a − λ I)`, as in `localOp`. At order `m` the product `χ (a − λ I)` is `C^m` on the
-whole space with compact support, so every derivative up to order `m` is bounded
-(`exists_iteratedFDeriv_bound`), which is `IsCkCoeff` at order `m`. The lower-order
+`a_χ = λ I + χ (a − λ I)`, as in `localOp`. Since at order `m` the product `χ (a − λ I)` is `C^m` on
+the whole space with compact support, every derivative up to order `m` is bounded
+(`exists_iteratedFDeriv_bound`). That bound is `IsCkCoeff` at order `m`. The lower-order
 coefficients are supplied already cut off. For `L^∞(U)` coefficients the cutoff multiplies a
-measurable modification (`AEStronglyMeasurable.mk`), which agrees with the coefficient almost
-everywhere on `U`; for `C^m(U)` coefficients it multiplies the coefficient itself.
+measurable modification (`AEStronglyMeasurable.mk`) that agrees with the coefficient almost
+everywhere on `U`. For `C^m(U)` coefficients it multiplies the coefficient itself.
 
 ## Main declarations
 
@@ -52,8 +52,8 @@ variable {d : ℕ}
 
 /-! ### Coefficients of Theorem 1 -/
 
-/-- **Coefficients of Evans §6.3.1 Theorem 1 on an open set.** `a^{ij} ∈ C¹(U)`, uniformly
-elliptic almost everywhere on `U`, and `b^i, c ∈ L^∞(U)`: almost everywhere strongly measurable
+/-- **Coefficients of Evans §6.3.1 Theorem 1 on an open set.** `a^{ij} ∈ C¹(U)`, uniformly elliptic
+almost everywhere on `U` and `b^i, c ∈ L^∞(U)`: almost everywhere strongly measurable
 and essentially bounded on `U`. Nothing is asked off `U`. -/
 structure C1OpOn (d : ℕ) (U : Set (EuclideanSpace ℝ (Fin d))) extends PrincipalOn d U 1 where
   /-- The transport (first-order) coefficients. -/
@@ -128,7 +128,7 @@ theorem exists_localOp_C1 {U : Set (EuclideanSpace ℝ (Fin d))} (P : C1OpOn d U
 /-! ### Coefficients of Theorem 2 -/
 
 /-- **Coefficients of Evans §6.3.1 Theorem 2 on an open set at order `m`.** `a^{ij}, b^i, c`
-of class `C^m` on `U`, with `a^{ij}` uniformly elliptic almost everywhere on `U`. Evans's
+of class `C^m` on `U` and with `a^{ij}` uniformly elliptic almost everywhere on `U`. Evans's
 hypothesis at order `m` is this structure at `m + 1`. Nothing is asked off `U`. -/
 structure CkOpOn (d : ℕ) (U : Set (EuclideanSpace ℝ (Fin d))) (m : ℕ)
     extends PrincipalOn d U m where
@@ -181,8 +181,8 @@ theorem exists_localOp_Ck {U : Set (EuclideanSpace ℝ (Fin d))} {m : ℕ} (P : 
 
 /-! ### Transport of the weak formulation along almost everywhere equal coefficients -/
 
-/-- Coefficients equal on `W` almost everywhere, with a principal part equal everywhere on `W`,
-give the same local weak formulation on `W`. -/
+/-- Coefficients that are equal on `W` almost everywhere and have a principal part equal everywhere
+on `W` give the same local weak formulation on `W`. -/
 theorem LocalWeakSol.congr_ae {W : Set (EuclideanSpace ℝ (Fin d))}
     {a a' : EuclideanSpace ℝ (Fin d) → Fin d → Fin d → ℝ}
     {b b' : EuclideanSpace ℝ (Fin d) → Fin d → ℝ}

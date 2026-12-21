@@ -15,10 +15,10 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 Reflecting the `j`-th coordinate is the first step of the extension operator: a function on a
 half-ball is continued across the flat piece of its boundary by composing with the reflection.
 
-The reflection is a linear isometry, so it preserves Lebesgue measure and is a measurable
+Since the reflection is a linear isometry, it preserves Lebesgue measure and is a measurable
 embedding. It sends the `k`-th partial derivative to `±` the `k`-th partial derivative of the
-composite, with the sign negative exactly at `k = j`, and therefore sends a weak gradient on a set
-to a weak gradient on the preimage of that set.
+composite, where the sign is negative exactly at `k = j`. It therefore sends a weak gradient on a
+set to a weak gradient on the preimage of that set.
 
 ## Main declarations
 
@@ -138,7 +138,7 @@ lemma hasCompactSupport_comp_reflect {φ : EuclideanSpace ℝ (Fin d) → ℝ}
 /-! ### The weak gradient of a reflected function -/
 
 /-- **Reflection of a weak gradient.** If `u` has weak gradient `g` on `B`, then `u ∘ Rⱼ` has weak
-gradient `k ↦ ±(gₖ ∘ Rⱼ)` on the preimage of `B`, with the sign negative exactly at `k = j`. -/
+gradient `k ↦ ±(gₖ ∘ Rⱼ)` on the preimage of `B` and the sign is negative exactly at `k = j`. -/
 theorem hasWeakGradOn_comp_reflect {B : Set (EuclideanSpace ℝ (Fin d))}
     {u : EuclideanSpace ℝ (Fin d) → ℝ} {g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
     (h : HasWeakGradOn B u g) (j : Fin d) :
@@ -150,8 +150,8 @@ theorem hasWeakGradOn_comp_reflect {B : Set (EuclideanSpace ℝ (Fin d))}
   rw [← reflectLI_single] at h1
   exact h1.comp_linear (reflectLI j).toContinuousLinearEquiv (measurePreserving_reflectLI j)
 
-/-- **Reflection preserves every `Lᵖ` seminorm**, the reflection being measure preserving. This
-is what makes the bound on an extension by reflection a bound with no loss. -/
+/-- **Reflection preserves every `Lᵖ` seminorm**, the reflection being measure preserving. The bound
+on an extension by reflection is therefore a bound with no loss. -/
 theorem eLpNorm_comp_reflect {f : EuclideanSpace ℝ (Fin d) → ℝ}
     (hf : AEStronglyMeasurable f volume) (j : Fin d) (p : ℝ≥0∞) :
     eLpNorm (fun y => f (reflectLI j y)) p volume = eLpNorm f p volume :=

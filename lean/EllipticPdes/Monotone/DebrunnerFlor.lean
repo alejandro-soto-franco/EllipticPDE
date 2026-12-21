@@ -18,11 +18,11 @@ coercive operator `A : K → X*` on a nonempty convex subset `K` of a reflexive 
 point `u ∈ closure K` with `0 ≤ ⟨A v, v - u⟩` for every `v ∈ K`. The closure cannot be dropped
 for a non-closed convex set: take `X = ℝ`, `K = (0, 1]` and `A v = id`.
 `EllipticPdes.weakVI_Ioc_counterexample` proves this. The general theorem below is the printed
-statement, and the closed case gives `u ∈ K`, the form Remark 2.17 (p. 12) starts from.
+statement and the closed case gives `u ∈ K`, the form Remark 2.17 (p. 12) starts from.
 
 The proof follows the paper. Coercivity bounds the solutions of the finite-dimensional problems
 of `EllipticPdes.Monotone.DebrunnerFlorFinite` by a radius `r` that does not depend on the finite
-family, and weak compactness of `closedBall 0 r ∩ closure K` lets the finite intersection
+family. Weak compactness of `closedBall 0 r ∩ closure K` lets the finite intersection
 property pass to all of `K`.
 
 ## Main declarations
@@ -30,7 +30,7 @@ property pass to all of `K`.
 * `EllipticPdes.IsCoerciveOp.of_isBounded`: on a bounded set coercivity is automatic.
 * `EllipticPdes.exists_weakVI_closure`: the weak variational inequality with `u ∈ closure K`.
 * `EllipticPdes.exists_weakVI`: Theorem 2.16 for closed `K`.
-* `EllipticPdes.exists_weakVI_of_isBounded`: the bounded case, with no coercivity hypothesis.
+* `EllipticPdes.exists_weakVI_of_isBounded`: the bounded case with no coercivity hypothesis.
 * `EllipticPdes.weakVI_Ioc_counterexample`: the counterexample for `K = (0, 1]`.
 -/
 
@@ -173,18 +173,18 @@ theorem exists_weakVI (hX : Analysis.IsReflexive X) {K : Set X}
   exact ⟨u, hc.closure_eq ▸ hu, h⟩
 
 /-- **Debrunner–Flor theorem.** A monotone operator on a bounded closed convex nonempty subset of
-a reflexive Banach space satisfies the weak variational inequality, with no coercivity hypothesis
+a reflexive Banach space satisfies the weak variational inequality with no coercivity hypothesis
 (compare `ferreira-2025-sol-mea-gam`, Theorem 2.16, p. 11). -/
 theorem exists_weakVI_of_isBounded (hX : Analysis.IsReflexive X) {K : Set X}
     (hK : Convex ℝ K) (hc : IsClosed K) (hb : Bornology.IsBounded K) (hne : K.Nonempty)
     {A : X → StrongDual ℝ X} (hA : IsMonotoneOp K A) : ∃ u ∈ K, ∀ v ∈ K, 0 ≤ A v (v - u) :=
   exists_weakVI hX hK hc hA (IsCoerciveOp.of_isBounded hb hne A)
 
-/-- **Counterexample to the conclusion `u ∈ K` of Theorem 2.16 for a convex set.** On `X = ℝ`
-with `K = (0, 1]` and `A v = id`, the set `K` is convex and nonempty and `A` is monotone and
-coercive, yet no `u ∈ K` satisfies `0 ≤ ⟨A v, v - u⟩` for all `v ∈ K`. Theorem 2.16 of
-`ferreira-2025-sol-mea-gam` (p. 11) concludes `u ∈ closure K`. This example shows that the
-closure is needed, and `u ∈ K` needs `K` closed. -/
+/-- **Counterexample to the conclusion `u ∈ K` of Theorem 2.16 for a convex set.** On `X = ℝ` with
+`K = (0, 1]` and `A v = id`, although the set `K` is convex and nonempty and `A` is monotone and
+coercive, no `u ∈ K` satisfies `0 ≤ ⟨A v, v - u⟩` for all `v ∈ K`. Theorem 2.16 of
+`ferreira-2025-sol-mea-gam` (p. 11) concludes `u ∈ closure K`. This example shows that the closure
+is needed and that `u ∈ K` needs `K` closed. -/
 theorem weakVI_Ioc_counterexample :
     let A : ℝ → StrongDual ℝ ℝ := fun _ => ContinuousLinearMap.id ℝ ℝ
     Convex ℝ (Ioc (0 : ℝ) 1) ∧ (Ioc (0 : ℝ) 1).Nonempty ∧ IsMonotoneOp (Ioc (0 : ℝ) 1) A ∧

@@ -12,11 +12,11 @@ public import EllipticPdes.Regularity.Localise.CutoffProduct
 # Localising coefficients smooth on an open set into a global elliptic operator
 
 Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 3 states its conclusion for
-coefficients and a datum smooth on the whole region `Ω`, with no bound assumed anywhere. The
+coefficients and a datum smooth on the whole region `Ω` with no bound assumed anywhere. The
 interior-regularity chain in this development runs on a `FullEllipticOp`, whose coefficients are
-global, essentially bounded and measurable, which is a different hypothesis shape. This file
-bridges the two: `SmoothOpOn` states coefficients smooth and uniformly elliptic on an open set
-`U` with no global bound, and `localOp` blends them against `λ I`, `0`, `0` outside a cutoff to
+global, essentially bounded and measurable. The two hypothesis shapes differ. This file bridges the
+two: `SmoothOpOn` states coefficients smooth and uniformly elliptic on an open set `U` with no
+global bound. The operator `localOp` blends them against `λ I`, `0`, `0` outside a cutoff to
 build a `FullEllipticOp` agreeing with the given coefficients wherever the cutoff is `1`.
 
 ## The blend
@@ -27,15 +27,15 @@ For a test function `χ` of `U`, valued in `[0, 1]`,
 * `b_χ = χ b`,
 * `c_χ = χ c`.
 
-Wherever `χ = 1` the blend agrees with `P.a`, `P.b`, `P.c`; wherever `χ = 0` it reduces to the
-constant-coefficient Laplacian at level `λ`, which is trivially uniformly elliptic, bounded and
-of every regularity class. Ellipticity of the blend follows from ellipticity of `P.a` on `U` and
-convexity of the quadratic form in `χ` between the two extremes, needing no symmetry.
+Wherever `χ = 1` the blend agrees with `P.a`, `P.b`, `P.c`. Wherever `χ = 0` it reduces to the
+constant-coefficient Laplacian at level `λ`. That Laplacian is trivially uniformly elliptic, bounded
+and of every regularity class. Ellipticity of the blend follows from ellipticity of `P.a` on `U` and
+convexity of the quadratic form in `χ` between the two extremes without needing symmetry.
 
 ## Main declarations
 
-* `PrincipalOn`: a principal part of class `C^m` on `U`, uniformly elliptic almost everywhere
-  on `U`, and `blendOp`, the blended global operator with lower-order coefficients supplied.
+* `PrincipalOn`: a principal part of class `C^m` on `U`, uniformly elliptic almost everywhere on
+  `U`, together with `blendOp`, the blended global operator with lower-order coefficients supplied.
 * `SmoothOpOn`: coefficients smooth and uniformly elliptic a.e. on an open set, unbounded.
 * `localOp`: the blended global operator of a `SmoothOpOn`.
 * `exists_localOp`: for every compact `K ⊆ U` there is a cutoff and an open `W ⊇ K` on which
@@ -57,7 +57,7 @@ open EllipticPdes.Sobolev
 variable {d : ℕ}
 
 /-- **Principal part of class `C^m` on an open set.** Entries of class `C^m` on `U`, uniformly
-elliptic almost everywhere on `U` with constant `lam > 0`, with no bound, no symmetry and nothing
+elliptic almost everywhere on `U` with constant `lam > 0` and with no bound, no symmetry and nothing
 asked off `U`. -/
 structure PrincipalOn (d : ℕ) (U : Set (EuclideanSpace ℝ (Fin d))) (m : ℕ∞) where
   /-- The principal-part coefficient matrix. -/
@@ -109,9 +109,9 @@ theorem quad_aT (χ : EuclideanSpace ℝ (Fin d) → ℝ) (x : EuclideanSpace �
   ring_nf
 
 /-- **Uniform ellipticity of the blend on all of `ℝᵈ`, at the constant `λ`.** Where `χ = 0` the
-blend is the constant-coefficient form `λ I`, trivially elliptic at `λ`; where `χ ∈ (0, 1]` and
-`x ∈ U`, the quadratic form is a convex combination of `λ |ξ|²` and a quantity at least
-`λ |ξ|²` by ellipticity of `P.a`, hence itself at least `λ |ξ|²`. No symmetry of `P.a` enters. -/
+blend is the constant-coefficient form `λ I` and is trivially elliptic at `λ`. Where `χ ∈ (0, 1]`
+and `x ∈ U`, the quadratic form is a convex combination of `λ |ξ|²` and a quantity at least `λ |ξ|²`
+by ellipticity of `P.a`, and is therefore itself at least `λ |ξ|²`. No symmetry of `P.a` enters. -/
 theorem aT_elliptic (hχ : IsTestFn U χ) (hχ01 : ∀ x, χ x ∈ Icc (0 : ℝ) 1)
     (hUm : MeasurableSet U) :
     ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), ∀ ξ : Fin d → ℝ,
@@ -127,8 +127,8 @@ theorem aT_elliptic (hχ : IsTestFn U χ) (hχ01 : ∀ x, χ x ∈ Icc (0 : ℝ)
       exact hxU (hχ.2.2 (subset_tsupport _ hne))
     simp [this]
 
-/-- **`C^k` bundle of the blended principal part.** Each entry is a constant plus a compactly
-supported function of class `C^m`, so its derivatives of order `1` to `k ≤ m` are bounded. Any
+/-- **`C^k` bundle of the blended principal part.** Since each entry is a constant plus a compactly
+supported function of class `C^m`, its derivatives of order `1` to `k ≤ m` are bounded. Any
 coefficient bundle `A` with `A.a = P.aT χ` has it. -/
 theorem nonempty_isCkCoeff (hU : IsOpen U) (hχ : IsTestFn U χ) (A : EllipticCoeff d)
     (hA : A.a = P.aT χ) {k : ℕ} (hk : (k : ℕ∞) ≤ m) : Nonempty (IsCkCoeff A k) := by
@@ -194,8 +194,8 @@ def blendOp {U : Set (EuclideanSpace ℝ (Fin d))} {m : ℕ∞} (P : PrincipalOn
   c_bdd := hcb
 
 /-- **Coefficients of Evans §6.3.1, Theorem 3.** Smooth on the open set `U`, uniformly elliptic
-almost everywhere on `U`, with no global bound, no measurability asked off `U` and no symmetry
-asked anywhere. This is the hypothesis shape the theorem's classical statement supplies, before
+almost everywhere on `U` with no global bound, no measurability asked off `U` and no symmetry asked
+anywhere. The structure is the hypothesis shape the theorem's classical statement supplies, before
 it is localised into the global bounded-measurable shape `FullEllipticOp` asks for. -/
 structure SmoothOpOn (d : ℕ) (U : Set (EuclideanSpace ℝ (Fin d))) extends PrincipalOn d U ⊤ where
   /-- The transport (first-order) coefficients. -/
@@ -235,8 +235,8 @@ open SmoothOpOn
 
 variable {U : Set (EuclideanSpace ℝ (Fin d))}
 
-/-- **The localised operator.** Global coefficients on `EuclideanSpace ℝ (Fin d)`, equal to
-`λ I + χ (a − λ I)`, `χ b`, `χ c`, meeting every hypothesis `FullEllipticOp` asks: measurability
+/-- **The localised operator.** Global coefficients on `EuclideanSpace ℝ (Fin d)` that meet every
+hypothesis `FullEllipticOp` asks and equal `λ I + χ (a − λ I)`, `χ b` and `χ c`: measurability
 and boundedness come from smoothness plus compact support, and ellipticity from `aT_elliptic`. -/
 def localOp (P : SmoothOpOn d U) (hU : IsOpen U) {χ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hχ : IsTestFn U χ) (hχ01 : ∀ x, χ x ∈ Icc (0 : ℝ) 1) : FullEllipticOp d :=
@@ -298,8 +298,8 @@ theorem eqOn_c {W : Set (EuclideanSpace ℝ (Fin d))} (hW : ∀ x ∈ W, χ x = 
   simp [localOp, blendOp, cT, hW x hx]
 
 /-- The cutoff of `exists_isTestFn_one_nhdsSet_of_isCompact` and the open interior of the set
-where it is one, which contains the compact set and has closure inside the support of the
-cutoff, hence inside `U`. -/
+where it is one. That interior contains the compact set and has closure inside the support of the
+cutoff and therefore inside `U`. -/
 theorem exists_cutoff_interior_one {K : Set (EuclideanSpace ℝ (Fin d))} (hU : IsOpen U)
     (hK : IsCompact K) (hKU : K ⊆ U) :
     ∃ (χ : EuclideanSpace ℝ (Fin d) → ℝ) (_ : IsTestFn U χ) (_ : ∀ x, χ x ∈ Icc (0 : ℝ) 1)
@@ -314,8 +314,8 @@ theorem exists_cutoff_interior_one {K : Set (EuclideanSpace ℝ (Fin d))} (hU : 
     hW1⟩
 
 /-- **Localisation of the coefficients.** For every compact `K ⊆ U` there are a cutoff `χ` and an
-open `W ⊇ K`, with `closure W` compact inside `U`, on which the localised operator agrees with
-the given coefficients, and the localised operator meets every regularity mixin `interior_smooth`
+open `W ⊇ K` with `closure W` compact inside `U` on which the localised operator agrees with the
+given coefficients. The localised operator meets every regularity mixin `interior_smooth`
 asks for. The cutoff comes from `exists_isTestFn_one_nhdsSet_of_isCompact` and `W` is the
 interior of the region on which it is `1`. -/
 theorem exists_localOp {K : Set (EuclideanSpace ℝ (Fin d))} (hK : IsCompact K) (hKU : K ⊆ U) :

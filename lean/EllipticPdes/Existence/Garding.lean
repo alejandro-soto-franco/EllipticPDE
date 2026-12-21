@@ -15,14 +15,14 @@ public import EllipticPdes.Poincare.BoxSlice
 public import EllipticPdes.Poincare.BoundedDomain
 
 /-!
-# Transport, zeroth-order term, the Gårding inequality, and shifted existence
+# Transport and zeroth-order term with the Gårding inequality and shifted existence
 
 We add to the principal part `B_A` of `GeneralForm.lean` a **transport** term `bᵢ Dᵢu` and a
 **zeroth-order** term `c u` (both bounded measurable, `c` not assumed signed):
 
   `B[U, V] = ∑ᵢⱼ ⟪aᵢⱼ ∂ᵢu, ∂ⱼv⟫ + ∑ᵢ ⟪bᵢ ∂ᵢu, v₀⟫ + ⟪c u₀, v₀⟫`.
 
-This is Evans §6.1.1's full divergence-form operator `Lu = -Dⱼ(aᵢⱼDᵢu) + bᵢDᵢu + cu`.
+The form defines Evans §6.1.1's full divergence-form operator `Lu = -Dⱼ(aᵢⱼDᵢu) + bᵢDᵢu + cu`.
 
 * **Gårding inequality** (`FullEllipticOp.garding`, Evans §6.2.2, Theorem 2(ii)): there
   are `β > 0`, `γ ≥ 0` with `β ‖U‖²_{H¹} ≤ B[U, U] + γ ‖u₀‖²_{L²}` for all `U ∈ H₀¹(Ω)`.
@@ -30,11 +30,11 @@ This is Evans §6.1.1's full divergence-form operator `Lu = -Dⱼ(aᵢⱼDᵢu) 
   into the ellipticity gap by the Peter-Paul (Young) inequality.
 * **Shifted existence** (`FullEllipticOp.weak_solution`, Evans §6.2.2, Theorem 3): for
   any shift
-  `μ ≥ γ` the shifted form `B_μ[U, V] = B[U, V] + μ ⟪u₀, v₀⟫` is coercive (Gårding already
-  controls the full `H¹` norm, so **no Poincaré inequality is needed** here), and Lax-Milgram
+  `μ ≥ γ` the shifted form `B_μ[U, V] = B[U, V] + μ ⟪u₀, v₀⟫` is coercive (since Gårding already
+  controls the full `H¹` norm, **no Poincaré inequality is needed** here) and Lax-Milgram
   yields a unique weak solution `u ∈ H₀¹(Ω)` of `Lu + μu = f` for every `f ∈ H⁻¹(Ω)`.
 
-The `γ = 0` symmetric case (no transport, `c ≥ 0`, needing Poincaré) is the separate
+The `γ = 0` symmetric case (no transport and `c ≥ 0`, where Poincaré is needed) is the separate
 `EllipticCoeff.bilin_coercive` of `GeneralForm.lean`.
 -/
 
@@ -67,11 +67,11 @@ theorem garding (Ω : Set (EuclideanSpace ℝ (Fin d))) (U : H01 Ω) :
   rwa [LinearIsometryEquiv.norm_map, DivForm.FullEllipticOp.form_h01Equiv,
     DivForm.FullEllipticOp.gardingγ_ofCoord, H1Graph.fnL_h01Equiv] at h
 
-/-! ### Shifted coercivity and existence (Evans §6.2.2, Theorem 3) -/
+/-! ### Shifted coercivity and existence (Evans §6.2.2 Theorem 3) -/
 /-- **Shifted coercivity** (Evans §6.2.2, Theorem 3). For any shift `μ ≥ γ`, the shifted
 form `B_μ` is
-coercive with constant `λ/2`. The Gårding inequality already controls the full `H¹` norm,
-so no Poincaré inequality is needed. -/
+coercive with constant `λ/2`. Since the Gårding inequality already controls the full `H¹` norm, no
+Poincaré inequality is needed. -/
 theorem shiftedBilin_coercive (Ω : Set (EuclideanSpace ℝ (Fin d))) {μ : ℝ}
     (hμ : Op.gardingγ ≤ μ) :
     IsCoercive (Op.shiftedBilin Ω μ) := by
@@ -98,8 +98,8 @@ theorem weak_solution (Ω : Set (EuclideanSpace ℝ (Fin d))) {μ : ℝ}
     ∃! u : H01 Ω, ∀ v : H01 Ω, Op.shiftedBilin Ω μ u v = f v :=
   EllipticPdes.lax_milgram (Op.shiftedBilin_coercive Ω hμ) f
 
-/-! ### Transport-free, nonnegative-zeroth coercive case (Evans §6.2.2, closing
-Examples remark)
+/-! ### Transport-free nonnegative-zeroth coercive case (the closing Examples remark of Evans
+§6.2.2)
 -/
 
 /-- **Nonnegativity of the lower-order form** when the transport field vanishes (`b = 0`
@@ -128,12 +128,11 @@ lemma lowerBilin_self_nonneg (Ω : Set (EuclideanSpace ℝ (Fin d)))
   nlinarith [hx, sq_nonneg ((U : H1amb Ω) 0 x : ℝ)]
 
 /-- **Quantitative coercivity for the transport-free, nonnegative-zeroth case**
-(Evans §6.2.2, closing Examples remark). If the transport field vanishes (`b ≡ 0`) and
-the zeroth coefficient is
-nonnegative (`c ≥ 0`), the full divergence form `B = B_A + c` dominates the full `H¹`
-norm with the explicit constant `λ / (C_P + 1)`: the zeroth term only helps, ellipticity
-controls the gradient, and the Poincaré inequality lifts that to the full `H¹` norm.
-This is the constant-level form of [`fullBilin_coercive_of_nonneg_zeroth`]; the explicit
+(Evans §6.2.2, the closing Examples remark). If the transport field vanishes (`b ≡ 0`) and the
+zeroth coefficient is nonnegative (`c ≥ 0`), the full divergence form `B = B_A + c` dominates the
+full `H¹` norm with the explicit constant `λ / (C_P + 1)`: the zeroth term only helps and
+ellipticity controls the gradient. The Poincaré inequality then lifts that to the full `H¹` norm.
+This statement is the constant-level form of [`fullBilin_coercive_of_nonneg_zeroth`]. The explicit
 constant feeds the Lax-Milgram a-priori estimate. -/
 theorem fullBilin_coercive_const_of_nonneg_zeroth (Ω : Set (EuclideanSpace ℝ (Fin d)))
     (hb : ∀ i, ∀ᵐ x ∂(volume.restrict Ω), Op.b x i = 0)
@@ -162,12 +161,12 @@ theorem fullBilin_coercive_const_of_nonneg_zeroth (Ω : Set (EuclideanSpace ℝ 
     _ = Op.lam * S := by field_simp
     _ ≤ Op.fullBilin Ω U U := hBUU
 
-/-- **Coercivity for the transport-free, nonnegative-zeroth case** (Evans §6.2.2,
-closing Examples remark). If the
+/-- **Coercivity for the transport-free, nonnegative-zeroth case** (Evans §6.2.2, the closing
+Examples remark). If the
 transport field vanishes (`b ≡ 0`) and the zeroth coefficient is nonnegative (`c ≥ 0`), the
-full divergence form `B = B_A + c` is coercive on `H₀¹(Ω)` *without a spectral shift*: the
-zeroth term only helps, ellipticity controls the gradient, and the Poincaré inequality lifts
-that to the full `H¹` norm (the `γ = 0` Gårding case, with constant `λ / (C_P + 1)`). -/
+full divergence form `B = B_A + c` is coercive on `H₀¹(Ω)` *without a spectral shift*: the zeroth
+term only helps and ellipticity controls the gradient. The Poincaré inequality lifts that to the
+full `H¹` norm (the `γ = 0` Gårding case with constant `λ / (C_P + 1)`). -/
 theorem fullBilin_coercive_of_nonneg_zeroth (Ω : Set (EuclideanSpace ℝ (Fin d)))
     (hb : ∀ i, ∀ᵐ x ∂(volume.restrict Ω), Op.b x i = 0)
     (hc : ∀ᵐ x ∂(volume.restrict Ω), 0 ≤ Op.c x) (CP : ℝ) (hCP : 0 ≤ CP)
@@ -178,10 +177,10 @@ theorem fullBilin_coercive_of_nonneg_zeroth (Ω : Set (EuclideanSpace ℝ (Fin d
     Op.fullBilin_coercive_const_of_nonneg_zeroth Ω hb hc CP hCP hbase⟩
 
 /-- **Existence, uniqueness and a-priori bound for the transport-free, nonnegative-zeroth
-operator** (the `γ = 0` specialisation of Evans's First Existence Theorem, §6.2.2). With
-`b ≡ 0`, `c ≥ 0`, and the test-function Poincaré bound, the full divergence form `B = B_A + c`
-is coercive with no spectral shift, so Lax-Milgram yields for every continuous functional `f`
-on `H₀¹(Ω)` a unique weak solution `u` of `Lu = f`, with `‖u‖_{H₀¹} ≤ (C_P + 1) / λ · ‖f‖`,
+operator** (the `γ = 0` specialisation of Evans's First Existence Theorem, §6.2.2). Under `b ≡ 0`,
+`c ≥ 0` and the test-function Poincaré bound, the full divergence form `B = B_A + c`
+is coercive with no spectral shift. Lax-Milgram therefore yields for every continuous functional `f`
+on `H₀¹(Ω)` a unique weak solution `u` of `Lu = f` with `‖u‖_{H₀¹} ≤ (C_P + 1) / λ · ‖f‖`,
 the reciprocal of the coercivity constant `λ / (C_P + 1)`. -/
 theorem weak_solution_of_nonneg_zeroth (Ω : Set (EuclideanSpace ℝ (Fin d)))
     (hb : ∀ i, ∀ᵐ x ∂(volume.restrict Ω), Op.b x i = 0)
@@ -196,9 +195,9 @@ theorem weak_solution_of_nonneg_zeroth (Ω : Set (EuclideanSpace ℝ (Fin d)))
   simpa [inv_div] using norm_weak_solution_le hα hco hu
 
 /-- **`L²` right-hand side.** Under the hypotheses of `weak_solution_of_nonneg_zeroth`, every
-`f ∈ L²(Ω)`, entering through the pairing `⟨f, v⟩ = ∫_Ω f · v₀` (the embedding
-`L²(Ω) ⊆ H⁻¹(Ω)`, [`l2Functional`]), has a unique weak solution `u ∈ H₀¹(Ω)` of
-`B[u, v] = ⟨f, v⟩`, and every weak solution obeys `‖u‖_{H₀¹} ≤ (C_P + 1) / λ · ‖f‖_{L²}`. -/
+`f ∈ L²(Ω)` has a unique weak solution `u ∈ H₀¹(Ω)` of `B[u, v] = ⟨f, v⟩`, where the datum enters
+through the pairing `⟨f, v⟩ = ∫_Ω f · v₀` (the embedding `L²(Ω) ⊆ H⁻¹(Ω)`, [`l2Functional`]). Every
+weak solution obeys `‖u‖_{H₀¹} ≤ (C_P + 1) / λ · ‖f‖_{L²}`. -/
 theorem weak_solution_L2_of_nonneg_zeroth (Ω : Set (EuclideanSpace ℝ (Fin d)))
     (hb : ∀ i, ∀ᵐ x ∂(volume.restrict Ω), Op.b x i = 0)
     (hc : ∀ᵐ x ∂(volume.restrict Ω), 0 ≤ Op.c x) {CP : ℝ} (hCP : 0 ≤ CP)
@@ -218,7 +217,7 @@ theorem weak_solution_L2_of_nonneg_zeroth (Ω : Set (EuclideanSpace ℝ (Fin d))
 `H⁻¹` right-hand side.** For `Lu = -Dⱼ(aᵢⱼ Dᵢu) + cu` with `c ≥ 0` on a domain `Ω` contained
 in the open box `∏ₖ (aₖ, bₖ)`, the test-function Poincaré hypothesis follows from
 [`Poincare.testfn_bound_of_subset_euclBox`] with side contributions `(bᵢ - aᵢ)² / 2 ≤ C`. Every
-continuous functional `f` on `H₀¹(Ω)` admits a unique weak solution, obeying the Lax-Milgram
+continuous functional `f` on `H₀¹(Ω)` admits a unique weak solution that obeys the Lax-Milgram
 estimate with coercivity constant `α = λ / (C / (n + 1) + 1)`. -/
 theorem weak_solution_of_nonneg_zeroth_of_subset_euclBox {n : ℕ}
     (Op : FullEllipticOp (n + 1)) {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -252,8 +251,8 @@ theorem weak_solution_L2_of_nonneg_zeroth_of_subset_euclBox {n : ℕ}
     (fun h => Poincare.testfn_bound_of_subset_euclBox hab hsub hC h) f
 
 /-- **Existence, uniqueness and the a-priori bound on an arbitrary bounded domain, `L²`
-right-hand side.** The Poincaré constant `CP` is supplied by `poincare_H01_of_bounded` and is
-quantified before the datum, so it depends only on `Ω`; every `f ∈ L²(Ω)` then obeys
+right-hand side.** The Poincaré constant `CP` is supplied by `poincare_H01_of_bounded`, is
+quantified before the datum and therefore depends only on `Ω`. Every `f ∈ L²(Ω)` then obeys
 `‖u‖_{H₀¹} ≤ (CP + 1)/λ · ‖f‖_{L²}`. -/
 theorem weak_solution_L2_of_nonneg_zeroth_of_bounded {n : ℕ}
     (Op : FullEllipticOp (n + 1)) {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))}

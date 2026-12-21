@@ -13,8 +13,8 @@ public import EllipticPdes.Regularity.InteriorSmoothGlobal
 # Infinite differentiability in the interior for a weak solution in `H¹`
 
 Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 3 (p. 334), for a local
-weak solution `U ∈ W12 Ω` with no boundary condition. The proof is the one of `interior_smooth`
-with `higher_interior_regularity_W12` in place of `higher_interior_regularity`: every order of
+weak solution `U ∈ W12 Ω` with no boundary condition. The proof follows `interior_smooth` with
+`higher_interior_regularity_W12` in place of `higher_interior_regularity`: every order of
 weak differentiability on a compact `V`, the Sobolev ladder
 `contDiffOn_interior_of_hasIteratedWeakDerivOn` on its interior, and
 `exists_contDiffOn_of_compact_ae` to glue the representatives into one on `Ω`.
@@ -38,7 +38,7 @@ open EllipticPdes.Sobolev
 variable {n : ℕ}
 
 /-- **Infinite differentiability in the interior of a compact set for a weak solution in
-`H¹`.** A local weak solution `U ∈ W12 Ω` of `L U = f`, with no boundary condition, whose
+`H¹`.** A local weak solution `U ∈ W12 Ω` of `L U = f` with no boundary condition whose
 coefficients lie in `W^{k,∞}` at every order and whose datum has weak derivatives of every
 order in `L²(Ω)`, has a representative smooth on the interior of each compact `V ⊆ Ω`. -/
 theorem interior_smooth_W12 (Op : FullEllipticOp (n + 1))
@@ -73,9 +73,9 @@ theorem interior_smooth_W12 (Op : FullEllipticOp (n + 1))
   exact hu'ae.trans hres
 
 /-- **Infinite differentiability in the interior for a weak solution in `H¹` (Evans, *Partial
-Differential Equations* (2nd ed.), §6.3.1, Theorem 3, p. 334), with one representative on all
-of `Ω`.** Under the hypotheses of `interior_smooth_W12`, which ask nothing of `U` at the
-boundary, a single function smooth on the open set `Ω` agrees almost everywhere on `Ω` with the
+Differential Equations* (2nd ed.), §6.3.1, Theorem 3, p. 334) with one representative on all of
+`Ω`.** The hypotheses of `interior_smooth_W12` ask nothing of `U` at the boundary. Under them a
+single function smooth on the open set `Ω` agrees almost everywhere on `Ω` with the
 function coordinate of `U`. -/
 theorem interior_smooth_global_W12 (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)

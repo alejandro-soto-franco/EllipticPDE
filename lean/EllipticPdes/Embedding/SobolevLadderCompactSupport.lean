@@ -12,17 +12,17 @@ public import EllipticPdes.Embedding.SobolevLadder
 # Sobolev ladder for a compactly supported family
 
 The ladder of `EllipticPdes.Embedding.memLp_of_gradClosed_general` runs on a ball and shrinks it at
-every rung, because each rung multiplies by a cutoff. A compactly supported class needs no
-cutoff, so the same induction runs on the whole space with no loss of domain, and the
-conclusion is global.
+every rung, because each rung multiplies by a cutoff. Since a compactly supported class needs no
+cutoff, the same induction runs on the whole space with no loss of domain and gives a global
+conclusion.
 
-Two facts replace the finite measure of the ball. A compactly supported `Lᵖ` class is
-integrable, and its exponent lowers freely: both come from
+Two facts replace the finite measure of the ball. A compactly supported `Lᵖ` class is integrable and
+its exponent lowers freely: both come from
 `MeasureTheory.MemLp.mono_exponent_of_measure_support_ne_top` applied to the support.
 
-This is the half of the classical order-`k` embedding that asks nothing of a boundary. The
+This statement is the half of the classical order-`k` embedding that asks nothing of a boundary. The
 general statement on a bounded domain with `C¹` boundary reduces to it through an extension
-operator, which is where the boundary hypothesis is spent.
+operator. That operator is where the boundary hypothesis is spent.
 
 ## Main declarations
 
@@ -52,9 +52,9 @@ variable {d : ℕ}
 
 /-! ### Compact support in place of a finite measure -/
 
-/-- **Free lowering of the exponent of a compactly supported class.** The support has finite
-measure, so Hölder's inequality on it gives the smaller exponent, with no hypothesis on the
-measure of the whole space. -/
+/-- **Free lowering of the exponent of a compactly supported class.** Since the support has finite
+measure, Hölder's inequality on it gives the smaller exponent with no hypothesis on the measure of
+the whole space. -/
 theorem memLp_mono_exponent_compactSupport {f : EuclideanSpace ℝ (Fin d) → ℝ}
     (hcs : HasCompactSupport f) {p q : ℝ≥0∞} (hf : MemLp f q volume) (hpq : p ≤ q) :
     MemLp f p volume :=
@@ -73,7 +73,7 @@ theorem integrable_of_memLp_compactSupport {f : EuclideanSpace ℝ (Fin d) → �
 
 /-- **One rung on the whole space.** A compactly supported `v` whose weak gradient `g` is
 compactly supported and lies in `L^q` for some `q ≥ p` lies in `Lᵖ'`, where
-`1/p' = 1/p - 1/d`. The exponents drop from `q` to `p` on the support, and
+`1/p' = 1/p - 1/d`. The exponents drop from `q` to `p` on the support. The lemma
 `exists_eLpNorm_sobolevConj_le_compactSupport` runs the rung. -/
 theorem memLp_sobolevConj_of_le_compactSupport (hd : 0 < d) {p q p' : ℝ≥0}
     (hp : 1 ≤ p) (hpq : p ≤ q) (hpp' : (p' : ℝ)⁻¹ = (p : ℝ)⁻¹ - (d : ℝ)⁻¹)
@@ -98,7 +98,7 @@ index of depth at most `m` lies in `L^{p₀}`, and every index of depth below `m
 gradient in the family, then at rung `s` with `p₀ s ≤ d` every index of depth at most `m - s`
 lies in `L^q`, for any `q ≥ p₀` whose reciprocal is at least `1/p₀ - s/d`.
 
-The statement is the one of `memLp_of_gradClosed_general` with the ball replaced by the whole
+The statement is that of `memLp_of_gradClosed_general` with the ball replaced by the whole
 space and the radii gone: no rung shrinks the domain. -/
 theorem memLp_of_gradClosed_compactSupport (hd : 1 < d)
     {ι : Type*} {F : ι → EuclideanSpace ℝ (Fin d) → ℝ} {nxt : ι → Fin d → ι}
@@ -129,16 +129,15 @@ theorem memLp_of_gradClosed_compactSupport (hd : 1 < d)
 
 /-! ### The exponent of case (i) -/
 
-/-- **Whole-space bootstrap at the exponent case (i) names.** Under the strict step condition
-`p₀ s < d`, which is the `k < n/p` of Evans §5.6.3 Theorem 6, the reciprocal `1/p₀ - s/d` is
-positive and names a finite exponent, and the bootstrap lands on it with no loss of domain.
+/-- **Whole-space bootstrap at the exponent case (i) names.** The strict step condition `p₀ s < d`
+is the `k < n/p` of Evans §5.6.3 Theorem 6. Under it the reciprocal `1/p₀ - s/d` is positive and
+names a finite exponent on which the bootstrap lands with no loss of domain.
 
-The cited statement takes a bounded `Ω` with `C¹` boundary and concludes on it, with a norm
-estimate. The statement here asks nothing of a boundary, takes a family of compact support on
+The cited statement takes a bounded `Ω` with `C¹` boundary and concludes on it with a norm estimate.
+The statement here asks nothing of a boundary, takes a family of compact support on
 the whole space, and is qualitative. The passage from the one to the other goes through the
-extension operator, `EllipticPdes.Extension.exists_extension_subset_bound`, and the statement
-it reaches on a bounded `C¹` domain is
-`EllipticPdes.Embedding.exists_const_memLp_of_gradClosed_domain`. -/
+extension operator, `EllipticPdes.Extension.exists_extension_subset_bound`. The statement it reaches
+on a bounded `C¹` domain is `EllipticPdes.Embedding.exists_const_memLp_of_gradClosed_domain`. -/
 theorem memLp_of_gradClosed_compactSupport_ideal (hd : 1 < d)
     {ι : Type*} {F : ι → EuclideanSpace ℝ (Fin d) → ℝ} {nxt : ι → Fin d → ι}
     {dep : ι → ℕ} {m : ℕ} {p₀ : ℝ≥0} (hp₀ : 1 ≤ p₀)

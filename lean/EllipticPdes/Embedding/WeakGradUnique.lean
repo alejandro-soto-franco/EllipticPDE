@@ -13,13 +13,13 @@ public import EllipticPdes.Embedding.WeakGradient
 
 Two weak gradients of one function differ by a function orthogonal to every test function, and
 on an open set the fundamental lemma of the calculus of variations kills it. The statements here
-are the coordinate forms of `EllipticPdes.Embedding.HasWeakDerivAlong.ae_eq`, which rests on
+are the coordinate forms of `EllipticPdes.Embedding.HasWeakDerivAlong.ae_eq`. That lemma rests on
 `EllipticPdes.ae_eq_of_forall_integral_smul_eq` (Mathlib's `Distribution.ofFun_injective`).
 
-Uniqueness is what lets separate structures be assembled into one family. Higher interior
-regularity is proved order by order, so a solution with derivatives of every order arrives as one
-family per order, with nothing relating them; uniqueness identifies the entries they share, and
-a single family closed under differentiation follows.
+Uniqueness is what lets separate structures be assembled into one family. Since higher interior
+regularity is proved order by order, a solution with derivatives of every order arrives as one
+family per order with nothing relating them. Uniqueness identifies the entries they share. A single
+family closed under differentiation follows.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ theorem integrable_mul_of_locallyIntegrableOn {u : EuclideanSpace ℝ (Fin d) �
     Integrable (fun x => u x * h x) volume := by
   simpa [mul_comm] using hu.integrable_smul_of_tsupport_subset hc hcs hs
 
-/-- **Uniqueness of the weak gradient on an open set**, with local integrability. Each component
+/-- **Uniqueness of the weak gradient on an open set** with local integrability. Each component
 is `HasWeakDerivAlong.ae_eq`. -/
 theorem hasWeakGradOn_unique_ae_of_locallyIntegrableOn
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)

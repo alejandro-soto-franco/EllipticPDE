@@ -18,11 +18,11 @@ public import Mathlib.Topology.MetricSpace.Thickening
 The interior second-derivative estimate (Evans, *Partial Differential Equations* (2nd ed.),
 §6.3.1; Gilbarg-Trudinger, *Elliptic PDE of Second Order*, Theorem 8.8) localises the
 difference-quotient method with a nested family of smooth cutoffs: an innermost cutoff `ζ` equal
-to `1` on the region of interest `V`, a middle cutoff `ξ` equal to `1` on the support of `ζ`,
-and an outermost cutoff `θ` equal to `1` on the support of `ξ`, all three compactly supported
+to `1` on the region of interest `V`, a middle cutoff `ξ` equal to `1` on the support of `ζ` and an
+outermost cutoff `θ` equal to `1` on the support of `ξ`, all three compactly supported
 inside the ambient domain `Ω`. The outermost support has a positive margin `δ`: every point of
-`tsupport θ` stays inside `Ω` after a coordinate shift `h eₖ` of size `|h| < δ`, which is
-exactly what lets the discrete difference quotient act inside `Ω` without losing mass.
+`tsupport θ` stays inside `Ω` after a coordinate shift `h eₖ` of size `|h| < δ`. That margin lets
+the discrete difference quotient act inside `Ω` without losing mass.
 
 This file provides:
 
@@ -39,8 +39,8 @@ This file provides:
 * `ShiftAdmissible`: the conditions on a step `h` under which the Evans test element built from
   the cutoffs `ξ` and `θ` is admissible.
 * `CutoffTower`: the bundle of the three nested cutoffs and the margin.
-* `CutoffTower.exists_shiftAdmissible`, `CutoffTower.exists_zeta_shift`: every sufficiently
-  small step is admissible for the tower, and a shifted point of `tsupport ζ` lies where `ξ = 1`.
+* `CutoffTower.exists_shiftAdmissible`, `CutoffTower.exists_zeta_shift`: every sufficiently small
+  step is admissible for the tower. A shifted point of `tsupport ζ` lies where `ξ = 1`.
 * `cutoffTowerOfIsCompactSubsetIsOpen`: existence of a `CutoffTower` for every compact `V`
   inside an open `Ω`, built by three applications of the Urysohn-type cutoff lemma followed by
   one application of the margin lemma.
@@ -63,7 +63,7 @@ variable {d : ℕ}
 
 /-- **Smooth Urysohn cutoff.** For `K` compact contained in an open `U`, a test function on `U`
 (`EllipticPdes.Sobolev.IsTestFn`), valued in `[0,1]`, equal to `1` on a neighbourhood of `K`.
-This is the smooth cutoff-function device used throughout interior regularity theory (Evans,
+This lemma is the smooth cutoff-function device used throughout interior regularity theory (Evans,
 *Partial Differential Equations* (2nd ed.), §6.3.1), obtained here from the manifold
 smooth-partition-of-unity Urysohn lemma specialised to the self-chart manifold structure
 `EuclideanSpace ℝ (Fin d)` has as a finite-dimensional normed space. -/
@@ -103,7 +103,7 @@ theorem exists_isTestFn_eqOn_one_of_isCompact {K U : Set (EuclideanSpace ℝ (Fi
   exact ⟨ζ, hζ, fun x hx => hone.self_of_nhdsSet x hx⟩
 
 /-- **Positive margin.** For `K` compact inside an open `Ω`, there is `δ > 0` such that every
-point of `K` stays inside `Ω` after any coordinate shift `h eₖ` with `|h| < δ`. This is the
+point of `K` stays inside `Ω` after any coordinate shift `h eₖ` with `|h| < δ`. This lemma is the
 finite-margin fact that lets the interior difference-quotient method translate a cutoff's
 support without leaving the domain (Evans, *Partial Differential Equations* (2nd ed.),
 §6.3.1; Gilbarg-Trudinger, *Elliptic PDE of Second Order*, Theorem 8.8). -/
@@ -122,8 +122,8 @@ theorem exists_margin_of_isCompact_subset_isOpen {K Ω : Set (EuclideanSpace ℝ
 
 /-- **Nested cutoff tower.** Three test functions on `Ω`: `ζ` equal to `1` on the base
 compact set `V`, `ξ` equal to `1` on the support of `ζ`, `θ` equal to `1` on the support of
-`ξ`, together with a positive coordinate-shift margin valid on the support of `θ`. This is
-exactly the tower `ζ`, `ξ`, `θ` nested in that support-inclusion order, localising the
+`ξ`, together with a positive coordinate-shift margin valid on the support of `θ`. The structure is
+exactly the tower `ζ`, `ξ`, `θ` nested in that support-inclusion order and localises the
 difference-quotient method of the interior `H²` estimate (Evans, *Partial Differential
 Equations* (2nd ed.), §6.3.1; Gilbarg-Trudinger, *Elliptic PDE of Second Order*, Theorem 8.8). -/
 structure CutoffTower (Ω V : Set (EuclideanSpace ℝ (Fin d))) where
@@ -163,8 +163,7 @@ namespace CutoffTower
 
 variable {Ω V : Set (EuclideanSpace ℝ (Fin d))}
 
-/-- The innermost cutoff is equal to `1` at every point of `V`, rather than on a neighbourhood
-of it. -/
+/-- The innermost cutoff is equal to `1` at every point of `V`. -/
 theorem zeta_eqOn_one (T : CutoffTower Ω V) : Set.EqOn T.ζ 1 V :=
   fun x hx => T.hζ_one.self_of_nhdsSet x hx
 
@@ -203,7 +202,7 @@ theorem exists_one_margin {η : EuclideanSpace ℝ (Fin d) → ℝ}
 /-- **Admissible shift for a pair of cutoffs.** The conditions on the step `h` in the
 direction `k` under which the difference-quotient test element built from the inner cutoff `ξ`
 and the outer cutoff `θ` is admissible: shifting `tsupport ξ²` by `h eₖ` and `tsupport θ` by
-`-h eₖ` stays inside `Ω`, and `θ ≡ 1` (hence `∂ⱼθ = 0`) on the part of `Ω` reachable from
+`-h eₖ` stays inside `Ω` and `θ ≡ 1` (hence `∂ⱼθ = 0`) on the part of `Ω` reachable from
 `tsupport ξ²` by the shift. -/
 structure ShiftAdmissible (Ω : Set (EuclideanSpace ℝ (Fin d)))
     (ξ θ : EuclideanSpace ℝ (Fin d) → ℝ) (k : Fin d) (h : ℝ) : Prop where
@@ -271,8 +270,8 @@ end CutoffTower
 
 /-- **Existence of the cutoff tower.** For any compact `V` inside an open `Ω`, a cutoff tower
 based at `V` exists: three applications of `exists_isTestFn_one_nhdsSet_of_isCompact` build
-`ζ`, `ξ`, `θ` in turn (each new cutoff's compact set is the topological support of the
-previous one, which stays inside `Ω`), and `exists_margin_of_isCompact_subset_isOpen` supplies
+`ζ`, `ξ`, `θ` in turn (each new cutoff's compact set is the topological support of the previous one
+and stays inside `Ω`) and `exists_margin_of_isCompact_subset_isOpen` supplies
 the final margin on `tsupport θ`. -/
 noncomputable def cutoffTowerOfIsCompactSubsetIsOpen {Ω V : Set (EuclideanSpace ℝ (Fin d))}
     (hV : IsCompact V) (hΩ : IsOpen Ω) (hVΩ : V ⊆ Ω) : CutoffTower Ω V := by

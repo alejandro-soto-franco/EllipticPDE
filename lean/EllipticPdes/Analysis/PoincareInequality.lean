@@ -23,11 +23,10 @@ norm of its derivative:
 The argument has three steps. First, `intervalIntegral_mul_sq_le` is the
 Cauchy-Schwarz inequality for the interval integral, obtained from the
 inner product of `L²`. Second, the fundamental theorem of
-calculus writes `u x` as `∫ t in a..x, u' t`, which the Cauchy-Schwarz bound
-(with `g = 1`, `sq_intervalIntegral_le`) turns into the pointwise estimate
-`(u x) ^ 2 ≤ M * (x - a)` with `M = ∫ t in a..b, (u' t) ^ 2`. Third,
-integrating that estimate over `[a, b]` and evaluating
-`∫ x in a..b, (x - a) = (b - a) ^ 2 / 2` gives the constant.
+calculus writes `u x` as `∫ t in a..x, u' t`. The Cauchy-Schwarz bound (with `g = 1`,
+`sq_intervalIntegral_le`) turns that into the pointwise estimate
+`(u x) ^ 2 ≤ M * (x - a)` with `M = ∫ t in a..b, (u' t) ^ 2`. Third, integration of that estimate
+over `[a, b]` and evaluation of `∫ x in a..b, (x - a) = (b - a) ^ 2 / 2` give the constant.
 
 ## Main results
 
@@ -101,12 +100,12 @@ theorem sq_intervalIntegral_le {a x : ℝ} (hax : a ≤ x) {f : ℝ → ℝ}
   exact h
 
 /-- **One-dimensional Poincaré inequality.** If `u` has derivative `u'` at
-every point of `[a, b]` with `u'` continuous there, and `u a = 0`, then
+every point of `[a, b]` with `u'` continuous there and `u a = 0`, then
 `∫ x in a..b, (u x) ^ 2 ≤ (b - a) ^ 2 / 2 * ∫ x in a..b, (u' x) ^ 2`.
 
-A function compactly supported in `(a, b)` satisfies `u a = 0`, so this applies
-to each one-dimensional slice in the Fubini proof of the Poincaré inequality on
-a box, with constant `(b - a) ^ 2 / 2`. -/
+Since a function compactly supported in `(a, b)` satisfies `u a = 0`, the inequality applies with
+constant `(b - a) ^ 2 / 2` to each one-dimensional slice in the Fubini proof of the Poincaré
+inequality on a box. -/
 theorem poincare_1d {a b : ℝ} (hab : a ≤ b) {u u' : ℝ → ℝ}
     (hderiv : ∀ y ∈ uIcc a b, HasDerivAt u (u' y) y)
     (hu' : ContinuousOn u' (uIcc a b)) (ha : u a = 0) :

@@ -14,43 +14,43 @@ public import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
 /-!
 # Sobolev bootstrap from `Lᵖ` to the conjugate exponent
 
-`morrey_ball` needs a gradient in `Lᵖ` with `p > d`, and the interior `H²` estimate delivers one
-in `L²`, so the two compose directly only when `d = 1`. The Gagliardo-Nirenberg-Sobolev
+Since `morrey_ball` needs a gradient in `Lᵖ` with `p > d` and the interior `H²` estimate delivers
+one in `L²`, the two compose directly only when `d = 1`. The Gagliardo-Nirenberg-Sobolev
 inequality closes the gap in low dimension: an `Lᵖ` weak gradient with `1 ≤ p < d` upgrades to
-`Lᵖ'` at the Sobolev conjugate `1/p' = 1/p - 1/d`, and Morrey then applies whenever `p' > d`.
+`Lᵖ'` at the Sobolev conjugate `1/p' = 1/p - 1/d`. Morrey then applies whenever `p' > d`.
 
 ## Dimensions the chain reaches
 
-`p' > d` is equivalent to `p > d/2`, and `L²` data on a ball of finite measure is `Lᵖ` data
-exactly when `p ≤ 2`, so a single Sobolev step feeds Morrey precisely when the window
+Since `p' > d` is equivalent to `p > d/2` and `L²` data on a ball of finite measure is `Lᵖ` data
+exactly when `p ≤ 2`, a single Sobolev step feeds Morrey precisely when the window
 `d/2 < p ≤ min 2 d` is inhabited.
 
-* `d = 1`: Morrey applies to the first-order gradient at `p = 2 > 1`, so no bootstrap is needed.
+* `d = 1`: Morrey applies to the first-order gradient at `p = 2 > 1` and no bootstrap is needed.
 * `d = 2`: `p = 4/3` has conjugate `4 > 2` (`exists_eLpNorm_four_le`).
 * `d = 3`: `p = 2` has conjugate `6 > 3` (`exists_eLpNorm_six_le`).
-* `d ≥ 4`: the window is empty, since `d/2 ≥ 2`, so one Sobolev step never reaches `p' > d`.
+* `d ≥ 4`: since `d/2 ≥ 2` the window is empty and one Sobolev step never reaches `p' > d`.
 
 The bootstrap itself holds in every dimension. Only its composition with Morrey out of `L²` data
-is limited, and `EllipticPdes.Embedding.memLp_of_gradClosed` lifts that limit by iterating the
-step, at the price of a weak derivative per rung.
+is limited. That limit is lifted by `EllipticPdes.Embedding.memLp_of_gradClosed` through iteration
+of the step, at the price of a weak derivative per rung.
 
 Mathlib's `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq` asks for `ContDiff ℝ 1` and compact
 support, neither of which an `Lᵖ` class with weak derivatives has. Two devices bridge that.
 
 * A smooth cutoff `η` supported in the ball turns a weak derivative on the ball into a compactly
-  supported weak derivative on the whole space, with the product-rule term `v ∂η`
+  supported weak derivative on the whole space with the product-rule term `v ∂η`
   (`HasWeakFDerivOn.smul_left` and `HasWeakFDerivOn.top_of_forall_notMem_eq_zero`).
 * Mollification turns that into a smooth compactly supported function whose classical partials
   are the mollified weak gradient (`partialD_convolution_eq_of_hasWeakGradOn` at `Set.univ`),
   whose `Lᵖ` seminorms Young's inequality (`eLpNorm_convolution_le`) keeps bounded uniformly in
-  the mollifier radius, and which converges almost everywhere to the original function, so Fatou
-  (`MeasureTheory.eLpNorm_le_of_ae_tendsto`) passes the `Lᵖ'` bound to the limit.
+  the mollifier radius, and which converges almost everywhere to the original function. Fatou
+  (`MeasureTheory.eLpNorm_le_of_ae_tendsto`) then passes the `Lᵖ'` bound to the limit.
 
 ## Main declarations
 
 * `HasWeakGradOn.mono`: a weak gradient restricts to a subset.
-* `exists_eLpNorm_sobolevConj_le`: the bootstrap in general dimension and at a general exponent
-  pair, with a constant independent of the function.
+* `exists_eLpNorm_sobolevConj_le`: the bootstrap in general dimension and at a general exponent pair
+  with a constant independent of the function.
 * `exists_eLpNorm_sobolevConj_le_of_le`: the same, fed by data at a higher exponent.
 * `exists_eLpNorm_six_le` and `exists_eLpNorm_four_le`: the `d = 3` and `d = 2` specialisations.
 
@@ -75,10 +75,10 @@ variable {d : ℕ}
 /-! ### Restriction of a weak gradient -/
 
 /-- **Restriction of a weak gradient to a subset.** Both integration-by-parts integrals localise to
-the support of the test function, which lies in the smaller set, so the identity over the larger
-set transfers verbatim. No measurability of either set is needed: each integrand vanishes off
-`tsupport φ`, and `setIntegral_eq_integral_of_forall_compl_eq_zero` collapses both set integrals
-to the same whole-space integral. -/
+the support of the test function. Since that support lies in the smaller set, the identity over the
+larger set transfers verbatim. No measurability of either set is needed:
+`setIntegral_eq_integral_of_forall_compl_eq_zero` collapses both set integrals to the same
+whole-space integral since each integrand vanishes off `tsupport φ`. -/
 theorem HasWeakGradOn.mono {B B' : Set (EuclideanSpace ℝ (Fin d))} (hsub : B' ⊆ B)
     {u : EuclideanSpace ℝ (Fin d) → ℝ} {g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
     (h : HasWeakGradOn B u g) : HasWeakGradOn B' u g := by
@@ -102,8 +102,8 @@ theorem HasWeakGradOn.mono {B B' : Set (EuclideanSpace ℝ (Fin d))} (hsub : B' 
 /-- **Dependence of a weak gradient on the almost-everywhere classes alone.** Replacing `u` and
 `g` by functions agreeing with them almost everywhere on `B` leaves the integration-by-parts
 identity untouched. This moves a statement about a restricted `Lp` class onto whichever
-representative is convenient, in particular onto the extension by zero, which is shared across
-every set. -/
+representative is convenient, in particular onto the extension by zero. That extension is shared
+across every set. -/
 theorem HasWeakGradOn.congr_ae {B : Set (EuclideanSpace ℝ (Fin d))}
     {u u' : EuclideanSpace ℝ (Fin d) → ℝ} {g g' : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
     (h : HasWeakGradOn B u g) (hu : u =ᵐ[volume.restrict B] u')
@@ -136,7 +136,7 @@ section Bootstrap
 /-- **Gagliardo-Nirenberg-Sobolev for a compactly supported weak gradient.** A compactly
 supported `w` on `ℝᵈ` whose weak gradient `G` lies in `Lᵖ` lies in `Lᵖ'`, where
 `1/p' = 1/p - 1/d`, bounded by the gradient alone with a constant depending only on `d` and
-`p`. This is the coordinate form of `exists_eLpNorm_le_of_hasWeakFDerivOn_top`. -/
+`p`. The statement is the coordinate form of `exists_eLpNorm_le_of_hasWeakFDerivOn_top`. -/
 theorem exists_eLpNorm_sobolevConj_le_compactSupport (hd : 0 < d)
     {p p' : ℝ≥0} (hp : 1 ≤ p) (hpp' : (p' : ℝ)⁻¹ = (p : ℝ)⁻¹ - (d : ℝ)⁻¹) :
     ∃ K : ℝ≥0, ∀ (w : EuclideanSpace ℝ (Fin d) → ℝ)
@@ -174,14 +174,14 @@ theorem eLpNorm_cutoff_mul_le {α : Type*} [TopologicalSpace α] {m : Measurable
 
 /-- **From `Lᵖ` to the Sobolev conjugate `Lᵖ'` (Evans, *Partial Differential Equations*
 (2nd ed.), §5.6.1 Thm 1).** On a ball `Metric.ball c R` of `ℝᵈ` with `d ≥ 1`, a function `v` with
-an `Lᵖ` weak gradient `g` lies in `Lᵖ'` of the smaller ball `Metric.ball c r`, where the exponents
-satisfy `1/p' = 1/p - 1/d`, with a bound linear in `‖v‖_{Lᵖ} + ∑ₖ ‖gₖ‖_{Lᵖ}` and a constant
-depending only on `d`, `p`, `c`, `r` and `R`.
+an `Lᵖ` weak gradient `g` lies in `Lᵖ'` of the smaller ball `Metric.ball c r` with a bound linear in
+`‖v‖_{Lᵖ} + ∑ₖ ‖gₖ‖_{Lᵖ}` and a constant depending only on `d`, `p`, `c`, `r` and `R`, where the
+exponents satisfy `1/p' = 1/p - 1/d`.
 
-The inequality itself is Mathlib's `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq`, which asks
-for `ContDiff ℝ 1` and compact support. Two devices transport it to a weak gradient on a ball: a
-smooth cutoff supported in `Metric.ball c R` and equal to `1` on `Metric.closedBall c r`, and a
-mollification, whose classical partials are the mollified weak gradient and whose `Lᵖ` seminorms
+The inequality itself is Mathlib's `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq`. It asks for
+`ContDiff ℝ 1` and compact support. Two devices transport it to a weak gradient on a ball: a smooth
+cutoff supported in `Metric.ball c R` and equal to `1` on `Metric.closedBall c r`, together with a
+mollification whose classical partials are the mollified weak gradient and whose `Lᵖ` seminorms
 Young's inequality keeps bounded uniformly in the mollifier radius. Fatou passes the resulting
 `Lᵖ'` bound to the almost-everywhere limit.
 
@@ -249,10 +249,10 @@ theorem RungBound.mono_exponent {D D' : Set (EuclideanSpace ℝ (Fin d))}
           + ∑ k, eLpNorm (g k) (q : ℝ≥0∞) (volume.restrict D)) := by
         rw [← Finset.mul_sum, ← mul_add, ENNReal.coe_mul, mul_assoc]
 
-/-- **Bootstrap fed by a higher exponent.** The ball has finite measure, so `Lq` data with
-`p ≤ q` is `Lᵖ` data, at the price of a factor `|B|^{1/p - 1/q}` which the constant absorbs.
-This is the form the dimension-two chain uses: the interior `H²` estimate delivers `L²` data,
-while the exponent that reaches Morrey through `1/p' = 1/p - 1/d` is `p = 4/3`. -/
+/-- **Bootstrap fed by a higher exponent.** Since the ball has finite measure, `Lq` data with
+`p ≤ q` is `Lᵖ` data, at the price of a factor `|B|^{1/p - 1/q}` which the constant absorbs. The
+dimension-two chain uses this form: the interior `H²` estimate delivers `L²` data and the exponent
+that reaches Morrey through `1/p' = 1/p - 1/d` is `p = 4/3`. -/
 theorem exists_eLpNorm_sobolevConj_le_of_le (hd : 0 < d) (c : EuclideanSpace ℝ (Fin d))
     {p q p' : ℝ≥0} (hp : 1 ≤ p) (hpq : p ≤ q)
     (hpp' : (p' : ℝ)⁻¹ = (p : ℝ)⁻¹ - (d : ℝ)⁻¹)
@@ -269,8 +269,8 @@ theorem exists_eLpNorm_sobolevConj_le_of_le (hd : 0 < d) (c : EuclideanSpace ℝ
   obtain ⟨K, hK⟩ := exists_eLpNorm_sobolevConj_le hd c hp hpp' hr hrR
   exact RungBound.mono_exponent (hp.trans_lt' one_pos) hpq (K := K) hK
 
-/-- **From `L²` to `L⁶` in dimension three.** The Sobolev conjugate of `2` in dimension `3` is
-`2·3/(3-2) = 6`, so a function with an `L²` weak gradient on `Metric.ball c R` lies in `L⁶` of
+/-- **From `L²` to `L⁶` in dimension three.** Since the Sobolev conjugate of `2` in dimension `3` is
+`2·3/(3-2) = 6`, a function with an `L²` weak gradient on `Metric.ball c R` lies in `L⁶` of
 `Metric.ball c r`. Since `6 > 3`, this single step feeds `morrey_ball`. -/
 theorem exists_eLpNorm_six_le (c : EuclideanSpace ℝ (Fin 3)) {r R : ℝ} (hr : 0 < r)
     (hrR : r < R) :
@@ -287,10 +287,10 @@ theorem exists_eLpNorm_six_le (c : EuclideanSpace ℝ (Fin 3)) {r R : ℝ} (hr :
     (by norm_num) (by push_cast; norm_num) hr hrR
   simpa using h
 
-/-- **From `L²` to `L⁴` in dimension two.** At `d = 2` the Sobolev conjugate of `2` degenerates,
-so the step is taken at `p = 4/3`, whose conjugate is `4`. The ball has finite measure, so the
-`L²` data of the interior `H²` estimate is `L^{4/3}` data. Since `4 > 2`, the result feeds
-`morrey_ball`, with Hölder exponent `1 - 2/4 = 1/2`. -/
+/-- **From `L²` to `L⁴` in dimension two.** Since the Sobolev conjugate of `2` degenerates at
+`d = 2`, the step is taken at `p = 4/3`, whose conjugate is `4`. The ball has finite measure and the
+`L²` data of the interior `H²` estimate is therefore `L^{4/3}` data. Since `4 > 2`, the result feeds
+`morrey_ball` with Hölder exponent `1 - 2/4 = 1/2`. -/
 theorem exists_eLpNorm_four_le (c : EuclideanSpace ℝ (Fin 2)) {r R : ℝ} (hr : 0 < r)
     (hrR : r < R) :
     ∃ K : ℝ≥0, ∀ (v : EuclideanSpace ℝ (Fin 2) → ℝ)

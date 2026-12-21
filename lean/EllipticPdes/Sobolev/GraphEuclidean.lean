@@ -15,9 +15,9 @@ public import EllipticPdes.Sobolev.Graph
 For `E = EuclideanSpace ℝ (Fin d)` and the Lebesgue measure, the general graph space
 `H1Graph volume Ω = L²(Ω) × L²(Ω; E)` is isometric to the coordinate space
 `Sobolev.H1amb Ω = (L²(Ω))^{d+1}`. The isometry `h1Equiv` sends `U` to the function part followed
-by the coordinates of the gradient part. It maps the test graphs of `H1Graph` to the coordinate
-test graphs, hence `H₀¹` to `H₀¹`, and the constraint vectors to the coordinate constraint
-vectors, hence `W^{1,2}` to `W^{1,2}`.
+by the coordinates of the gradient part. It maps the test graphs of `H1Graph` to the coordinate test
+graphs and therefore `H₀¹` to `H₀¹`. It maps the constraint vectors to the coordinate constraint
+vectors and therefore `W^{1,2}` to `W^{1,2}`.
 
 ## Main declarations
 

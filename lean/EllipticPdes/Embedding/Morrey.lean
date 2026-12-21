@@ -65,7 +65,7 @@ instance {X : Type*} [PseudoMetricSpace X] [ProperSpace X] {m : MeasurableSpace 
 of `dist x ·^s` over the ball `B(x, R)` has the closed form `d · ω_d · R^{s+d}/(s+d)`, where
 `ω_d` is the μ of the unit ball. Proof: translate to the origin, then apply the polar
 change of variables `integral_fun_norm_addHaar` and evaluate the resulting `1`-D radial integral
-with `integral_rpow`. This is the isolated kernel-norm computation feeding the Hölder step. -/
+with `integral_rpow`. This lemma is the isolated kernel-norm computation feeding the Hölder step. -/
 private theorem setIntegral_ball_dist_rpow (hE : Module.finrank ℝ E = d) (hd : 0 < d) (x : E)
     {R : ℝ} (hR : 0 < R) {s : ℝ} (hs : -(d : ℝ) < s) :
     ∫ y in ball x R, dist x y ^ s ∂μ
@@ -131,8 +131,8 @@ private theorem ae_ne_point [Nontrivial (E)]
   exact hy (by simp [h])
 
 /-- **The Riesz kernel is in `Lq` of a ball about its singularity.** The kernel
-`y ↦ dist x y ^ (-(d-1))` lies in `Lq(ball x R)` as soon as `(d - 1) q < d`, and the `q`-th power
-of the kernel is a power of the distance. -/
+`y ↦ dist x y ^ (-(d-1))` lies in `Lq(ball x R)` as soon as `(d - 1) q < d`. The `q`-th power of the
+kernel is a power of the distance. -/
 theorem memLp_inv_dist_pow_ball (hE : Module.finrank ℝ E = d) (hd : 0 < d) (x : E) {R q : ℝ}
     (hq0 : 0 < q) (hs : -(d : ℝ) < -((d - 1 : ℕ) : ℝ) * q) :
     MemLp (fun y => (dist x y ^ (d - 1))⁻¹) (ENNReal.ofReal q) (μ.restrict (ball x R)) := by
@@ -251,8 +251,8 @@ theorem exists_kernel_bound (hE : Module.finrank ℝ E = d) (hd : 0 < d) {p : �
         rw [← heLp, hKfac]; ring
 
 /-- **Gradient norm is `Lᵖ` on a ball.** For a smooth `φ` the map `y ↦ ‖fderiv ℝ φ y‖` is
-continuous, hence bounded on the compact closed ball, hence `Lᵖ` on the finite-measure
-restricted ball. This is the `MemLp` witness fed to `exists_kernel_bound`. -/
+continuous, hence bounded on the compact closed ball, hence `Lᵖ` on the finite-measure restricted
+ball. This statement is the `MemLp` witness fed to `exists_kernel_bound`. -/
 private theorem memLp_norm_fderiv {φ : E → F}
     (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) {p : ℝ} (z : E) {r : ℝ} (_hr : 0 < r) :
     MemLp (fun y => ‖fderiv ℝ φ y‖) (ENNReal.ofReal p) (μ.restrict (Metric.ball z r)) := by
@@ -293,9 +293,9 @@ private theorem exists_kernel_bound_subset (hE : Module.finrank ℝ E = d) (hd :
   exact key
 
 /-- **Lens measure lower bound.** For `x, x'` in `ball c r` with `ρ = dist x x' > 0`, the convex
-lens `ball x (2ρ) ∩ ball x' (2ρ) ∩ ball c r`, which contains both points and lies inside the
-domain, has μ at least `(ρ/4)^d · ω_d`, where `ω_d` is the unit-ball μ. Proof: exhibit
-an inscribed ball `ball q (ρ/4)`, with `q` the midpoint pushed towards the centre `c` when the
+lens `ball x (2ρ) ∩ ball x' (2ρ) ∩ ball c r` contains both points, lies inside the domain and has μ
+at least `(ρ/4)^d · ω_d`, where `ω_d` is the unit-ball μ. Proof: exhibit
+an inscribed ball `ball q (ρ/4)`, where `q` is the midpoint pushed towards the centre `c` when the
 midpoint sits near the boundary, contained in all three balls, and compare volumes. -/
 private theorem lens_volume_lower_bound (hE : Module.finrank ℝ E = d) (c x x' : E)
     {r : ℝ} (_hr : 0 < r) (hx : x ∈ ball c r) (hx' : x' ∈ ball c r) (hne : x ≠ x') :
@@ -372,7 +372,7 @@ theorem holderOnWith_of_dist_le {X Y : Type*} [PseudoMetricSpace X] [PseudoMetri
 such that, for a smooth `φ`, a convex measurable `W ⊆ ball c r` of μ at least
 `(ρ/4)^d ω_d`, and a point `a ∈ W` with `W ⊆ ball a (2ρ)`, the oscillation of `φ` at `a` about
 its `W`-average is at most `K ρ^{1-d/p} ‖∇φ‖_{Lᵖ(ball c r)}`. The averaging identity bounds it by
-the Riesz potential of the gradient over `W`, which the subset kernel bound estimates. -/
+the Riesz potential of the gradient over `W`. The subset kernel bound estimates that potential. -/
 theorem exists_norm_sub_average_le [CompleteSpace F] (hE : Module.finrank ℝ E = d) (hd : 0 < d)
     {p : ℝ} (hp : (d : ℝ) < p) :
     ∃ K : ℝ≥0, ∀ (φ : E → F), ContDiff ℝ (⊤ : ℕ∞) φ →
@@ -429,13 +429,13 @@ theorem exists_norm_sub_average_le [CompleteSpace F] (hE : Module.finrank ℝ E 
     _ = K.toNNReal * ρ ^ (1 - (d : ℝ) / p) * N.toReal := by
         rw [Real.coe_toNNReal _ hK0, Real.mul_rpow (by norm_num) hρ.le, hK_def]; ring
 
-/-- **Smooth Morrey Hölder estimate on a ball.** For `p > d` there is a constant `C`,
-depending only on `d` and `p`, such that every smooth `φ` is Hölder continuous on `ball c r`
-with exponent `1 - d/p` and constant `C · ‖∇φ‖_{Lᵖ(ball c r)}`. This is Gilbarg–Trudinger
+/-- **Smooth Morrey Hölder estimate on a ball.** For `p > d` there is a constant `C` depending only
+on `d` and `p` such that every smooth `φ` is Hölder continuous on `ball c r`
+with exponent `1 - d/p` and constant `C · ‖∇φ‖_{Lᵖ(ball c r)}`. This statement is Gilbarg–Trudinger
 Theorem 7.19: the interior Hölder seminorm is controlled by the domain-restricted `Lᵖ` norm of
 the gradient. The proof averages over the convex lens
-`ball x (2ρ) ∩ ball x' (2ρ) ∩ ball c r`, which contains both points and stays inside the domain,
-so the averaging never sees the gradient outside `ball c r`. -/
+`ball x (2ρ) ∩ ball x' (2ρ) ∩ ball c r` that contains both points and stays inside the domain. Hence
+the averaging never sees the gradient outside `ball c r`. -/
 theorem exists_holder_smooth [CompleteSpace F] (hE : Module.finrank ℝ E = d) (hd : 0 < d)
     {p : ℝ} (hp : (d : ℝ) < p) :
     ∃ C : ℝ≥0, ∀ (φ : E → F), ContDiff ℝ (⊤ : ℕ∞) φ →
@@ -474,8 +474,8 @@ theorem exists_holder_smooth [CompleteSpace F] (hE : Module.finrank ℝ E = d) (
 /-- **Convergence at every point from convergence on a dense set.** If the maps `Uₙ` are
 eventually `γ`-Hölder with a common constant on pairs of points of an open set `B`, converge on a
 set `G` that meets every nonempty open subset of `B`, then they converge at every point of `B`.
-The Hölder bound makes `Uₙ x` Cauchy, being within `M dist x p ^ γ` of the convergent `Uₙ p` for
-a nearby `p ∈ G`. -/
+The Hölder bound makes `Uₙ x` Cauchy since it is within `M dist x p ^ γ` of the convergent `Uₙ p`
+for a nearby `p ∈ G`. -/
 theorem exists_tendsto_of_holder_of_dense {X Y : Type*} [PseudoMetricSpace X]
     [PseudoMetricSpace Y] [CompleteSpace Y] {B G : Set X}
     (hB : IsOpen B) {M γ : ℝ≥0} (hγ : 0 < γ) {U : ℕ → X → Y}
@@ -521,8 +521,8 @@ constant `M` on each pair of points of an open set `B`, and converges pointwise 
 on `B` to `u`, admits a limit `u'` that is `HolderOnWith M γ` on all of `B` and agrees
 with `u` almost everywhere. No Arzelà–Ascoli or continuous-extension machinery is needed: the
 Hölder bound provides equicontinuity, density of the almost-everywhere convergence set forces
-`U · x` to be Cauchy at every point of `B`, and the closed-ness of `≤` passes the Hölder
-inequality to the pointwise limit. -/
+`U · x` to be Cauchy at every point of `B`. The closed-ness of `≤` passes the Hölder inequality to
+the pointwise limit. -/
 theorem exists_holderOnWith_of_ae_tendsto {X Y : Type*} [PseudoMetricSpace X]
     [MetricSpace Y] [CompleteSpace Y] [Nonempty Y] [MeasurableSpace X] [BorelSpace X]
     {μ : Measure X} [μ.IsOpenPosMeasure] {B : Set X} (hB : IsOpen B) {M γ : ℝ≥0}
@@ -569,8 +569,8 @@ theorem exists_lt_ball_of_mem_ball {X : Type*} [PseudoMetricSpace X] {c x y : X}
 `p > d` there is one constant `C` such that, if `u` is integrable on `ball c r` with weak
 derivative `G` in `Lᵖ` there, then the mollification of the extension by zero of `u` against any
 bump `ρ` is Hölder-`(1 - d/p)` on `ball c r'` with constant `C · ‖G‖_{Lᵖ(ball c r)}`, as soon as
-`r' + ρ.rOut ≤ r`. The mollification is smooth, its derivative is the mollified weak
-derivative, and Young's inequality bounds that by `G`. -/
+`r' + ρ.rOut ≤ r`. The mollification is smooth and its derivative is the mollified weak derivative.
+Young's inequality bounds that by `G`. -/
 theorem exists_holderOnWith_mollify [CompleteSpace F] (hE : Module.finrank ℝ E = d) (hd : 0 < d)
     {p : ℝ} (hp : (d : ℝ) < p) :
     ∃ C : ℝ≥0, ∀ (c : E) {r : ℝ} (u : E → F) (G : E → E →L[ℝ] F),
@@ -615,11 +615,11 @@ theorem exists_holderOnWith_mollify [CompleteSpace F] (hE : Module.finrank ℝ E
 
 /-- **Morrey's inequality on a ball (weak derivative form).** Let `E` be a finite-dimensional
 real normed space of dimension `d` with an additive Haar measure and `p > d`. A function
-`u : E → F` into a Banach space that is integrable on `ball c r`, with weak Fréchet derivative
-`G` in `Lᵖ` there, has a representative `u'` that is Hölder-`(1 - d/p)` on the ball, with
-constant linear in `‖G‖_{Lᵖ(ball c r)}`. The representative is the almost everywhere limit of
+`u : E → F` into a Banach space that is integrable on `ball c r` with weak Fréchet derivative `G` in
+`Lᵖ` there has a representative `u'` that is Hölder-`(1 - d/p)` on the ball with constant linear in
+`‖G‖_{Lᵖ(ball c r)}`. The representative is the almost everywhere limit of
 the mollifications: each is smooth and, by the smooth estimate on interior sub-balls, uniformly
-Hölder with the target constant, and the uniform-limit engine passes to the limit. -/
+Hölder with the target constant. The uniform-limit engine passes to the limit. -/
 theorem exists_holderOnWith_of_hasWeakFDerivOn [CompleteSpace F] (hE : Module.finrank ℝ E = d)
     (hd : 0 < d) {p : ℝ} (hp : (d : ℝ) < p) (c : E) {r : ℝ} (hr : 0 < r) :
     ∃ C : ℝ≥0, ∀ (u : E → F) (G : E → E →L[ℝ] F),
@@ -779,8 +779,8 @@ theorem partialD_comp_sub_left {ρ : EuclideanSpace ℝ (Fin d) → ℝ} (hρ : 
 set `B` and `ρ` is a normalised bump of outer radius `ε` centred at `0`, then at every interior
 point `x` with `Metric.closedBall x ε ⊆ B` the `k`-th partial of the mollification equals the
 mollified gradient component: `partialD k (uB ⋆ ρ) x = (gBk ⋆ ρ) x`, where `uB`, `gBk` are the
-extensions by zero off `B`. At `B = Set.univ` the support hypothesis is vacuous and the
-indicators are the identity, which is the form the `Lᵖ` bootstrap consumes. -/
+extensions by zero off `B`. At `B = Set.univ` the support hypothesis is vacuous and the indicators
+are the identity. This case is the form the `Lᵖ` bootstrap consumes. -/
 theorem partialD_convolution_eq_of_hasWeakGradOn
     {B : Set (EuclideanSpace ℝ (Fin d))} (hB : MeasurableSet B)
     {u : EuclideanSpace ℝ (Fin d) → ℝ} {g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
@@ -849,7 +849,7 @@ theorem exists_holder_smooth_partialD (hd : 0 < d) {p : ℝ} (hp : (d : ℝ) < p
   exact toNNReal_eLpNorm_le_sum_apply_single hfd.aestronglyMeasurable hp1 hmem
 
 /-- **Morrey on a ball in the smooth case.** A smooth `u` with gradient components `gₖ = ∂ₖu`
-in `Lᵖ(ball c r)` (`p > d`) is Hölder-`(1−d/p)` on the ball, with constant linear in
+in `Lᵖ(ball c r)` (`p > d`) is Hölder-`(1−d/p)` on the ball with constant linear in
 `∑ₖ ‖gₖ‖_{Lᵖ(ball c r)}`. -/
 theorem morrey_ball_contDiff (hd : 0 < d) {p : ℝ} (hp : (d : ℝ) < p)
     (c : EuclideanSpace ℝ (Fin d)) {r : ℝ} (hr : 0 < r) :
@@ -864,10 +864,9 @@ theorem morrey_ball_contDiff (hd : 0 < d) {p : ℝ} (hp : (d : ℝ) < p)
   exact ⟨C, fun u hu hmem => hC u hu c hr hmem⟩
 
 /-- **Morrey embedding on a ball (weak-gradient form).** For `p > d`, a function `u` that is
-integrable on `Metric.ball c r` with an `Lᵖ` weak gradient `g` there has a continuous
-representative `u'` which is Hölder-`(1 - d/p)` on the ball, with constant linear in
-`∑ₖ ‖gₖ‖_{Lᵖ(ball c r)}`. This is the coordinate form of
-`exists_holderOnWith_of_hasWeakFDerivOn`. -/
+integrable on `Metric.ball c r` with an `Lᵖ` weak gradient `g` there has a continuous representative
+`u'` which is Hölder-`(1 - d/p)` on the ball with constant linear in `∑ₖ ‖gₖ‖_{Lᵖ(ball c r)}`. This
+statement is the coordinate form of `exists_holderOnWith_of_hasWeakFDerivOn`. -/
 theorem morrey_ball (hd : 0 < d) {p : ℝ} (hp : (d : ℝ) < p)
     (c : EuclideanSpace ℝ (Fin d)) {r : ℝ} (hr : 0 < r) :
     ∃ C : ℝ≥0, ∀ (u : EuclideanSpace ℝ (Fin d) → ℝ)

@@ -27,36 +27,34 @@ the solution lies in `H^{k+2}_loc` with
 
 `‖u‖_{H^{k+2}(V)} ≤ C (‖f‖_{H^k(Ω)} + ‖u‖_{L²(Ω)})` for every `V ⋐ Ω`,
 
-the constant depending on the data and the pair `V ⋐ Ω` and on neither `u` nor `f`. Evans states the
-same result
-with `C^{k+1}` coefficients, which `IsCkCoeff.toIsWkInftyCoeff` shows to be the stronger
-hypothesis. The theorem below asks `W^{k,∞}` orders, together with `a_{ij} ∈ W^{1,∞}` for the base
+the constant depending on the data and the pair `V ⋐ Ω` and not on `u` or `f`. Evans states the same
+result with `C^{k+1}` coefficients. `IsCkCoeff.toIsWkInftyCoeff` shows that hypothesis to be the
+stronger one. The theorem below asks `W^{k,∞}` orders, together with `a_{ij} ∈ W^{1,∞}` for the base
 case.
 
 ## Shape of the induction
 
-`InteriorRegularityAt Op Ω k` packages the conclusion at order `k`, and the theorem is an
-induction on `k` over that predicate.
+`InteriorRegularityAt Op Ω k` packages the conclusion at order `k`. The theorem is an induction on
+`k` over that predicate.
 
 * Order `0` is `interior_H2_estimate` with its `(k, i)`-indexed second derivatives assembled
   into a `HasIteratedWeakDerivOn` family of order `2`.
 * The step differentiates the equation once. Where `u` solves `L u = f`, the derivative `∂_l u`
-  solves `L (∂_l u) = ∂_l f + R_l`, with `R_l` collecting the terms in which the differentiation
-  lands on a coefficient rather than on `u`. Those terms pair one derivative of a coefficient
-  against derivatives of `u` of order at most two, so `R_l` sits in `H^{k-1}` once the
+  solves `L (∂_l u) = ∂_l f + R_l`. Here `R_l` collects the terms in which the differentiation lands
+  on a coefficient rather than on `u`. Since those terms pair one derivative of a coefficient
+  against derivatives of `u` of order at most two, `R_l` sits in `H^{k-1}` once the
   order-`k-1` conclusion is available for `u` itself. Applying the induction hypothesis to `∂_l
   u` on an intermediate `V ⋐ W ⋐ Ω` gives `∂_l u ∈ H^{k+1}(V)`, which is `u ∈ H^{k+2}(V)`.
 
-The differentiated equation is `EllipticPdes.Regularity.differentiated_weakForm_wkInfty`, and
-the admissibility of the test function it needs is `interior_cutoffGrad_mem_H01`.
+The differentiated equation is `EllipticPdes.Regularity.differentiated_weakForm_wkInfty` and the
+admissibility of the test function it needs is `interior_cutoffGrad_mem_H01`.
 
 ## Main declarations
 
-* `InteriorRegularityAt`: the order-`k` conclusion, as a predicate, so that the induction has
-  something to be an induction over.
+* `InteriorRegularityAt`: the order-`k` conclusion as a predicate on which the induction runs.
 * `interiorRegularityAt_zero`: the base case.
-* `exists_cutoffDeriv_weakForm`: the differentiated equation, as a weak formulation for the
-  cutoff derivative, which is what the induction hypothesis consumes.
+* `exists_cutoffDeriv_weakForm`: the differentiated equation as a weak formulation for the cutoff
+  derivative, in the form the induction hypothesis consumes.
 * `interiorRegularityAt_succ`: the induction step.
 * `higher_interior_regularity`: the theorem.
 -/
@@ -74,9 +72,9 @@ open EllipticPdes.Sobolev
 variable {n : ℕ}
 
 /-- **Order-`k` interior conclusion.** For every compact `V ⋐ Ω` there is a constant,
-quantified before the solution and the datum, bounding every weak derivative of `u` of order at
+quantified before the solution and the datum, that bounds every weak derivative of `u` of order at
 most `k + 2` on `V` by `‖f‖_{H^k} + ‖u‖_{L²}`. The datum's `H^k` norm enters through a bound
-`M` on its own iterated family, which `IteratedL2Bound.norm_le` shows to dominate `‖f‖`. -/
+`M` on its own iterated family. `IteratedL2Bound.norm_le` shows that bound to dominate `‖f‖`. -/
 def InteriorRegularityAt (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω) (k : ℕ) : Prop :=
   ∀ {V : Set (EuclideanSpace ℝ (Fin (n + 1)))}, IsCompact V → V ⊆ Ω →
@@ -95,13 +93,13 @@ of order `2` is a matter of naming: the empty list is `u`, a singleton `[i]` is 
 `[k, i]` is the returned `wki`, and longer lists are unconstrained because `D_step` is asked
 only of lists shorter than `2`.
 
-The first-order step, which the `H²` estimate does not itself provide, is
+The `H²` estimate does not itself provide the first-order step. That step is
 `hasWeakDeriv_extendL2_of_mem_H01`: the ambient encoding's coordinate `i.succ` is the weak
-`i`-derivative of coordinate `0` on the whole space, and `hasWeakDerivOn_of_hasWeakDeriv`
+`i`-derivative of coordinate `0` on the whole space. Afterwards `hasWeakDerivOn_of_hasWeakDeriv`
 localises it to `V`.
 
-No constant is spent. The `H²` estimate bounds the sum of the three norms, so each of them is
-bounded on its own, and `IteratedL2Bound.norm_le` supplies `‖f‖ ≤ M`. -/
+No constant is spent. Since the `H²` estimate bounds the sum of the three norms, each of them is
+bounded on its own and `IteratedL2Bound.norm_le` supplies `‖f‖ ≤ M`. -/
 theorem interiorRegularityAt_zero (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)
     (hA : IsLipCoeff Op.toEllipticCoeff) :
@@ -224,7 +222,7 @@ private lemma cutoffDatumPairing_expand (Op : FullEllipticOp (n + 1))
   ring
 
 /-- **Weak formulation of the cut-off derivative against a test function.** Let `U` be the
-cut-off derivative `ξ · ∂_ℓ u`, with gradient given in closed form by `hgrad`, and let `HuN` be
+cut-off derivative `ξ · ∂_ℓ u` with gradient given in closed form by `hgrad`, and let `HuN` be
 the family of derivatives of `u` on the collar `N`. Then `B[U, v]` is the datum
 `cutoffDatumPairing` for every test function `v`: expanding the bilinear form
 (`setIntegral_blocks_eq`) and the differentiated equation tested against `ξ v`
@@ -285,8 +283,8 @@ private lemma norm_mulTest_le_supNorm_restrict
         rw [← norm_extendL2 hΩm, extendL2_mulTest_eq hΩm hNm hNΩ hξΩ hξN g, norm_extendL2, hp]
     _ ≤ hξN.supNorm * ‖p‖ := norm_mulTest_le_supNorm hξN _
 
-/-- The two real estimates that control the cut-off derivative: the datum's constant against
-the inductive bound, and the supremum of the cutoff against the bound on `∂_ℓ u`. -/
+/-- The two real estimates that control the cut-off derivative: the datum's constant against the
+inductive bound and the supremum of the cutoff against the bound on `∂_ℓ u`. -/
 private lemma cutoffDeriv_constant_le {KD C₁ Cξ M X : ℝ} (hKD : 0 ≤ KD) (hC₁ : 0 ≤ C₁)
     (hCξ : 0 ≤ Cξ) (hX : 0 ≤ X) (hMX : M ≤ X) :
     KD * (C₁ * X + M) ≤ (KD * (C₁ + 1) + Cξ * C₁) * X ∧
@@ -297,8 +295,8 @@ private lemma cutoffDeriv_constant_le {KD C₁ Cξ M X : ℝ} (hKD : 0 ≤ KD) (
   · nlinarith [mul_nonneg hKD hC₁, mul_nonneg hKD hX, mul_nonneg (mul_nonneg hKD hC₁) hX]
 
 /-- **The cut-off derivative as a weak solution.** An element `U ∈ H₀¹(Ω)` agreeing with
-`∂_ℓ u` on `V`, a datum `F ∈ L²(Ω)` with `k` weak derivatives, and the weak formulation
-`B[U, w] = ⟪F, w⟫` for every `w ∈ H₀¹(Ω)`, with the norms of `U` and the `H^k` bound on `F`
+`∂_ℓ u` on `V`, a datum `F ∈ L²(Ω)` with `k` weak derivatives and the weak formulation
+`B[U, w] = ⟪F, w⟫` for every `w ∈ H₀¹(Ω)`, together with the norms of `U` and the `H^k` bound on `F`
 controlled by `B`. -/
 structure CutoffDerivWeakForm (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω)
@@ -323,32 +321,31 @@ structure CutoffDerivWeakForm (Op : FullEllipticOp (n + 1))
 
 /-- **Differentiated equation as a weak formulation for a cutoff derivative.** For a weak
 solution `u` of `L u = f` and each direction `ℓ`, there is an element `U ∈ H₀¹(Ω)` agreeing with
-`∂_ℓ u` on `V`, a datum `F ∈ L²(Ω)` with `k` weak derivatives, and a weak formulation `B[U, w] =
+`∂_ℓ u` on `V`, a datum `F ∈ L²(Ω)` with `k` weak derivatives and a weak formulation `B[U, w] =
 ⟪F, w⟫` for every `w ∈ H₀¹(Ω)`, with both `‖U‖` and the `H^k` bound on `F` controlled by the
 data.
 
-This is Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 2, step 3 in the
-shape the induction consumes, and it is where the analytic content of the step sits.
+This lemma is Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 2, step 3 in the
+shape the induction consumes and is where the analytic content of the step sits.
 
-`U` is `ξ · ∂_ℓ u` for the middle cutoff of a tower for `V ⋐ Ω`, which
-`EllipticPdes.Regularity.interior_cutoffGrad_mem_H01` places in `H₀¹(Ω)` and
-`EllipticPdes.Regularity.restrictL2_extendL2_mulTest_of_eqOn` makes invisible on `V`. `F` collects
-`∂_ℓ f`, the terms of `EllipticPdes.Regularity.differentiated_weakForm_wkInfty` in which the
-differentiation lands on a coefficient, and the commutator with `ξ`. Each of those is a
-`W^{k,∞}` weight against a derivative of `u` of order at most two, so
+`U` is `ξ · ∂_ℓ u` for the middle cutoff of a tower for `V ⋐ Ω`. Here
+`EllipticPdes.Regularity.interior_cutoffGrad_mem_H01` places it in `H₀¹(Ω)` and
+`EllipticPdes.Regularity.restrictL2_extendL2_mulTest_of_eqOn` makes it invisible on `V`. `F`
+collects `∂_ℓ f`, the terms of `EllipticPdes.Regularity.differentiated_weakForm_wkInfty` in which
+the differentiation lands on a coefficient and the commutator with `ξ`. Since each of those is a
+`W^{k,∞}` weight against a derivative of `u` of order at most two,
 `EllipticPdes.Regularity.exists_iteratedWeakDeriv_mul` and
-`EllipticPdes.Regularity.HasIteratedWeakDerivOn.sum` assemble the family and its bound, and
+`EllipticPdes.Regularity.HasIteratedWeakDerivOn.sum` assemble the family and its bound. Then
 `EllipticPdes.Regularity.weakForm_of_testFn` extends the identity from test functions to
 `H₀¹(Ω)`.
 
 ## Order-`k` conclusion as a hypothesis
 
-`F` pairs second derivatives of `u` against first derivatives of the coefficients, so `F ∈ H^k`
-asks for `u ∈ H^{k+2}` on a neighbourhood of `tsupport ξ`, which is the order-`k` conclusion at
-that compact set. Evans reaches for it at the same point: the datum (36) of §6.3.1, Theorem 2
-contains `D²u`, and its `H^k` bound is read off the inductive hypothesis rather than off the
-solution's membership of `H₀¹(Ω)`. Passing `hk` here rather than deriving it is what keeps the
-step an induction. -/
+Since `F` pairs second derivatives of `u` against first derivatives of the coefficients, `F ∈ H^k`
+asks for `u ∈ H^{k+2}` on a neighbourhood of `tsupport ξ`. That requirement is the order-`k`
+conclusion at that compact set. Evans reaches for it at the same point: the datum (36) of §6.3.1,
+Theorem 2 contains `D²u`. Its `H^k` bound is read off the inductive hypothesis rather than off the
+solution's membership of `H₀¹(Ω)`. Passing `hk` here keeps the step an induction. -/
 theorem exists_cutoffDeriv_weakForm (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)
     (hA1 : IsLipCoeff Op.toEllipticCoeff) {k : ℕ}
@@ -418,13 +415,13 @@ theorem exists_cutoffDeriv_weakForm (Op : FullEllipticOp (n + 1))
 /-- **Induction step.** Differentiating the equation once raises the order-`k` conclusion to
 order `k + 1`, under one more order of regularity on every coefficient.
 
-`∂_ℓ u` lies in `H¹_loc` only, so `InteriorRegularityAt`, which quantifies over `H01 Ω`, applies
-to the cutoff derivative that `exists_cutoffDeriv_weakForm` supplies, together with its datum.
-The induction hypothesis gives that cutoff derivative `k + 2` weak derivatives on `V`, which
-`HasIteratedWeakDerivOn.congr` reads as those of `∂_ℓ u` itself, and
+Since `∂_ℓ u` lies in `H¹_loc` only and `InteriorRegularityAt` quantifies over `H01 Ω`, the latter
+applies to the cutoff derivative that `exists_cutoffDeriv_weakForm` supplies, together with its
+datum. The induction hypothesis gives that cutoff derivative `k + 2` weak derivatives on `V`. Then
+`HasIteratedWeakDerivOn.congr` reads them as those of `∂_ℓ u` itself. Finally
 `HasIteratedWeakDerivOn.ofDeriv` reassembles them over `ℓ` into `u ∈ H^{k + 3}(V)`. The constant
-is `2 C₁ C₀ + 1`, with `C₀` from the datum and `C₁` from the induction hypothesis; the `+ 1`
-covers `‖u‖`, which the order-zero entry of the assembled family needs. -/
+is `2 C₁ C₀ + 1` with `C₀` from the datum and `C₁` from the induction hypothesis. The `+ 1`
+covers `‖u‖`. The order-zero entry of the assembled family needs that norm. -/
 theorem interiorRegularityAt_succ (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)
     (hA1 : IsLipCoeff Op.toEllipticCoeff) {k : ℕ}
@@ -458,21 +455,21 @@ theorem interiorRegularityAt_succ (Op : FullEllipticOp (n + 1))
   nlinarith [hprod]
 
 /-- **Higher interior regularity (Evans, *Partial Differential Equations* (2nd ed.),
-§6.3.1, Theorem 2, p. 332).** Evans states the result for `C^{m+1}` coefficients; the
-`W^{k,∞}` hypotheses below weaken this, and nothing in the differentiated equation asks a
+§6.3.1, Theorem 2, p. 332).** Evans states the result for `C^{m+1}` coefficients. The `W^{k,∞}`
+hypotheses below weaken this. Nothing in the differentiated equation asks a
 coefficient to be continuous. A weak solution with `W^{k+1,∞}` principal coefficients that are
 `W^{1,∞}`, `W^{k,∞}` lower-order coefficients and an `H^k` datum has weak derivatives of every order
 up to `k + 2` on each compact `V ⋐ Ω`, bounded by the data with a constant quantified before
 the solution and the datum.
 
-The coefficient hypotheses are `W^{k+1,∞}` for `a_{ij}` and `W^{k,∞}` for `b_i, c`, with
-`a_{ij}` also `W^{1,∞}` in the pointwise form of `IsLipCoeff` for the base case, which at
-`k = 0` is the whole of what the proof reads: `interiorRegularityAt_zero` takes `hA1` alone
+The coefficient hypotheses are `W^{k+1,∞}` for `a_{ij}` and `W^{k,∞}` for `b_i, c` with `a_{ij}`
+also `W^{1,∞}` in the pointwise form of `IsLipCoeff` for the base case. At `k = 0` the pointwise
+form is the whole of what the proof reads: `interiorRegularityAt_zero` takes `hA1` alone
 and the order-one bundle passed with it goes unused. The step to order `k + 1` differentiates
 the equation once: its datum pairs second derivatives of each `a_{ij}` and first derivatives of
-`b_i, c` against derivatives of `u` of order at most two, so an `H^k` datum asks
-`a_{ij} ∈ W^{k+2,∞}` and `b_i, c ∈ W^{k+1,∞}` (`exists_cutoffDatum`), and the induction
-hypothesis at order `k` asks no more. -/
+`b_i, c` against derivatives of `u` of order at most two. An `H^k` datum therefore asks
+`a_{ij} ∈ W^{k+2,∞}` and `b_i, c ∈ W^{k+1,∞}` (`exists_cutoffDatum`) and the induction hypothesis at
+order `k` asks no more. -/
 theorem higher_interior_regularity (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)
     (hA1 : IsLipCoeff Op.toEllipticCoeff) (k : ℕ)

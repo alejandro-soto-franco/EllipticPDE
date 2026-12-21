@@ -20,18 +20,18 @@ public import EllipticPdes.Regularity.RestrictedDiffQuotient
 bounded measurable domain. Its proof extends each class by zero and applies the
 Fréchet-Kolmogorov criterion to the extensions, whose translation modulus is bounded by the
 gradient because a class in `H₀¹(Ω)` is a limit of test functions. An element of the graph
-space `W12 Ω`, the `H¹(Ω)` of this development, has no such approximation: extended by zero it
-jumps at the boundary, and the translation modulus is lost.
+space `W12 Ω`, the `H¹(Ω)` of this development, has no such approximation: extended by zero it jumps
+at the boundary. The translation modulus is lost.
 
 The extension operator restores it. On a bounded open domain with `C¹` boundary,
-`EllipticPdes.Extension.exists_extLinear` puts every element of `W12 Ω` on the whole space, with
-compact support in a fixed ball, a weak gradient on `ℝᵈ`, and a bound by the norm of the
-element. The whole-space translation estimate for a class with a weak gradient,
+`EllipticPdes.Extension.exists_extLinear` puts every element of `W12 Ω` on the whole space with
+compact support in a fixed ball, a weak gradient on `ℝᵈ` and a bound by the norm of the element. The
+whole-space translation estimate for a class with a weak gradient,
 `transL2_toLp_sub_le_of_hasWeakGradOn_univ`, proved by mollifying the class and passing the
-smooth estimate to the limit, gives the modulus, and the Fréchet-Kolmogorov criterion gives
-total boundedness of the extensions. Restricting back to `Ω`, through the restriction map of
-the regularity chapter, is continuous, so the image of the unit ball of `W12 Ω` in `L²(Ω)` is
-totally bounded and the embedding is compact.
+smooth estimate to the limit, gives the modulus. The Fréchet-Kolmogorov criterion then gives total
+boundedness of the extensions. Restricting back to `Ω` through the restriction map of the regularity
+chapter is continuous. Hence the image of the unit ball of `W12 Ω` in `L²(Ω)` is totally bounded and
+the embedding is compact.
 
 ## Main declarations
 
@@ -148,10 +148,10 @@ theorem norm_transL2_sub_le_of_contDiff {v : EuclideanSpace ℝ (Fin d) → ℝ}
 
 /-- **Translation modulus of a whole-space class with a weak gradient.** A compactly supported
 class on `ℝᵈ` with an `L²` weak gradient moves under translation by at most the length of the
-translation times the sum of the `L²` norms of its gradient components. The class is
-mollified, the smooth estimate `integral_sq_sub_translation_le` applies to each mollification,
-whose gradient is the mollified weak gradient and is bounded in `L²` by the weak gradient
-itself, and the estimate passes to the `L²` limit. -/
+translation times the sum of the `L²` norms of its gradient components. The class is mollified. The
+smooth estimate `integral_sq_sub_translation_le` applies to each mollification, whose gradient is
+the mollified weak gradient and is bounded in `L²` by the weak gradient itself. Then the estimate
+passes to the `L²` limit. -/
 theorem transL2_toLp_sub_le_of_hasWeakGradOn_univ {F : EuclideanSpace ℝ (Fin d) → ℝ}
     {G : Fin d → EuclideanSpace ℝ (Fin d) → ℝ} (hFcs : HasCompactSupport F)
     (hFint : Integrable F volume) (hF : MemLp F 2 volume) (hG : ∀ k, MemLp (G k) 2 volume)

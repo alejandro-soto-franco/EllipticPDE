@@ -11,14 +11,14 @@ public import EllipticPdes.Campanato.Compare
 /-!
 # Dyadic telescoping estimate and Campanato limit
 
-Halving the radius moves the ball mean by at most `campanatoConst E · M · r^α`, so the means at
+Since halving the radius moves the ball mean by at most `campanatoConst E · M · r^α`, the means at
 the dyadic radii `r, r/2, r/4, …` form a Cauchy sequence with an explicit geometric bound. Summing
 that geometric series and closing the gap to an arbitrary smaller radius with
 `abs_ballAverage_sub_le_of_le` gives the estimate the whole characterisation rests on,
 
   `|u_{x,r} - u_{x,s}| ≤ campanatoLimitConst E α · M · r^α` for every `0 < s ≤ r`,
 
-with `B(x,r) ⊆ Ω`. Since the bound does not degrade as `s → 0`, the means converge, and the limit
+with `B(x,r) ⊆ Ω`. Since the bound does not degrade as `s → 0`, the means converge and the limit
 
   `campanatoLimit u x = lim_k u_{x, 2^{-k}}`
 
@@ -120,9 +120,9 @@ private theorem abs_ballAverage_sub_dyadic (hα : 0 < α) (hM : 0 ≤ M)
               field_simp
               ring
 
-/-- **Telescoped estimate.** For every radius `s` below `r`, with `B(x, r) ⊆ Ω`, the two means
-differ by at most `campanatoLimitConst E α · M · r^α`. The bound is uniform in `s`, which is what
-makes the means converge as the radius shrinks. -/
+/-- **Telescoped estimate.** When `B(x, r) ⊆ Ω` and `s` is a radius below `r`, the two means differ
+by at most `campanatoLimitConst E α · M · r^α`. Since the bound is uniform in `s`, the means
+converge as the radius shrinks. -/
 theorem abs_ballAverage_sub_le_of_le_radius (hα : 0 < α) (hM : 0 ≤ M)
     (hu : MemLp u 2 (volume.restrict Ω)) (hcamp : CampanatoOn Ω u α M)
     {x : E} {r s : ℝ} (hs : 0 < s) (hsr : s ≤ r)
@@ -235,8 +235,8 @@ theorem tendsto_ballAverage_campanatoLimit (hα : 0 < α) (hM : 0 ≤ M) (hΩ : 
       _ < δ := hδ'
   exact tendsto_nhds_limUnder (cauchySeq_tendsto_of_complete hcauchy)
 
-/-- **Distance from the mean at any admissible radius to the limit.** This is the estimate
-the Hölder bound consumes: the representative is reached from every scale at the Campanato rate. -/
+/-- **Distance from the mean at any admissible radius to the limit.** The Hölder bound consumes this
+estimate: the representative is reached from every scale at the Campanato rate. -/
 theorem abs_ballAverage_sub_campanatoLimit_le (hα : 0 < α) (hM : 0 ≤ M) (hΩ : IsOpen Ω)
     (hu : MemLp u 2 (volume.restrict Ω)) (hcamp : CampanatoOn Ω u α M)
     {x : E} (hx : x ∈ Ω) {r : ℝ} (hr : 0 < r)

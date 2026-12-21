@@ -20,7 +20,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 For a smooth function `φ`, the increment `φ (x + v) - φ x` equals the integral, over
 `[0, 1]`, of the directional derivative `(fderiv ℝ φ (x + t • v)) v` along the segment
-`t ↦ x + t • v`. This is the pointwise identity consumed by the potential-estimate step
+`t ↦ x + t • v`. This pointwise identity is consumed by the potential-estimate step
 of the Morrey embedding.
 -/
 
@@ -65,8 +65,8 @@ omit [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
 /-- **Ray-FTC average identity over a measurable set.** For smooth `φ` and a measurable set `W`
 of positive finite measure on which `φ` is integrable, the oscillation of the `W`-average of `φ`
 about the value `φ x` equals the average over `W` of the ray integral of the directional
-derivative from `x` towards the running point `y`. This is the mechanical half of the potential
-estimate over a general averaging domain. -/
+derivative from `x` towards the running point `y`. This identity is the mechanical half of the
+potential estimate over a general averaging domain. -/
 theorem oscillation_eq_average_ray_set [CompleteSpace F]
     {φ : E → F} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
     (x : E) {W : Set (E)}
@@ -94,7 +94,7 @@ theorem oscillation_eq_average_ray_set [CompleteSpace F]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 /-- **Region fact (convex form).** If `y` lies in `ball x D` and `0 < t`, then the segment point
-`x + t • (y - x)` is within distance `D t` of `x`. This is the geometric input feeding the
+`x + t • (y - x)` is within distance `D t` of `x`. This fact is the geometric input feeding the
 Riesz-kernel tail bound: after the affine change of variables the transformed region
 `B_t = x + t • (W - x)` sits inside the ball `‖z - x‖ < D t` whenever `W ⊆ ball x D`. -/
 private theorem norm_smul_sub_lt {x y : E} {D t : ℝ}
@@ -129,8 +129,8 @@ private theorem tail_integral_bound (hd : 0 < d) {a : ℝ} (ha : 0 < a) :
   linarith
 
 /-- **Pushforward of Lebesgue measure under the affine contraction** `y ↦ x + t • (y - x)`.
-Being the composition of a translation, a dilation by `t`, and a translation, it scales the
-Haar measure by `t^{-d}`. This is the Jacobian input to the change of variables. -/
+Being the composition of a translation, a dilation by `t` and a translation, it scales the
+Haar measure by `t^{-d}`. This scaling is the Jacobian input to the change of variables. -/
 private theorem map_affine_dilation (hE : Module.finrank ℝ E = d) (x : E) {t : ℝ}
     (ht : 0 < t) :
     Measure.map (fun y => x + t • (y - x)) μ
@@ -152,7 +152,7 @@ private theorem map_affine_dilation (hE : Module.finrank ℝ E = d) (x : E) {t :
 
 /-- **Affine change of variables (the crux).** For `0 < t`, the singular line integrand over
 the ball transforms, under `z = x + t • (y - x)`, into the same integrand over the contracted
-region `x + t • (ball c r - x)`, with Jacobian factor `t^{-(d+1)}`. This is the change of
+region `x + t • (ball c r - x)` with Jacobian factor `t^{-(d+1)}`. This statement is the change of
 variables at the level of the (nonnegative) `lintegral`, built from the pushforward Jacobian
 `map_affine_dilation` together with translation invariance. -/
 private theorem potential_inner_cov {φ : E → F}
@@ -220,8 +220,8 @@ private theorem potential_inner_cov {φ : E → F}
   rw [harith, ENNReal.ofReal_one, one_mul]
 
 /-- **Tail bound in `lintegral` form.** The ENNReal integral of the singular kernel over `Ioc a 1`
-is bounded by `ofReal (a^{-d}/d)`. This is `tail_integral_bound` transported to `ℝ≥0∞`, ready to
-feed the per-point Riesz estimate in the kernel bound. -/
+is bounded by `ofReal (a^{-d}/d)`. This statement is `tail_integral_bound` transported to `ℝ≥0∞`,
+ready to feed the per-point Riesz estimate in the kernel bound. -/
 private theorem tail_lintegral_bound (hd : 0 < d) {a : ℝ} (ha : 0 < a) :
     ∫⁻ t in Ioc a (1 : ℝ), ENNReal.ofReal (t ^ (-((d : ℤ) + 1))) ∂volume
       ≤ ENNReal.ofReal (a ^ (-(d : ℤ)) / d) := by
@@ -291,9 +291,9 @@ private theorem measurable_indicator_ball_family {X : Type*} [PseudoMetricSpace 
     (measurableSet_lt (by fun_prop) (by fun_prop))
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **The per-point scale integral.** For a point `z` at distance `w > 0` from `x`, integrating the
-singular kernel against the indicator of the growing balls `ball x (D t)` at `z` gives `f z` times
-the Riesz weight `D^d / (d w^d)`. -/
+/-- **The per-point scale integral.** For a point `z` at distance `w > 0` from `x`, the integral of
+the singular kernel against the indicator of the growing balls `ball x (D t)` at `z` gives `f z`
+times the Riesz weight `D^d / (d w^d)`. -/
 private theorem lintegral_scale_indicator_le (hd : 0 < d) {D : ℝ} (hD : 0 < D)
     {x z : E} (hzx : z ≠ x) (f : E → ℝ≥0∞) :
     ∫⁻ t in Ioc (0 : ℝ) 1, ENNReal.ofReal (t ^ (-((d : ℤ) + 1))) * (ball x (D * t)).indicator f z
@@ -345,7 +345,7 @@ private theorem image_affine_subset_inter {x : E} {D t : ℝ}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [μ.IsAddHaarMeasure] in
 /-- **Per-point Riesz bound.** At every `z` the scale integral of the gradient weight against the
-growing balls is the Riesz weight times `‖∇φ z‖ / ‖z - x‖^(d-1)`; at `z = x` the left side
+growing balls is the Riesz weight times `‖∇φ z‖ / ‖z - x‖^(d-1)`. At `z = x` the left side
 vanishes. -/
 private theorem scale_integral_riesz_le {φ : E → F} (hd : 0 < d) {D : ℝ} (hD : 0 < D) (x z : E) :
     ∫⁻ t in Ioc (0 : ℝ) 1, ENNReal.ofReal (t ^ (-((d : ℤ) + 1))) *
@@ -364,8 +364,8 @@ private theorem scale_integral_riesz_le {φ : E → F} (hd : 0 < d) {D : ℝ} (h
     exact this
 
 /-- **Morrey kernel bound (convex form).** The double gradient line integral over a bounded
-convex measurable set `W` containing the base point `x` is controlled by the Riesz potential of
-the gradient, with a dimensional factor `D^d/d`, where `D` is any radius with `W ⊆ ball x D`.
+convex measurable set `W` containing the base point `x` is controlled by the Riesz potential of the
+gradient with a dimensional factor `D^d/d`, where `D` is any radius with `W ⊆ ball x D`.
 Proof: Tonelli swap, the affine change of variables `potential_inner_cov` for each scale `t`, the
 region containment `W_t ⊆ W ∩ ball x (D t)` (using convexity of `W`), a second Tonelli swap, and
 the per-point Riesz factor `inner_t_bound`. Specialising `W = ball c r`, `D = 2 r` recovers the
@@ -439,7 +439,7 @@ theorem kernel_bound_convex {φ : E → F}
 
 /-- **Integrability of the Riesz potential.** For smooth `φ` and `x` in the ball, the singular
 integrand `‖∇φ‖ / dist x ·^{d-1}` is integrable on the ball: the singularity `dist x ·^{-(d-1)}`
-has exponent `d - 1 < d`, and `‖∇φ‖` is bounded on the compact closure. This is what makes the
+has exponent `d - 1 < d` and `‖∇φ‖` is bounded on the compact closure. This integrability makes the
 right-hand side of the potential estimate finite (hence the estimate meaningful). -/
 theorem riesz_potential_integrableOn {φ : E → F}
     (hE : Module.finrank ℝ E = d) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hd : 0 < d) (c x : E) {r : ℝ}
@@ -539,9 +539,9 @@ private theorem riesz_lintegral {φ : E → F} (hnex : ∀ᵐ z ∂μ, z ≠ a) 
   exact congrArg ENNReal.toReal (lintegral_congr fun z => Real.enorm_eq_ofReal (hg_nn z))
 
 /-- **Potential estimate over a convex averaging domain.** For smooth `φ`, a bounded convex
-measurable set `W` of positive finite measure containing the base point `a`, with `W ⊆ ball a R`,
-the oscillation of `φ` about its `W`-average is controlled by the Riesz potential of the gradient
-over `W`, with the explicit factor `R^d/(d · |W|)`. Combined with the subset Riesz-kernel bound
+measurable set `W` of positive finite measure containing the base point `a` with `W ⊆ ball a R`, the
+oscillation of `φ` about its `W`-average is controlled by the Riesz potential of the gradient
+over `W` with the explicit factor `R^d/(d · |W|)`. Combined with the subset Riesz-kernel bound
 it yields the two-point Hölder estimate. -/
 theorem oscillation_le_potential_convex [CompleteSpace F]
     {φ : E → F} (hE : Module.finrank ℝ E = d) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hd : 0 < d)

@@ -24,8 +24,8 @@ linear map on representatives that respects almost-everywhere equality on the go
 bounds its image in `L²`, descends to a continuous linear map on classes. A bounded operator
 on good pairs respects almost-everywhere equality (`ae_eq_of_bound`), because two good pairs
 that agree almost everywhere differ by a pair of seminorm zero. The image lies in the graph
-space of the whole space because the image pair has a weak gradient there, and the three clauses
-of the theorem are read off `exists_extLinear` through the representatives.
+space of the whole space because the image pair has a weak gradient there. The three clauses of the
+theorem are read off `exists_extLinear` through the representatives.
 
 ## Main declarations
 
@@ -36,7 +36,7 @@ of the theorem are read off `exists_extLinear` through the representatives.
 * `EllipticPdes.Extension.mem_W12_of_hasWeakGradOn`: a class with an `L²` weak gradient,
   paired with it, lies in the graph space.
 * `EllipticPdes.Extension.exists_extW12`: the extension operator as a bounded linear map
-  between the graph spaces, with the three clauses of Evans §5.4 Theorem 1.
+  between the graph spaces, together with the three clauses of Evans §5.4 Theorem 1.
 
 ## References
 
@@ -62,7 +62,7 @@ variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- **Membership of a class with an `L²` weak gradient in the graph space**, paired with that
 gradient.
-This is the converse of `hasWeakGradOn_of_mem_W12`: the constraint defining `W12 Ω` is the
+This lemma is the converse of `hasWeakGradOn_of_mem_W12`: the constraint defining `W12 Ω` is the
 integration by parts the weak gradient asserts. -/
 theorem mem_W12_of_hasWeakGradOn {F : EuclideanSpace ℝ (Fin d) → ℝ}
     {G : Fin d → EuclideanSpace ℝ (Fin d) → ℝ} (hF : MemLp F 2 (volume.restrict Ω))
@@ -93,7 +93,7 @@ theorem exists_W12_of_hasWeakGradOn {F : EuclideanSpace ℝ (Fin d) → ℝ}
       ∀ k : Fin d, (U : H1amb Ω) k.succ = (hG k).toLp (G k) :=
   ⟨⟨_, mem_W12_of_hasWeakGradOn hF hG hwg⟩, by simp, fun k => by simp⟩
 
-/-- **The pairs of a class and a gradient on `Ω`**: integrable components, and the weak gradient
+/-- **The pairs of a class and a gradient on `Ω`**: integrable components and the weak gradient
 identity on `Ω`. -/
 def goodPairs (Ω : Set (EuclideanSpace ℝ (Fin d))) : Submodule ℝ (SobolevPair d) where
   carrier := {w | IntegrableOn w.1 Ω volume ∧ (∀ k, IntegrableOn (w.2 k) Ω volume) ∧

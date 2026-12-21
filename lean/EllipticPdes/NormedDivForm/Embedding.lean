@@ -17,8 +17,8 @@ On a finite-dimensional real normed space with an additive Haar measure `μ`, th
 `W₀^{1,2}(Ω) ↪ L²(Ω)` is compact for a bounded measurable `Ω`. The Poincaré inequality holds on a
 bounded `Ω`, and in dimension at least two the Sobolev inequality bounds `‖u‖_q` for some `q > 2`.
 Each comes from its inner-product twin by transfer along `toEuclidean`. The function part of
-`transferEquiv u` is `u ∘ L.symm`, which has the same `L^q` seminorms, and the gradient part is the
-Riesz vector of `∇u ∘ L.symm`, whose norm is at most `‖L.symm‖ ‖∇u‖` pointwise.
+`transferEquiv u` is `u ∘ L.symm` and has the same `L^q` seminorms. The gradient part is the Riesz
+vector of `∇u ∘ L.symm` and has norm at most `‖L.symm‖ ‖∇u‖` pointwise.
 
 ## Main declarations
 
@@ -132,7 +132,7 @@ lemma Internal.eLpNorm_le_transfer {q : ℝ≥0} {C : ℝ} (hC : 0 ≤ C)
 
 /-- **Sobolev inequality on a normed space.** In dimension at least two, on a bounded measurable
 set of a finite-dimensional real normed space with an additive Haar measure, `W₀^{1,2}(Ω)` embeds
-into `L^q(Ω)` for some `q > 2`, with `‖u‖_q ≤ C ‖∇u‖₂`. -/
+into `L^q(Ω)` for some `q > 2` with the bound `‖u‖_q ≤ C ‖∇u‖₂`. -/
 theorem exists_eLpNorm_le_of_mem_W1p0 (hn : 2 ≤ finrank ℝ E) (hΩm : MeasurableSet Ω)
     (hΩb : Bornology.IsBounded Ω) :
     ∃ q : ℝ≥0, 2 < q ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ u : W1p0 2 μ Ω,

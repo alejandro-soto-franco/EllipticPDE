@@ -23,15 +23,15 @@ Gilbarg and Trudinger state in §7.1 that the dual space of `L^p(Ω)` is isomorp
 for `1/p + 1/q = 1` and `p < ∞`. This file builds the map `L^q → (L^p)*` sending `g` to the
 functional `f ↦ ∫ f g`, proves that it is injective on a σ-finite measure space, proves the
 reverse Hölder bound `‖g‖_q ≤ ‖∫ · g‖`, and proves that the map is onto for a finite measure and
-then for a σ-finite measure. The open mapping theorem makes it an isomorphism `lpDualEquiv`, and
-`exists_lpDual_eq` states it on a set of `ℝⁿ` in the form of Gilbarg and Trudinger.
+then for a σ-finite measure. The open mapping theorem makes it an isomorphism `lpDualEquiv`. The
+theorem `exists_lpDual_eq` states it on a set of `ℝⁿ` in the form of Gilbarg and Trudinger.
 
 The surjectivity proof follows the classical route. A functional `φ` defines the signed measure
-`E ↦ φ(1_E)`, countably additive because the indicators of the partial unions converge in `L^p`
-for `p < ∞`, and absolutely continuous with respect to `μ`. Its Radon–Nikodym density `g`
-represents `φ` on indicators. The truncations of `g` at the levels `|g| ≤ n` lie in `L^q`, and the
-reverse Hölder bound gives them `L^q` norm at most `‖φ‖`. Fatou's lemma puts `g` in `L^q`, and
-two functionals agreeing on indicators agree on `L^p`.
+`E ↦ φ(1_E)`, countably additive because the indicators of the partial unions converge in `L^p` for
+`p < ∞` and absolutely continuous with respect to `μ`. Its Radon–Nikodym density `g`
+represents `φ` on indicators. The truncations of `g` at the levels `|g| ≤ n` lie in `L^q` and by the
+reverse Hölder bound have `L^q` norm at most `‖φ‖`. Fatou's lemma puts `g` in `L^q`. Two functionals
+agreeing on indicators agree on `L^p`.
 
 On a σ-finite measure the finite case gives a density `k_n` on each set `S_n` of an increasing
 exhausting sequence of sets of finite measure. The densities agree almost everywhere on the
@@ -83,8 +83,8 @@ theorem indicatorConstLp_eq_smul_one {s : Set α} (hs : MeasurableSet s) (hμs :
   by_cases hx : x ∈ s <;> simp [hx]
 
 /-- Two continuous functionals on `L^p` for `p < ∞` that agree on the indicators of the sets of
-finite measure are equal. The indicators span the simple functions, and the simple functions are
-dense in `L^p`. -/
+finite measure are equal. The indicators span the simple functions. The simple functions are dense
+in `L^p`. -/
 theorem ext_of_indicatorConstLp [Fact (1 ≤ p)] (hp : p ≠ ∞) {T S : StrongDual ℝ (Lp ℝ p μ)}
     (h : ∀ (s : Set α) (hs : MeasurableSet s) (hμs : μ s ≠ ∞),
       T (indicatorConstLp p hs hμs (1 : ℝ)) = S (indicatorConstLp p hs hμs (1 : ℝ))) :

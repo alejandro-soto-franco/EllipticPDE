@@ -13,8 +13,8 @@ public import EllipticPdes.Form.DivFormEuclidean
 
 A `DivForm.FullEllipticOp` for Lebesgue measure on `EuclideanSpace ℝ (Fin d)` with measurable
 coefficients has a matrix `aᵢⱼ x = ⟪a x eᵢ, eⱼ⟫`, a drift `bᵢ x = (b x)ᵢ` and a potential `c`.
-`FullEllipticOp.toCoord` reads these as a `Sobolev.FullEllipticOp d`, and `ofCoord_toCoord_a`,
-`ofCoord_toCoord_b` show that `FullEllipticOp.ofCoord` returns the same coefficients. The forms
+`FullEllipticOp.toCoord` reads these as a `Sobolev.FullEllipticOp d`. The lemmas `ofCoord_toCoord_a`
+and `ofCoord_toCoord_b` show that `FullEllipticOp.ofCoord` returns the same coefficients. The forms
 therefore agree under `H1Graph.h01Equiv`.
 
 ## Main declarations

@@ -21,8 +21,8 @@ This file derives it from Brouwer's fixed-point theorem
 `EllipticPdes.Brouwer.Brouwer`): a common-point-free family gives a continuous self-map of the
 simplex whose fixed point contradicts the covering condition.
 
-The lemma is the input to the Debrunner–Flor theorem and the Browder–Minty theorem. It is the
-closed-set form of Knaster–Kuratowski–Mazurkiewicz (Fund. Math. 14, 1929). None of the cited
+The lemma is the input to the Debrunner–Flor theorem and the Browder–Minty theorem. This statement
+is the closed-set form of Knaster–Kuratowski–Mazurkiewicz (Fund. Math. 14, 1929). None of the cited
 sources states it.
 
 ## Main declarations

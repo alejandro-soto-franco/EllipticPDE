@@ -16,8 +16,8 @@ runs on a pair `V ⋐ W ⋐ Ω`: the cutoff lives on `W`, the conclusion
 is asked on `V`, and the datum's regularity is established on whichever of the two is
 convenient. Moving a family between them is the bookkeeping this file removes.
 
-A weak derivative on `W` is tested against every test function supported in `W`, and a test
-function supported in `V ⊆ W` is one of them. Both integrals then localise to `V`, since the
+A weak derivative on `W` is tested against every test function supported in `W`. A test function
+supported in `V ⊆ W` is one of them. Both integrals then localise to `V`, since the
 integrands vanish off the support. The bound comes along because extension by zero preserves
 the norm and restriction does not increase it.
 
@@ -25,7 +25,7 @@ the norm and restriction does not increase it.
 
 * `HasWeakDerivOn.restrict`: a weak derivative on `W` restricts to one on `V ⊆ W`.
 * `HasIteratedWeakDerivOn.restrict`: the family.
-* `IteratedL2Bound.restrict`: the bound, with the same constant.
+* `IteratedL2Bound.restrict`: the bound with the same constant.
 -/
 
 @[expose] public section
@@ -41,7 +41,7 @@ open EllipticPdes.Sobolev
 variable {d : ℕ} {W V : Set (EuclideanSpace ℝ (Fin d))} {k : ℕ} {ℓ : Fin d}
 
 /-- **Restriction of a weak derivative to a smaller region.** Test functions supported in `V` are
-test functions supported in `W`, and each integral over `W` collapses to one over `V` because
+test functions supported in `W`. Each integral over `W` collapses to one over `V` because
 its integrand vanishes off the support. -/
 theorem HasWeakDerivOn.restrict (hWm : MeasurableSet W) (hVm : MeasurableSet V) (hVW : V ⊆ W)
     {g g' : L2D W} (h : HasWeakDerivOn W ℓ g g') :

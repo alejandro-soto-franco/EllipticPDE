@@ -23,11 +23,11 @@ public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 /-!
 # Young's `Lᵖ` inequality for a probability kernel
 
-On a finite-dimensional real normed space `E` with an additive Haar measure `μ`, convolving an
-`Lᵖ` function `h : E → F` (with `1 ≤ p < ∞`) against a non-negative kernel of unit mass does not
+On a finite-dimensional real normed space `E` with an additive Haar measure `μ`, the convolution of
+an `Lᵖ` function `h : E → F` (with `1 ≤ p < ∞`) with a non-negative kernel of unit mass does not
 increase its `Lᵖ` seminorm (`eLpNorm_convolution_le_of_integral_eq_one`). The proof derives the
-pointwise bound from Hölder's inequality in `ℝ≥0∞` and closes with Tonelli, so no Minkowski
-integral inequality is required.
+pointwise bound from Hölder's inequality in `ℝ≥0∞` and closes with Tonelli and so requires no
+Minkowski integral inequality.
 
 The mollifications `ρₙ ⋆ h` of an `Lᵖ` function by normed bumps converge to `h` in `Lᵖ` as the
 outer radii tend to `0` (`tendsto_eLpNorm_normed_convolution_sub`). The argument is a density
@@ -38,8 +38,8 @@ and drive `ρ ⋆ w - w` to zero with the uniform convergence of
 filter.
 
 The real-valued statements with the kernel on the right (`eLpNorm_convolution_le`,
-`contDiff_convolution_normed`, `tendsto_eLpNorm_convolution_sub`) are the forms the coordinate
-files use; they are instances of the general statements through the commutativity of
+`contDiff_convolution_normed`, `tendsto_eLpNorm_convolution_sub`) are the forms the coordinate files
+use. They are instances of the general statements through the commutativity of
 convolution against scalar multiplication. The file also contains the elementary `Lᵖ`
 bookkeeping shared by the Sobolev ladders and the continuous linear maps into `Lp` built from
 almost everywhere linear families.
@@ -173,8 +173,8 @@ private theorem exists_pos_mul_ofReal_le {A η : ℝ≥0∞} (hA : A ≠ ∞) (h
 
 /-- **Middle `3ε` term.** For a continuous compactly supported `w`, the mollifications
 `ρᵢ ⋆ w` converge to `w` in `Lᵖ` as the outer bump radii shrink. The convolutions are
-uniformly close to `w` on the fixed compact `closedBall 0 1 + tsupport w` (uniform continuity
-of `w` plus `ContDiffBump.dist_normed_convolution_le`), and the `Lᵖ` seminorm of a uniformly
+uniformly close to `w` on the fixed compact `closedBall 0 1 + tsupport w` (uniform continuity of `w`
+plus `ContDiffBump.dist_normed_convolution_le`). The `Lᵖ` seminorm of a uniformly
 small function on a fixed finite-measure set is small. This needs only `rOut → 0`, not a bound
 on the ratio of the radii. -/
 private theorem tendsto_eLpNorm_normed_convolution_sub_of_continuous [CompleteSpace F]
@@ -314,7 +314,7 @@ theorem convolution_lsmul_comm {G : Type*} [NormedAddCommGroup G] [MeasurableSpa
   congr 1
   exact ContinuousLinearMap.ext fun a => ContinuousLinearMap.ext fun b => mul_comm b a
 
-/-- **Young's `Lᵖ` inequality for a probability kernel**, with the kernel on the right:
+/-- **Young's `Lᵖ` inequality for a probability kernel** with the kernel on the right:
 `‖h ⋆ ρ‖_{Lᵖ} ≤ ‖h‖_{Lᵖ}` for `1 ≤ p`, `ρ ≥ 0` and `∫ ρ = 1`. -/
 theorem eLpNorm_convolution_le {p : ℝ} (hp : 1 ≤ p) {ρ : E → ℝ} (hρ0 : 0 ≤ ρ)
     (hρm : AEStronglyMeasurable ρ μ) (hρ1 : ∫ y, ρ y ∂μ = 1) {h : E → ℝ}
@@ -326,16 +326,15 @@ theorem eLpNorm_convolution_le {p : ℝ} (hp : 1 ≤ p) {ρ : E → ℝ} (hρ0 :
     (by rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp) ENNReal.ofReal_ne_top
     hρ0 hρm hρ1 hh.aestronglyMeasurable
 
-/-- The mollification of a locally integrable function is smooth, with the kernel on the
-right. -/
+/-- The mollification of a locally integrable function with the kernel on the right is smooth. -/
 theorem contDiff_convolution_normed (ρ : ContDiffBump (0 : E)) {h : E → ℝ}
     (hh : LocallyIntegrable h μ) :
     ContDiff ℝ (⊤ : ℕ∞) (h ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] ρ.normed μ) := by
   rw [convolution_lsmul_comm]
   exact contDiff_normed_convolution ρ hh
 
-/-- The mollification of a compactly supported function has compact support, with the kernel
-on the right. -/
+/-- The mollification of a compactly supported function with the kernel on the right has compact
+support. -/
 theorem hasCompactSupport_convolution_normed (ρ : ContDiffBump (0 : E)) {h : E → ℝ}
     (hh : HasCompactSupport h) :
     HasCompactSupport (h ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] ρ.normed μ) := by
@@ -356,8 +355,8 @@ end RealKernelRight
 
 variable {d : ℕ}
 
-/-- **`Lᵖ` convergence of mollifications** (the form the extension files use). For `1 ≤ p`, an
-`Lᵖ` function `h`, and a family of normalised bumps whose outer radii tend to `0` (with a
+/-- **`Lᵖ` convergence of mollifications** (the form the extension files use). For `1 ≤ p`, an `Lᵖ`
+function `h` and a family of normalised bumps whose outer radii tend to `0` (with a
 bounded inner/outer ratio), the mollifications `h ⋆ ρ_ε` converge to `h` in `Lᵖ`. -/
 theorem tendsto_eLpNorm_convolution_sub {p : ℝ} (hp : 1 ≤ p)
     {h : EuclideanSpace ℝ (Fin d) → ℝ} (hh : MemLp h (ENNReal.ofReal p) volume)
@@ -404,7 +403,7 @@ theorem sum_toNNReal_eLpNorm_le {α : Type*} {m : MeasurableSpace α} {μ : Meas
     _ = d * B := by simp
 
 /-- **A continuous linear map into `Lp` from an almost everywhere linear family of functions.**
-The family `T` sends a point of a normed space to a function in `Lp`, linearly up to null sets,
+The family `T` sends a point of a normed space to a function in `Lp`, linearly up to null sets and
 with `‖T x‖_p ≤ C ‖x‖`. -/
 def lpCLM {X α F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup F]
     [NormedSpace ℝ F] {m : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞} [Fact (1 ≤ p)]

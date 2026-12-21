@@ -15,23 +15,22 @@ public import EllipticPdes.Spectrum.RellichDischarge
 
 `EllipticPdes.Spectrum.embL2_isCompact` is the compact embedding `H₀¹(Ω) ↪ L²(Ω)` on a bounded
 measurable domain. `EllipticPdes.Embedding.eLpNorm_le_of_mem_H01` bounds the same function at the
-Sobolev conjugate `2⋆`. Between the two exponents the embedding stays compact, which is
+Sobolev conjugate `2⋆`. Between the two exponents the embedding stays compact. This compactness is
 Rellich-Kondrachov in the form that asks nothing of the boundary.
 
 ## Interpolation in place of mollification
 
-The standard proof (Evans §5.7 Theorem 1) mollifies, bounding `‖u^ε - u‖_{L¹}` by `ε‖Du‖_{L¹}`
-uniformly over a
-bounded family, interpolating between `L¹` and `L^{p⋆}`, and finishing with Arzelà-Ascoli at fixed
-`ε`. The first and last moves produce compactness at the lower exponent, which
-`embL2_isCompact` already supplies here by a translation-modulus argument that needs no extension
-operator. What remains is the interpolation, `EllipticPdes.Analysis.eLpNorm_le_rpow_mul_rpow`,
-applied between `L²` and `L^{2⋆}` in place of `L¹` and `L^{p⋆}`: a finite net of the unit
-ball's image in `L²` is a net in `L^q`, since the `L^{2⋆}` seminorms of the differences are
-bounded on the ball.
+The standard proof (Evans §5.7 Theorem 1) mollifies and bounds `‖u^ε - u‖_{L¹}` by `ε‖Du‖_{L¹}`
+uniformly over a bounded family, interpolates between `L¹` and `L^{p⋆}` and finishes with
+Arzelà-Ascoli at fixed `ε`. The first and last moves produce compactness at the lower exponent that
+`embL2_isCompact` already supplies here by a translation-modulus argument that needs no
+extension operator. What remains is the interpolation,
+`EllipticPdes.Analysis.eLpNorm_le_rpow_mul_rpow`, applied between `L²` and `L^{2⋆}` in place of `L¹`
+and `L^{p⋆}`: a finite net of the unit ball's image in `L²` is a net in `L^q`, since the `L^{2⋆}`
+seminorms of the differences are bounded on the ball.
 
-The exponent hypothesis is the reciprocal relation `1/q = θ/2 + (1-θ)/2⋆` with `θ ∈ (0,1)`, which
-is what `2 < q < 2⋆` amounts to, in the form the estimates use.
+The exponent hypothesis is the reciprocal relation `1/q = θ/2 + (1-θ)/2⋆` with `θ ∈ (0,1)`. That
+relation amounts to `2 < q < 2⋆` in the form the estimates use.
 
 ## Main declarations
 
@@ -187,7 +186,7 @@ embedding `H₀¹(Ω) ↪ L^q(Ω)` is a compact operator for every `q` strictly 
 Sobolev conjugate `2⋆`, the strictness being the hypothesis `1/q = θ/2 + (1-θ)/2⋆` with
 `θ ∈ (0,1)`.
 
-A finite net of the unit ball's image in `L²(Ω)`, which `embL2_isCompact` supplies, is a net in
+A finite net of the unit ball's image in `L²(Ω)` supplied by `embL2_isCompact` is a net in
 `L^q(Ω)` at the radius the interpolation estimate names. No regularity of the boundary is used,
 the zero-boundary condition standing in for it. -/
 theorem rellichEmbL_isCompact (hΩm : MeasurableSet Ω) (hΩb : IsBounded Ω) (hd : 2 < d)
@@ -208,14 +207,14 @@ section LowExponent
 variable [Fact (1 ≤ (q : ℝ≥0∞))]
 
 /-- On a finite measure the identity includes `L²` into `L^q` for `q ≤ 2`, as a continuous linear
-map, with the operator norm the measure supplies. -/
+map with the operator norm the measure supplies. -/
 def lqOfL2 [IsFiniteMeasure (volume.restrict Ω)] (hq2 : (q : ℝ≥0∞) ≤ 2) :
     L2D Ω →L[ℝ] Lp ℝ (q : ℝ≥0∞) (volume.restrict Ω) :=
   lpInclusion (volume.restrict Ω) hq2
 
 /-- **Compactness at every exponent up to `2`.** Below the `L²` exponent the embedding factors
-through `embL2`, the finite measure supplying the inclusion, so compactness is inherited rather
-than interpolated. Together with `rellichEmbL_isCompact` this covers the range `1 ≤ q < 2⋆` of Evans
+through `embL2` by the inclusion that the finite measure supplies. Compactness is therefore
+inherited. Together with `rellichEmbL_isCompact` this covers the range `1 ≤ q < 2⋆` of Evans
 §5.7 Theorem 1 at `p = 2`. -/
 theorem rellichEmbL_isCompact_of_le (hΩm : MeasurableSet Ω) (hΩb : IsBounded Ω) (hd : 2 < d)
     (hq : ((2 : ℝ≥0) : ℝ)⁻¹ - (d : ℝ)⁻¹ ≤ (q : ℝ)⁻¹) (hq2 : (q : ℝ≥0∞) ≤ 2) :
@@ -238,9 +237,9 @@ greater than
 two, the embedding `H₀¹(Ω) ↪ L^q(Ω)` is compact at every exponent `q` strictly below the Sobolev
 conjugate `2⋆`.
 
-The two halves are proved differently: up to `2` the embedding factors through `embL2`, and above
-it the `L²` net is refined by interpolation. The interpolation parameter of the second half is
-recovered here from `q < 2⋆` rather than assumed. -/
+The two halves are proved differently: up to `2` the embedding factors through `embL2` and above it
+the `L²` net is refined by interpolation. The interpolation parameter of the second half is
+recovered here from `q < 2⋆` and does not appear as a hypothesis. -/
 theorem rellichEmbL_isCompact_of_lt (hΩm : MeasurableSet Ω) (hΩb : IsBounded Ω) (hd : 2 < d)
     (hq : ((2 : ℝ≥0) : ℝ)⁻¹ - (d : ℝ)⁻¹ ≤ (q : ℝ)⁻¹) (hq0 : q ≠ 0)
     (hp' : (p' : ℝ)⁻¹ = ((2 : ℝ≥0) : ℝ)⁻¹ - (d : ℝ)⁻¹) (hp'0 : p' ≠ 0) (hqlt : q < p') :

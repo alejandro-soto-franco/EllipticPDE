@@ -14,20 +14,20 @@ public import EllipticPdes.Extension.BallChart
 # Poincaré's inequality with the mean subtracted
 
 On a bounded connected open domain with `C¹` boundary, an element of `H¹(Ω)` is within a
-constant times the `L²` norm of its gradient of its mean. This is Evans §5.8.1 Theorem 1 at
-`p = 2`. Only the gradient appears on the right, which is what distinguishes it from the
+constant times the `L²` norm of its gradient of its mean. This inequality is Evans §5.8.1 Theorem 1
+at `p = 2`. Only the gradient appears on the right. That distinguishes it from the
 Poincaré inequality on `H₀¹(Ω)` the library runs existence on, where the boundary condition
 replaces the subtraction of the mean.
 
 The proof is Evans's, by contradiction. Were the estimate false, a sequence of elements of unit
-`L²` norm, zero mean and gradient tending to zero would exist; Rellich-Kondrachov on the graph
-space makes a subsequence converge in `L²`, the limit has zero weak gradient because the graph
-space is closed, so it is constant on the connected domain, its mean is zero, so it vanishes,
-against its unit norm.
+`L²` norm, zero mean and gradient tending to zero would exist. Rellich-Kondrachov on the graph space
+makes a subsequence converge in `L²`. The limit has zero weak gradient because the graph space is
+closed and is therefore constant on the connected domain. Its mean is zero and it therefore
+vanishes, against its unit norm.
 
 ## Main declarations
 
-* `EllipticPdes.Sobolev.constGraph`: the graph of a constant, with zero gradient, and
+* `EllipticPdes.Sobolev.constGraph`: the graph of a constant with zero gradient, together with
   `constGraph_mem_W12`.
 * `EllipticPdes.Sobolev.meanL2`: the mean over the domain as a continuous linear functional on
   `L²(Ω)`.
@@ -87,7 +87,7 @@ def constGraph (c : ℝ) : H1amb Ω :=
 @[simp] theorem constGraph_succ (c : ℝ) (k : Fin d) : constGraph hΩb c k.succ = 0 := by
   rw [constGraph, PiLp.toLp_apply, Fin.cons_succ]
 
-/-- **Membership of a constant in the graph space**, with zero weak gradient: a test
+/-- **Membership of a constant in the graph space** with zero weak gradient: a test
 function's partial derivative integrates to zero. -/
 theorem constGraph_mem_W12 (c : ℝ) : constGraph hΩb c ∈ W12 Ω := by
   have := isFiniteMeasure_restrict_of_isBounded hΩb
@@ -145,8 +145,8 @@ end Constants
 
 /-- **A limit of elements with vanishing gradient is constant.** If `V k ∈ W12 Ω` have gradient
 coordinates bounded by `γ k → 0` and a subsequence of their function coordinates converges in
-`L²(Ω)` to `v`, then `v` is a constant class on a connected open set: the limit graph
-`(v, 0, …, 0)` lies in the closed subspace `W12 Ω`, so `v` has zero weak gradient. -/
+`L²(Ω)` to `v`, then `v` is a constant class on a connected open set: the limit graph `(v, 0, …, 0)`
+lies in the closed subspace `W12 Ω`. Hence `v` has zero weak gradient. -/
 theorem exists_eq_constL2_of_tendsto_zero_gradient (hΩopen : IsOpen Ω)
     (hΩb : Bornology.IsBounded Ω) (hconn : IsPreconnected Ω) {V : ℕ → W12 Ω} {φ : ℕ → ℕ}
     (hφ : StrictMono φ) {v : L2D Ω} (hlim : Tendsto (fun j => embW12 Ω (V (φ j))) atTop (𝓝 v))
@@ -191,7 +191,7 @@ theorem exists_eq_constL2_of_tendsto_zero_gradient (hΩopen : IsOpen Ω)
   exact ⟨c, Lp.ext (hc.trans (coeFn_constL2 hΩb c).symm)⟩
 
 /-- **Normalisation of a violator of Poincaré's inequality.** If `c` times the gradient norm of
-`U` is below the distance of `U` from its mean, subtracting the mean and dividing by that
+`U` is below the distance of `U` from its mean, then subtracting the mean and dividing by that
 distance gives an element of `W12 Ω` whose function part has norm one and mean zero, whose
 gradient coordinates are at most `1 / c`, and which has norm at most two when `1 ≤ c`. -/
 theorem exists_normalised_of_lt_poincare (hΩb : Bornology.IsBounded Ω)

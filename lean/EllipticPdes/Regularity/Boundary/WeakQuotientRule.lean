@@ -13,28 +13,28 @@ public import EllipticPdes.Regularity.DifferentiatedEquation
 
 Step 5 of the proof of Evans, *Partial Differential Equations* (2nd ed.), §6.3.2,
 Theorem 4 (*Boundary `H²` regularity*) rearranges the nondivergence form (52) of `Lu = f`
-into (53), isolating `a^{nn} u_{x_n x_n}`, and then divides by `a^{nn} ≥ θ > 0` (equation
+into (53) so as to isolate `a^{nn} u_{x_n x_n}` and then divides by `a^{nn} ≥ θ > 0` (equation
 (54), ellipticity at `ξ = e_n`) to reach the pointwise bound (55) on `u_{x_n x_n}`.
 
-At the point that step is invoked only the tangential second derivatives are known to be
-`L²`, so (53) is available as a statement about the weak derivative of the *product*
-`a^{nn} u_{x_n}`, and the passage to `u_{x_n} ∈ H¹` needs a division. This file supplies
+At the point that step is invoked only the tangential second derivatives are known to be `L²`.
+Equation (53) is therefore available as a statement about the weak derivative of the *product*
+`a^{nn} u_{x_n}` and the passage to `u_{x_n} ∈ H¹` needs a division. This file supplies
 that division: the inverse of the weighted product rule
 `EllipticPdes.Regularity.HasWeakDerivOn.mul_isWkInfty_left`.
 
-The mathematical content is one line, `v = a⁻¹ · (a · v)`, and the whole difficulty sits in the
+The mathematical content is one line, `v = a⁻¹ · (a · v)`. The whole difficulty sits in the
 hypotheses on `a`. A bounded measurable `a` bounded away from zero falls short, since
 differentiating `a⁻¹` needs a derivative of `a`. What the argument needs is
 
-* `a ∈ C¹`, so that `a⁻¹` is `C¹` wherever `a` does not vanish;
-* `a ≥ θ > 0` almost everywhere, which continuity of `a` upgrades to an everywhere bound
-  (`le_of_ae_le_of_continuous`), and which then bounds `a⁻¹` by `θ⁻¹`;
-* `∂_ℓ a` bounded almost everywhere, so that `∂_ℓ(a⁻¹) = -(∂_ℓ a)/a²` is a bounded weight
+* `a ∈ C¹` so that `a⁻¹` is `C¹` wherever `a` does not vanish.
+* `a ≥ θ > 0` almost everywhere, a bound that continuity of `a` upgrades to an everywhere bound
+  (`le_of_ae_le_of_continuous`) and that then bounds `a⁻¹` by `θ⁻¹`.
+* `∂_ℓ a` bounded almost everywhere so that `∂_ℓ(a⁻¹) = -(∂_ℓ a)/a²` is a bounded weight
   and the resulting derivative lands in `L²`.
 
-The project's `IsC1Coeff` mixin supplies the first and third of these for a coefficient
-matrix, and `EllipticCoeff.lam_le_diag` below supplies the second from ellipticity at
-`ξ = e_k`, which is Evans (54).
+The project's `IsC1Coeff` mixin supplies the first and third of these for a coefficient matrix. The
+lemma `EllipticCoeff.lam_le_diag` below supplies the second from ellipticity at `ξ = e_k` as in
+Evans (54).
 
 ## Main declarations
 
@@ -43,9 +43,9 @@ matrix, and `EllipticCoeff.lam_le_diag` below supplies the second from elliptici
 * `EllipticPdes.Sobolev.EllipticCoeff.lam_le_diag`: Evans (54), ellipticity at `ξ = e_k`.
 * `HasWeakDerivOn.of_mul_contDiff_left`: the division itself.
 * `exists_hasWeakDerivOn_of_mul_contDiff_left`: the same with the quotient class built and
-  estimated, `‖∂_ℓ v‖ ≤ θ⁻¹‖∂_ℓ(a·v)‖ + (M/θ)‖v‖`, which is Evans (55).
-* `exists_hasWeakDerivOn_of_mul_diag`: the packaged form for a `C¹` elliptic bundle, with
-  the diagonal entry `a_{kk}` as the weight and ellipticity discharging the lower bound.
+  estimated by `‖∂_ℓ v‖ ≤ θ⁻¹‖∂_ℓ(a·v)‖ + (M/θ)‖v‖`, as in Evans (55).
+* `exists_hasWeakDerivOn_of_mul_diag`: the packaged form for a `C¹` elliptic bundle, in which the
+  diagonal entry `a_{kk}` is the weight and ellipticity discharges the lower bound.
 -/
 
 @[expose] public section
@@ -64,9 +64,9 @@ variable {d : ℕ}
 /-! ### Everywhere bound from an almost-everywhere bound -/
 
 /-- **Pointwise lower bound for a continuous function bounded below almost everywhere.**
-The set on which the bound is satisfied is closed, and it is dense because its complement is
-null and `volume` charges every nonempty open set, so it is the whole space. This is what turns
-the almost-everywhere ellipticity of `EllipticCoeff` into the everywhere positivity that
+The set on which the bound is satisfied is closed. Since its complement is null and `volume` charges
+every nonempty open set, the set is also dense and therefore the whole space. The lemma turns the
+almost-everywhere ellipticity of `EllipticCoeff` into the everywhere positivity that
 `ContDiff.inv` demands. -/
 theorem le_of_ae_le_of_continuous {a : EuclideanSpace ℝ (Fin d) → ℝ} (ha : Continuous a)
     {θ : ℝ} (h : ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), θ ≤ a x)
@@ -88,9 +88,9 @@ open MeasureTheory
 variable {d : ℕ}
 
 /-- **Ellipticity on the diagonal (Evans, *Partial Differential Equations* (2nd ed.),
-§6.3.2, Theorem 4, proof step 5, equation (54)).** Testing uniform ellipticity against
-`ξ = e_k` leaves the single diagonal entry `a_{kk}`, so `a_{kk}(x) ≥ lam > 0` almost
-everywhere. Evans states this at `k = n` to divide by `a^{nn}` in (53). -/
+§6.3.2, Theorem 4, proof step 5, equation (54)).** Testing uniform ellipticity against `ξ = e_k`
+leaves the single diagonal entry `a_{kk}` and gives `a_{kk}(x) ≥ lam > 0` almost everywhere. Evans
+states this at `k = n` to divide by `a^{nn}` in (53). -/
 theorem lam_le_diag (A : EllipticCoeff d) (k : Fin d) :
     ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), A.lam ≤ A.a x k k := by
   filter_upwards [A.elliptic] with x hx
@@ -124,14 +124,14 @@ private theorem partialD_inv {a : EuclideanSpace ℝ (Fin d) → ℝ} (ha : Cont
 
 set_option linter.unusedVariables false in
 /-- **Weak-derivative division by a `C¹` weight bounded away from zero.** If `a · v` has weak
-`ℓ`-derivative `dav` on `V`, and `a` is `C¹` with `a ≥ θ > 0` almost everywhere and
+`ℓ`-derivative `dav` on `V` and `a` is `C¹` with `a ≥ θ > 0` almost everywhere and
 `∂_ℓ a` bounded almost everywhere, then `v` itself has weak `ℓ`-derivative
 `(dav - (∂_ℓ a) · v) / a` on `V`.
 
-This is the inverse of the weak Leibniz rule `HasWeakDerivOn.mul_isWkInfty_left`, and is what
-step 5 of the proof of Evans, *Partial Differential Equations* (2nd ed.), §6.3.2, Theorem 4
-(*Boundary `H²` regularity*) needs to pass from the rearranged equation (53), which controls
-the weak derivative of the product `a^{nn} u_{x_n}`, to `u_{x_n} ∈ H¹` and hence to the
+This statement is the inverse of the weak Leibniz rule `HasWeakDerivOn.mul_isWkInfty_left`, and step
+5 of the proof of Evans, *Partial Differential Equations* (2nd ed.), §6.3.2, Theorem 4 (*Boundary
+`H²` regularity*) needs it to pass from the rearranged equation (53) that controls the weak
+derivative of the product `a^{nn} u_{x_n}` to `u_{x_n} ∈ H¹` and hence to the
 pointwise bound (55). Proved by writing `v = a⁻¹ · (a · v)` and applying the product rule at the
 weight `a⁻¹`, whose `C¹` regularity is where the hypotheses on `a` are spent. -/
 @[nolint unusedArguments]
@@ -236,8 +236,8 @@ theorem exists_hasWeakDerivOn_of_mul_contDiff_left {V : Set (EuclideanSpace ℝ 
 
 /-- **Packaged form for a `C¹` elliptic bundle.** With `a := a_{kk}` the `k`-th diagonal
 coefficient entry, ellipticity supplies the lower bound `a_{kk} ≥ lam > 0` (Evans (54)) and
-`IsC1Coeff` supplies both the `C¹` regularity and the gradient bound `A₁`, so the division runs
-on the data the boundary programme already has. At `ℓ = k = n` this is exactly the passage from
+`IsC1Coeff` supplies both the `C¹` regularity and the gradient bound `A₁`. The division therefore
+runs on the data the boundary programme already has. At `ℓ = k = n` this is exactly the passage from
 the rearranged equation (53) to `u_{x_n} ∈ H¹` in step 5 of the proof of Evans, *Partial
 Differential Equations* (2nd ed.), §6.3.2, Theorem 4 (*Boundary `H²` regularity*). -/
 @[nolint unusedArguments]

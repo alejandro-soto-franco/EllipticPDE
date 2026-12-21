@@ -13,15 +13,15 @@ public import Mathlib.MeasureTheory.Function.Holder
 # Sobolev space `W^{k,p}(U)`
 
 The space `W^{k,p}(U)` is realised as the graph of the weak-derivative operator inside the
-product `L^p(U)^N` over the multi-indices of order at most `k`. The product has the `ℓ^p`
-norm (`PiLp p`), which for `p < ∞` is Evans's norm
+product `L^p(U)^N` over the multi-indices of order at most `k`. The product has the `ℓ^p` norm
+(`PiLp p`). For `p < ∞` that norm is Evans's norm
 `‖u‖ = (∑_{|α| ≤ k} ‖D^α u‖_p^p)^{1/p}`. Coordinate `α` of an element is the candidate
 `α`-th weak derivative and coordinate `0` is the function. The weak-derivative relation is the
 kernel of one continuous linear functional per multi-index and test function. The graph is a
 closed submodule of a complete space and is therefore complete.
 
-The functional pairs an `L^p` class against a smooth compactly supported function, which lies
-in the conjugate `L^{p'}`. Hölder's inequality (`ContinuousLinearMap.lpPairing`) gives
+The functional pairs an `L^p` class against a smooth compactly supported function that lies in the
+conjugate `L^{p'}`. Hölder's inequality (`ContinuousLinearMap.lpPairing`) gives
 continuity for every `p ∈ [1, ∞]` with no case split on `p = ∞`.
 
 ## Main declarations
@@ -56,8 +56,8 @@ namespace EllipticPdes.Sobolev
 variable {d k : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {U : Set (EuclideanSpace ℝ (Fin d))}
   {φ : EuclideanSpace ℝ (Fin d) → ℝ}
 
-/-- The ambient space of `W^{k,p}(U)`: one `L^p(U)` class for each multi-index of order at most
-`k`, with the `ℓ^p` norm. Coordinate `α` is the candidate `α`-th weak derivative. -/
+/-- The ambient space of `W^{k,p}(U)`: one `L^p(U)` class for each multi-index of order at most `k`
+with the `ℓ^p` norm. Coordinate `α` is the candidate `α`-th weak derivative. -/
 abbrev WkpGraph (d k : ℕ) (p : ℝ≥0∞) (U : Set (EuclideanSpace ℝ (Fin d))) : Type :=
   WithLp p (MultiIdx d k → Lp ℝ p (volume.restrict U))
 
@@ -91,8 +91,8 @@ theorem lpPair_apply {g : EuclideanSpace ℝ (Fin d) → ℝ} (hg : Continuous g
 
 /-- **Weak-derivative constraint.** For a multi-index `α` and a test function `φ` of `U`,
 the functional on `WkpGraph` sending `F` to
-`∫_U F₀ D^α φ - (-1)^{|α|} ∫_U F_α φ`. Hölder's inequality makes it continuous, and its kernel
-over all `α` and `φ` is `W^{k,p}(U)`. -/
+`∫_U F₀ D^α φ - (-1)^{|α|} ∫_U F_α φ`. Hölder's inequality makes it continuous. Its kernel over all
+`α` and `φ` is `W^{k,p}(U)`. -/
 def constraint (α : MultiIdx d k) (h : IsTestFn U φ) : WkpGraph d k p U →L[ℝ] ℝ :=
   let hD := h.iterPartialD (MultiIdx.dirs α.toFun)
   (lpPair hD.continuous hD.hasCompactSupport).comp
@@ -128,7 +128,7 @@ theorem isClosed_Wkp : IsClosed (Wkp d k p U : Set (WkpGraph d k p U)) := by
   refine isClosed_iInter fun α => isClosed_iInter fun φ => isClosed_iInter fun h => ?_
   exact ContinuousLinearMap.isClosed_ker _
 
-/-- **Completeness of `W^{k,p}(U)`.** It is a closed subspace of the complete space
+/-- **Completeness of `W^{k,p}(U)`.** The space is a closed subspace of the complete space
 `WkpGraph`. Evans §5.2.3 Theorem 2 (p. 262). -/
 theorem Wkp.completeSpace : CompleteSpace (Wkp d k p U) :=
   isClosed_Wkp.completeSpace_coe

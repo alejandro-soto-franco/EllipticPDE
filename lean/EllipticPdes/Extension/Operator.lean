@@ -16,12 +16,12 @@ subordinate to that cover with
 each support compactly inside its neighbourhood, and sets `ū = ∑ᵢ Pᵢ ūᵢ`. This file carries out
 that sum.
 
-Each piece is a local extension cut down by its piece of the partition, so the cutoff comes
-after the extension. That order is what makes the sum agree with the class: where a piece of the
-partition is nonzero the point lies in that chart's ball, where the local extension agrees with
-the class, so the piece equals `Pᵢ u` there and off the ball both sides vanish. The pieces then
-add to `u` because the partition adds to one. Every piece is a linear map on pairs of a class and
-a gradient, so the sum is.
+Since each piece is a local extension cut down by its piece of the partition, the cutoff comes after
+the extension. That order makes the sum agree with the class. A point where a piece of the partition
+is nonzero lies in that chart's ball, on which the local extension agrees with the class. The piece
+therefore equals `Pᵢ u` there and off the ball both sides vanish. The pieces then
+add to `u` because the partition adds to one. Since every piece is a linear map on pairs of a class
+and a gradient, the sum is.
 
 Evans asserts the support clause in one sentence of the gluing step. Here it follows by one more
 cutoff: any open set the closure of the domain sits in admits a smooth cutoff equal to one on
@@ -29,16 +29,16 @@ that closure, and multiplying by it moves the support inside without disturbing 
 
 ## Constant of clause (iii)
 
-The partition, the charts, the radii and the supremum of each piece and of its partials all
-depend on the domain alone, so `extension_bound` fixes them before the class appears and sums
-the local constants of `localExtension_bound` over the finitely many pieces. That is clause
-(iii): one constant, depending on the domain and the exponent, bounding the extension and its
+Since the partition, the charts, the radii and the supremum of each piece and of its partials all
+depend on the domain alone, `extension_bound` fixes them before the class appears and sums
+the local constants of `localExtension_bound` over the finitely many pieces. The result is clause
+(iii): one constant that depends on the domain and the exponent and bounds the extension and its
 gradient by the class and its gradient over the domain.
 
 ## Main declarations
 
 * `EllipticPdes.Extension.extOp`: the glued extension, as a linear map on pairs.
-* `EllipticPdes.Extension.extension_bound`: the class extends across the whole boundary, with a
+* `EllipticPdes.Extension.extension_bound`: the class extends across the whole boundary with a
   constant taken before the class.
 * `EllipticPdes.Extension.exists_extension_bound`: the same with the partition quantified away.
 * `EllipticPdes.Extension.exists_cutoff_one_on_compact`: a smooth cutoff between a compact set
@@ -48,7 +48,7 @@ gradient by the class and its gradient over the domain.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations* (2nd ed.), §5.4 Theorem 1 (p. 268), gluing step of
+L. C. Evans, *Partial Differential Equations* (2nd ed.), §5.4 Theorem 1 (p. 268), the gluing step of
 the proof.
 -/
 
@@ -69,9 +69,9 @@ variable {d : ℕ}
 /-! ### The pieces and their sum -/
 
 /-- **One piece of the glued extension, as a linear map on pairs.** The interior piece is the
-pair cut down by its piece of the partition; a boundary piece is the local extension of its
-chart, cut down the same way. The cutoff comes after the extension, which is what makes the
-piece agree with `Pᵢ u` on the domain. -/
+pair cut down by its piece of the partition. A boundary piece is the local extension of its chart,
+cut down the same way. The cutoff comes after the extension and so makes the piece agree with `Pᵢ u`
+on the domain. -/
 def extPieceOp {Ω : Set (EuclideanSpace ℝ (Fin d))} (P : BoundaryPartition d Ω) :
     Option {x // x ∈ P.centres} → SobolevPair d →ₗ[ℝ] SobolevPair d
   | none => cutOp (P.part none)
@@ -188,7 +188,7 @@ theorem extPieceOp_bound {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩopen : IsOp
       exact (h5 k).trans_eq (by rw [mul_assoc])
 
 /-- **Gluing step with its constant** (proof of Evans §5.4 Theorem 1): the local
-extensions glued with the partition of unity extend the class across the whole boundary, and one
+extensions glued with the partition of unity extend the class across the whole boundary. One
 constant, taken before the class, bounds the extension and its gradient by the class and its
 gradient over the domain. -/
 theorem extension_bound {Ω : Set (EuclideanSpace ℝ (Fin d))}
@@ -235,8 +235,8 @@ theorem extension_bound {Ω : Set (EuclideanSpace ℝ (Fin d))}
   · exact hbound _ fun i => (hpiece i).2.2.2.2.1
   · exact fun k => hbound _ fun i => (hpiece i).2.2.2.2.2 k
 
-/-- **Gluing step with its constant**, with the partition and the extension quantified
-away. This is the form the support clause and the embedding consume. -/
+/-- **Gluing step with its constant** after the partition and the extension are quantified away. The
+result is the form the support clause and the embedding consume. -/
 theorem exists_extension_bound (hd : 0 < d) {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (hC1 : HasC1Boundary Ω)
     {p : ℝ≥0∞} (hp : 1 ≤ p) :
@@ -286,22 +286,21 @@ theorem exists_cutoff_one_on_compact {K U : Set (EuclideanSpace ℝ (Fin d))}
     fun y hy => (h1 y).1 hy⟩
 
 /-- **Extension with its support cut into a given open set.** One more cutoff, equal to
-one on the closure of the domain, which leaves the agreement alone and moves the support. -/
+one on the closure of the domain, leaves the agreement alone and moves the support. -/
 def extSubsetFun {Ω : Set (EuclideanSpace ℝ (Fin d))} (P : BoundaryPartition d Ω)
     (χ u : EuclideanSpace ℝ (Fin d) → ℝ) : EuclideanSpace ℝ (Fin d) → ℝ :=
   fun y => χ y * extFun P u y
 
-/-- **Gradient of that extension**, with the cutoff's own derivative. -/
+/-- **Gradient of that extension** including the cutoff's own derivative. -/
 def extSubsetGrad {Ω : Set (EuclideanSpace ℝ (Fin d))} (P : BoundaryPartition d Ω)
     (χ u : EuclideanSpace ℝ (Fin d) → ℝ) (g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ)
     (k : Fin d) : EuclideanSpace ℝ (Fin d) → ℝ :=
   fun y => χ y * extFunGrad P u g k y + partialD k χ y * extFun P u y
 
 /-- **Extension theorem** (Evans §5.4 Theorem 1), all three clauses. The extension agrees with the
-class on
-the domain, is supported inside any open set the closure of the domain sits in, and is bounded
-in every `Lᵖ` seminorm, together with its gradient, by the class and its gradient over the
-domain, with one constant taken before the class. -/
+class on the domain, is supported inside any open set the closure of the domain sits in, and is
+bounded in every `Lᵖ` seminorm, together with its gradient, by the class and its gradient over the
+domain with one constant that is taken before the class. -/
 theorem extension_subset_bound {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
     (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (P : BoundaryPartition d Ω)
     {χ : EuclideanSpace ℝ (Fin d) → ℝ} (hχc : ContDiff ℝ (⊤ : ℕ∞) χ)
@@ -348,9 +347,8 @@ theorem extension_subset_bound {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
       _).trans_eq hK.symm)
   · exact (h5 k).trans_eq hK.symm
 
-/-- **Extension theorem** (Evans §5.4 Theorem 1), all three clauses, with the partition, the cutoff
-and
-the extension quantified away. -/
+/-- **Extension theorem** (Evans §5.4 Theorem 1) with all three clauses and with the partition, the
+cutoff and the extension quantified away. -/
 theorem exists_extension_subset_bound (hd : 0 < d) {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
     (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (hC1 : HasC1Boundary Ω)
     (hΩ'open : IsOpen Ω') (hsub : closure Ω ⊆ Ω') {p : ℝ≥0∞} (hp : 1 ≤ p) :

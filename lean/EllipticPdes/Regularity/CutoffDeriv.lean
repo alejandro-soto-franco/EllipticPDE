@@ -14,19 +14,19 @@ public import EllipticPdes.Regularity.WeakLimit
 
 Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 2 bootstraps interior
 regularity by running the interior `H²` estimate on a derivative `∂_ℓ u` of the weak solution.
-`EllipticPdes.Regularity.interior_H2_estimate` quantifies its solution over `H₀¹(Ω)`, and `∂_ℓ
-u` has no boundary condition, so the derivative has to be cut off before it can be fed back in.
+Because `EllipticPdes.Regularity.interior_H2_estimate` quantifies its solution over `H₀¹(Ω)` and
+`∂_ℓ u` has no boundary condition, the derivative has to be cut off before it can be fed back in.
 This file supplies the resulting admissibility statement: for the middle cutoff `ξ` of a cutoff
 tower, the product `ξ · ∂_ℓ u` is again an element of `H₀¹(Ω)`.
 
 The route is a weak limit of the discrete family `cutoffMul ξ (diffQuotG ℓ h u)`, every member
 of which lies in `H₀¹(Ω)` by `cutoffMul_diffQuotG_mem_H01`. The family is bounded in the graph
 norm uniformly in the step: the function coordinate and the second Leibniz summand of each
-gradient coordinate are controlled by the first-order bound `‖Dₖ^h u‖ ≤ ‖∂ₖu‖`, and the first
-Leibniz summand `ξ · Dₖ^h ∂ᵢu` is exactly what the master energy estimate
-`interior_diffQuot_energy_bound` controls. Weak sequential compactness then produces a limit,
-which stays in `H₀¹(Ω)` because a closed subspace equals its double orthogonal complement, and
-the function coordinate of the limit is pinned by the weak `L²` convergence of the difference
+gradient coordinate are controlled by the first-order bound `‖Dₖ^h u‖ ≤ ‖∂ₖu‖`. The first Leibniz
+summand `ξ · Dₖ^h ∂ᵢu` is exactly what the master energy estimate
+`interior_diffQuot_energy_bound` controls. Weak sequential compactness then produces a limit that
+stays in `H₀¹(Ω)` because a closed subspace equals its double orthogonal complement. The function
+coordinate of the limit is pinned by the weak `L²` convergence of the difference
 quotients.
 
 ## Main declarations
@@ -65,7 +65,7 @@ theorem inner_mulTest_comm {η : EuclideanSpace ℝ (Fin d) → ℝ} (hη : IsTe
 /-- **Uniform graph-norm bound.** For a weak solution `u` and a cutoff tower `T`, the discrete
 family `ξ · Dₗ^h u` is bounded in the ambient graph norm uniformly over all steps below a
 positive margin. The function coordinate and the second Leibniz summand of each gradient
-coordinate are handled by the first-order bound `‖Dₗ^h u₀‖ ≤ ‖∂ₗu‖`; the first Leibniz summand
+coordinate are handled by the first-order bound `‖Dₗ^h u₀‖ ≤ ‖∂ₗu‖`. The first Leibniz summand
 `ξ · Dₗ^h ∂ᵢu` is the quantity the master energy estimate
 `interior_diffQuot_energy_bound` controls, once the step is admissible for the tower (Evans,
 *Partial Differential Equations* (2nd ed.), §6.3.1). -/
@@ -156,18 +156,19 @@ Equations* (2nd ed.), §6.3.1, Theorem 2, step 3).** For a weak solution `u ∈ 
 `ξ · ∂_ℓ u` of the middle tower cutoff with a directional derivative of `u` is again an element
 of `H₀¹(Ω)`: there is `W ∈ H₀¹(Ω)` whose function coordinate is `ξ · ∂_ℓ u`. Since `H₀¹(Ω)`
 sits inside the weak-gradient graph space, the gradient coordinates of `W` are then the weak
-derivatives of `ξ · ∂_ℓ u`, which `hasWeakDeriv_extendL2_of_mem_H01` reads off.
+derivatives of `ξ · ∂_ℓ u`. The lemma `hasWeakDeriv_extendL2_of_mem_H01` reads off these
+derivatives.
 
-This is the admissibility step the `H^k` bootstrap needs and that Evans does not: his interior
-`H²` theorem asks only `u ∈ H¹(U)`, so he differentiates the equation without cutting off,
-whereas `EllipticPdes.Regularity.interior_H2_estimate` quantifies its solution over `H₀¹(Ω)` and
-`∂_ℓ u` has no boundary condition.
+The `H^k` bootstrap needs an admissibility step that Evans does not: since his interior `H²` theorem
+asks only `u ∈ H¹(U)`, he differentiates the equation without cutting off. Here
+`EllipticPdes.Regularity.interior_H2_estimate` quantifies its solution over `H₀¹(Ω)` and `∂_ℓ u` has
+no boundary condition.
 
 The proof takes a weak limit of the admissible discrete family `ξ · Dₗ^h u`, whose members lie
 in `H₀¹(Ω)` by `cutoffMul_diffQuotG_mem_H01` and which is bounded in the graph norm by
 `exists_cutoffMul_diffQuotG_norm_bound`. The limit stays in `H₀¹(Ω)` because a closed subspace
-of a Hilbert space equals its double orthogonal complement, and its function coordinate is
-pinned by the weak `L²` convergence `Dₗ^h u ⇀ ∂_ℓ u`. -/
+of a Hilbert space equals its double orthogonal complement. Its function coordinate is pinned by the
+weak `L²` convergence `Dₗ^h u ⇀ ∂_ℓ u`. -/
 theorem exists_mem_H01_mulTest_gradient (Op : FullEllipticOp d)
     (hΩm : MeasurableSet Ω) (hA : IsLipCoeff Op.toEllipticCoeff)
     {V : Set (EuclideanSpace ℝ (Fin d))} (T : CutoffTower Ω V)
@@ -212,14 +213,13 @@ theorem exists_mem_H01_mulTest_gradient (Op : FullEllipticOp d)
 Differential Equations* (2nd ed.), §6.3.1, Theorem 2, step 3).** For a weak solution
 `u ∈ H₀¹(Ω)` of `L u = f` with `W^{1,∞}` principal coefficients and a cutoff tower `T` for
 `V ⋐ Ω`, the product `ξ · ∂_ℓ u` of the middle tower cutoff with a directional derivative of
-`u` is an element `W` of `H₀¹(Ω)`, and each gradient coordinate `W_{k+1}` of that element is
+`u` is an element `W` of `H₀¹(Ω)` such that each gradient coordinate `W_{k+1}` of that element is
 the weak `k`-derivative of `ξ · ∂_ℓ u` on the whole space.
 
-This is the admissibility step that lets `EllipticPdes.Regularity.interior_H2_estimate`, whose
-solution is quantified over `H₀¹(Ω)`, be applied to a derivative of `u`, which has no boundary
-condition of its own. Because `ξ ≡ 1` on `tsupport ζ`, and `ζ ≡ 1` on `V`, the function
-coordinate agrees with `∂_ℓ u` on a neighbourhood of `V`, so nothing is lost on the region of
-interest. -/
+This admissibility step lets `EllipticPdes.Regularity.interior_H2_estimate`, whose solution is
+quantified over `H₀¹(Ω)`, be applied to a derivative of `u` that has no boundary condition of its
+own. Because `ξ ≡ 1` on `tsupport ζ` and `ζ ≡ 1` on `V`, the function coordinate agrees with `∂_ℓ u`
+on a neighbourhood of `V` and nothing is lost on the region of interest. -/
 theorem interior_cutoffGrad_mem_H01 (Op : FullEllipticOp d)
     (hΩm : MeasurableSet Ω) (hA : IsLipCoeff Op.toEllipticCoeff)
     {V : Set (EuclideanSpace ℝ (Fin d))} (T : CutoffTower Ω V)
@@ -236,8 +236,8 @@ theorem interior_cutoffGrad_mem_H01 (Op : FullEllipticOp d)
 
 /-! ### Triviality of the cutoff on the base set -/
 
-/-- **Middle tower cutoff as `1` on the base set.** `ζ ≡ 1` on `V`, so `V` sits
-inside `tsupport ζ`, where `ξ ≡ 1`. -/
+/-- **Middle tower cutoff as `1` on the base set.** Since `ζ ≡ 1` on `V`, the set `V` sits inside
+`tsupport ζ`, where `ξ ≡ 1`. -/
 theorem CutoffTower.xi_eqOn_one_base {V : Set (EuclideanSpace ℝ (Fin d))}
     (T : CutoffTower Ω V) : Set.EqOn T.ξ 1 V := by
   intro x hx

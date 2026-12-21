@@ -13,15 +13,15 @@ public import EllipticPdes.Existence.Garding
 # `W^{k,∞}` regularity for the transport and zeroth-order coefficients
 
 `EllipticPdes.Sobolev.FullEllipticOp` gives `b` and `c` sup bounds and measurability and no
-derivatives at all, which is everything the existence theory and the interior `H²` estimate
-need. The higher interior regularity theorem (Evans §6.3.1 Theorem 2) asks `a^{ij}, b^i, c ∈
-C^{m+1}`, the same order for every coefficient. Its induction differentiates the lower-order
-terms once less often than the principal part, so the development asks `b_i, c ∈ W^{k+1,∞}`
-beside `a_{ij} ∈ W^{k+2,∞}`. This file supplies that hypothesis.
+derivatives at all. Those data are all the existence theory and the interior `H²` estimate need. The
+higher interior regularity theorem (Evans §6.3.1 Theorem 2) asks `a^{ij}, b^i, c ∈ C^{m+1}`, the
+same order for every coefficient. Since the induction of that theorem differentiates the lower-order
+terms once less often than the principal part, the development asks `b_i, c ∈ W^{k+1,∞}` beside
+`a_{ij} ∈ W^{k+2,∞}`. This file supplies that hypothesis.
 
 ## Scalar predicate and bundle
 
-`IsWkInfty f k` states the hypothesis for a single scalar function, and `IsWkInftyLower`
+`IsWkInfty f k` states the hypothesis for a single scalar function. The bundle `IsWkInftyLower`
 bundles it over the `d + 1` lower-order coefficients with a constant uniform across them.
 Splitting it this way lets `IsWkInfty.deriv` be stated once and used for `b`, for `c`, and for
 anything else the induction differentiates.
@@ -33,7 +33,7 @@ anything else the induction differentiates.
 * `IsWkInfty.ofContDiff`: a `Cᵏ` function with bounded derivatives satisfies it.
 * `IsWkInfty.const`: a constant satisfies it at every order.
 * `IsWkInftyCoeff.entry`: one entry of the coefficient matrix, as a scalar bundle.
-* `IsWkInftyLower`: the hypothesis on `b` and `c`, with a uniform constant.
+* `IsWkInftyLower`: the hypothesis on `b` and `c` with a uniform constant.
 -/
 
 @[expose] public section
@@ -51,8 +51,8 @@ variable {d : ℕ}
 /-! ### Scalar hypothesis -/
 
 /-- **`f ∈ W^{k,∞}`**, given as data: a family of weak derivatives indexed by lists of
-directions, each measurable and essentially bounded, with no continuity assumed. The order-zero
-member is `f` itself, so `bound 0` is a sup bound on `f`. -/
+directions, each measurable and essentially bounded with no continuity assumed. Since the order-zero
+member is `f` itself, `bound 0` is a sup bound on `f`. -/
 structure IsWkInfty (f : EuclideanSpace ℝ (Fin d) → ℝ) (k : ℕ) where
   /-- The chosen representative of the iterated weak derivative along a list of directions. -/
   D : List (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ
@@ -85,9 +85,9 @@ def mono (hf : IsWkInfty f k) (hlk : l ≤ k) : IsWkInfty f l where
   ess_bdd α hα := hf.ess_bdd α (hα.trans hlk)
 
 /-- **Differentiating the hypothesis.** From `f ∈ W^{k+1,∞}`, the first derivative `D [m]` is in
-`W^{k,∞}`, with family `α ↦ D (α ++ [m])` and the bounds shifted by one order. Appending on the
-right makes the lengths line up, exactly as in `HasIteratedWeakDerivOn.deriv`; this step lets
-the induction of Evans §6.3.1 Theorem 2 keep its coefficient hypothesis. -/
+`W^{k,∞}` with family `α ↦ D (α ++ [m])` and the bounds shifted by one order. Appending on the
+right makes the lengths line up, exactly as in `HasIteratedWeakDerivOn.deriv`. This step lets the
+induction of Evans §6.3.1 Theorem 2 keep its coefficient hypothesis. -/
 def deriv (hf : IsWkInfty f (k + 1)) (m : Fin d) : IsWkInfty (hf.D [m]) k where
   D α := hf.D (α ++ [m])
   D_nil := by simp
@@ -105,8 +105,8 @@ def deriv (hf : IsWkInfty f (k + 1)) (m : Fin d) : IsWkInfty (hf.D [m]) k where
     simpa [List.length_append] using h
 
 /-- **`Cᵏ` function with bounded derivatives in `W^{k,∞}`.** The classical iterated
-partials serve as the family, through `hasWeakPartial_partialD`, and the pointwise
-`iteratedFDeriv` bounds transfer through `abs_iterPartial_le`. Order zero is included here,
+partials form the family through `hasWeakPartial_partialD`. The pointwise `iteratedFDeriv` bounds
+transfer through `abs_iterPartial_le`. Order zero is included here,
 unlike in `IsCkCoeff`, where `EllipticCoeff.Λ` already has it. -/
 def ofContDiff {B : ℕ → ℝ} (hf : ContDiff ℝ ((k : ℕ) : ℕ∞) f) (hB : ∀ m, 0 ≤ B m)
     (hbd : ∀ m, m ≤ k → ∀ x, ‖iteratedFDeriv ℝ m f x‖ ≤ B m) : IsWkInfty f k where
@@ -128,10 +128,10 @@ def ofContDiff {B : ℕ → ℝ} (hf : ContDiff ℝ ((k : ℕ) : ℕ∞) f) (hB 
     Filter.Eventually.of_forall fun x =>
       (abs_iterPartial_le α hα hf x).trans (hbd α.length hα x)
 
-/-- **Constants in `W^{k,∞}` at every order.** Its derivatives past the zeroth vanish, so
-one bound serves every order. The datum of the induction step has a term with no coefficient at
-all, namely the derivative of the datum itself, and this is what lets it be treated as a
-weighted term like the rest. -/
+/-- **Constants in `W^{k,∞}` at every order.** Since its derivatives past the zeroth vanish, one
+bound serves every order. The datum of the induction step has a term with no coefficient at
+all, namely the derivative of the datum itself. The constant lets that term be treated as a weighted
+term like the rest. -/
 def const (c : ℝ) (k : ℕ) : IsWkInfty (fun _ : EuclideanSpace ℝ (Fin d) => c) k :=
   IsWkInfty.ofContDiff (B := fun _ => |c|) contDiff_const (fun _ => abs_nonneg c) (by
     intro m _ x
@@ -143,8 +143,8 @@ def const (c : ℝ) (k : ℕ) : IsWkInfty (fun _ : EuclideanSpace ℝ (Fin d) =>
 
 end IsWkInfty
 
-/-- **Single entry of the coefficient matrix as a `W^{k,∞}` function.** The matrix bundle
-already has a family for each entry, so the scalar bundle is that family read at a fixed pair of
+/-- **Single entry of the coefficient matrix as a `W^{k,∞}` function.** Since the matrix bundle
+already has a family for each entry, the scalar bundle is that family read at a fixed pair of
 indices. -/
 def IsWkInftyCoeff.entry {A : EllipticCoeff d} {k : ℕ} (hA : IsWkInftyCoeff A k) (i j : Fin d) :
     IsWkInfty (fun x => A.a x i j) k where
@@ -159,9 +159,8 @@ def IsWkInftyCoeff.entry {A : EllipticCoeff d} {k : ℕ} (hA : IsWkInftyCoeff A 
 /-! ### Bundle over the lower-order coefficients -/
 
 /-- **Hypothesis on the lower-order coefficients.** Every transport component and the
-zeroth-order coefficient lie in `W^{k,∞}`, with one constant serving all of them. The uniform
-constant is what the estimate of Evans §6.3.1 Theorem 2 is stated against, so it is recorded here
-rather than reconstructed as a maximum at the point of use. -/
+zeroth-order coefficient lie in `W^{k,∞}` with one constant serving all of them. Since the estimate
+of Evans §6.3.1 Theorem 2 is stated against the uniform constant, the constant is recorded here. -/
 structure IsWkInftyLower (Op : FullEllipticOp d) (k : ℕ) where
   /-- Each transport component is in `W^{k,∞}`. -/
   bReg : ∀ i, IsWkInfty (fun x => Op.b x i) k
@@ -189,8 +188,8 @@ def mono (hOp : IsWkInftyLower Op k) (hlk : l ≤ k) : IsWkInftyLower Op l where
   b_le i m := hOp.b_le i m
   c_le m := hOp.c_le m
 
-/-- The bundle of an operator whose transport components and zeroth-order coefficient each lie
-in `W^{k,∞}`, with the sum of the individual bounds as the uniform constant. -/
+/-- The bundle of an operator whose transport components and zeroth-order coefficient each lie in
+`W^{k,∞}`. The uniform constant is the sum of the individual bounds. -/
 def ofBundles (hb : ∀ i, IsWkInfty (fun x => Op.b x i) k) (hc : IsWkInfty Op.c k) :
     IsWkInftyLower Op k where
   bReg := hb

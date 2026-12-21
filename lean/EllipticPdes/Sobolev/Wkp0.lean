@@ -57,8 +57,9 @@ variable (d k U) in
 /-- **Space `H^k(U) = W^{k,2}(U)`.** Evans §5.2.2 Remark (i) (p. 258). -/
 abbrev Hk : Type := Wkp d k 2 U
 
-/-- **Inner product of `H^k(U)`.** It is the sum over `|α| ≤ k` of the `L²(U)` inner products
-of the coordinates. Evans §5.2.2 Remark (i) (p. 258) states that `H^k(U)` is a Hilbert space. -/
+/-- **Inner product of `H^k(U)`.** The inner product is the sum over `|α| ≤ k` of the `L²(U)` inner
+products of the coordinates. Evans §5.2.2 Remark (i) (p. 258) states that `H^k(U)` is a Hilbert
+space. -/
 theorem inner_Hk_eq (u v : Hk d k U) :
     ⟪u, v⟫_ℝ = ∑ α, ⟪(u : WkpGraph d k 2 U) α, (v : WkpGraph d k 2 U) α⟫_ℝ := by
   change ⟪(u : WkpGraph d k 2 U), (v : WkpGraph d k 2 U)⟫_ℝ = _
@@ -157,8 +158,8 @@ theorem testGraph_mem_Wkp (h : IsTestFn U φ) : (testGraph h : WkpGraph d k p U)
   rw [i0, iα]
   exact hw
 
-/-- **`W_0^{k,p}(U) ≤ W^{k,p}(U)`.** The graphs of the test functions lie in the closed
-submodule `W^{k,p}(U)`, hence so does the closure of their span. Evans §5.2.2 Definition
+/-- **`W_0^{k,p}(U) ≤ W^{k,p}(U)`.** Since the graphs of the test functions lie in the closed
+submodule `W^{k,p}(U)`, so does the closure of their span. Evans §5.2.2 Definition
 (p. 259). -/
 theorem W0kp_le_Wkp : W0kp d k p U ≤ Wkp d k p U := by
   refine Submodule.topologicalClosure_minimal _ (Submodule.span_le.2 ?_) isClosed_Wkp

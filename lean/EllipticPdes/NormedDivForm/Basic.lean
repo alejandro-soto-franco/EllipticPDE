@@ -14,11 +14,11 @@ public import EllipticPdes.SobolevP.Transfer
 /-!
 # Divergence-form operators on a normed space
 
-On a finite-dimensional real normed space `E` with a Haar measure `μ` there is no gradient vector,
-so the coefficient `a x` is a linear map `StrongDual ℝ E →L[ℝ] E` and the principal form is
-`∇v (a ∇u)`. The transfer along `L = toEuclidean : E ≃L[ℝ] F`, with
-`F = EuclideanSpace ℝ (Fin (finrank ℝ E))`, sends such an operator to a `DivForm.FullEllipticOp`
-on `F` for the pushforward measure, with coefficient `a' y w = L (a (L⁻¹ y) (⟪w, ·⟫ ∘ L))`.
+Since a finite-dimensional real normed space `E` with a Haar measure `μ` has no gradient vector, the
+coefficient `a x` is a linear map `StrongDual ℝ E →L[ℝ] E` and the principal form is
+`∇v (a ∇u)`. The transfer along `L = toEuclidean : E ≃L[ℝ] F` for
+`F = EuclideanSpace ℝ (Fin (finrank ℝ E))` sends such an operator to a `DivForm.FullEllipticOp`
+on `F` for the pushforward measure with coefficient `a' y w = L (a (L⁻¹ y) (⟪w, ·⟫ ∘ L))`.
 
 ## Main declarations
 
@@ -45,8 +45,8 @@ namespace NormedDivForm
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
 
-/-- A bounded measurable uniformly elliptic coefficient field `a`, with ellipticity constant
-`lam` and bound `Λ`, on a normed space. -/
+/-- A bounded measurable uniformly elliptic coefficient field `a` with ellipticity constant `lam`
+and bound `Λ` on a normed space. -/
 structure EllipticCoeff (μ : Measure E) where
   /-- The coefficient field. -/
   a : E → StrongDual ℝ E →L[ℝ] E

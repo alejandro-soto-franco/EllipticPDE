@@ -19,14 +19,14 @@ public import EllipticPdes.Poincare.BoundedDomain
 A weak subsolution of a transport-free divergence-form equation with nonnegative zeroth-order
 coefficient is bounded above by its boundary values. The boundary inequality `u ≤ k on ∂Ω`
 for a Sobolev class is read, following Gilbarg and Trudinger, as membership of `(u - k)⁺` in
-`H₀¹(Ω)`, and the conclusion is `u ≤ k` almost everywhere for every `k ≥ 0` with that
-property, which is the inequality `sup_Ω u ≤ sup_∂Ω u⁺` between the essential supremum and
+`H₀¹(Ω)`. The conclusion is `u ≤ k` almost everywhere for every `k ≥ 0` with that property. This
+conclusion is the inequality `sup_Ω u ≤ sup_∂Ω u⁺` between the essential supremum and
 the infimum of such `k`.
 
 The theorem is `EllipticPdes.DivForm.FullEllipticOp.weak_maximum_principle`, over a
 finite-dimensional inner product space. The coordinate statement here is its transport along
 `EllipticPdes.H1Graph.h1Equiv`: a coordinate operator is read as a divergence-form operator by
-`EllipticPdes.DivForm.FullEllipticOp.ofCoord`, and the bilinear pairing of a class `U` of `H¹`
+`EllipticPdes.DivForm.FullEllipticOp.ofCoord`. The bilinear pairing of a class `U` of `H¹`
 against an element of `H₀¹` is the sum of the pairings of the coordinates
 (`EllipticPdes.DivForm.FullEllipticOp.form_eq_sum`).
 
@@ -161,7 +161,7 @@ theorem FullEllipticOp.form_le_zero_of_coord (Op : Sobolev.FullEllipticOp d)
     rwa [← h2])
   rwa [← FullEllipticOp.form_eq_sum, e1] at h
 
-/-- **The boundary condition in coordinates is the one of the graph space.** -/
+/-- **The boundary condition in coordinates is that of the graph space.** -/
 theorem exists_fnL_eq_max_of_coord {U : Sobolev.H1amb Ω} {k : ℝ}
     (hbd : ∃ V : Sobolev.H01 Ω, ((V : Sobolev.H1amb Ω) 0 : EuclideanSpace ℝ (Fin d) → ℝ)
       =ᵐ[volume.restrict Ω] fun x => max ((U 0 x : ℝ) - k) 0) :
@@ -182,7 +182,7 @@ variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- **Weak maximum principle** (Gilbarg and Trudinger Theorem 8.1, in the transport-free
 case). Let `Ω` be a bounded open set, `L` a divergence-form operator with no transport term and
-nonnegative zeroth-order coefficient, and `U ∈ H¹(Ω)` a weak subsolution, meaning the bilinear
+nonnegative zeroth-order coefficient, and `U ∈ H¹(Ω)` a weak subsolution: the bilinear
 pairing of `U` against every nonnegative `V ∈ H₀¹(Ω)` is nonpositive. If `k ≥ 0` and
 `(u - k)⁺` is the function coordinate of some element of `H₀¹(Ω)`, then `u ≤ k` almost
 everywhere on `Ω`. -/

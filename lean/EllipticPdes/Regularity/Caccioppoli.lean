@@ -15,9 +15,9 @@ public import Mathlib.Algebra.Order.Chebyshev
 
 The first-derivative interior estimate: for a weak solution of `L u = f`, the energy
 `∫_V |∇u|²` is bounded by the data on a slightly larger set `W`. Obtained by testing
-the weak formulation with `ζ² u`, using uniform ellipticity from below and Young's
-inequality to absorb the gradient term. See Gilbarg-Trudinger, *Elliptic PDE of
-Second Order*, Theorem 8.8, and Evans, *Partial Differential Equations* (2nd ed.),
+the weak formulation with `ζ² u` and using uniform ellipticity from below and Young's inequality to
+absorb the gradient term. See Gilbarg-Trudinger, *Elliptic PDE of
+Second Order*, Theorem 8.8 and Evans, *Partial Differential Equations* (2nd ed.),
 §6.3.1.
 
 ## Cutoff-multiplication keystone
@@ -29,15 +29,15 @@ ambient graph space,
 
   `(cutoffMul η U)₀ = η · U₀`,   `(cutoffMul η U)_{i+1} = η · U_{i+1} + (∂ᵢη) · U₀`,
 
-which is exactly the Leibniz rule `∇(η u) = η ∇u + (∇η) u`. It is a bounded operator, it
-sends the graph of a test function `φ` to the graph of the product `η φ`, hence by
-closure it maps `H₀¹(Ω)` into itself: [`cutoffMul_mem_H01`].
+which is exactly the Leibniz rule `∇(η u) = η ∇u + (∇η) u`. The operator is bounded and sends the
+graph of a test function `φ` to the graph of the product `η φ`. By closure it therefore maps
+`H₀¹(Ω)` into itself: [`cutoffMul_mem_H01`].
 
 ## Estimates shared by the energy bounds
 
 `IsTestFn.supNorm` is the supremum norm of a test function. `absorb_energy` is the Peter-Paul
 absorption `λ e² ≤ K₁ N e + K₂ N² ⟹ (λ/2) e² ≤ (K₁²/(2λ) + K₂) N²` that closes the Caccioppoli
-estimate and the difference-quotient energy estimate, and `neg_cross_sum_le` bounds the cross
+estimate and the difference-quotient energy estimate. The lemma `neg_cross_sum_le` bounds the cross
 term both of them produce.
 -/
 
@@ -117,9 +117,9 @@ variable {d : ℕ}
 
 /-! ### Multiplier actions of a cutoff on `L²(Ω)` -/
 
-/-- **Multiplication by a cutoff** on `L²(Ω)`, as a continuous linear map. The cutoff `η` is a
-test function on some set `Ω'` unrelated to `Ω`, so its support may meet `∂Ω`; only smoothness
-and compact support of `η` are used. -/
+/-- **Multiplication by a cutoff** on `L²(Ω)`, as a continuous linear map. Since the cutoff `η` is a
+test function on some set `Ω'` unrelated to `Ω`, its support may meet `∂Ω`. Only smoothness and
+compact support of `η` are used. -/
 def mulCutoff (Ω : Set (EuclideanSpace ℝ (Fin d))) {Ω' : Set (EuclideanSpace ℝ (Fin d))}
     {η : EuclideanSpace ℝ (Fin d) → ℝ} (hη : IsTestFn Ω' η) : L2D Ω →L[ℝ] L2D Ω :=
   mulCoeffL hη.continuous.measurable (ae_of_all (volume.restrict Ω) hη.abs_le_supNorm)
@@ -157,8 +157,8 @@ lemma mulCutoffPartial_coeFn {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
 
 /-! ### Cutoff-multiplication operator on the graph space -/
 
-/-- The **cutoff-multiplication operator** `cutoffMulOn Ω η : H1amb Ω →L H1amb Ω`, encoding
-the Leibniz rule `∇(η u) = η ∇u + (∇η) u`: coordinate `0` multiplies by `η`, coordinate `i+1`
+/-- The **cutoff-multiplication operator** `cutoffMulOn Ω η : H1amb Ω →L H1amb Ω` encodes the
+Leibniz rule `∇(η u) = η ∇u + (∇η) u`: coordinate `0` multiplies by `η`, coordinate `i+1`
 sends `U` to `η · U_{i+1} + (∂ᵢη) · U₀`. -/
 def cutoffMulOn (Ω : Set (EuclideanSpace ℝ (Fin d))) {Ω' : Set (EuclideanSpace ℝ (Fin d))}
     {η : EuclideanSpace ℝ (Fin d) → ℝ} (h : IsTestFn Ω' η) : H1amb Ω →L[ℝ] H1amb Ω :=
@@ -245,9 +245,9 @@ theorem isTest_partialD {V : Set (EuclideanSpace ℝ (Fin d))}
 /-! ### Cutoff multiplication sending a graph to the product graph -/
 
 /-- **Keystone (graphs).** The cutoff-multiplication operator sends the graph of a test
-function `φ` to the graph of the product `η φ`: `cutoffMul η (graph φ) = graph (η φ)`. This
-is the Leibniz rule realised at the level of `L²` classes, and it is what lets `cutoffMul`
-extend from test functions to `H₀¹(Ω)` by closure. -/
+function `φ` to the graph of the product `η φ`: `cutoffMul η (graph φ) = graph (η φ)`. The statement
+is the Leibniz rule realised at the level of `L²` classes and lets `cutoffMul` extend from test
+functions to `H₀¹(Ω)` by closure. -/
 lemma cutoffMul_testGraph {Ω : Set (EuclideanSpace ℝ (Fin d))}
     {η φ : EuclideanSpace ℝ (Fin d) → ℝ} (hη : IsTestFn Ω η) (hφ : IsTestFn Ω φ) :
     cutoffMul hη hφ.testGraph = (isTestFn_mul hη hφ).testGraph := by
@@ -304,12 +304,11 @@ lemma cutoffMul_mem_H01 {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 /-! ### Weighted energy lower bound from ellipticity -/
 
-/-- **Ellipticity energy bound for an arbitrary `L²` gradient family.** The lower bound of
-[`EllipticCoeff.bilin_self_ge`] uses only the `L²` classes, not the weak-gradient
-relation, so it holds for any family `g : Fin d → L²(Ω)`:
-`λ ∑ᵢ ‖gᵢ‖² ≤ ∑ᵢⱼ ⟪aᵢⱼ gᵢ, gⱼ⟫`. Applied to `gᵢ = ζ · ∂ᵢu` this is the cutoff-weighted
-energy lower bound `λ ∫_Ω ζ² |∇u|² ≤ ∫_Ω ζ² ∑ᵢⱼ aᵢⱼ ∂ᵢu ∂ⱼu` driving the Caccioppoli
-estimate (Evans, *PDE* 2nd ed., §6.3.1). -/
+/-- **Ellipticity energy bound for an arbitrary `L²` gradient family.** Since the lower bound of
+[`EllipticCoeff.bilin_self_ge`] uses only the `L²` classes and never the weak-gradient relation, it
+holds for any family `g : Fin d → L²(Ω)`: `λ ∑ᵢ ‖gᵢ‖² ≤ ∑ᵢⱼ ⟪aᵢⱼ gᵢ, gⱼ⟫`. Applied to `gᵢ = ζ · ∂ᵢu`
+this is the cutoff-weighted energy lower bound `λ ∫_Ω ζ² |∇u|² ≤ ∫_Ω ζ² ∑ᵢⱼ aᵢⱼ ∂ᵢu ∂ⱼu` driving the
+Caccioppoli estimate (Evans, *PDE* 2nd ed., §6.3.1). -/
 lemma energy_ge (A : EllipticCoeff d) {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (g : Fin d → L2D Ω) :
     A.lam * ∑ i : Fin d, ‖g i‖ ^ 2
@@ -467,8 +466,8 @@ lemma neg_cross_sum_le (A : EllipticCoeff d) {Ω : Set (EuclideanSpace ℝ (Fin 
 
 /-! ### Interior energy (Caccioppoli) estimate -/
 
-/-- The weak identity of `U` against the test element `ζ² U`, with the pairing expanded into
-principal, transport and zeroth-order inner products, and the datum `f` on the right. -/
+/-- The weak identity of `U` against the test element `ζ² U` has the pairing expanded into
+principal, transport and zeroth-order inner products and the datum `f` on the right. -/
 def TestedIdentity (Op : FullEllipticOp d) {Ω : Set (EuclideanSpace ℝ (Fin d))}
     {ζ : EuclideanSpace ℝ (Fin d) → ℝ} (hζ : IsTestFn Ω ζ) (U : H1amb Ω) (f : L2D Ω) : Prop :=
   (∑ i : Fin d, ∑ j : Fin d, ⟪Op.toEllipticCoeff.actL i j (U i.succ),
@@ -477,8 +476,8 @@ def TestedIdentity (Op : FullEllipticOp d) {Ω : Set (EuclideanSpace ℝ (Fin d)
     + ⟪Op.cAct (U 0), cutoffMul (isTestFn_mul hζ hζ) U 0⟫
   = ∫ x in Ω, (f x : ℝ) * (cutoffMul (isTestFn_mul hζ hζ) U 0 x : ℝ)
 
-/-- A weak solution `u ∈ H₀¹(Ω)` satisfies the identity against `ζ² u`, which lies in `H₀¹(Ω)`
-by [`cutoffMul_mem_H01`]. -/
+/-- A weak solution `u ∈ H₀¹(Ω)` satisfies the identity against `ζ² u`. That function lies in
+`H₀¹(Ω)` by [`cutoffMul_mem_H01`]. -/
 lemma testedIdentity_of_H01 (Op : FullEllipticOp d) {Ω : Set (EuclideanSpace ℝ (Fin d))}
     {ζ : EuclideanSpace ℝ (Fin d) → ℝ} (hζ : IsTestFn Ω ζ) (u : H01 Ω) (f : L2D Ω)
     (hu : ∀ v : H01 Ω, Op.fullBilin Ω u v
@@ -490,7 +489,7 @@ lemma testedIdentity_of_H01 (Op : FullEllipticOp d) {Ω : Set (EuclideanSpace �
   unfold TestedIdentity
   linarith only [h]
 
-/-- The transport pairing against a vector `y` is bounded below by `-B (∑ᵢ ‖Xᵢ‖) ‖y‖`, with `B`
+/-- The transport pairing against a vector `y` is bounded below by `-B (∑ᵢ ‖Xᵢ‖) ‖y‖`, where `B` is
 the supremum of the transport coefficients. -/
 lemma neg_sum_bAct_inner_le (Op : FullEllipticOp d) {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (X : Fin d → L2D Ω) (y : L2D Ω) :
@@ -499,7 +498,7 @@ lemma neg_sum_bAct_inner_le (Op : FullEllipticOp d) {Ω : Set (EuclideanSpace �
   exact Finset.sum_le_sum fun i _ => (neg_real_inner_le_mul_norm _ _).trans
     (mul_le_mul_of_nonneg_right (Op.norm_bAct_le i _) (norm_nonneg _))
 
-/-- The zeroth-order pairing of `z` against `w` is bounded below by `-C ‖z‖ ‖w‖`, with `C` the
+/-- The zeroth-order pairing of `z` against `w` is bounded below by `-C ‖z‖ ‖w‖`, where `C` is the
 supremum of the zeroth-order coefficient. -/
 lemma neg_cAct_inner_le (Op : FullEllipticOp d) {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (z w : L2D Ω) : -⟪Op.cAct z, w⟫ ≤ Op.Csup * ‖z‖ * ‖w‖ :=
@@ -627,10 +626,10 @@ private lemma caccioppoli_key (Op : FullEllipticOp d) {Ω : Set (EuclideanSpace 
 
 /-- **Interior energy estimate for a tested identity.** If `U ∈ H¹` satisfies the weak identity
 against `ζ² U` (`TestedIdentity`), the cutoff-weighted gradient energy `(λ/2) ∑ᵢ ‖ζ Uᵢ‖²` is
-bounded by `C (‖f‖² + ‖U₀‖²)`. The constant is quantified before `U` and `f`, so it depends only
+bounded by `C (‖f‖² + ‖U₀‖²)`. Since the constant is quantified before `U` and `f`, it depends only
 on `λ`, `Λ`, `‖b‖∞`, `‖c‖∞`, `‖ζ‖∞` and `‖∇ζ‖∞`. The ellipticity lower bound [`energy_ge`]
-controls the principal part from below, and Cauchy-Schwarz together with the Peter-Paul
-inequality absorbs the cross, transport, zeroth-order and right-hand terms. -/
+controls the principal part from below and Cauchy-Schwarz together with the Peter-Paul inequality
+absorbs the cross, transport, zeroth-order and right-hand terms. -/
 theorem caccioppoli_core (Op : FullEllipticOp d) {Ω : Set (EuclideanSpace ℝ (Fin d))}
     {ζ : EuclideanSpace ℝ (Fin d) → ℝ} (hζ : IsTestFn Ω ζ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (U : H1amb Ω) (f : L2D Ω), TestedIdentity Op hζ U f →
@@ -655,23 +654,21 @@ theorem caccioppoli_core (Op : FullEllipticOp d) {Ω : Set (EuclideanSpace ℝ (
 
 /-- **Interior energy (Caccioppoli) estimate.** For a weak solution `u ∈ H₀¹(Ω)` of
 `L u = f` and a cutoff `ζ` (a test function), the cutoff-weighted gradient energy
-`(λ/2) ∫_Ω ζ² |∇u|²` is bounded by `C · (‖f‖²_{L²} + ‖u₀‖²_{L²})`. The constant is quantified
-before the solution and the datum, so it depends only on `λ`, `Λ`, `‖b‖∞`, `‖c‖∞`, `‖ζ‖∞`,
-and `‖∇ζ‖∞`. Testing the weak formulation with
-`ζ² u` (admissible by [`cutoffMul_mem_H01`]), the ellipticity lower bound [`energy_ge`]
-controls the principal part from below, and Cauchy-Schwarz together with the Peter-Paul
-(Young) inequality absorbs the cross, transport, zeroth-order, and right-hand terms into a
-`(λ/2) ∫_Ω ζ² |∇u|²` share. Since `ζ ≡ 1` on an interior set `V`, this gives
+`(λ/2) ∫_Ω ζ² |∇u|²` is bounded by `C · (‖f‖²_{L²} + ‖u₀‖²_{L²})`. Since the constant is quantified
+before the solution and the datum, it depends only on `λ`, `Λ`, `‖b‖∞`, `‖c‖∞`, `‖ζ‖∞` and `‖∇ζ‖∞`.
+When the weak formulation is tested with `ζ² u` (admissible by [`cutoffMul_mem_H01`]), the
+ellipticity lower bound [`energy_ge`] controls the principal part from below and Cauchy-Schwarz
+together with the Peter-Paul (Young) inequality absorbs the cross, transport, zeroth-order, and
+right-hand terms into a `(λ/2) ∫_Ω ζ² |∇u|²` share. Since `ζ ≡ 1` on an interior set `V`, this gives
 `‖∇u‖_{L²(V)} ≤ C' (‖f‖ + ‖u₀‖)`. See Gilbarg-Trudinger, *Elliptic PDE of Second Order*,
-Theorem 8.8, and Evans, *Partial Differential Equations* (2nd ed.), §6.3.1.
+Theorem 8.8 and Evans, *Partial Differential Equations* (2nd ed.), §6.3.1.
 
 The Caccioppoli inequality for a non-negative subsolution, proved inside the proof of Gilbarg and
 Trudinger Theorem 8.17, has the same name and is a different statement: it takes a non-negative
-subsolution `Lv ≥ 0` of the
-principal part alone and bounds `∫ |∇(φv)|²` by `‖∇φ‖²_∞ ∫ v²`, with no datum on the right. This
-statement takes a solution of `Lu = f` for the full operator, has `f` on the right, and imposes
-no sign condition, so neither implies the other. Gilbarg and Trudinger Theorem 8.8 remains the
-match, cited here rather than transcribed. -/
+subsolution `Lv ≥ 0` of the principal part alone and bounds `∫ |∇(φv)|²` by `‖∇φ‖²_∞ ∫ v²` with no
+datum on the right. This statement takes a solution of `Lu = f` for the full operator, has `f` on
+the right, and imposes no sign condition. Neither statement implies the other. Gilbarg and Trudinger
+Theorem 8.8 remains the match and is cited here without transcription. -/
 theorem caccioppoli (Op : FullEllipticOp d) {Ω : Set (EuclideanSpace ℝ (Fin d))}
     {ζ : EuclideanSpace ℝ (Fin d) → ℝ} (hζ : IsTestFn Ω ζ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : H01 Ω) (f : L2D Ω),

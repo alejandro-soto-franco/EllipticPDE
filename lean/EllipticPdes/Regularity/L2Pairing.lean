@@ -12,12 +12,12 @@ public import EllipticPdes.Regularity.MulIterated
 # Pairing an `L²` class against a test function
 
 Evans's step 3 of §6.3.1, Theorem 2 assembles a datum out of a dozen products of a coefficient
-against a derivative of the solution, and every one of them reaches the statement as an integral
+against a derivative of the solution. Every one of them reaches the statement as an integral
 against a test function. Moving between the sum of the integrals and the integral of the sum is
 all of the bookkeeping, the same three facts each time: the pairing is additive, it
 commutes with a finite sum, and a weighted class pairs as the weight times the class.
 
-Integrability is what makes the moves legal, and it is uniform: an `L²` class against a
+Integrability is what makes the moves legal and is uniform: an `L²` class against a
 continuous compactly supported function is integrable, by Hölder. Every lemma here takes the
 test function as smooth with compact support and asks nothing about its support, since none of
 these steps localises.
@@ -45,7 +45,7 @@ open EllipticPdes.Sobolev
 variable {d : ℕ} {V : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- **The pairing against a test function as a continuous linear functional.**
-`F ↦ ∫_V F φ` is the inner product against the class of `φ`, so additivity, subtraction and
+Since `F ↦ ∫_V F φ` is the inner product against the class of `φ`, additivity, subtraction and
 finite sums are the linearity of a functional. -/
 def pairTest {φ : EuclideanSpace ℝ (Fin d) → ℝ} (hφc : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hφcs : HasCompactSupport φ) : L2D V →L[ℝ] ℝ :=
@@ -98,7 +98,7 @@ theorem setIntegral_sum_mul_testFn {ι : Type*} [Fintype ι] (F : ι → L2D V)
 
 /-- **Pairing of an extension by zero over its original set.** A whole-space integral of a
 weight against the extension of an `L²(S)` class collapses to an integral over `S`. Stated with
-a weight on each side, which is the shape every block of the bilinear form takes. -/
+a weight on each side, the shape every block of the bilinear form takes. -/
 theorem integral_extendL2_mul_mul (hVm : MeasurableSet V) (F : L2D V)
     (a b : EuclideanSpace ℝ (Fin d) → ℝ) :
     (∫ x, a x * (extendL2 hVm F x : ℝ) * b x) = ∫ x in V, a x * (F x : ℝ) * b x := by
@@ -112,8 +112,8 @@ theorem integral_extendL2_mul_mul (hVm : MeasurableSet V) (F : L2D V)
   rw [integral_congr_ae hae, integral_indicator hVm]
 
 /-- **Splitting off a derivative of the test function by a cutoff.** Writing `χ ∂ⱼv` as
-`∂ⱼ(χv) - (∂ⱼχ)v` moves the pairing onto the cut-off test function, which is the form the
-differentiated equation is stated against. -/
+`∂ⱼ(χv) - (∂ⱼχ)v` moves the pairing onto the cut-off test function. The differentiated equation is
+stated against that form. -/
 theorem setIntegral_mul_cutoff_partialD_split (P : L2D V) {χ v : EuclideanSpace ℝ (Fin d) → ℝ}
     (hχc : ContDiff ℝ (⊤ : ℕ∞) χ) (hχcs : HasCompactSupport χ) (hvc : ContDiff ℝ (⊤ : ℕ∞) v)
     (j : Fin d) :
@@ -135,9 +135,9 @@ theorem setIntegral_mul_cutoff_partialD_split (P : L2D V) {χ v : EuclideanSpace
   linarith [hmid]
 
 /-- **Two classes agreeing under a cutoff pair identically against anything the cutoff fixes.**
-Where `θ·X = θ·Y` almost everywhere and `θψ = ψ` pointwise, the pairings against `ψ` agree, with
-a weight in front, which is the shape every block of the bilinear form takes. This is how an
-identification valid only after a cutoff is used: every weight the datum assembly pairs against
+Where `θ·X = θ·Y` almost everywhere and `θψ = ψ` pointwise, the pairings against `ψ` agree with a
+weight in front, the shape every block of the bilinear form takes. An identification valid only
+after a cutoff is used this way: every weight the datum assembly pairs against
 is supported where the outer cutoff of the tower is identically `1`. -/
 theorem setIntegral_weight_mul_congr_of_cutoff_ae {θ : EuclideanSpace ℝ (Fin d) → ℝ}
     {X Y : L2D V}
@@ -155,8 +155,9 @@ theorem setIntegral_weight_mul_congr_of_cutoff_ae {θ : EuclideanSpace ℝ (Fin 
 
 /-- **Sum of two weighted classes paired against a cut-off test function.** The
 differentiated equation groups its datum two terms at a time, one with a derivative of a
-coefficient and one with a derivative of the solution, and the datum of the induction step names
-them separately. This is the split, with the cutoff moved to the front where the datum has it. -/
+coefficient and one with a derivative of the solution. The datum of the induction step names them
+separately. The statement is the split with the cutoff moved to the front, where the datum has
+it. -/
 theorem setIntegral_add_weight_mul_cutoff {a₁ a₂ : EuclideanSpace ℝ (Fin d) → ℝ}
     (h₁m : Measurable a₁) {M₁ : ℝ}
     (h₁b : ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), |a₁ x| ≤ M₁)

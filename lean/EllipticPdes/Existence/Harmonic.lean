@@ -15,7 +15,7 @@ The Laplacian is the non-divergence operator with the identity as coefficient ma
 lower-order terms, up to sign. The classical weak and strong maximum principles and the
 uniqueness of the Dirichlet problem specialise to subharmonic, superharmonic and harmonic
 functions. They are stated on a finite-dimensional real inner product space with Mathlib's
-Laplacian `Δ` (the contraction of the Hessian against the identity), and then on Euclidean
+Laplacian `Δ` (the contraction of the Hessian against the identity) and then on Euclidean
 space for the sum of the second coordinate partials.
 
 ## Main declarations
@@ -201,7 +201,7 @@ theorem laplacianSum_neg {U : Set (EuclideanSpace ℝ (Fin d))} (hU : IsOpen U)
 
 /-- **Weak maximum principle for subharmonic functions** (Gilbarg and Trudinger Theorem 2.3). A
 function `C²`
-on a bounded open set, continuous on its closure, with nonnegative Laplacian on the set, attains
+on a bounded open set, continuous on its closure and with nonnegative Laplacian on the set, attains
 its maximum over the closure on the boundary. -/
 theorem weak_maximum_principle_subharmonic (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
     (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hUne : U.Nonempty)
@@ -261,8 +261,8 @@ theorem harmonic_const_of_min (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))
   strong_minimum_principle_superharmonic hd hU hUc hu (fun x hx => (hharm x hx).le) hx₀ hmin
 
 /-- **Uniqueness for the Dirichlet problem for the Laplacian** (Gilbarg and Trudinger Theorem 2.4).
-Two functions `C²` on a bounded open set and continuous on its closure, with the same
-Laplacian on the set and the same boundary values, agree on the closure. -/
+Two functions that are `C²` on a bounded open set and continuous on its closure and have the same
+Laplacian on the set and the same boundary values agree on the closure. -/
 theorem dirichlet_unique_harmonic (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
     (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hUne : U.Nonempty)
     {u v : EuclideanSpace ℝ (Fin d) → ℝ} (hu : ContDiffOn ℝ 2 u U) (hv : ContDiffOn ℝ 2 v U)

@@ -17,13 +17,13 @@ A function `u : E → F` has weak derivative `g` along `v` on an open set `Ω` w
 integrable on `Ω` and the distributional derivative `∂_{v}` of `u` is the distribution of `g`.
 It has weak Fréchet derivative `G : E → E →L[ℝ] F` when this holds along every direction with
 `g = (G · v)`. Both are phrased through Mathlib's `Distribution.ofFun` and the line derivative
-of distributions, so that uniqueness is `Distribution.ofFun_injective` and linearity is that of
+of distributions. Uniqueness is therefore `Distribution.ofFun_injective` and linearity is that of
 `∂_{v}`.
 
 `E` is any finite-dimensional real normed space where it matters (uniqueness, smooth functions),
 `F` any real normed space (complete for uniqueness), `μ` any measure (an additive Haar measure
-for the smooth case). The open set is an `Opens E`, which is how Mathlib indexes test functions
-and distributions; a set with a proof of openness enters as `⟨Ω, hΩ⟩`.
+for the smooth case). The open set is an `Opens E` as Mathlib indexes test functions and
+distributions. A set with a proof of openness enters as `⟨Ω, hΩ⟩`.
 
 ## Main declarations
 

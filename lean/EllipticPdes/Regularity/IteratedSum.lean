@@ -12,15 +12,14 @@ public import EllipticPdes.Regularity.MulIterated
 # Linear algebra of iterated weak derivatives
 
 The datum of the differentiated equation is a finite sum of signed terms, each a bounded
-weight against a derivative of the solution. `EllipticPdes.Regularity.MulIterated` supplies
-the weight; this file supplies the sum.
+weight against a derivative of the solution. `EllipticPdes.Regularity.MulIterated` supplies the
+weight. This file supplies the sum.
 
-The same observation appears at three levels: weak differentiation is linear, so an order-`k`
-family of a sum is the entrywise sum of the families, and the triangle inequality turns a bound
-on each summand into a bound on the sum. The constants add rather than being optimised, which is
-all the induction in the proof of Evans, *Partial Differential Equations* (2nd ed.), §6.3.1 Theorem
-2 needs: its constant is quantified before the solution and the datum,
-and nothing constrains its size.
+The same observation appears at three levels. Since weak differentiation is linear, an order-`k`
+family of a sum is the entrywise sum of the families. The triangle inequality turns a bound
+on each summand into a bound on the sum. The constants add without optimisation. The induction in
+the proof of Evans, *Partial Differential Equations* (2nd ed.), §6.3.1 Theorem 2 needs no more: its
+constant is quantified before the solution and the datum and nothing constrains its size.
 
 ## Main declarations
 
@@ -90,8 +89,8 @@ def HasIteratedWeakDerivOn.neg {g : L2D V} (hg : HasIteratedWeakDerivOn V k g) :
   D_nil := by rw [hg.D_nil]
   D_step m α hα := (hg.D_step m α hα).neg
 
-/-- The order-`k` family of a difference. The datum of the induction step is a signed
-combination, so subtraction is as basic here as addition. -/
+/-- The order-`k` family of a difference. Since the datum of the induction step is a signed
+combination, subtraction is as basic here as addition. -/
 def HasIteratedWeakDerivOn.sub {g h : L2D V} (hg : HasIteratedWeakDerivOn V k g)
     (hh : HasIteratedWeakDerivOn V k h) : HasIteratedWeakDerivOn V k (g - h) :=
   (hg.add hh.neg).congr (sub_eq_add_neg g h).symm

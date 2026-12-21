@@ -13,7 +13,7 @@ public import EllipticPdes.Regularity.Interior.EnergyBound
 
 The master energy bound of `EllipticPdes.Regularity.Interior.EnergyBound` is run along a
 cutoff tower to produce a bound
-on `‖Dₖ^h (ζ ∂ᵢu)‖` that is uniform in the step `h`, which is the hypothesis the weak-limit
+on `‖Dₖ^h (ζ ∂ᵢu)‖` that is uniform in the step `h`. That bound is the hypothesis the weak-limit
 converse consumes to produce the second weak derivative.
 
 ## Main declarations
@@ -41,7 +41,7 @@ variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- **First-order gradient bound.** Each gradient component of a weak solution is bounded in
 `L²` by the data: `‖∂ᵢu‖ ≤ √((1 + 4γ) / (2λ)) (‖f‖ + ‖u₀‖)`, where `γ` is the Gårding shift
-constant, through which the transport and zeroth-order coefficients enter. This is the
+constant, through which the transport and zeroth-order coefficients enter. This bound is the
 first-order energy estimate `firstOrder_energy_le` combined with the arithmetic-geometric
 mean inequality. -/
 lemma firstOrder_gradNorm_le (Op : FullEllipticOp d) (u : H01 Ω) (f : L2D Ω)
@@ -68,8 +68,8 @@ lemma firstOrder_gradNorm_le (Op : FullEllipticOp d) (u : H01 Ω) (f : L2D Ω)
 
 /-! ### The discrete Leibniz rule for a cutoff -/
 
-/-- **Uniform bound on the difference quotient of a test function.** A test function is
-Lipschitz, so its difference quotient is bounded independently of the step `h` and the
+/-- **Uniform bound on the difference quotient of a test function.** Since a test function is
+Lipschitz, its difference quotient is bounded independently of the step `h` and the
 direction `k` (Evans, *Partial Differential Equations* (2nd ed.), §6.3.1). -/
 private lemma exists_abs_diffQuot_bound {η : EuclideanSpace ℝ (Fin d) → ℝ}
     (hη : IsTestFn Ω η) :
@@ -91,7 +91,7 @@ private lemma norm_diffQuot_le_two_div (k : Fin d) (h : ℝ) (g : EucL2 d) :
 
 /-- **Discrete Leibniz rule for a cutoff.** If `ζ(x + h eₖ) = 0 ∨ ξ x = 1` for every `x` and
 the difference quotient of `ζ` is bounded by `L`, then
-`Dₖʰ (ζ g) = ζ(· + h eₖ) · (ξ Dₖʰ g) + (Dₖʰ ζ) g`, and so
+`Dₖʰ (ζ g) = ζ(· + h eₖ) · (ξ Dₖʰ g) + (Dₖʰ ζ) g` and therefore
 `‖Dₖʰ (ζ g)‖ ≤ ‖ζ‖∞ ‖ξ Dₖʰ g‖ + L ‖g‖`. -/
 private lemma norm_diffQuotD_mulTest_le (hΩm : MeasurableSet Ω) {ζ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hζ : IsTestFn Ω ζ) (hξ : IsTestFn Ω ξ) (k : Fin d) {h : ℝ}
@@ -183,11 +183,11 @@ private lemma exists_norm_mulTest_diffQuotD_le (Op : FullEllipticOp d) (hΩm : M
 /-- **Uniform difference-quotient norm bound (Evans §5.8.2 / §6.3.1).** For a cutoff tower `T`
 and each `(k, i)`, there is a constant `Cd` such that every weak solution `u` of
 `L u = f` has the whole-space difference quotient of the extension of `ζ · ∂ᵢu` bounded in `L²`
-by `M`, uniformly over all steps `h ≠ 0`, with `M ≤ Cd (‖f‖ + ‖u₀‖)`. The step-uniform bound
-`M` depends on `u` and `f`; `Cd` is quantified before both, so it depends only on
+by `M`, uniformly over all steps `h ≠ 0`, where `M ≤ Cd (‖f‖ + ‖u₀‖)`. The step-uniform bound `M`
+depends on `u` and `f`. The constant `Cd` is quantified before both and therefore depends only on
 `λ, Λ, A₁, d, γ, ‖b‖∞, ‖c‖∞` and the tower. For small `h` the discrete
 Leibniz split localises the difference quotient onto the master energy bound
-(`interior_diffQuot_energy_bound`) and the first-order energy; for large `h` the crude
+(`interior_diffQuot_energy_bound`) and the first-order energy. For large `h` the crude
 operator bound `‖Dₖʰ g‖ ≤ 2‖g‖/|h|` closes it. This uniform bound is exactly the hypothesis of
 the weak-limit converse `weakDeriv_of_diffQuot_bounded`. -/
 theorem interior_diffQuot_norm_bound (Op : FullEllipticOp d) (hΩm : MeasurableSet Ω)

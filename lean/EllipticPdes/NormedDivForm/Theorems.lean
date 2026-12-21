@@ -17,12 +17,12 @@ Every theorem of `DivFormHaar.lean`, the existence theorem of `DivFormExistence.
 Gårding inequality of `DivFormGarding.lean` has a twin here for a divergence-form operator on a
 finite-dimensional real normed space `E` with an additive Haar measure `μ`, stated on
 `W₀^{1,2}(Ω)`. Each is proved by transfer along `toEuclidean`: a functional or an `L²` datum is
-pushed to the image, the inner-product theorem is applied to `Op.transfer`, and the conclusion is
+pushed to the image, the inner-product theorem is applied to `Op.transfer` and the conclusion is
 pulled back along `transferEquiv`.
 
 The transfer preserves the `L²` pairing exactly, since `toEuclidean.symm` is measure-preserving
-from the pushforward back to `μ`. It changes the `W₀^{1,2}` norm by an equivalence of unspecified
-constant, so the bound of the existence theorem has an existential constant. The Gårding
+from the pushforward back to `μ`. Since it changes the `W₀^{1,2}` norm by an equivalence of
+unspecified constant, the bound of the existence theorem has an existential constant. The Gårding
 inequality is proved on `E` directly from `formOn_eq_integral` with the explicit constants of
 `DivForm.FullEllipticOp.gardingγ`.
 
@@ -248,7 +248,7 @@ end Internal.Transport
 namespace Internal.Transport
 
 /-- **Spectral transfer.** If the solution operator of a coercive symmetric form on a Hilbert space
-`H` has eigenspaces spanning `L₂`, and `A ≃L H` intertwines the forms and the embeddings up to a
+`H` has eigenspaces spanning `L₂` and `A ≃L H` intertwines the forms and the embeddings up to a
 unitary `L₁ ≃ L₂`, then the solution operator of the form on `A`, defined by its action on data,
 has eigenspaces spanning `L₁`. -/
 lemma spectral {A H L₁ L₂ : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -515,8 +515,8 @@ theorem garding (U : W1p0 2 μ Ω) :
 
 /-- **Existence, uniqueness and a bound on a bounded set, `L²` datum.** If the drift vanishes
 and the zeroth-order coefficient is nonnegative on `Ω`, then for every `f ∈ L²(Ω)` the problem
-`B[u, v] = ⟪f, v⟫` has a unique solution `u ∈ W₀^{1,2}(Ω)`, and every solution obeys
-`‖u‖ ≤ C ‖f‖`. The constant `C ≥ 0` depends only on `Ω`, `Op` and `μ`; it is existential
+`B[u, v] = ⟪f, v⟫` has a unique solution `u ∈ W₀^{1,2}(Ω)` and every solution obeys
+`‖u‖ ≤ C ‖f‖`. The constant `C ≥ 0` depends only on `Ω`, `Op` and `μ`. The constant is existential
 since the transfer changes the `W₀^{1,2}` norm. -/
 theorem weak_solution_of_nonneg_zeroth_of_bounded [Nontrivial E]
     (hΩb : Bornology.IsBounded Ω) (hb : ∀ᵐ x ∂μ.restrict Ω, Op.b x = 0)
@@ -591,8 +591,8 @@ theorem notMem_sigmaSet_iff_solvable_of_bounded_haar (hΩm : MeasurableSet Ω)
       (fun u => W1p0.fnL u) (fun U => H1Graph.embL2 (μ.map 𝓛) (𝓛 '' Ω) U)
       (embL2_transferEquiv Ω) lam)
 
-/-- **Existence III on a bounded set.** The exceptional set is countable, meets every
-`(-∞, C]` in a finite set, and `lam` lies outside it exactly when the shifted weak problem is
+/-- **Existence III on a bounded set.** The exceptional set is countable and meets every `(-∞, C]`
+in a finite set. A value `lam` lies outside it exactly when the shifted weak problem is
 uniquely solvable for every `f ∈ L²(Ω)`. -/
 theorem existence_three_of_bounded_haar (hΩm : MeasurableSet Ω) (hΩb : Bornology.IsBounded Ω) :
     (Op.sigmaSet Ω).Countable ∧ (∀ C : ℝ, (Op.sigmaSet Ω ∩ Set.Iic C).Finite) ∧
@@ -624,12 +624,12 @@ theorem resolvent_bound_of_bounded_haar (hΩm : MeasurableSet Ω) (hΩb : Bornol
 /-- **Spectral theorem for symmetric operators on a bounded set.** For a symmetric coefficient,
 no drift and a nonnegative zeroth-order coefficient, the form is coercive on `W₀^{1,2}(Ω)` and
 there is a bounded operator `G` on `L²(Ω)` whose eigenspaces span `L²(Ω)`. For every `f`, the
-problem `B[u, ·] = ⟪f, ·⟫` has a weak solution, and `G f` is the function part of every weak
+problem `B[u, ·] = ⟪f, ·⟫` has a weak solution and `G f` equals the function part of every weak
 solution. This pins `G` as the solution operator.
 
-The inner-product twin states the spanning for `Variational.solOp`, which needs an inner product
-on the energy space. `W₀^{1,2}(Ω)` has none, so the solution operator is stated through this
-property. -/
+The inner-product twin states the spanning for `Variational.solOp` and that operator needs an inner
+product on the energy space. Since `W₀^{1,2}(Ω)` has none, the solution operator is stated through
+this property. -/
 theorem symmetric_spectral_of_bounded_haar [Nontrivial E] (hΩm : MeasurableSet Ω)
     (hΩb : Bornology.IsBounded Ω)
     (ha : ∀ᵐ x ∂μ, ∀ ξ η : StrongDual ℝ E, η (Op.a x ξ) = ξ (Op.a x η))

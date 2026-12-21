@@ -16,37 +16,36 @@ public import EllipticPdes.Regularity.CutoffTower
 The boundary `H²` estimate (Evans, *Partial Differential Equations* (2nd ed.), §6.3.2,
 Theorem 4, *Boundary `H²` regularity*) runs the difference-quotient method on the half-ball
 `U = B⁰(0, 1) ∩ ℝⁿ₊` in directions parallel to the flat part of `∂U` only. This file supplies
-that layer: the tangential difference quotient itself, the cutoff Evans selects in proof
-step 1, and the support calculus that makes the cutoff of a tangential difference quotient of
+that layer: the tangential difference quotient itself, the cutoff Evans selects in proof step 1 and
+the support calculus that makes the cutoff of a tangential difference quotient of
 a test function a test function again.
 
 Two things separate this from the interior layer (`Regularity/RestrictedDiffQuotient.lean`,
-`Regularity/RestrictedDiffQuotientMem.lean`), which the whole file otherwise mirrors.
+`Regularity/RestrictedDiffQuotientMem.lean`). The whole file otherwise mirrors that layer.
 
-* **Reach of the cutoff to the flat boundary.** Evans' `ζ` satisfies `ζ ≡ 1` on `B(0, 1/2)` and
-  `ζ ≡ 0` off `B(0, 1)`, so it vanishes near the curved part of `∂U` and is unconstrained on
-  the flat part `{xₙ = 0}`. It is therefore a test function on the *ball* `B(0, r)` rather
-  than on the half-ball, and `mulTest` / `cutoffMul`
-  (`EllipticPdes.Regularity.Caccioppoli`), whose cutoff is a test function on the domain
-  itself, do not accept it. `mulCutoff`, `mulCutoffPartial` and `cutoffMulOn` decouple
-  the two: the cutoff is a test function on an ambient set `Ω'`, the operators act on
-  `L²(Ω)` for an unrelated `Ω`.
+* **Reach of the cutoff to the flat boundary.** Since Evans' `ζ` satisfies `ζ ≡ 1` on `B(0, 1/2)`
+  and `ζ ≡ 0` off `B(0, 1)`, it vanishes near the curved part of `∂U` and is unconstrained on the
+  flat part `{xₙ = 0}`. The cutoff is therefore a test function on the *ball* `B(0, r)`. The
+  operators `mulTest` / `cutoffMul` (`EllipticPdes.Regularity.Caccioppoli`) do not accept it, since
+  their cutoff is a test function on the domain itself. `mulCutoff`, `mulCutoffPartial` and
+  `cutoffMulOn` decouple the two: the cutoff is a test function on an ambient set `Ω'`, the
+  operators act on `L²(Ω)` for an unrelated `Ω`.
 * **Only tangential directions are admissible.** A translation in the normal direction can
   move a point of the half-ball across the flat boundary, a tangential one cannot
   (`tangential_add_hshift_mem_halfBall`, `Regularity/Boundary/HalfBall.lean`). The support
   calculus here turns that into the statement that the tangential difference quotient of a
-  test function on the half-ball is still supported in the open half-space `{x | 0 < x 0}`,
-  with no smallness condition on the step `h`.
+  test function on the half-ball is still supported in the open half-space `{x | 0 < x 0}` with no
+  smallness condition on the step `h`.
 
 Coordinate `0` is Evans' normal direction `xₙ` and tangential directions are `k.succ` for
-`k : Fin d`, matching `Regularity/Boundary/HalfBall.lean`.
+`k : Fin d`, as in `Regularity/Boundary/HalfBall.lean`.
 
 ## Main declarations
 
 * `tangDiffQuotD`, `tangDiffQuotG`: the tangential difference quotient on `L²` of the
   half-ball and on its graph space.
 * `exists_tangentialCutoff`: Evans' cutoff, a test function on `B(0, r)` valued in `[0, 1]`
-  and equal to `1` on a neighbourhood of `closedBall 0 (r / 2)`, hence on the closure of the
+  and equal to `1` on a neighbourhood of `closedBall 0 (r / 2)` and therefore on the closure of the
   smaller half-ball (`eqOn_one_closure_halfBall`).
 * `isTestFn_tangentialCutoff_diffQuotFn`: the cutoff of a tangential difference quotient of a
   test function on the half-ball is a test function on the half-ball.
@@ -70,7 +69,7 @@ section Support
 variable {n : ℕ} {φ : EuclideanSpace ℝ (Fin n) → ℝ}
 
 /-- The pointwise difference quotient of a smooth function along a fixed vector `v` is
-smooth: a translation, a subtraction, and a division by a constant. -/
+smooth: a translation, a subtraction and a division by a constant. -/
 theorem contDiff_shiftDiffQuotFn (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
     (v : EuclideanSpace ℝ (Fin n)) (h : ℝ) :
     ContDiff ℝ (⊤ : ℕ∞) (fun x => (φ (x + v) - φ x) / h) :=
@@ -92,7 +91,7 @@ theorem support_shiftDiffQuotFn_subset (φ : EuclideanSpace ℝ (Fin n) → ℝ)
     zero_div]
 
 /-- The topological support of a difference quotient along `v` sits inside the union of the
-back-shifted topological support and the topological support, which is closed. -/
+back-shifted topological support and the topological support. That union is closed. -/
 theorem tsupport_shiftDiffQuotFn_subset (φ : EuclideanSpace ℝ (Fin n) → ℝ)
     (v : EuclideanSpace ℝ (Fin n)) (h : ℝ) :
     tsupport (fun x => (φ (x + v) - φ x) / h)
@@ -109,14 +108,14 @@ section Tangential
 variable {d : ℕ}
 
 /-- A tangential shift leaves the normal coordinate alone: `(hshift k.succ h) 0 = 0`. Every
-tangential direction is `k.succ` for some `k : Fin d`, and `Fin.succ` never hits `0`. -/
+tangential direction is `k.succ` for some `k : Fin d` and `Fin.succ` never hits `0`. -/
 theorem hshift_succ_apply_zero (k : Fin d) (h : ℝ) :
     (hshift k.succ h) (0 : Fin (d + 1)) = 0 := by
   simp [hshift, PiLp.smul_apply, (Fin.succ_ne_zero k).symm]
 
 /-- A tangential translation leaves the normal coordinate alone:
-`(x + hshift k.succ h) 0 = x 0`. This is the whole geometric content of tangentiality, and it
-is what keeps a point on the half-space side of the flat boundary (Evans, *Partial
+`(x + hshift k.succ h) 0 = x 0`. This identity is the whole geometric content of tangentiality and
+keeps a point on the half-space side of the flat boundary (Evans, *Partial
 Differential Equations* (2nd ed.), §6.3.2, Theorem 4, proof step 3). -/
 theorem add_hshift_succ_apply_zero (k : Fin d) (h : ℝ)
     (x : EuclideanSpace ℝ (Fin (d + 1))) :
@@ -132,7 +131,7 @@ def tangDiffQuotD (d : ℕ) (r : ℝ) (k : Fin d) (h : ℝ) :
     L2D (halfBall d r) →L[ℝ] L2D (halfBall d r) :=
   diffQuotD k.succ h (measurableSet_halfBall d r)
 
-/-- **Tangential difference quotient on the graph space of the half-ball**, applying
+/-- **Tangential difference quotient on the graph space of the half-ball**: the application of
 `tangDiffQuotD` in every ambient coordinate. -/
 def tangDiffQuotG (d : ℕ) (r : ℝ) (k : Fin d) (h : ℝ) :
     H1amb (halfBall d r) →L[ℝ] H1amb (halfBall d r) :=
@@ -161,10 +160,10 @@ section Cutoff
 variable {d : ℕ}
 
 /-- **Evans' cutoff.** For `0 < r` there is a test function on the ball `B(0, r)`, valued in
-`[0, 1]`, equal to `1` on a neighbourhood of `closedBall 0 (r / 2)`. This is exactly the `ζ` of
-Evans, *Partial Differential Equations* (2nd ed.), §6.3.2, Theorem 4, proof step 1: `ζ ≡ 1` on
-`B(0, 1/2)`, `ζ ≡ 0` off `B(0, 1)`, `0 ≤ ζ ≤ 1`, so `ζ` vanishes near the curved part of `∂U`
-and has no constraint on the flat part. The construction is the Urysohn-type cutoff of
+`[0, 1]`, equal to `1` on a neighbourhood of `closedBall 0 (r / 2)`. This function is exactly the
+`ζ` of Evans, *Partial Differential Equations* (2nd ed.), §6.3.2, Theorem 4, proof step 1: `ζ ≡ 1`
+on `B(0, 1/2)`, `ζ ≡ 0` off `B(0, 1)`, `0 ≤ ζ ≤ 1`. Therefore `ζ` vanishes near the curved part of
+`∂U` and has no constraint on the flat part. The construction is the Urysohn-type cutoff of
 `exists_isTestFn_one_nhdsSet_of_isCompact` (`EllipticPdes.Regularity.CutoffTower`), applied to
 the compact-in-open pair `closedBall 0 (r / 2) ⊆ ball 0 r`. -/
 theorem eqOn_one_closure_halfBall {r : ℝ} (hr : 0 < r)
@@ -177,10 +176,10 @@ theorem eqOn_one_closure_halfBall {r : ℝ} (hr : 0 < r)
   exact hζ_one.self_of_nhdsSet x hx.1
 
 /-- **Evans' cutoff.** For `0 < r` there is a test function on the ball `B(0, r)`, valued in
-`[0, 1]`, equal to `1` on a neighbourhood of `closedBall 0 (r / 2)` and hence on the whole
-closed smaller half-ball, flat part included. This is exactly the `ζ` of Evans, *Partial
-Differential Equations* (2nd ed.), §6.3.2, Theorem 4, proof step 1: `ζ ≡ 1` on `B(0, 1/2)`, `ζ ≡
-0` off `B(0, 1)`, `0 ≤ ζ ≤ 1`, so `ζ` vanishes near the curved part of `∂U` and has no
+`[0, 1]`, equal to `1` on a neighbourhood of `closedBall 0 (r / 2)` and hence on the whole closed
+smaller half-ball, flat part included. This function is exactly the `ζ` of Evans, *Partial
+Differential Equations* (2nd ed.), §6.3.2, Theorem 4, proof step 1: `ζ ≡ 1` on `B(0, 1/2)`, `ζ ≡ 0`
+off `B(0, 1)`, `0 ≤ ζ ≤ 1`. Therefore `ζ` vanishes near the curved part of `∂U` and has no
 constraint on the flat part. The construction is the Urysohn-type cutoff of
 `exists_isTestFn_one_nhdsSet_of_isCompact` (`EllipticPdes.Regularity.CutoffTower`), applied to
 the compact-in-open pair `closedBall 0 (r / 2) ⊆ ball 0 r`. -/
@@ -209,11 +208,11 @@ variable {d : ℕ} {r : ℝ} {ζ φ : EuclideanSpace ℝ (Fin (d + 1)) → ℝ}
 /-- **Tangential difference quotients stay on the half-space side.** The tangential difference
 quotient of a test function on the half-ball is supported in the open half-space
 `{x | 0 < x 0}`: its support sits inside the union of `tsupport φ` and the back-shifted
-`tsupport φ`, and a tangential shift leaves the normal coordinate alone
-(`add_hshift_succ_apply_zero`), so both pieces inherit `0 < x 0` from `tsupport φ ⊆ halfBall`.
+`tsupport φ`. Since a tangential shift leaves the normal coordinate alone
+(`add_hshift_succ_apply_zero`), both pieces inherit `0 < x 0` from `tsupport φ ⊆ halfBall`.
 No smallness condition on `h` is needed, in contrast with the interior case, where a shift of
-the cutoff's support has to be kept inside the domain by a margin. This is the geometric
-reason the boundary `H²` estimate differentiates in tangential directions alone (Evans,
+the cutoff's support has to be kept inside the domain by a margin. That geometric fact explains why
+the boundary `H²` estimate differentiates in tangential directions alone (Evans,
 *Partial Differential Equations* (2nd ed.), §6.3.2, Theorem 4, proof step 3). -/
 theorem tsupport_tangDiffQuotFn_subset_halfSpace (hφ : IsTestFn (halfBall d r) φ)
     (k : Fin d) (h : ℝ) :
@@ -227,13 +226,13 @@ theorem tsupport_tangDiffQuotFn_subset_halfSpace (hφ : IsTestFn (halfBall d r) 
   · exact (hφ.2.2 hx).2
 
 /-- **Cutoff of a tangential difference quotient as a test function on the half-ball.**
-For Evans' cutoff `ζ` (a test function on `B(0, r)`, reaching the flat boundary) and a test
+For Evans' cutoff `ζ` (a test function on `B(0, r)` that reaches the flat boundary) and a test
 function `φ` on the half-ball, the product `ζ · Dₖ^h φ` in a tangential direction `k.succ` is
 smooth, compactly supported, and supported inside the half-ball: `ζ` supplies the ball
-constraint and the tangential difference quotient supplies `0 < x 0`. This holds for **every**
-step `h`, so it is the boundary counterpart of `isTestFn_cutoff_diffQuotFn`
-(`EllipticPdes.Regularity.RestrictedDiffQuotientMem`) and the fact that makes
-`v = -Dₖ^{-h}(ζ² Dₖ^h u)` a legal test element without any trace operator (Evans, *Partial
+constraint and the tangential difference quotient supplies `0 < x 0`. This holds for **every** step
+`h`. The statement is therefore the boundary counterpart of `isTestFn_cutoff_diffQuotFn`
+(`EllipticPdes.Regularity.RestrictedDiffQuotientMem`) and makes `v = -Dₖ^{-h}(ζ² Dₖ^h u)` a legal
+test element without any trace operator (Evans, *Partial
 Differential Equations* (2nd ed.), §6.3.2, Theorem 4, proof step 3). -/
 theorem isTestFn_tangentialCutoff_diffQuotFn (hζ : IsTestFn (Metric.ball 0 r) ζ)
     (hφ : IsTestFn (halfBall d r) φ) (k : Fin d) (h : ℝ) :

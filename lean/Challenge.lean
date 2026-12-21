@@ -20,9 +20,9 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 
 Let `Ω ⊆ ℝ^d` and let `L u = -∂_j (a_{ij} ∂_i u) + b_i ∂_i u + c u` be a second-order operator in
 divergence form whose coefficients are measurable and bounded and whose principal part is uniformly
-elliptic, `∑_{ij} a_{ij}(x) ξ_i ξ_j ≥ λ |ξ|²` for almost every `x` and every `ξ`. The drift `b` is
-unrestricted and `c` obeys no sign condition, so the operator is in general non-symmetric. The weak
-Dirichlet problem seeks `u ∈ H_0^1(Ω)` with `B[u, v] = ⟨f, v⟩` for every `v ∈ H_0^1(Ω)`, where
+elliptic, `∑_{ij} a_{ij}(x) ξ_i ξ_j ≥ λ |ξ|²` for almost every `x` and every `ξ`. Since the drift
+`b` is unrestricted and `c` obeys no sign condition, the operator is in general non-symmetric. The
+weak Dirichlet problem seeks `u ∈ H_0^1(Ω)` with `B[u, v] = ⟨f, v⟩` for every `v ∈ H_0^1(Ω)`, where
 `B[u, v] = ∑_{ij} ∫_Ω a_{ij} ∂_i u ∂_j v + ∑_i ∫_Ω b_i ∂_i u v + ∫_Ω c u v`.
 
 Six results are stated below, all from Evans, *Partial Differential Equations* (2nd ed.),
@@ -37,15 +37,15 @@ Six results are stated below, all from Evans, *Partial Differential Equations* (
 
 ## Encoding of `H_0^1(Ω)`
 
-`H_0^1(Ω)` is realised as the closure of the smooth compactly supported functions inside the
-graph space `L²(Ω) × (L²(Ω))^d`, with the `H¹` inner product. An element `U` is a `(d+1)`-tuple
+`H_0^1(Ω)` is realised as the closure of the smooth compactly supported functions inside the graph
+space `L²(Ω) × (L²(Ω))^d` with the `H¹` inner product. An element `U` is a `(d+1)`-tuple
 of `L²` classes: coordinate `0` is the function, coordinate `i.succ` its `i`-th partial
-derivative. A test function `φ` enters as `(φ, ∂_1 φ, …, ∂_d φ)`, and `H_0^1(Ω)` is the
-topological closure of the span of those tuples, so a member has its weak gradient with it.
-Openness keeps that space non-trivial: a test function has `tsupport φ ⊆ Ω`, so on a set with
-empty interior every test function vanishes. Compactness of the embedding `H_0^1(Ω) ↪ L²(Ω)`,
-the Rellich-Kondrachov theorem, is proved for a bounded `Ω` rather than assumed, so it appears
-in none of the statements below.
+derivative. A test function `φ` enters as `(φ, ∂_1 φ, …, ∂_d φ)`. Since `H_0^1(Ω)` is the
+topological closure of the span of those tuples, a member has its weak gradient with it.
+Openness keeps that space non-trivial: since a test function has `tsupport φ ⊆ Ω`, every test
+function vanishes on a set with empty interior. Compactness of the embedding `H_0^1(Ω) ↪ L²(Ω)`,
+the Rellich-Kondrachov theorem, is proved for a bounded `Ω` and therefore appears as a hypothesis in
+none of the statements below.
 -/
 
 @[expose] public section
@@ -65,9 +65,9 @@ variable {d : ℕ}
 abbrev L2D (Ω : Set (EuclideanSpace ℝ (Fin d))) : Type :=
   Lp ℝ 2 (volume.restrict Ω)
 
-/-- Ambient Hilbert space for the graph encoding: a function value together with `d` gradient
-components, with the ℓ² (`H¹`) inner product. Coordinate `0` is the function; coordinate
-`i.succ` is the `i`-th weak partial derivative. -/
+/-- Ambient Hilbert space for the graph encoding with the ℓ² (`H¹`) inner product: a function value
+together with `d` gradient components. Coordinate `0` is the function and coordinate `i.succ` is the
+`i`-th weak partial derivative. -/
 abbrev H1amb (Ω : Set (EuclideanSpace ℝ (Fin d))) : Type :=
   PiLp 2 (fun _ : Fin (d + 1) => L2D Ω)
 
@@ -206,9 +206,9 @@ multiple of the `L²` norm,
 `(λ/2) ‖u‖²_{H¹} ≤ B[u, u] + γ ‖u‖²_{L²}`,   `γ = λ/2 + C + d B² / (2λ)`,
 
 for every `u ∈ H_0^1(Ω)` and any `Ω`, where `B` and `C` are the bounds it supplies,
-`|b_i| ≤ B` and `|c| ≤ C` almost everywhere, neither asked to be an essential supremum, so
-a looser bound gives a larger shift. Removing the shift takes more than `b = 0` and
-`c ≥ 0`: coercivity in the `H¹` norm needs a Poincaré inequality, so it holds on a bounded
+`|b_i| ≤ B` and `|c| ≤ C` almost everywhere. Since neither bound is asked to be an essential
+supremum, every looser bound gives a larger shift. Removing the shift takes more than `b = 0` and
+`c ≥ 0`: coercivity in the `H¹` norm needs a Poincaré inequality and therefore holds on a bounded
 domain, as in the next result. -/
 theorem garding (Op : EllipticOperator d) (Ω : Set (EuclideanSpace ℝ (Fin d)))
     (U : H01 Ω) :
@@ -222,10 +222,10 @@ theorem garding (Op : EllipticOperator d) (Ω : Set (EuclideanSpace ℝ (Fin d))
 
 /-- **First Existence Theorem for weak solutions** (Evans, §6.2.2, Theorem 3, p. 319).
 On a bounded `Ω`, with no drift and a nonnegative zeroth-order coefficient, the Dirichlet
-problem `L u = f` has exactly one weak solution for every `f ∈ L²(Ω)`, and that solution
-obeys `‖u‖_{H¹} ≤ ((C_P + 1) / λ) ‖f‖_{L²}` for some `C_P ≥ 0`, quantified after `Ω` and
-the operator, so it is not asserted to depend on the domain alone. Evans asks for `c ≥ 0`
-on `U`; the hypotheses here are the almost-everywhere forms on `Ω`. -/
+problem `L u = f` has exactly one weak solution for every `f ∈ L²(Ω)`. That solution obeys
+`‖u‖_{H¹} ≤ ((C_P + 1) / λ) ‖f‖_{L²}` for some `C_P ≥ 0` that is quantified after `Ω` and the
+operator and is therefore not asserted to depend on the domain alone. Where Evans asks for `c ≥ 0`
+on `U`, the hypotheses here are the almost-everywhere forms on `Ω`. -/
 theorem weak_solution_of_nonneg_zeroth {n : ℕ} (Op : EllipticOperator (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩo : IsOpen Ω)
     (hΩb : Bornology.IsBounded Ω)
@@ -255,9 +255,9 @@ theorem fredholm_alternative (Op : EllipticOperator d)
 
 /-- **Solvability against the transpose problem** (Evans, §6.2.3, Theorem 4(iii),
 p. 321). `L u = f` has a weak solution exactly when `f` annihilates every weak solution
-of the transpose problem `B[v, w] = 0`, which is the weak form of the formal adjoint
-`L* w = -∂_i (a_{ij} ∂_j w) - ∂_i (b_i w) + c w`. Nothing here asks a coefficient to be
-differentiable, so the adjoint appears only through the transposed form. -/
+of the transpose problem `B[v, w] = 0`. That problem is the weak form of the formal adjoint
+`L* w = -∂_i (a_{ij} ∂_j w) - ∂_i (b_i w) + c w`. Since nothing here asks a coefficient to be
+differentiable, the adjoint appears only through the transposed form. -/
 theorem solvable_iff_orthogonal_transpose (Op : EllipticOperator d)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) (hΩo : IsOpen Ω)
     (hΩb : Bornology.IsBounded Ω) (f : H01 Ω →L[ℝ] ℝ) :
@@ -269,10 +269,10 @@ theorem solvable_iff_orthogonal_transpose (Op : EllipticOperator d)
 
 /-- **Third Existence Theorem for weak solutions** (Evans, §6.2.3, Theorem 5, p. 323).
 On a bounded open `Ω` there is an at most countable set `Σ ⊆ ℝ`, finite below every
-level, such that `L u = μ u + f` is uniquely solvable for every `f ∈ L²(Ω)` exactly when
-`μ ∉ Σ`, so the weak form below reads `B[u, v] = μ ⟨u, v⟩_{L²} + ⟨f, v⟩_{L²}`. Evans
-records `Σ` as the eigenvalues of `L`, the `μ` at which `L w = μ w` has a nontrivial weak
-solution; the statement here fixes `Σ` by the solvability property alone. -/
+level, such that `L u = μ u + f` is uniquely solvable for every `f ∈ L²(Ω)` exactly when `μ ∉ Σ`. In
+the statement below the weak form of that equation reads `B[u, v] = μ ⟨u, v⟩_{L²} + ⟨f, v⟩_{L²}`.
+Evans records `Σ` as the eigenvalues of `L`, the `μ` at which `L w = μ w` has a nontrivial weak
+solution. The statement here fixes `Σ` by the solvability property alone. -/
 theorem existence_three (Op : EllipticOperator d)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) (hΩo : IsOpen Ω)
     (hΩb : Bornology.IsBounded Ω) :

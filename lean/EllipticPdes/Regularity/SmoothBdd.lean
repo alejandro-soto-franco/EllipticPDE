@@ -16,8 +16,8 @@ public import EllipticPdes.Regularity.LowerOrderWkInfty
 # Smooth coefficients with bounded derivatives, transported to coordinates
 
 `IsSmoothBdd f` says that `f` is smooth and has a bound on its derivative of each order. Over a
-finite-dimensional inner product space `E` the hypothesis is basis free, and it survives
-composition with a linear isometry and with a continuous linear map. Hence a divergence-form
+finite-dimensional inner product space `E` the hypothesis is basis free and survives composition
+with a linear isometry and with a continuous linear map. Hence a divergence-form
 operator on `E` with `IsSmoothBdd` coefficients has a transported coordinate operator whose
 matrix entries, drift components and potential satisfy the hypotheses of the interior regularity
 theory (`IsCkCoeff` at every order, `IsWkInfty` at every order).
@@ -139,7 +139,7 @@ lemma norm_entryL_le (e : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d)) {v : E}
 
 namespace FullEllipticOp
 
-/-- **The coordinate operator of an operator on `E`, along `e : E ≃ₗᵢ[ℝ] ℝᵈ`.** It is
+/-- **The coordinate operator of an operator on `E`, along `e : E ≃ₗᵢ[ℝ] ℝᵈ`.** The operator is
 `toCoord` of the transported operator `mapIsometry e Op`, for continuous coefficients. -/
 def toCoordIso (e : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
     (Op : FullEllipticOp (volume : Measure E)) (ha : Continuous Op.a) (hb : Continuous Op.b)
@@ -188,8 +188,8 @@ theorem weak_toCoordIso (Ω : Set E) (u : H1Graph.H01 volume Ω) (f : Lp ℝ 2 (
   simp only [RCLike.inner_apply, conj_trivial]
   ring
 
-/-- **The transported coefficient matrix is a `Cᵏ` bundle at every order.** The entries are
-`(entryL e v w) ∘ a ∘ e.symm` for unit vectors `v`, `w`, so the bounds of `a` apply. -/
+/-- **The transported coefficient matrix is a `Cᵏ` bundle at every order.** Since the entries are
+`(entryL e v w) ∘ a ∘ e.symm` for unit vectors `v`, `w`, the bounds of `a` apply. -/
 def ckCoeffToCoordIso (hOp : Regularity.IsSmoothBdd Op.a) (k : ℕ) :
     Regularity.IsCkCoeff (toCoordIso e Op ha hb hc).toEllipticCoeff k where
   contDiff i j := by

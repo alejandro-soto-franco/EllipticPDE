@@ -42,8 +42,8 @@ def IsMonotoneOp (K : Set X) (A : X → StrongDual ℝ X) : Prop :=
   ∀ u ∈ K, ∀ v ∈ K, 0 ≤ (A u - A v) (u - v)
 
 /-- An operator `A : X → X*` is strictly monotone on `K` when `0 < ⟨A u - A v, u - v⟩` for all
-distinct `u`, `v` in `K`. This is the strict form of Ferreira–Gomes–Üçer, Definition 2.15(a),
-p. 11. -/
+distinct `u`, `v` in `K`. This definition is the strict form of Ferreira–Gomes–Üçer, Definition
+2.15(a), p. 11. -/
 def IsStrictlyMonotoneOp (K : Set X) (A : X → StrongDual ℝ X) : Prop :=
   ∀ u ∈ K, ∀ v ∈ K, u ≠ v → 0 < (A u - A v) (u - v)
 
@@ -59,7 +59,7 @@ theorem IsStrictlyMonotoneOp.isMonotoneOp {K : Set X} {A : X → StrongDual ℝ 
 /-- An operator `A : X → X*` is coercive on `K` when some `v₀ ∈ K` makes
 `⟨A v - A v₀, v - v₀⟩ / ‖v‖` tend to infinity as `‖v‖ → ∞` within `K`. The filter is
 `cobounded X ⊓ 𝓟 K` and the quotient is plain real division (Ferreira–Gomes–Üçer,
-Definition 2.15(b), p. 11). On a bounded `K` the filter is trivial, so the condition holds
+Definition 2.15(b), p. 11). Since the filter is trivial on a bounded `K`, the condition holds
 vacuously and the coercive existence theorem contains the bounded one. -/
 def IsCoerciveOp (K : Set X) (A : X → StrongDual ℝ X) : Prop :=
   ∃ v₀ ∈ K, Tendsto (fun v => (A v - A v₀) (v - v₀) / ‖v‖)

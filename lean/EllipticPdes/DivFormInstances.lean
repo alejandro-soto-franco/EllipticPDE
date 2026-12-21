@@ -17,8 +17,8 @@ public import EllipticPdes.Poincare.GraphBounded
 On a bounded measurable set `Ω` of a finite-dimensional real inner product space `E` with its
 canonical volume, the embedding `H₀¹(Ω) ↪ L²(Ω)` is compact (`H1Graph.embL2_isCompact`). Every
 Fredholm and spectral result of `Fredholm/DivForm.lean` and `Spectrum/DivForm.lean` therefore holds
-with no analytic hypothesis. These are the headline statements of the general theory, with no
-coordinates.
+with no analytic hypothesis. The statements below are the headline statements of the general theory
+and involve no coordinates.
 
 ## Main declarations
 
@@ -75,8 +75,8 @@ theorem notMem_sigmaSet_iff_solvable_of_bounded (hΩm : MeasurableSet Ω)
           ⟪f, H1Graph.embL2 volume Ω v⟫ :=
   Op.notMem_sigmaSet_iff_solvable Ω (H1Graph.embL2_isCompact hΩm hΩb) lam
 
-/-- **Existence III on a bounded set.** The exceptional set is countable, meets every
-`(-∞, C]` in a finite set, and `lam` lies outside it exactly when the shifted weak problem is
+/-- **Existence III on a bounded set.** The exceptional set is countable and meets every `(-∞, C]`
+in a finite set. A value `lam` lies outside it exactly when the shifted weak problem is
 uniquely solvable for every `f ∈ L²(Ω)`. -/
 theorem existence_three_of_bounded (hΩm : MeasurableSet Ω) (hΩb : Bornology.IsBounded Ω) :
     (Op.sigmaSet Ω).Countable ∧ (∀ C : ℝ, (Op.sigmaSet Ω ∩ Set.Iic C).Finite) ∧

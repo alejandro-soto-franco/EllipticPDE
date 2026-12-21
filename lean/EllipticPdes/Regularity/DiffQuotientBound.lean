@@ -22,8 +22,8 @@ public import Mathlib.MeasureTheory.Integral.Prod
 # Difference-quotient norm bounds
 
 The two-directional bound of the difference-quotient method: a function with an
-`L²` weak derivative has `L²`-bounded difference quotients (direction i), and a
-uniform bound on the difference quotients yields a weak derivative (direction ii).
+`L²` weak derivative has `L²`-bounded difference quotients (direction i). A uniform bound on the
+difference quotients yields a weak derivative (direction ii).
 See Evans, *Partial Differential Equations* (2nd ed.), §5.8.2.
 
 The direction-i bound is proved here for a smooth, compactly supported
@@ -53,8 +53,8 @@ def HasWeakDeriv (k : Fin d) (g g' : EucL2 d) : Prop :=
     ∫ x, (g x) * (partialD k φ x) = - ∫ x, (g' x) * (φ x)
 
 /-- **Weak derivative on a region.** `g'` is the weak `k`-derivative of `g` on `V` if the
-integration by parts identity holds against every test function supported in `V`. This is the
-`V`-restricted analogue of `HasWeakDeriv`, and is the `L²`-level statement of `∂ₖ g = g'` on
+integration by parts identity holds against every test function supported in `V`. This definition is
+the `V`-restricted analogue of `HasWeakDeriv` and is the `L²`-level statement of `∂ₖ g = g'` on
 `V`. -/
 def HasWeakDerivOn (V : Set (EuclideanSpace ℝ (Fin d))) (k : Fin d)
     (g g' : Lp ℝ 2 (volume.restrict V)) : Prop :=
@@ -177,8 +177,8 @@ private theorem sq_fderiv_hshift {φ : EuclideanSpace ℝ (Fin d) → ℝ} (k : 
 compact support, the `L²` norm of the difference quotient `Dₖʰφ` is bounded by the `L²`
 norm of the `k`-th classical partial derivative: `‖Dₖʰφ‖ ≤ ‖∂ₖφ‖`. The argument is the
 fundamental-theorem-of-calculus proof of Evans, *Partial Differential Equations* (2nd
-ed.), §5.8.2, specialised to the single coordinate direction `k`, so no operator-norm
-loss to the full gradient is incurred. -/
+ed.), §5.8.2, specialised to the single coordinate direction `k`. Therefore no operator-norm loss to
+the full gradient is incurred. -/
 theorem norm_diffQuot_le_of_contDiff (k : Fin d) (h : ℝ) (φ : EuclideanSpace ℝ (Fin d) → ℝ)
     (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hcs : HasCompactSupport φ)
     (hL2 : MemLp φ 2 volume) (hL2' : MemLp (partialD k φ) 2 volume) :
@@ -261,7 +261,7 @@ private theorem transL2_zero_apply (ψ : EucL2 d) :
   rw [hx]; simp
 
 /-- **Continuity of translation in `L²`.** The map `w ↦ τ_w ψ` is continuous from the space of
-shifts into `L²(ℝⁿ)`. This is the strong continuity of the translation group on `L²(ℝⁿ)`,
+shifts into `L²(ℝⁿ)`. This statement is the strong continuity of the translation group on `L²(ℝⁿ)`,
 obtained from joint continuity of composition with a measure-preserving family (Evans,
 *Partial Differential Equations* (2nd ed.), §5.8.2). -/
 theorem continuous_transL2 (ψ : EucL2 d) :
@@ -316,7 +316,7 @@ private theorem integrable_uncurry_transDiff {ψ : EuclideanSpace ℝ (Fin d) �
   simp [eq_zero_of_far hR ht hx, hψx]
 
 /-- **Fundamental theorem of calculus for a difference quotient.** If the derivative of `φ` in
-the direction `v` is `h ψ`, with `ψ` continuous and `h ≠ 0`, the difference quotient exceeds `ψ`
+the direction `v` is `h ψ` with `ψ` continuous and `h ≠ 0`, the difference quotient exceeds `ψ`
 by the average of `ψ (x + t v) - ψ x` over `t ∈ [0, 1]`. -/
 private theorem diffQuot_sub_eq_integral {φ ψ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hψc : Continuous ψ) (v : EuclideanSpace ℝ (Fin d)) {h : ℝ}
@@ -373,7 +373,7 @@ private theorem norm_sq_diffQuot_sub_eq (k : Fin d) {φ ψ : EuclideanSpace ℝ 
 /-- **Squared `L²` bound on the difference-quotient defect.** For `φ` smooth with compact
 support and `h ≠ 0`, the squared `L²` distance from the difference quotient `Dₖʰφ` to the
 partial derivative `∂ₖφ` is bounded by the integral over `t ∈ [0, 1]` of the squared `L²`
-translation defects `‖τ_{t h eₖ} ∂ₖφ - ∂ₖφ‖²`. This is the fundamental-theorem-of-calculus
+translation defects `‖τ_{t h eₖ} ∂ₖφ - ∂ₖφ‖²`. This bound is the fundamental-theorem-of-calculus
 representation `Dₖʰφ(x) - ∂ₖφ(x) = ∫₀¹ (∂ₖφ(x + t h eₖ) - ∂ₖφ(x)) dt` squared through the
 one-variable Cauchy-Schwarz bound and integrated with a Tonelli swap (Evans, *Partial
 Differential Equations* (2nd ed.), §5.8.2). -/
@@ -420,8 +420,8 @@ private theorem sq_norm_diffQuot_sub_le (k : Fin d) {φ : EuclideanSpace ℝ (Fi
 
 /-- **Strong `L²` convergence of the difference quotient to the derivative.** For `φ` smooth
 with compact support and a sequence of nonzero steps `η m → 0`, the difference quotients
-`Dₖ^{η m} φ` converge in `L²` to the classical partial derivative `∂ₖφ`. This is the strong
-convergence input passed to the limit in the weak-derivative identification (Evans, *Partial
+`Dₖ^{η m} φ` converge in `L²` to the classical partial derivative `∂ₖφ`. This statement is the
+strong convergence input passed to the limit in the weak-derivative identification (Evans, *Partial
 Differential Equations* (2nd ed.), §5.8.2). -/
 theorem tendsto_diffQuot_partialD (k : Fin d) {φ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hcs : HasCompactSupport φ)
@@ -487,8 +487,8 @@ theorem tendsto_diffQuot_partialD (k : Fin d) {φ : EuclideanSpace ℝ (Fin d) �
 /-! ### Weak sequential compactness and the converse -/
 
 /-- **A weak limit of a sequence in a closed subspace lies in the subspace.** A closed subspace
-of a Hilbert space equals its double orthogonal complement, and the pairing with each element of
-the complement is zero along the sequence, hence in the limit. -/
+of a Hilbert space equals its double orthogonal complement. The pairing with each element of the
+complement is zero along the sequence and therefore in the limit. -/
 theorem mem_of_tendsto_inner_of_mem {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (K : Submodule ℝ E) [K.HasOrthogonalProjection] {x : ℕ → E} {W : E} (hx : ∀ m, x m ∈ K)
     (hW : ∀ y : E, Filter.Tendsto (fun m => ⟪x m, y⟫) Filter.atTop (nhds ⟪W, y⟫)) : W ∈ K := by
@@ -502,7 +502,7 @@ theorem mem_of_tendsto_inner_of_mem {E : Type*} [NormedAddCommGroup E] [InnerPro
 separable real Hilbert space has a subsequence converging weakly to a limit `g'` with
 `‖g'‖ ≤ M`. Assembled from the sequential Banach-Alaoglu theorem on the weak dual
 (`WeakDual.isSeqCompact_closedBall`), the Riesz self-duality of the Hilbert space
-(`InnerProductSpace.toDual`), and the closed-ball membership of the weak-\* limit. -/
+(`InnerProductSpace.toDual`) and the closed-ball membership of the weak-\* limit. -/
 theorem exists_weak_limit_of_bounded_hilbert {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] [TopologicalSpace.SeparableSpace E]
     {x : ℕ → E} {M : ℝ} (hx : ∀ m, ‖x m‖ ≤ M) :
@@ -540,10 +540,10 @@ theorem exists_weak_limit_of_bounded_hilbert {E : Type*} [NormedAddCommGroup E]
 
 /-- **Difference-quotient weak-limit converse (Evans §5.8.2, direction ii).** If the
 difference quotients `Dₖʰ g` are uniformly `L²`-bounded by `M` over all `h ≠ 0`, then `g` has a
-weak `k`-derivative `g'` in `L²` with `‖g'‖ ≤ M`. The sequence `Dₖ^{1/(m+1)} g` is bounded, so
-by weak sequential compactness a subsequence converges weakly to some `g'` with `‖g'‖ ≤ M`;
-passing to the limit in the discrete integration-by-parts identity
-`⟪Dₖʰ g, ζ⟫ = -⟪g, Dₖ^{-h} ζ⟫`, using the strong `L²` convergence `Dₖ^{-hₘ} ζ → ∂ₖζ` for a
+weak `k`-derivative `g'` in `L²` with `‖g'‖ ≤ M`. Since the sequence `Dₖ^{1/(m+1)} g` is bounded, a
+subsequence converges weakly to some `g'` with `‖g'‖ ≤ M` by weak sequential compactness. Passing
+to the limit in the discrete integration-by-parts identity `⟪Dₖʰ g, ζ⟫ = -⟪g, Dₖ^{-h} ζ⟫` and using
+the strong `L²` convergence `Dₖ^{-hₘ} ζ → ∂ₖζ` for a
 test function `ζ`, identifies `g'` as the weak derivative (Evans, *Partial Differential
 Equations* (2nd ed.), §5.8.2, Theorem 3). -/
 theorem weakDeriv_of_diffQuot_bounded (k : Fin d) (g : EucL2 d) (M : ℝ)
@@ -603,7 +603,7 @@ private theorem ae_snd_mem_prod_restrict {α β : Type*} [MeasurableSpace α] [M
 /-- The uncurried product `(x, t) ↦ g(x) · ψ(x - t v)` of an `L²` class `g` with a translate
 of a continuous compactly supported `ψ` is integrable for the product of Lebesgue measure with
 the unit-interval slice. Off the compact slab `closedBall 0 (R + ‖v‖) × Icc 0 1` the translate
-`ψ(x - t v)` vanishes, and on the slab the `L²` factor `g` is locally integrable, so the product
+`ψ(x - t v)` vanishes, and on the slab the `L²` factor `g` is locally integrable. Hence the product
 is dominated by the integrable indicator `M · ‖g‖ · 1_ball` (Evans, *Partial Differential
 Equations* (2nd ed.), §5.8.2). -/
 private theorem integrable_uncurry_weak (g : EucL2 d) {ψ : EuclideanSpace ℝ (Fin d) → ℝ}
@@ -676,7 +676,7 @@ private theorem inner_transL2_neg_eq_integral (g' : EucL2 d)
   rw [RCLike.inner_apply, conj_trivial, hx1, hx2, sub_eq_add_neg]; ring
 
 /-- **The weak-derivative identity against a translated test function.** For `g` with `L²` weak
-`k`-derivative `g'` and a smooth compactly supported `ζ`, integrating `g` against the derivative
+`k`-derivative `g'` and a smooth compactly supported `ζ`, the integral of `g` against the derivative
 of a translate of `ζ` gives minus the pairing of `g'` with the translate. -/
 private theorem integral_mul_partialD_sub_const (k : Fin d) (g g' : EucL2 d)
     (hg : HasWeakDeriv k g g') {ζ : EuclideanSpace ℝ (Fin d) → ℝ}
@@ -694,11 +694,11 @@ private theorem integral_mul_partialD_sub_const (k : Fin d) (g g' : EucL2 d)
 /-- **Segment-integral representation of the difference quotient (weak derivative).** For `g`
 with `L²` weak `k`-derivative `g'` and a smooth compactly supported test function `ζ`, the inner
 product of `Dₖʰ g` against `ζ` is the `[0, 1]` integral of the inner products of `g'` against the
-translates `τ_{-t h eₖ} ζ`. This is the `L²`-tested form of the fundamental-theorem representation
-`Dₖʰ g(x) = ∫₀¹ g'(x + t h eₖ) dt`, obtained by moving `Dₖʰ` onto `ζ` (discrete integration by
-parts), the classical fundamental theorem of calculus along the segment, a Tonelli swap, and the
-weak-derivative identity applied to each translated test function (Evans, *Partial Differential
-Equations* (2nd ed.), §5.8.2). -/
+translates `τ_{-t h eₖ} ζ`. This identity is the `L²`-tested form of the fundamental-theorem
+representation `Dₖʰ g(x) = ∫₀¹ g'(x + t h eₖ) dt`, obtained by moving `Dₖʰ` onto `ζ` (discrete
+integration by parts), the classical fundamental theorem of calculus along the segment, a Tonelli
+swap and the weak-derivative identity applied to each translated test function (Evans, *Partial
+Differential Equations* (2nd ed.), §5.8.2). -/
 private theorem inner_diffQuot_eq_integral_smooth (k : Fin d) (g g' : EucL2 d)
     (hg : HasWeakDeriv k g g') {h : ℝ} (hh : h ≠ 0)
     {ζ : EuclideanSpace ℝ (Fin d) → ℝ} (hζcd : ContDiff ℝ (⊤ : ℕ∞) ζ)
@@ -780,11 +780,12 @@ private theorem inner_diffQuot_le_smooth (k : Fin d) (g g' : EucL2 d)
 
 /-- **Weak-derivative difference-quotient bound (Evans §5.8.2, direction i).** A function `g`
 with `L²` weak `k`-derivative `g'` has difference quotients bounded in `L²` by the derivative:
-`‖Dₖʰ g‖ ≤ ‖g'‖`, uniformly in the step `h`. This is the general form of the tight single-direction
-bound `norm_diffQuot_le_of_contDiff`, obtained by testing `Dₖʰ g` against the smooth compactly
-supported functions (dense in `L²`), where the segment-integral representation gives the bound
-`⟪Dₖʰ g, ζ⟫ ≤ ‖g'‖ · ‖ζ‖`, then passing to the limit along a smooth sequence converging to
-`Dₖʰ g` itself (Evans, *Partial Differential Equations* (2nd ed.), §5.8.2, Theorem 3). -/
+`‖Dₖʰ g‖ ≤ ‖g'‖`, uniformly in the step `h`. The statement is the general form of the tight
+single-direction bound `norm_diffQuot_le_of_contDiff`, obtained by testing `Dₖʰ g` against the
+smooth compactly supported functions (dense in `L²`), where the segment-integral representation
+gives the bound `⟪Dₖʰ g, ζ⟫ ≤ ‖g'‖ · ‖ζ‖`, then passing to the limit along a smooth sequence
+converging to `Dₖʰ g` itself (Evans, *Partial Differential Equations* (2nd ed.), §5.8.2, Theorem
+3). -/
 theorem norm_diffQuot_le_of_hasWeakDeriv (k : Fin d) (g g' : EucL2 d)
     (hg : HasWeakDeriv k g g') (h : ℝ) : ‖diffQuot k h g‖ ≤ ‖g'‖ := by
   rcases eq_or_ne h 0 with rfl | hh

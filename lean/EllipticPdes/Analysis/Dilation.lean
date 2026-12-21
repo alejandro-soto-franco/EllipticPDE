@@ -12,11 +12,11 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 /-!
 # Dilations of a function
 
-On a finite-dimensional real normed space with an additive Haar measure, scaling
-`x ↦ f (r • x)` multiplies the `Lᵖ` seminorm by `|r|^{-n/p}` (`n` the dimension) and the
-derivative by `r`, and it shrinks the support by `|r|⁻¹`. These are the three identities the
-sharpness of the Sobolev embedding turns on: the exponent `p⋆` is the one at which the two
-factors cancel, so a dilated family keeps its `L^{p⋆}` norm while its `L²` norm tends to zero.
+On a finite-dimensional real normed space with an additive Haar measure the scaling `x ↦ f (r • x)`
+multiplies the `Lᵖ` seminorm by `|r|^{-n/p}` (`n` the dimension), multiplies the derivative by `r`
+and shrinks the support by `|r|⁻¹`. The sharpness of the Sobolev embedding turns on these three
+identities. Since the exponent `p⋆` is the one at which the two factors cancel, a dilated family
+keeps its `L^{p⋆}` norm while its `L²` norm tends to zero.
 
 ## Main declarations
 

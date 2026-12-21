@@ -17,19 +17,19 @@ public import EllipticPdes.Sobolev.GraphLattice
 A weak subsolution of a transport-free divergence-form equation with nonnegative zeroth-order
 coefficient is bounded above by its boundary values. The boundary inequality `u ≤ k on ∂Ω` for
 a Sobolev class is read, following Gilbarg and Trudinger, as membership of `(u - k)⁺` in
-`H₀¹(μ, Ω)`, and the conclusion is `u ≤ k` almost everywhere for every `k ≥ 0` with that
+`H₀¹(μ, Ω)`. The conclusion is `u ≤ k` almost everywhere for every `k ≥ 0` with that
 property.
 
-The proof is the transport-free case the source singles out. Testing the subsolution inequality
-against `v = (u - k)⁺`, the zeroth-order term is nonnegative because `u v ≥ 0`, so the principal
-term is nonpositive. The weak gradient of `v` is the gradient of `u` where `u > k` and zero
-elsewhere, so the principal term is the energy of `v` itself, which ellipticity bounds below by
-the gradient norm. The gradient of `v` therefore vanishes, and the Poincaré inequality on `H₀¹`
-of a bounded set makes `v` vanish.
+The proof is the transport-free case the source singles out. When the subsolution inequality is
+tested against `v = (u - k)⁺`, the zeroth-order term is nonnegative because `u v ≥ 0`. The principal
+term is therefore nonpositive. Since the weak gradient of `v` is the gradient of `u` where `u > k`
+and zero elsewhere, the principal term is the energy of `v` itself. Ellipticity bounds that energy
+below by the gradient norm. The gradient of `v` therefore vanishes and the Poincaré inequality on
+`H₀¹` of a bounded set makes `v` vanish.
 
-The subsolution inequality is taken against every nonnegative element of `H₀¹(μ, Ω)`, which is
-the form the source uses in the proof, having extended the inequality from `C¹` test functions by
-density. Membership of `(u - k)⁺` in `H₀¹(μ, Ω)` for a subsolution of `H₀¹` is
+The subsolution inequality is taken against every nonnegative element of `H₀¹(μ, Ω)`. The source
+uses this form in the proof after extending the inequality from `C¹` test functions by density.
+Membership of `(u - k)⁺` in `H₀¹(μ, Ω)` for a subsolution of `H₀¹` is
 `EllipticPdes.H1Graph.exists_mem_H01_posPart_sub_const`.
 
 ## Main declarations
@@ -119,7 +119,7 @@ theorem inner_cAct_truncation_nonneg (hc : ∀ᵐ x ∂μ, 0 ≤ Op.c x) {U V : 
   · rw [max_eq_right (by linarith [not_lt.mp hxk]), zero_mul]
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
-/-- With no transport term the drift acts as zero. -/
+/-- With no transport term the drift action vanishes. -/
 theorem bAct_eq_zero (hb : ∀ x, Op.b x = 0) (g : Lp E 2 (μ.restrict Ω)) : Op.bAct Ω g = 0 := by
   refine Lp.ext ?_
   filter_upwards [Op.coeFn_bAct Ω g, Lp.coeFn_zero ℝ 2 (μ.restrict Ω)] with x hx hx0
@@ -155,9 +155,9 @@ theorem form_truncation_eq (hΩ : IsOpen Ω) {U V : H1Graph μ Ω} (hU : U ∈ W
 
 /-- **Weak maximum principle** (Gilbarg and Trudinger Theorem 8.1, in the transport-free case).
 Let `Ω` be a bounded open set in a nontrivial space, `L` a divergence-form operator with no
-transport term and nonnegative zeroth-order coefficient, and `U ∈ H¹(Ω)` a weak subsolution,
-meaning the bilinear pairing of `U` against every nonnegative `V ∈ H₀¹(Ω)` is nonpositive. If
-`k ≥ 0` and `(u - k)⁺` is the function part of some element of `H₀¹(Ω)`, then `u ≤ k` almost
+transport term and nonnegative zeroth-order coefficient. Let `U ∈ H¹(Ω)` be a weak subsolution (that
+is, the bilinear pairing of `U` against every nonnegative `V ∈ H₀¹(Ω)` is nonpositive). If `k ≥ 0`
+and `(u - k)⁺` equals the function part of some element of `H₀¹(Ω)`, then `u ≤ k` almost
 everywhere on `Ω`. -/
 theorem weak_maximum_principle [Nontrivial E] (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     (hb : ∀ x, Op.b x = 0) (hc : ∀ᵐ x ∂μ, 0 ≤ Op.c x) {U : H1Graph μ Ω}

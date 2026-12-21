@@ -17,7 +17,7 @@ For `Ω ⊆ ℝⁿ` open and bounded with `∂Ω` of class `C¹`, `p ∈ [1, ∞
 
 * if `k < n/p` then `u ∈ L^q(Ω)` with `1/q = 1/p - k/n` and `‖u‖_{L^q} ≤ C‖u‖_{W^{k,p}}`;
 * if `k > n/p` then `u ∈ C^{k-1-⌊n/p⌋,γ}(closure Ω)` with `γ` any value in `(0,1)` when
-  `n/p ∈ ℕ` and `γ = ⌊n/p⌋ - n/p + 1` otherwise, and `‖u‖_{C^{k-1-⌊n/p⌋,γ}} ≤ C‖u‖_{W^{k,p}}`.
+  `n/p ∈ ℕ` and `γ = ⌊n/p⌋ - n/p + 1` otherwise and `‖u‖_{C^{k-1-⌊n/p⌋,γ}} ≤ C‖u‖_{W^{k,p}}`.
 
 This file states both clauses at the exponents the theorem names. Evans §5.6.3 Theorem 6 is the
 form followed here.
@@ -28,21 +28,21 @@ A member of `W^{k,p}(Ω)` is read here as a family `F : ι → ℝⁿ → ℝ` c
 differentiation, `nxt i k` naming a weak `k`-derivative of `F i`, together with a depth function
 `dep` recording how far an index sits above the root. The order `k` of the theorem is the supply
 `m`, the uniform bound `M` on the `L^p` seminorms of the members of depth at most `m` is
-`‖u‖_{W^{k,p}(Ω)}`, and `D^α u` for `|α| ≤ k` is the member at depth `|α|`. That is the
-vocabulary the interior statements of this development already use, and it asks nothing of a
-multi-index calculus.
+`‖u‖_{W^{k,p}(Ω)}`, and `D^α u` for `|α| ≤ k` is the member at depth `|α|`. That vocabulary is
+already used by the interior statements of this development and asks nothing of a multi-index
+calculus.
 
 ## Two clauses
 
 Clause (i) is `EllipticPdes.Embedding.exists_const_memLp_of_gradClosed_domain_ideal`: the strict
-rung condition `p k < n` is exactly positivity of the landing reciprocal `1/p - k/n`, and the
-ladder lands on the exponent naming it.
+rung condition `p k < n` is exactly positivity of the landing reciprocal `1/p - k/n` and the ladder
+lands on the exponent naming it.
 
-Clause (ii) splits in two. When `n/p ∉ ℕ` the rung count is `⌊n/p⌋`, the landing exponent
-`P` satisfies `p k < n < p (k+1)`, and Morrey's exponent `1 - n/P` is `⌊n/p⌋ - n/p + 1`; that is
+Clause (ii) splits in two. When `n/p ∉ ℕ` the rung count is `⌊n/p⌋` and the landing exponent `P`
+satisfies `p k < n < p (k+1)`. Morrey's exponent `1 - n/P` is then `⌊n/p⌋ - n/p + 1`. This case is
 `exists_const_holderOnWith_domain_ideal`. When `n/p ∈ ℕ` the rung count `n/p` sends the landing
-reciprocal to zero, the ladder reaches every finite exponent, and the Hölder exponent is free in
-`(0,1)`; that is `exists_const_holderOnWith_domain_free`.
+reciprocal to zero. The ladder then reaches every finite exponent and the Hölder exponent is free in
+`(0,1)`. This case is `exists_const_holderOnWith_domain_free`.
 
 ## Main declarations
 
@@ -70,10 +70,10 @@ variable {d : ℕ}
 
 /-! ### Clause (i) -/
 
-/-- **Clause (i) of the Sobolev embedding.** Under the strict rung condition `p₀ s < d`,
-which is `k < n/p`, every member of depth at most `m - s` lies in `L^q(Ω)` at the exponent
-`1/q = 1/p₀ - s/d` the theorem names, with one constant, depending on the domain, the dimension, the
-base exponent and the rung count alone, bounding its seminorm by a uniform `L^{p₀}` bound on the
+/-- **Clause (i) of the Sobolev embedding.** Under the strict rung condition `p₀ s < d`
+(equivalently `k < n/p`), every member of depth at most `m - s` lies in `L^q(Ω)` at the exponent
+`1/q = 1/p₀ - s/d` the theorem names. One constant that depends on the domain, the dimension, the
+base exponent and the rung count alone bounds its seminorm by a uniform `L^{p₀}` bound on the
 family. -/
 theorem exists_const_memLp_of_gradClosed_domain_ideal (hd : 1 < d)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
@@ -96,7 +96,7 @@ theorem exists_const_memLp_of_gradClosed_domain_ideal (hd : 1 < d)
 /-! ### Landing exponents of clause (ii) -/
 
 /-- **Landing exponent when `n/p ∉ ℕ`.** The two rung conditions place the exponent
-`1/P = 1/p₀ - s/d` strictly above the dimension, and Morrey's exponent there is the
+`1/P = 1/p₀ - s/d` strictly above the dimension. Morrey's exponent there is the
 `⌊n/p⌋ - n/p + 1` the clause names. -/
 private theorem exists_landing_ideal (hd0 : 0 < d) {p₀ : ℝ≥0} (hp₀ : 1 ≤ p₀)
     (s : ℕ) (hsd : (p₀ : ℝ) * s < (d : ℝ)) (hlt : (d : ℝ) < (p₀ : ℝ) * ((s : ℝ) + 1)) :
@@ -124,8 +124,9 @@ private theorem exists_landing_ideal (hd0 : 0 < d) {p₀ : ℝ≥0} (hp₀ : 1 �
   refine NNReal.coe_injective ?_
   rw [hval, Real.coe_toNNReal _ hnn]
 
-/-- **Landing exponent when `n/p ∈ ℕ`.** The rung count sends the landing reciprocal to zero, so
-every finite exponent is admissible, and `d/(1-γ)` is the one whose Morrey exponent is `γ`. -/
+/-- **Landing exponent when `n/p ∈ ℕ`.** Since the rung count sends the landing reciprocal to zero,
+every finite exponent is admissible. The exponent `d/(1-γ)` is the one whose Morrey exponent is
+`γ`. -/
 private theorem exists_landing_free (hd0 : 0 < d) {p₀ : ℝ≥0} (hp₀0 : (0 : ℝ) < (p₀ : ℝ))
     (s : ℕ) (hsd : (p₀ : ℝ) * s = (d : ℝ)) {γ : ℝ≥0} (hγ0 : 0 < γ) (hγ1 : γ < 1) :
     ∃ P : ℝ≥0, p₀ ≤ P ∧ (d : ℝ) < (P : ℝ) ∧
@@ -149,12 +150,11 @@ private theorem exists_landing_free (hd0 : 0 < d) {p₀ : ℝ≥0} (hp₀0 : (0 
 
 /-! ### Clause (ii) -/
 
-/-- **Clause (ii) of the Sobolev embedding at `n/p ∉ ℕ`.** The rung count is
-`⌊n/p⌋`, which the two hypotheses `p₀ s < d < p₀ (s + 1)` pin down, and the Hölder exponent is
-`⌊n/p⌋ - n/p + 1`. One constant bounds the Hölder seminorm on the closure of the domain by a
-uniform `L^{p₀}` bound on the family, and the members it applies to are those of depth at most
-`m - 1 - s`, which is `k - 1 - ⌊n/p⌋`. The supremum is bounded by the same constant, so the
-estimate is on the whole `C^{0,γ}` norm. -/
+/-- **Clause (ii) of the Sobolev embedding at `n/p ∉ ℕ`.** The rung count is `⌊n/p⌋` since the two
+hypotheses `p₀ s < d < p₀ (s + 1)` pin it down. The Hölder exponent is `⌊n/p⌋ - n/p + 1`. One
+constant bounds the Hölder seminorm on the closure of the domain by a uniform `L^{p₀}` bound on the
+family. It applies to the members of depth at most `m - 1 - s` (that is `k - 1 - ⌊n/p⌋`). Since the
+supremum is bounded by the same constant, the estimate is on the whole `C^{0,γ}` norm. -/
 theorem exists_const_holderOnWith_domain_ideal (hd : 1 < d)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     (hC1 : HasC1Boundary Ω) {p₀ : ℝ≥0} (hp₀ : 1 ≤ p₀) (ι : Type*) (s : ℕ)
@@ -179,8 +179,8 @@ theorem exists_const_holderOnWith_domain_ideal (hd : 1 < d)
   rw [hexp] at hC
   exact ⟨C, hC⟩
 
-/-- **Clause (ii) of the Sobolev embedding at `n/p ∈ ℕ`.** The rung count `n/p`
-sends the landing reciprocal to zero, so the ladder reaches every finite exponent and the Hölder
+/-- **Clause (ii) of the Sobolev embedding at `n/p ∈ ℕ`.** Since the rung count `n/p` sends the
+landing reciprocal to zero, the ladder reaches every finite exponent and the Hölder
 exponent may be any value in `(0,1)`. -/
 theorem exists_const_holderOnWith_domain_free (hd : 1 < d)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)

@@ -104,10 +104,10 @@ in the pointwise form of `IsLipCoeff`, and bounded transport and zeroth-order co
 and for any compact `V ⋐ Ω`,
 the second weak derivatives exist in `L²(V)` and are bounded by the data: for every direction
 pair `(k, i)` there is a weak `k`-derivative `wki` of `∂ᵢu` on `V` (that is, `∂ₖ∂ᵢu ∈ L²(V)`)
-with `‖∂ₖ∂ᵢu‖_{L²(V)} + ‖∂ᵢu‖_{L²(V)} + ‖u‖_{L²(V)} ≤ C (‖f‖ + ‖u‖)`. The constant is
-quantified before the solution and the datum, so it depends only on the data
-(`λ, Λ, A₁, d, ‖b‖∞, ‖c‖∞`, the cutoff tower for `V ⋐ Ω`) and on neither `u` nor `f`. This is
-the `L²`-level statement that `u ∈ H²_loc(Ω)` with the interior estimate. -/
+with `‖∂ₖ∂ᵢu‖_{L²(V)} + ‖∂ᵢu‖_{L²(V)} + ‖u‖_{L²(V)} ≤ C (‖f‖ + ‖u‖)`. Since the constant is
+quantified before the solution and the datum, it depends only on the data
+(`λ, Λ, A₁, d, ‖b‖∞, ‖c‖∞`, the cutoff tower for `V ⋐ Ω`) and is independent of `u` and `f`. The
+theorem is the `L²`-level statement that `u ∈ H²_loc(Ω)` with the interior estimate. -/
 theorem interior_H2_estimate {n : ℕ} (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)
     (hA : IsLipCoeff Op.toEllipticCoeff)

@@ -13,13 +13,13 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 # A one-sided cutoff along a linear functional
 
 The extension by reflection is proved by testing strictly inside the half space and letting the
-excluded slab shrink. The cutoff that excludes it is a function of one linear functional `ℓ`:
-`slabCut ℓ ε` vanishes where `ℓ x ≤ ε` and is `1` where `ℓ x ≥ 2ε`, so a test function
-multiplied by it is supported in the open half space `{0 < ℓ}`.
+excluded slab shrink. The cutoff that excludes it is a function of one linear functional `ℓ`. Since
+`slabCut ℓ ε` vanishes where `ℓ x ≤ ε` and is `1` where `ℓ x ≥ 2ε`, a test function multiplied by it
+is supported in the open half space `{0 < ℓ}`.
 
 Its derivative along `w` is `ℓ w / ε` times a bounded profile supported where `ε < ℓ x ≤ 2ε`.
-A direction that `ℓ` annihilates therefore leaves no boundary term, and the remaining one is
-bounded by `C/ε` on a slab that shrinks to nothing.
+A direction that `ℓ` annihilates therefore leaves no boundary term. The remaining one is bounded by
+`C/ε` on a slab that shrinks to nothing.
 
 ## Main declarations
 
@@ -127,8 +127,8 @@ theorem fderiv_slabCut_eq_zero_of_notMem {ℓ : E →L[ℝ] ℝ} {ε : ℝ} (hε
   rw [mem_Icc, sub_nonneg, sub_le_iff_le_add, le_div_iff₀ hε, div_le_iff₀ hε] at hx
   exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
-/-- **Vanishing of the cutoff off the open half space**, so a test function multiplied by it is
-supported where the hypothesis of a weak gradient applies. -/
+/-- **Vanishing of the cutoff off the open half space.** A test function multiplied by the cutoff is
+therefore supported where the hypothesis of a weak gradient applies. -/
 theorem tsupport_mul_slabCut_subset {ℓ : E →L[ℝ] ℝ} {ε : ℝ} (hε : 0 < ε) (ψ : E → ℝ) :
     tsupport (fun x => slabCut ℓ ε x * ψ x) ⊆ {x | 0 < ℓ x} := by
   refine fun x hx => lt_of_lt_of_le hε

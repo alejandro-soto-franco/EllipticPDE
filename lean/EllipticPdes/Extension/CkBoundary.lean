@@ -17,8 +17,8 @@ such that `U ∩ B(x⁰, r) = {x ∈ B(x⁰, r) | xₙ > γ(x₁, …, x_{n-1})}
 reorienting the coordinate axes if necessary.
 
 This file states the definition with the chart of `C1Boundary.lean` and the smoothness `k` as a
-parameter. It applies to any set `Ω` of the library, and Evans's open bounded `U` is a special
-case. The restriction `k ≥ 1` appears as a hypothesis only where a lemma needs it.
+parameter. It applies to any set `Ω` of the library and Evans's open bounded `U` is a special case.
+The restriction `k ≥ 1` appears as a hypothesis only where a lemma needs it.
 
 ## Main declarations
 
@@ -43,14 +43,14 @@ namespace EllipticPdes.Extension
 variable {d : ℕ}
 
 /-- **Boundary chart of class `C^k`.** The isometry is the relabelling and reorientation of the
-axes, the direction is the coordinate the graph is taken in, and the radius is the size of the
+axes. The direction is the coordinate the graph is taken in and the radius is the size of the
 neighbourhood the description covers. -/
 structure CkChart (d k : ℕ) where
   /-- The relabelling and reorientation of the coordinate axes. -/
   motion : EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d)
   /-- The coordinate the graph is taken in. -/
   dir : Fin d
-  /-- The graph, which depends on the coordinates other than `dir`. -/
+  /-- The graph that depends on the coordinates other than `dir`. -/
   graph : EuclideanSpace ℝ (Fin d) → ℝ
   /-- The radius of the neighbourhood the chart describes. -/
   radius : ℝ

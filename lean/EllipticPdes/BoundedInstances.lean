@@ -17,8 +17,8 @@ public import EllipticPdes.Spectrum.RellichDischarge
 FULL operator (nonzero `bⁱ`, arbitrary sign of `c`) on any `Ω`, under the single
 hypothesis that the compact
 part `opK` is a compact operator. On a bounded measurable domain that hypothesis is a
-theorem (`embL2_isCompact` + `opK_isCompact`), so each result holds with no analytic
-hypotheses at all. These are the paper-facing statements.
+theorem (`embL2_isCompact` + `opK_isCompact`) and each result therefore holds with no analytic
+hypotheses at all. The statements below are the paper-facing ones.
 -/
 
 @[expose] public section

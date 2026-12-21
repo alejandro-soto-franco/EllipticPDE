@@ -18,12 +18,12 @@ public import EllipticPdes.Regularity.SmoothBdd
 Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 3 (p. 334), for a
 divergence-form operator on a finite-dimensional real inner product space `E` with its canonical
 volume. A linear isometry equivalence `e : E ≃ₗᵢ[ℝ] ℝᵈ` carries the problem to the coordinate
-problem (`DivForm.FullEllipticOp.mapIsometry`, `H1Graph.mapH01`, `FullEllipticOp.toCoordIso`),
-the coordinate theorem `Regularity.interior_smooth` applies, and the smooth representative is
+problem (`DivForm.FullEllipticOp.mapIsometry`, `H1Graph.mapH01`, `FullEllipticOp.toCoordIso`). The
+coordinate theorem `Regularity.interior_smooth` applies there and the smooth representative is
 carried back by composition with `e`.
 
-The coefficients are smooth with bounded derivatives of every order (`Regularity.IsSmoothBdd`),
-and the datum is the restriction of a smooth compactly supported function.
+The coefficients are smooth with bounded derivatives of every order (`Regularity.IsSmoothBdd`) and
+the datum is the restriction of a smooth compactly supported function.
 
 ## Main declarations
 

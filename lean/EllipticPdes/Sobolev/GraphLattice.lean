@@ -18,10 +18,10 @@ public import EllipticPdes.Sobolev.WeakDerivClassical
 `H₀¹(μ, Ω)` is closed under the truncation `u ↦ (u - k)⁺` for `k ≥ 0`. Two steps. A class on the
 whole space with an `L²` weak gradient and compact support inside the open set `Ω` lies in
 `H₀¹(μ, Ω)`: its mollifications are test functions of `Ω` once the radius is below the distance
-from the support to the complement, and they converge to it in `H¹` together with their
-gradients, which are the mollified weak gradient. Then, for `V ∈ H₀¹(μ, Ω)` approximated by test
+from the support to the complement and converge to it in `H¹` together with their gradients, the
+mollified weak gradient. Then, for `V ∈ H₀¹(μ, Ω)` approximated by test
 functions `φₙ`, the truncations `(φₙ - k)⁺` have compact support in `Ω` because `k ≥ 0`, have
-the weak gradient `∇φₙ` on `{φₙ > k}` by the chain rule for the positive part, so lie in
+the weak gradient `∇φₙ` on `{φₙ > k}` by the chain rule for the positive part, therefore lie in
 `H₀¹(μ, Ω)` by the first step, and converge in `H¹` to `(v - k)⁺` with gradient `∇v` on
 `{v > k}`: the function coordinates because truncation is `1`-Lipschitz, the gradient
 coordinates along a subsequence converging almost everywhere by dominated convergence, the level
@@ -217,8 +217,9 @@ lemma convolution_normed_mem_testFunctions {w : E → ℝ} (hwint : Integrable w
     (tsupport_normed_convolution_subset ρ hwcs).trans hρ⟩
 
 /-- **Compactly supported classes with `L²` weak gradient lie in `H₀¹`.** A class on the whole
-space with an `L²` weak gradient whose support is a compact subset of the open set `Ω` is, with
-its gradient, the `H¹` limit of its mollifications, which are test functions of `Ω`. -/
+space with an `L²` weak gradient whose support is a compact subset of the open set `Ω` is the `H¹`
+limit of its mollifications together with its gradient. The mollifications are test functions of
+`Ω`. -/
 theorem mem_H01_of_hasCompactSupport (hΩ : IsOpen Ω) {w : E → ℝ} {g : E → E}
     (hwg : HasWeakFDerivOn ⊤ w (fun x => innerSL ℝ (g x)) μ)
     (hw : MemLp w 2 μ) (hg : MemLp g 2 μ) (hwcs : HasCompactSupport w)

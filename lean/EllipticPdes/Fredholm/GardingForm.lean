@@ -16,17 +16,17 @@ Evans §6.2.3, Theorem 4.
 
 A `GardingForm V L` is a bounded bilinear form `B` on a real Hilbert space `V` with a bounded
 map `emb : V →L[ℝ] L` into a Hilbert space `L` such that `B` is coercive modulo `emb`:
-`β ‖u‖² ≤ B[u, u] + γ ‖emb u‖²`. The shifted form `B + γ ⟪emb ·, emb ·⟫` is coercive, so
-Lax-Milgram makes it an equivalence `opE`, and the Riesz operator `opA` of `B` factors as
+`β ‖u‖² ≤ B[u, u] + γ ‖emb u‖²`. Since the shifted form `B + γ ⟪emb ·, emb ·⟫` is coercive,
+Lax-Milgram makes it an equivalence `opE`. The Riesz operator `opA` of `B` factors as
 `opA = opE ∘ (1 - opK)` with `opK = γ · opE⁻¹ · opT` and `opT = emb† emb`. When `emb` is compact
-so is `opK`, and Riesz theory (`CompactOperator.lean`) gives:
+so is `opK`. Riesz theory (`CompactOperator.lean`) gives:
 
-* `solSpace`, the weak solutions of `B[u, ·] = 0`, is the eigenspace of `opK` at `1`, hence finite
-  dimensional (`finiteDimensional_solSpace`);
-* `opA` has closed range, and `B[u, ·] = f` is solvable exactly when `f` annihilates `solSpaceStar`,
-  the weak solutions of the transpose problem (`solvable_iff_orthogonal_solSpaceStar`);
-* `dim solSpaceStar = dim solSpace` (`finrank_solSpaceStar_eq_finrank_solSpace`);
-* the Fredholm alternative (`fredholm_alternative`).
+* `solSpace`, the weak solutions of `B[u, ·] = 0`, is the eigenspace of `opK` at `1` and is
+  therefore finite dimensional (`finiteDimensional_solSpace`).
+* `opA` has closed range and `B[u, ·] = f` is solvable exactly when `f` annihilates `solSpaceStar`,
+  the weak solutions of the transpose problem (`solvable_iff_orthogonal_solSpaceStar`).
+* `dim solSpaceStar = dim solSpace` (`finrank_solSpaceStar_eq_finrank_solSpace`).
+* The Fredholm alternative (`fredholm_alternative`).
 
 The elliptic Dirichlet problem is an instance with `V = H₀¹(Ω)`, `L = L²(Ω)`.
 -/

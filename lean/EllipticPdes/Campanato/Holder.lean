@@ -16,20 +16,20 @@ public import Mathlib.Topology.MetricSpace.Holder
 # Campanato's characterisation of Hölder continuity
 
 A function whose mean oscillation over balls decays at the rate `r^α` has a representative that is
-Hölder continuous with exponent `α`, and the Hölder constant is controlled by the Campanato
-constant. This is property (H3) of Fernández-Real and Ros-Oton, *Regularity Theory for Elliptic
+Hölder continuous with exponent `α` and Hölder constant controlled by the Campanato constant. This
+characterisation is property (H3) of Fernández-Real and Ros-Oton, *Regularity Theory for Elliptic
 PDE*. The `C^{k,α}` scale of Schauder theory rests on it.
 
-Two facts finish the proof. The Lebesgue differentiation theorem identifies `campanatoLimit u`
-with `u` almost everywhere, so the limit is a representative. The two-centre comparison
+Two facts finish the proof. Since the Lebesgue differentiation theorem identifies `campanatoLimit u`
+with `u` almost everywhere, the limit is a representative. The two-centre comparison
 `abs_ballAverage_sub_of_dist_le`, applied at the radius `2 |x - y|`, together with the telescoped
 estimate at each of the two centres, bounds `|campanatoLimit u x - campanatoLimit u y|` by
 `C · M · |x - y|^α`.
 
-The hypothesis quantifies over balls contained in `B(c, R)`, so the pair estimate needs both
+Since the hypothesis quantifies over balls contained in `B(c, R)`, the pair estimate needs both
 `B(x, 2|x-y|)` and `B(y, 2|x-y|)` inside `B(c, R)`. That holds for `x, y` in the concentric ball
-`B(c, ρ)` whenever `5ρ ≤ R`, which is the form `campanato_holderOnWith` takes. Passing from the
-concentric ball to all of `B(c, R)` is a separate chaining argument, property (H1') of the same
+`B(c, ρ)` whenever `5ρ ≤ R`. The statement `campanato_holderOnWith` takes this form. Passing from
+the concentric ball to all of `B(c, R)` is a separate chaining argument, property (H1') of the same
 source, and is not carried out here.
 -/
 
@@ -63,9 +63,9 @@ theorem closedBall_ae_eq_ball [Nontrivial E] (x : E) (r : ℝ) :
   · rw [Set.sdiff_eq_empty.mpr Metric.ball_subset_closedBall]
     exact measure_empty
 
-/-- **Campanato limit as a representative of `u`.** By the Lebesgue differentiation theorem the
-ball means converge to `u` almost everywhere, and by `tendsto_ballAverage_campanatoLimit` they
-converge to `campanatoLimit u` everywhere on the open set, so the two agree almost everywhere. -/
+/-- **Campanato limit as a representative of `u`.** Since by the Lebesgue differentiation theorem
+the ball means converge to `u` almost everywhere and by `tendsto_ballAverage_campanatoLimit` they
+converge to `campanatoLimit u` everywhere on the open set, the two agree almost everywhere. -/
 theorem campanatoLimit_ae_eq [Nontrivial E] (hα : 0 < α) (hM : 0 ≤ M) (hΩ : IsOpen Ω)
     (hΩfin : volume Ω ≠ ⊤) (hu : MemLp u 2 (volume.restrict Ω)) (hcamp : CampanatoOn Ω u α M) :
     campanatoLimit u =ᵐ[volume.restrict Ω] u := by
@@ -130,7 +130,7 @@ variable {Ω : Set (E)} {u : E → ℝ} {α M : ℝ}
 /-- **Pair estimate.** Two values of the Campanato limit differ by at most
 `campanatoHolderConst E α · M · |x - y|^α`, provided the balls of radius `2 |x - y|` about the two
 points lie in `Ω`. Both means at that radius are within reach of their limits by the telescoped
-estimate, and they are within reach of each other by the two-centre comparison. -/
+estimate and of each other by the two-centre comparison. -/
 theorem abs_campanatoLimit_sub_le (hα : 0 < α) (hM : 0 ≤ M) (hΩ : IsOpen Ω)
     (hu : MemLp u 2 (volume.restrict Ω)) (hcamp : CampanatoOn Ω u α M)
     {x y : E} (hx : x ∈ Ω) (hy : y ∈ Ω) (hne : x ≠ y)
@@ -170,11 +170,12 @@ end Pair
   `∫_{B(x,r)} |u - u_{x,r}|² ≤ M² r^{d + 2α}` for every ball `B(x, r) ⊆ B(c, R)`,
 
 with `0 < α`. Then `campanatoLimit u` is a representative of `u` on every concentric ball
-`B(c, ρ)` with `5ρ ≤ R`, and it is Hölder continuous there with exponent `α` and constant
+`B(c, ρ)` with `5ρ ≤ R` and is Hölder continuous there with exponent `α` and constant
 `campanatoHolderConst E α · M`.
 
 The factor `5` comes from the hypothesis: the pair estimate at `x, y ∈ B(c, ρ)` uses the balls
-of radius `2 |x - y| < 4ρ` about both points, and those lie in `B(c, R)` exactly when `5ρ ≤ R`. -/
+of radius `2 |x - y| < 4ρ` about both points and those balls lie in `B(c, R)` exactly when
+`5ρ ≤ R`. -/
 theorem campanato_holderOnWith [Nontrivial E] {u : E → ℝ} {α M : ℝ}
     (hα : 0 < α) (hM : 0 ≤ M) {c : E} {R ρ : ℝ} (hρ : 0 < ρ)
     (hRρ : 5 * ρ ≤ R) (hu : MemLp u 2 (volume.restrict (Metric.ball c R)))

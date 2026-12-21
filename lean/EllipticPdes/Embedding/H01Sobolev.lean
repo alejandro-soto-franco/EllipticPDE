@@ -14,8 +14,8 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 /-!
 # Sobolev embedding of `H₀¹(Ω)`
 
-The Gagliardo-Nirenberg-Sobolev inequality `‖u‖_{L^{2⋆}} ≤ C ‖∇u‖_{L²}`, with `2⋆` the Sobolev
-conjugate `1/2⋆ = 1/2 - 1/d`, is Mathlib's
+The Gagliardo-Nirenberg-Sobolev inequality `‖u‖_{L^{2⋆}} ≤ C ‖∇u‖_{L²}` with `2⋆` the Sobolev
+conjugate `1/2⋆ = 1/2 - 1/d` is Mathlib's
 `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq` for a smooth compactly supported function. This
 file passes it from the test functions to their closure `H₀¹(Ω)` and bundles the result as a
 continuous linear map.
@@ -24,19 +24,19 @@ continuous linear map.
 
 `EllipticPdes.Poincare.poincare_H01` extends the Poincaré inequality to `H₀¹(Ω)` by observing that
 the estimate is a closed condition on a continuous function of the graph. That argument is
-unavailable here: the two sides of the Sobolev estimate live at different exponents, and the
-`L^q` seminorm of the function coordinate is not a continuous function of the `H¹` graph.
+unavailable here: the two sides of the Sobolev estimate live at different exponents. The `L^q`
+seminorm of the function coordinate is not a continuous function of the `H¹` graph.
 
 What survives is lower semicontinuity. Convergence in `H¹` gives convergence of the function
-coordinate in `L²(Ω)`, hence convergence in measure, and
+coordinate in `L²(Ω)` and hence convergence in measure. Then
 `MeasureTheory.eLpNorm_le_of_tendstoInMeasure` passes an eventual bound at the exponent `q` to the
-limit through Fatou's lemma. The bound along the sequence is not constant, so it is the limit of
-the right-hand sides that is used, one strict upper bound at a time.
+limit through Fatou's lemma. Since the bound along the sequence is not constant, the limit of the
+right-hand sides is used, one strict upper bound at a time.
 
-The transfer takes the test-function estimate as a hypothesis at an arbitrary exponent and an
-arbitrary constant, in the manner of `EllipticPdes.Poincare.poincare_H01`, so each
+Since the transfer takes the test-function estimate as a hypothesis at an arbitrary exponent and an
+arbitrary constant, in the manner of `EllipticPdes.Poincare.poincare_H01`, each
 Gagliardo-Nirenberg-Sobolev variant proved for test functions reaches `H₀¹(Ω)` by supplying it.
-Two are supplied: the critical exponent on any `Ω`, and every exponent below it on a bounded `Ω`.
+Two are supplied: the critical exponent on any `Ω` and every exponent below it on a bounded `Ω`.
 
 ## Main declarations
 
@@ -49,8 +49,8 @@ Two are supplied: the critical exponent on any `Ω`, and every exponent below it
 * `EllipticPdes.Embedding.eLpNorm_le_of_mem_H01` and
   `EllipticPdes.Embedding.eLpNorm_le_of_mem_H01_of_isBounded`: the two estimates on `H₀¹(Ω)`.
 * `EllipticPdes.Embedding.sobolevEmbL`: the embedding `H₀¹(Ω) →L[ℝ] L^q(Ω)` built from such an
-  estimate, with `EllipticPdes.Embedding.coeFn_sobolevEmbL` identifying it with the function
-  coordinate and `EllipticPdes.Embedding.norm_sobolevEmbL_le` bounding it by the gradient alone.
+  estimate, where `EllipticPdes.Embedding.coeFn_sobolevEmbL` identifies it with the function
+  coordinate and `EllipticPdes.Embedding.norm_sobolevEmbL_le` bounds it by the gradient alone.
 
 ## References
 
@@ -142,8 +142,8 @@ theorem eLpNorm_testGraph_le (hΩm : MeasurableSet Ω) (hd : 0 < d)
 
 /-- **Gagliardo-Nirenberg-Sobolev inequality on a test function at a subcritical exponent.**
 On a bounded domain the estimate is available at every `q` with `1/q ≥ 1/2 - 1/d`, the critical
-exponent included, since the domain has finite measure. The dimension must exceed `2`, which is
-what the critical exponent asks for. -/
+exponent included, since the domain has finite measure. The dimension must exceed `2` as the
+critical exponent asks. -/
 theorem eLpNorm_testGraph_le_of_isBounded (hΩm : MeasurableSet Ω)
     (hΩb : Bornology.IsBounded Ω) (hd : 2 < d) {q : ℝ≥0}
     (hq : ((2 : ℝ≥0) : ℝ)⁻¹ - (d : ℝ)⁻¹ ≤ (q : ℝ)⁻¹)
@@ -172,11 +172,11 @@ theorem eLpNorm_testGraph_le_of_isBounded (hΩm : MeasurableSet Ω)
 /-- **Transfer principle.** An estimate of the function coordinate by the gradient
 coordinates, valid on every test graph, is valid on all of `H₀¹(Ω)`.
 
-The two sides live at different exponents, so the estimate is not a closed condition on a
+Since the two sides live at different exponents, the estimate is not a closed condition on a
 continuous function of the graph, as it is for the Poincaré inequality
-(`EllipticPdes.Poincare.poincare_H01`). It is still lower semicontinuous: the test graphs
-converging to `U` in `H¹` have function coordinates converging in `L²(Ω)`, hence in measure, and
-Fatou's lemma passes the bound to the limit. -/
+(`EllipticPdes.Poincare.poincare_H01`). The estimate is still lower semicontinuous: the test graphs
+converging to `U` in `H¹` have function coordinates converging in `L²(Ω)` and so in measure. Fatou's
+lemma then passes the bound to the limit. -/
 theorem eLpNorm_le_of_mem_H01_of_forall_testFn {q : ℝ≥0∞} {C : ℝ≥0}
     (hbase : ∀ {φ : EuclideanSpace ℝ (Fin d) → ℝ} (h : IsTestFn Ω φ),
       eLpNorm (h.testGraph 0 : L2D Ω) q (volume.restrict Ω)
@@ -295,7 +295,7 @@ def sobolevEmbL (hbound : ∀ U : H1amb Ω, U ∈ H01 Ω →
     ⇑(sobolevEmbL hbound U) =ᵐ[volume.restrict Ω] ⇑((U : H1amb Ω) 0) :=
   coeFn_lpCLM U
 
-/-- The embedding is bounded by the gradient coordinates alone, with no Poincaré inequality and
+/-- The embedding is bounded by the gradient coordinates alone and uses no Poincaré inequality and
 no bound on the domain. -/
 theorem norm_sobolevEmbL_le
     (hbound : ∀ U : H1amb Ω, U ∈ H01 Ω →

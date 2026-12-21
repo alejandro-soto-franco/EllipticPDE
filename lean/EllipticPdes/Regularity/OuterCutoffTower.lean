@@ -13,13 +13,13 @@ public import EllipticPdes.Regularity.Interior
 
 Higher interior regularity (Evans, *Partial Differential Equations* (2nd ed.), §6.3.1,
 Theorem 2) runs the interior `H²` estimate a second time, on the cutoff derivative
-`ξ · ∂_ℓu` rather than on `u`. The commutator terms it produces are supported inside
-`tsupport ξ` of the first tower, so the second run needs its own tower, based at that compact
-set rather than at the original `V`, together with the second derivatives of `u` there.
+`ξ · ∂_ℓu` rather than on `u`. Since the commutator terms it produces are supported inside
+`tsupport ξ` of the first tower, the second run needs its own tower, based at that compact set
+rather than at the original `V`, together with the second derivatives of `u` there.
 
-Both follow from what the interior `H²` chain already provides. `tsupport ξ` is compact and sits
-inside `Ω`, so `cutoffTowerOfIsCompactSubsetIsOpen` builds the outer tower, and
-`interior_secondWeakDeriv` and `interior_H2_estimate` apply at that compact set verbatim.
+Both follow from what the interior `H²` chain already provides. Since `tsupport ξ` is compact and
+sits inside `Ω`, `cutoffTowerOfIsCompactSubsetIsOpen` builds the outer tower. The lemmas
+`interior_secondWeakDeriv` and `interior_H2_estimate` then apply at that compact set verbatim.
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- **Outer cutoff tower.** A tower based at the compact set `tsupport T.ξ` of a given
 tower `T`. Its innermost cutoff is identically `1` on `tsupport T.ξ`
-(`CutoffTower.zeta_eqOn_one`), which is what makes it invisible to every term of the
+(`CutoffTower.zeta_eqOn_one`). That property makes it invisible to every term of the
 differentiated equation. -/
 noncomputable def outerCutoffTower {V : Set (EuclideanSpace ℝ (Fin d))} (hΩo : IsOpen Ω)
     (T : CutoffTower Ω V) : CutoffTower Ω (tsupport T.ξ) :=
@@ -55,11 +55,11 @@ noncomputable def outerCutoffTower {V : Set (EuclideanSpace ℝ (Fin d))} (hΩo 
 /-! ### Second derivatives at the outer tower -/
 
 /-- **Interior second derivatives at the outer tower.** For every direction pair `(k, i)`
-the whole-space extension of `ζ' · ∂ᵢu`, with `ζ'` the innermost cutoff of the outer tower, has
-an `L²` weak `k`-derivative bounded by the data, with a single constant covering the whole index
-square. The constant is quantified before the solution and the datum, so it depends only on the
-operator and the tower. This is `interior_secondWeakDeriv` at `outerCutoffTower`, with the
-per-pair constants collected into one. -/
+the whole-space extension of `ζ' · ∂ᵢu`, where `ζ'` is the innermost cutoff of the outer tower, has
+an `L²` weak `k`-derivative bounded by the data through a single constant covering the whole index
+square. Since the constant is quantified before the solution and the datum, it depends only on the
+operator and the tower. The statement is `interior_secondWeakDeriv` at `outerCutoffTower` together
+with the per-pair constants collected into one. -/
 theorem outer_secondWeakDeriv (Op : FullEllipticOp d) (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)
     (hA : IsLipCoeff Op.toEllipticCoeff) {V : Set (EuclideanSpace ℝ (Fin d))}
     (T : CutoffTower Ω V) :
@@ -86,11 +86,10 @@ theorem outer_secondWeakDeriv (Op : FullEllipticOp d) (hΩm : MeasurableSet Ω) 
         Finset.single_le_sum (f := fun k' => ∑ i' : Fin d, Cd k' i')
           (fun k' _ => Finset.sum_nonneg (fun i' _ => hCd0 k' i')) (Finset.mem_univ k)
 
-/-- **Interior `H²` estimate on `tsupport T.ξ`.** The middle cutoff of a tower has
-compact support inside `Ω`, so the interior `H²` estimate applies at that set: the second
-weak derivatives of `u` exist in `L²(tsupport T.ξ)` and are bounded by the data. This is the
-regularity of `u` the differentiated equation consumes on the region where the cutoff
-commutators live. -/
+/-- **Interior `H²` estimate on `tsupport T.ξ`.** Since the middle cutoff of a tower has compact
+support inside `Ω`, the interior `H²` estimate applies at that set: the second weak derivatives of
+`u` exist in `L²(tsupport T.ξ)` and are bounded by the data. The differentiated equation uses this
+regularity of `u` on the region where the cutoff commutators live. -/
 theorem interior_H2_estimate_near_tsupport_xi {n : ℕ} (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)
     (hA : IsLipCoeff Op.toEllipticCoeff) {V : Set (EuclideanSpace ℝ (Fin (n + 1)))}

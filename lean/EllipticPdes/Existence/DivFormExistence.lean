@@ -14,8 +14,8 @@ public import EllipticPdes.Poincare.GraphBounded
 
 For an operator with no drift and a nonnegative zeroth-order coefficient on a bounded set `Ω`,
 the form on `H1Graph.H01 μ Ω` is coercive without a shift, by the Poincaré inequality. Lax-Milgram
-then solves `B[u, v] = ⟪f, v⟫_{L²}` for every `f ∈ L²(Ω)`, with the bound
-`‖u‖ ≤ (CP + 1) / λ · ‖f‖`.
+then solves `B[u, v] = ⟪f, v⟫_{L²}` for every `f ∈ L²(Ω)`. The solution therefore satisfies the
+bound `‖u‖ ≤ (CP + 1) / λ · ‖f‖`.
 
 ## Main declarations
 
@@ -36,9 +36,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Set E}
 
 /-- **Existence, uniqueness and the a-priori bound on a bounded set, `L²` datum.** If the drift
-vanishes and the zeroth-order coefficient is nonnegative on `Ω`, there is a constant `CP ≥ 0`,
-depending only on `Ω`, such that for every `f ∈ L²(Ω)` the problem `B[u, v] = ⟪f, v⟫` has a
-unique solution `u ∈ H₀¹(Ω)`, and every solution obeys `‖u‖ ≤ (CP + 1) / λ · ‖f‖`. -/
+vanishes and the zeroth-order coefficient is nonnegative on `Ω`, there is a constant `CP ≥ 0`
+depending only on `Ω` such that for every `f ∈ L²(Ω)` the problem `B[u, v] = ⟪f, v⟫` has a unique
+solution `u ∈ H₀¹(Ω)` and every solution obeys `‖u‖ ≤ (CP + 1) / λ · ‖f‖`. -/
 theorem weak_solution_of_nonneg_zeroth_of_bounded [Nontrivial E] (Op : FullEllipticOp μ)
     (hΩb : Bornology.IsBounded Ω) (hb : ∀ᵐ x ∂μ.restrict Ω, Op.b x = 0)
     (hc : ∀ᵐ x ∂μ.restrict Ω, 0 ≤ Op.c x) :

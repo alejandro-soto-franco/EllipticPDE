@@ -11,15 +11,15 @@ public import EllipticPdes.Campanato.Holder
 /-!
 # Campanato decay of a Hölder function
 
-A function that is Hölder of exponent `α` on `Ω` oscillates by at most `K (2r)^α` over any ball
-of radius `r` contained in `Ω`, so its mean oscillation there is bounded by `K (2r)^α` as well,
-and squaring and integrating over a ball of volume `r^d |B(0,1)|` gives the Campanato bound with
+Since a function that is Hölder of exponent `α` on `Ω` oscillates by at most `K (2r)^α` over any
+ball of radius `r` contained in `Ω`, its mean oscillation there is bounded by `K (2r)^α` as well.
+Squaring and integrating over a ball of volume `r^d |B(0,1)|` then gives the Campanato bound with
 
   `M = K · 2^α · √|B(0,1)|`.
 
 Together with `campanato_holderOnWith` this makes `CampanatoOn` a characterisation of Hölder
-continuity, which is the form Schauder theory consumes: a Hölder coefficient feeds in a Campanato
-decay rate, and a Campanato decay rate feeds out a Hölder bound.
+continuity in the form Schauder theory consumes: a Hölder coefficient feeds in a Campanato decay
+rate and a Campanato decay rate feeds out a Hölder bound.
 -/
 
 @[expose] public section
@@ -164,8 +164,8 @@ variable {d : ℕ}
 /-- The volume of the unit ball of `EuclideanSpace ℝ (Fin d)`, as a real number. -/
 def unitBallVolume (d : ℕ) : ℝ := Haar.unitBallVolume (EuclideanSpace ℝ (Fin d))
 
-/-- **Campanato decay hypothesis** on Euclidean space. The mean oscillation of `u` over every
-ball contained in `Ω` decays at the rate `r^{d + 2α}`, with constant `M`. -/
+/-- **Campanato decay hypothesis** on Euclidean space. The mean oscillation of `u` over every ball
+contained in `Ω` decays at the rate `r^{d + 2α}` with constant `M`. -/
 def CampanatoOn (Ω : Set (EuclideanSpace ℝ (Fin d))) (u : EuclideanSpace ℝ (Fin d) → ℝ)
     (α M : ℝ) : Prop :=
   Haar.CampanatoOn Ω u α M
@@ -185,11 +185,11 @@ def campanatoHolderConst (d : ℕ) (α : ℝ) : ℝ :=
   `∫_{B(x,r)} |u - u_{x,r}|² ≤ M² r^{d + 2α}` for every ball `B(x, r) ⊆ B(c, R)`,
 
 with `0 < α`. Then `campanatoLimit u` is a representative of `u` on every concentric ball
-`B(c, ρ)` with `5ρ ≤ R`, and it is Hölder continuous there with exponent `α` and constant
+`B(c, ρ)` with `5ρ ≤ R` and is Hölder continuous there with exponent `α` and constant
 `campanatoHolderConst d α · M`.
 
 The factor `5` comes from the hypothesis: the pair estimate at `x, y ∈ B(c, ρ)` uses the balls
-of radius `2 |x - y| < 4ρ` about both points, and those lie in `B(c, R)` exactly when `5ρ ≤ R`. -/
+of radius `2 |x - y| < 4ρ` about both points. Those balls lie in `B(c, R)` exactly when `5ρ ≤ R`. -/
 theorem campanato_holderOnWith (hd : 0 < d) {u : EuclideanSpace ℝ (Fin d) → ℝ} {α M : ℝ}
     (hα : 0 < α) (hM : 0 ≤ M) {c : EuclideanSpace ℝ (Fin d)} {R ρ : ℝ} (hρ : 0 < ρ)
     (hRρ : 5 * ρ ≤ R) (hu : MemLp u 2 (volume.restrict (Metric.ball c R)))

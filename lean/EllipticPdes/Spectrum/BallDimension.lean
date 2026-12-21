@@ -14,36 +14,36 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 /-!
 # Dirichlet spectrum of the unit ball
 
-Every eigenvalue statement of the chapter asks that `H₀¹(Ω)` have an element of nonzero `L²`
-class, which is false for a domain of measure zero and so cannot be dropped in general. On the
-unit ball a bump has nonzero `L²` class (`exists_embL2_ne_zero_ball`), and
+Every eigenvalue statement of the chapter asks that `H₀¹(Ω)` have an element of nonzero `L²` class.
+That condition is false for a domain of measure zero and so cannot be dropped in general. Since a
+bump on the unit ball has nonzero `L²` class (`exists_embL2_ne_zero_ball`),
 `dirichlet_principal_eigenpair_ball` is the principal eigenvalue theorem with no hypotheses
 beyond `2 < d`.
 
 `EllipticPdes.Sobolev.exists_eigen_family` recurses on a vector of nonzero `L²` class
-orthogonal to the family built so far, which is the infinite dimensionality of `H₀¹(Ω)`. This
-file discharges it on the unit ball.
+orthogonal to the family built so far. That requirement is the infinite dimensionality of `H₀¹(Ω)`.
+This file discharges it on the unit ball.
 
 `n` bumps sit at the points `((2k+1)/(2n) - 1/2)eᵢ` of the first coordinate axis, each supported
-in the ball of radius `1/(2n)` about its centre. The centres are `1/n` apart, so the supports are
-disjoint, and each closed support sits inside the unit ball since `1/2 + 1/(2n) < 1`. Disjoint
-supports make the `L²` classes orthogonal, and each is nonzero because a bump is one at its
+in the ball of radius `1/(2n)` about its centre. Since the centres are `1/n` apart, the supports are
+disjoint. Each closed support sits inside the unit ball since `1/2 + 1/(2n) < 1`. Disjoint supports
+make the `L²` classes orthogonal. Each class is nonzero because a bump is one at its
 centre.
 
-Given `m` vectors, take `m + 1` of these bumps. A linear map from an `(m+1)`-dimensional space to
-an `m`-dimensional one has a nonzero kernel, so some combination of the bumps is `L²`-orthogonal
-to all `m` vectors, and orthogonality of the bumps makes that combination nonzero.
+Given `m` vectors, take `m + 1` of these bumps. Since a linear map from an `(m+1)`-dimensional space
+to an `m`-dimensional one has a nonzero kernel, some combination of the bumps is `L²`-orthogonal to
+all `m` vectors. Orthogonality of the bumps makes that combination nonzero.
 
 ## Main declarations
 
-* `EllipticPdes.Sobolev.ballBump`: a bump at a centre, with its support a ball of given radius.
+* `EllipticPdes.Sobolev.ballBump`: a bump at a centre whose support is a ball of given radius.
 * `EllipticPdes.Sobolev.exists_embL2_ne_zero_ball`: the unit ball supports a function of nonzero
   `L²` class in `H₀¹`.
 * `EllipticPdes.Sobolev.dirichlet_principal_eigenpair_ball`: the principal Dirichlet eigenvalue
   of the unit ball, attained and positive.
 * `EllipticPdes.Sobolev.orth_family_nonempty_ball`: the hypothesis of `exists_eigen_family`.
 * `EllipticPdes.Sobolev.dirichlet_eigen_family_ball`: the Dirichlet eigenvalue sequence of the
-  unit ball, with `2 < d` the only hypothesis.
+  unit ball under the sole hypothesis `2 < d`.
 * `EllipticPdes.Sobolev.dirichlet_eigenvalue_pos_ball`: every weak Dirichlet eigenvalue of the
   unit ball is positive.
 
@@ -94,7 +94,7 @@ lemma isTestFn_ballBump {Ω : Set (EuclideanSpace ℝ (Fin d))}
   ⟨(ballBump c hr).contDiff, (ballBump c hr).hasCompactSupport,
     (tsupport_ballBump c hr).symm ▸ hsub⟩
 
-/-- A bump has positive `Lᵖ` seminorm, being continuous and one at its centre. -/
+/-- A bump has positive `Lᵖ` seminorm since it is continuous and one at its centre. -/
 lemma eLpNorm_ballBump_ne_zero (c : EuclideanSpace ℝ (Fin d)) {r : ℝ} (hr : 0 < r)
     {p : ℝ≥0∞} (hp0 : p ≠ 0) : eLpNorm (⇑(ballBump c hr)) p volume ≠ 0 := by
   rw [Ne, eLpNorm_eq_zero_iff hp0]
@@ -110,7 +110,7 @@ lemma eLpNorm_ballBump_ne_zero (c : EuclideanSpace ℝ (Fin d)) {r : ℝ} (hr : 
 /-- The coordinate of the `k`-th centre: `n` points spaced `1/n` apart inside `(-1/2, 1/2)`. -/
 def bumpCoord (n : ℕ) (k : Fin n) : ℝ := (2 * (k : ℝ) + 1) / (2 * n) - 1 / 2
 
-/-- The common radius: half the spacing, so the balls are disjoint. -/
+/-- The common radius is half the spacing and makes the balls disjoint. -/
 def bumpRadius (n : ℕ) : ℝ := 1 / (2 * n)
 
 /-- The `k`-th centre, on the `i`-th coordinate axis. -/
@@ -304,8 +304,8 @@ theorem exists_embL2_ne_zero_ball (hd : 2 < d) : ∃ V : H01 B1, embL2 B1 V ≠ 
 
 /-- **`H₀¹` of the unit ball is infinite dimensional**, in the form the eigenvalue recursion
 asks for: given `m` vectors there is one of nonzero `L²` class orthogonal to them all. Take
-`m + 1` bumps with disjoint supports; a linear map from an `(m+1)`-dimensional space to an
-`m`-dimensional one has a nonzero kernel, and the combination it names is nonzero because the
+`m + 1` bumps with disjoint supports. A linear map from an `(m+1)`-dimensional space to an
+`m`-dimensional one has a nonzero kernel. The combination it names is nonzero because the
 bumps are orthogonal. -/
 theorem orth_family_nonempty_ball (hd : 2 < d) (m : ℕ) (v : Fin m → H01 B1) :
     ∃ U ∈ orthSubmodule v, embL2 B1 U ≠ 0 := by
@@ -365,7 +365,7 @@ theorem orth_family_nonempty_ball (hd : 2 < d) (m : ℕ) (v : Fin m → H01 B1) 
       exact pow_ne_zero 2 hnorm
     exact this hpair.symm
 
-/-- **Dirichlet eigenvalue sequence of the unit ball**, with `2 < d` the only hypothesis: for
+/-- **Dirichlet eigenvalue sequence of the unit ball** under the sole hypothesis `2 < d`: for
 every `n` an `L²`-orthonormal family of `n` weak solutions of `-Δw = λw` with
 `0 < λ₁ ≤ ⋯ ≤ λₙ`. Every side condition of the chapter is discharged here, boundedness by the
 ball itself and the infinite dimensionality by `orth_family_nonempty_ball`. -/
@@ -381,8 +381,8 @@ theorem dirichlet_eigen_family_ball (hd : 2 < d) (n : ℕ) :
   exact dirichlet_eigen_family_of_bounded _ measurableSet_ball isBounded_ball
     (fun k v => orth_family_nonempty_ball hd k v) n
 
-/-- **Every weak Dirichlet eigenvalue of the unit ball is positive**, with `2 < d` the only
-hypothesis beyond the eigenpair. -/
+/-- **Every weak Dirichlet eigenvalue of the unit ball is positive.** The only hypothesis beyond the
+eigenpair is `2 < d`. -/
 theorem dirichlet_eigenvalue_pos_ball (hd : 2 < d) {lam : ℝ} {U : H01 B1} (hU : U ≠ 0)
     (heig : ∀ V : H01 B1, laplaceBilin B1 U V = lam * ⟪embL2 B1 U, embL2 B1 V⟫) :
     0 < lam := by
@@ -390,7 +390,7 @@ theorem dirichlet_eigenvalue_pos_ball (hd : 2 < d) {lam : ℝ} {U : H01 B1} (hU 
   obtain ⟨p, rfl⟩ : ∃ p, d = p + 1 := ⟨d - 1, by omega⟩
   exact dirichlet_eigenvalue_pos_of_bounded _ isBounded_ball hne hU heig
 
-/-- **Principal Dirichlet eigenvalue of the unit ball**, with `2 < d` the only hypothesis:
+/-- **Principal Dirichlet eigenvalue of the unit ball** under the sole hypothesis `2 < d`:
 there is a `U` of unit `L²` norm attaining the infimum of the Rayleigh quotient, the infimum is
 positive, and `U` solves the weak eigenvalue problem. -/
 theorem dirichlet_principal_eigenpair_ball (hd : 2 < d) :

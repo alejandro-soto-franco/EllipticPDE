@@ -15,16 +15,16 @@ public import EllipticPdes.Extension.Operator
 Sobolev conjugate on a ball inside a ball, the inner ball being where the cutoff feeding the
 whole-space inequality is one. On a bounded domain with `C¹` boundary no ball shrinks:
 `EllipticPdes.Extension.exists_extension_bound` puts the class on the whole space with a bound
-by its seminorms over the domain, the whole-space inequality applies there, and the conclusion
+by its seminorms over the domain. The whole-space inequality applies there and the conclusion
 restricts back to the domain.
 
-This is the single rung the proof of the Sobolev embedding at order `k` iterates.
+The result is the single rung the proof of the Sobolev embedding at order `k` iterates.
 
 ## Main declarations
 
 * `EllipticPdes.Embedding.isFiniteMeasure_restrict_of_isBounded`: a bounded domain has finite
   measure.
-* `EllipticPdes.Embedding.exists_eLpNorm_sobolevConj_le_domain`: the rung on the domain, with a
+* `EllipticPdes.Embedding.exists_eLpNorm_sobolevConj_le_domain`: the rung on the domain with a
   constant taken before the class.
 * `EllipticPdes.Embedding.exists_eLpNorm_sobolevConj_le_domain_of_le`: the same rung fed by data
   at a higher exponent.
@@ -53,7 +53,7 @@ theorem isFiniteMeasure_restrict_of_isBounded {Ω : Set (EuclideanSpace ℝ (Fin
   isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
 
 /-- **Two balls around a bounded set.** The closure of a bounded set lies in a ball about the
-origin, and a larger concentric ball contains a point outside the smaller one. -/
+origin. A larger concentric ball contains a point outside the smaller one. -/
 theorem exists_balls_around_isBounded {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Nontrivial E] {Ω : Set E} (hΩ : Bornology.IsBounded Ω) :
     ∃ r R : ℝ, 0 < r ∧ r < R ∧ closure Ω ⊆ ball (0 : E) r ∧ ∃ z ∈ ball (0 : E) R, z ∉ ball 0 r := by
@@ -68,8 +68,8 @@ theorem exists_balls_around_isBounded {E : Type*} [NormedAddCommGroup E] [Normed
 
 /-- **Gagliardo-Nirenberg-Sobolev on a bounded domain with `C¹` boundary.** A class on `Ω`
 with an `Lᵖ` weak gradient lies in `L^{p'}(Ω)` at the Sobolev conjugate
-`1/p' = 1/p - 1/d`, with one constant, depending on the domain, the dimension and the exponents
-alone, bounding it by the class and its gradient over the domain. -/
+`1/p' = 1/p - 1/d` with one constant that depends on the domain, the dimension and the exponents
+alone and bounds it by the class and its gradient over the domain. -/
 theorem exists_eLpNorm_sobolevConj_le_domain (hd : 0 < d)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     (hC1 : HasC1Boundary Ω) {p p' : ℝ≥0} (hp : 1 ≤ p)
@@ -136,9 +136,9 @@ theorem exists_eLpNorm_sobolevConj_le_domain (hd : 0 < d)
     _ ≤ (K₁ : ℝ≥0∞) * ((d + 1) * ((K₀ : ℝ≥0∞) * N)) := hbdU.trans (mul_le_mul_right hpiece _)
     _ = (K₁ : ℝ≥0∞) * (((d : ℝ≥0∞) + 1) * (K₀ : ℝ≥0∞)) * N := by ring
 
-/-- **Rung fed by a higher exponent.** A bounded domain has finite measure, so `Lq` data
-with `p ≤ q` is `Lᵖ` data, at the price of a factor `|Ω|^{1/p - 1/q}` the constant absorbs. This
-is the form the ladder consumes at every rung above the first. -/
+/-- **Rung fed by a higher exponent.** Since a bounded domain has finite measure, `Lq` data with
+`p ≤ q` is `Lᵖ` data, at the price of a factor `|Ω|^{1/p - 1/q}` the constant absorbs. The ladder
+uses this form at every rung above the first. -/
 theorem exists_eLpNorm_sobolevConj_le_domain_of_le (hd : 0 < d)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     (hC1 : HasC1Boundary Ω) {p q p' : ℝ≥0} (hp : 1 ≤ p) (hpq : p ≤ q)

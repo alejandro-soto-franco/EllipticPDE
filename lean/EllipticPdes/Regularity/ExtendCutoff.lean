@@ -13,18 +13,18 @@ public import EllipticPdes.Regularity.MulIterated
 
 The induction in the proof of Evans, *Partial Differential Equations* (2nd ed.), §6.3.1 Theorem 2
 runs on a pair `V ⋐ W ⋐ Ω`. The order-`k` conclusion is available on the
-compact `W`, and the datum the induction hypothesis consumes needs its weak derivatives on all
+compact `W` while the datum the induction hypothesis consumes needs its weak derivatives on all
 of `Ω`. `EllipticPdes.Regularity.HasIteratedWeakDerivOn.restrict` moves a family the other way,
 from `W` down to a smaller set, and is no help here.
 
-Extension by zero is what closes the gap, and it needs the function to vanish near the boundary
+Extension by zero closes the gap and needs the function to vanish near the boundary
 of `W`. A cutoff supplies that: for a test function `χ` supported in `W`, the product `χ · p`
 extended by zero to `Ω` has as many weak derivatives on `Ω` as `p` has on `W`.
 
 ## Keystone identity
 
-Against a test function `φ` supported in `Ω`, the product `χ · φ` is a test function supported
-in `tsupport χ ⊆ W`, so the weak derivative of `p` on `W` may be tested against it:
+Against a test function `φ` supported in `Ω`, the product `χ · φ` is a test function supported in
+`tsupport χ ⊆ W`. The weak derivative of `p` on `W` may therefore be tested against it:
 
 `∫_W p ∂_ℓ(χφ) = - ∫_W p' χφ`.
 
@@ -33,17 +33,17 @@ Expanding `∂_ℓ(χφ) = (∂_ℓχ)φ + χ(∂_ℓφ)` and moving the first s
 `∫_W (χp) ∂_ℓφ = - ∫_W ((∂_ℓχ)p + χp') φ`,
 
 and both sides may be read over `Ω` instead of `W`, since `χ` kills the integrand off `W`.
-That is the statement that `(∂_ℓχ)p + χp'` is the weak `ℓ`-derivative of `χp` on `Ω`. Nothing
-about `∂W` is needed, and no extension operator on Sobolev spaces appears: the cutoff does all
+The identity states that `(∂_ℓχ)p + χp'` is the weak `ℓ`-derivative of `χp` on `Ω`. Nothing about
+`∂W` is needed and no extension operator on Sobolev spaces appears: the cutoff does all
 the work.
 
 ## Order-`k` family
 
 The recursion is the one `EllipticPdes.Regularity.exists_iteratedWeakDeriv_mul` uses. The
-`ℓ`-derivative of `χ·p` is `(∂_ℓχ)·p + χ·(∂_ℓp)`, and each summand is again a test function
-supported in `W` against a function with `k` weak derivatives on `W`, so the statement recurses
-on its own conclusion. Test functions are closed under `partialD`, which is what lets the weight
-change at each step without leaving the hypothesis.
+`ℓ`-derivative of `χ·p` is `(∂_ℓχ)·p + χ·(∂_ℓp)`. Since each summand is again a test function
+supported in `W` against a function with `k` weak derivatives on `W`, the statement recurses on its
+own conclusion. Test functions are closed under `partialD`. That closure lets the weight change at
+each step without leaving the hypothesis.
 
 ## Main declarations
 
@@ -89,12 +89,11 @@ weak `ℓ`-derivative `p'` of `p` on `W`,
 
 `∫_W p · (χ ∂_ℓφ) = - ∫_W ((∂_ℓχ)p + χp') · φ`
 
-for every smooth `φ`, asking neither compact support nor a support condition of it. The product
-`χφ` is compactly supported in `tsupport χ ⊆ W` whatever `φ` does, so it is admissible for the
-weak derivative, and expanding `∂_ℓ(χφ)` moves the term where the derivative lands on the
-cutoff across.
+for every smooth `φ` of arbitrary support. Since the product `χφ` is compactly supported in
+`tsupport χ ⊆ W` whatever `φ` does, it is admissible for the weak derivative. Expanding `∂_ℓ(χφ)`
+moves the term where the derivative lands on the cutoff across.
 
-This is the one identity the cutoff gives, and everything else in this file and in Evans's step
+The cutoff gives this one identity. Everything else in this file and in Evans's step
 3 is bookkeeping around it. -/
 theorem setIntegral_mul_mulTest_partialD {W : Set (EuclideanSpace ℝ (Fin d))}
     {χ : EuclideanSpace ℝ (Fin d) → ℝ} (hχ : IsTestFn W χ) {ℓ : Fin d} {p p' : L2D W}
@@ -170,10 +169,10 @@ private theorem setIntegral_cutoff_pairings {W Ω' : Set (EuclideanSpace ℝ (Fi
 supported in `W ⊆ Ω` and a weak `ℓ`-derivative `p'` of `p` on `W`, any `L²(Ω)` class
 representing `χ·p` has `(∂_ℓχ)·p + χ·p'` as its weak `ℓ`-derivative on `Ω`.
 
-The classes are given through a.e. representations rather than as named products, matching
+The classes are given through a.e. representations, as in
 `EllipticPdes.Regularity.norm_le_of_ae_mul`, because the consumers assemble their own.
-The proof tests the `W`-derivative against `χφ`, which is admissible because `χ` is supported
-in `W`. -/
+The proof tests the `W`-derivative against `χφ`. That test element is admissible because `χ` is
+supported in `W`. -/
 theorem HasWeakDerivOn.extend_mulTest {W Ω : Set (EuclideanSpace ℝ (Fin d))}
     (hWm : MeasurableSet W) (hWΩ : W ⊆ Ω)
     {χ : EuclideanSpace ℝ (Fin d) → ℝ} (hχ : IsTestFn W χ) {ℓ : Fin d} {p p' : L2D W}
@@ -188,8 +187,8 @@ theorem HasWeakDerivOn.extend_mulTest {W Ω : Set (EuclideanSpace ℝ (Fin d))}
   exact setIntegral_mul_mulTest_partialD hχ h hφc
 
 /-- **Transport of one weak derivative from `W` up to the whole space by a cutoff.** The same
-identity as `HasWeakDerivOn.extend_mulTest` with the ambient set taken to be everything, which is
-the form `EllipticPdes.Regularity.HasWeakDeriv.unique` consumes. -/
+identity as `HasWeakDerivOn.extend_mulTest` with the ambient set taken to be everything. That form
+is the one `EllipticPdes.Regularity.HasWeakDeriv.unique` consumes. -/
 theorem hasWeakDeriv_extend_mulTest {W : Set (EuclideanSpace ℝ (Fin d))}
     (hWm : MeasurableSet W) {χ : EuclideanSpace ℝ (Fin d) → ℝ} (hχ : IsTestFn W χ)
     {ℓ : Fin d} {p p' : L2D W} (h : HasWeakDerivOn W ℓ p p') {q q' : EucL2 d}
@@ -232,7 +231,7 @@ theorem norm_le_supNorm_mul_of_ae_extendL2 {W Ω : Set (EuclideanSpace ℝ (Fin 
   refine mul_le_mul_of_nonneg_left ((norm_restrictL2_le _).trans (norm_extendL2 hWm p).le)
     hχ.supNorm_nonneg
 
-/-- **One derivative of a cut-off class, with its own family.** The derivative
+/-- **One derivative of a cut-off class with its own family.** The derivative
 `∂_ℓ(χ·p) = (∂_ℓχ)·p + χ·(∂_ℓp)` has an order-`k` family bounded by `(K₁ + K₀) M`, by the
 bounds for the weights `∂_ℓχ` and `χ`. -/
 theorem exists_deriv_family_extend_mulTest {W Ω : Set (EuclideanSpace ℝ (Fin d))}
@@ -271,15 +270,15 @@ theorem exists_deriv_family_extend_mulTest {W Ω : Set (EuclideanSpace ℝ (Fin 
   exact ((norm_add_le _ _).trans (add_le_add (hH1 α hα) (hH2 α hα))).trans_eq (add_mul _ _ _).symm
 
 /-- **Transport of `k` weak derivatives from `W` up to `Ω` by a cutoff.** For a test function `χ`
-supported in `W ⊆ Ω` there is a constant `K`, depending on `χ` and `k` alone, such that whenever
+supported in `W ⊆ Ω` there is a constant `K` depending on `χ` and `k` alone such that whenever
 `p` has weak derivatives to order `k` on `W` bounded by `M`, every `L²(Ω)` class representing
 `χ·p` has weak derivatives to order `k` on `Ω` bounded by `K·M`.
 
-The induction is on `k`, with the weight quantified inside so that it may change at each step.
-`exists_deriv_family_extend_mulTest` supplies each derivative
-`∂_ℓ(χ·p) = (∂_ℓχ)·p + χ·(∂_ℓp)` with its family, and the induction hypothesis covers each
-summand: the first with the weight `∂_ℓχ`, again a test function supported in `W`, and the second
-with the function `∂_ℓp`, whose order-`k` family is `HasIteratedWeakDerivOn.deriv`. -/
+The induction is on `k` and the weight is quantified inside so that it may change at each step.
+`exists_deriv_family_extend_mulTest` supplies each derivative `∂_ℓ(χ·p) = (∂_ℓχ)·p + χ·(∂_ℓp)` with
+its family and the induction hypothesis covers each summand: the first with the weight `∂_ℓχ`, again
+a test function supported in `W`, and the second with the function `∂_ℓp`, whose order-`k` family is
+`HasIteratedWeakDerivOn.deriv`. -/
 theorem exists_iteratedWeakDeriv_extend_mulTest {W Ω : Set (EuclideanSpace ℝ (Fin d))}
     (hWm : MeasurableSet W) (hWΩ : W ⊆ Ω) :
     ∀ (k : ℕ) {χ : EuclideanSpace ℝ (Fin d) → ℝ}, IsTestFn W χ →

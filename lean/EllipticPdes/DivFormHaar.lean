@@ -14,9 +14,9 @@ public import EllipticPdes.Poincare.GraphBounded
 /-!
 # Bounded-domain theorems for divergence-form operators and any additive Haar measure
 
-`DivFormInstances` states the Fredholm and spectral theorems for the canonical volume. An
-additive Haar measure `μ` is a positive multiple of `volume`, the embedding `H₀¹(Ω) ↪ L²(Ω)` stays
-compact (`H1Graph.embL2_isCompact_haar`), and the abstract Fredholm and spectral layer needs
+`DivFormInstances` states the Fredholm and spectral theorems for the canonical volume. Since an
+additive Haar measure `μ` is a positive multiple of `volume` and the embedding `H₀¹(Ω) ↪ L²(Ω)`
+stays compact (`H1Graph.embL2_isCompact_haar`), the abstract Fredholm and spectral layer needs
 nothing else. Each theorem below is its `volume` namesake for an arbitrary additive Haar measure.
 
 ## Main declarations
@@ -75,8 +75,8 @@ theorem notMem_sigmaSet_iff_solvable_of_bounded_haar (hΩm : MeasurableSet Ω)
           ⟪f, H1Graph.embL2 μ Ω v⟫ :=
   Op.notMem_sigmaSet_iff_solvable Ω (H1Graph.embL2_isCompact_haar μ hΩm hΩb) lam
 
-/-- **Existence III on a bounded set.** The exceptional set is countable, meets every
-`(-∞, C]` in a finite set, and `lam` lies outside it exactly when the shifted weak problem is
+/-- **Existence III on a bounded set.** The exceptional set is countable and meets every `(-∞, C]`
+in a finite set. A value `lam` lies outside it exactly when the shifted weak problem is
 uniquely solvable for every `f ∈ L²(Ω)`. -/
 theorem existence_three_of_bounded_haar (hΩm : MeasurableSet Ω) (hΩb : Bornology.IsBounded Ω) :
     (Op.sigmaSet Ω).Countable ∧ (∀ C : ℝ, (Op.sigmaSet Ω ∩ Set.Iic C).Finite) ∧

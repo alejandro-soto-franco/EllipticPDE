@@ -20,8 +20,8 @@ against test functions compactly supported in the region rather than against eve
 `H01 Ω`. This file supplies both bridges.
 
 * A smooth compactly supported function already has every weak derivative in `L²`, by its
-  classical iterated partials (`iteratedWeakDerivOfContDiff`), so `datum_hyp` discharges the
-  datum hypothesis of `interior_smooth` outright.
+  classical iterated partials (`iteratedWeakDerivOfContDiff`). The lemma `datum_hyp` therefore
+  discharges the datum hypothesis of `interior_smooth` outright.
 * `LocalWeakSol` states the local weak formulation on plain function representatives, tested
   only against functions compactly supported in the region. `localise` reduces a local weak
   solution of an equation with coefficients and datum smooth on `U`, near a compact `K ⊆ U`, to
@@ -36,7 +36,7 @@ Neither bridge touches the global weak formulation against every member of `H01 
 ## Main declarations
 
 * `toL2`, `iteratedWeakDerivOfContDiff`, `datum_hyp`: the datum bridge.
-* `LocalWeakSol`: a local weak solution on plain representatives, with `congr`, `mono`.
+* `LocalWeakSol`: a local weak solution on plain representatives, together with `congr`, `mono`.
 * `localise`: the localisation step of Evans §6.3.1, Theorem 3.
 -/
 
@@ -53,7 +53,7 @@ open EllipticPdes.Sobolev
 
 variable {d : ℕ}
 
-/-! ### Datum: a smooth compactly supported function has every weak derivative in `L²(Ω)` -/
+/-! ### A smooth compactly supported datum has every weak derivative in `L²(Ω)` -/
 
 /-- The topological support of an iterated classical partial of a compactly supported function
 stays compactly supported: each `fderiv` step preserves compact support. -/
@@ -119,8 +119,8 @@ def iteratedWeakDerivOfContDiff {g : EuclideanSpace ℝ (Fin d) → ℝ}
           rw [hx]
 
 /-- **The datum hypothesis of `interior_smooth`, discharged for a smooth compactly supported
-datum, on any `Ω`.** The family of iterated classical partials has finitely many entries up to
-each order, so their norms are bounded above. -/
+datum, on any `Ω`.** Since the family of iterated classical partials has finitely many entries up to
+each order, their norms are bounded above. -/
 theorem datum_hyp {g : EuclideanSpace ℝ (Fin d) → ℝ}
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hc : HasCompactSupport g)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) (k : ℕ) :
@@ -141,10 +141,10 @@ theorem datum_cutoff {U : Set (EuclideanSpace ℝ (Fin d))} (hU : IsOpen U)
 /-! ### Local weak formulation and its transfer -/
 
 /-- **Local weak solution on `W`, on plain function representatives.** `u` with gradient `G`,
-tested against smooth functions compactly supported in `W`. This is the plain-integral shape
-Evans §6.3.1 states the equation in, ahead of the `H01`-and-`fullBilin` formulation
-`interior_smooth` asks for; `isLocalWeakSolution_iff_localWeakSol` connects it to the predicate
-`IsLocalWeakSolution` on the ambient space. -/
+tested against smooth functions compactly supported in `W`. The statement is the plain-integral
+shape Evans §6.3.1 states the equation in, ahead of the `H01`-and-`fullBilin` formulation
+`interior_smooth` asks for. The equivalence `isLocalWeakSolution_iff_localWeakSol` connects it to
+the predicate `IsLocalWeakSolution` on the ambient space. -/
 def LocalWeakSol (W : Set (EuclideanSpace ℝ (Fin d)))
     (a : EuclideanSpace ℝ (Fin d) → Fin d → Fin d → ℝ) (b : EuclideanSpace ℝ (Fin d) → Fin d → ℝ)
     (c f u : EuclideanSpace ℝ (Fin d) → ℝ) (G : Fin d → EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
@@ -206,11 +206,11 @@ variable {U : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- **Localisation step of Evans §6.3.1, Theorem 3.** A local weak solution on `U` of the
 equation with coefficients and datum smooth on `U` is, near every compact `K ⊆ U`, a local weak
-solution on an open `W ⋐ U` of an equation with the global bounded-measurable coefficients
-`localOp` supplies, meeting every mixin `interior_smooth` asks for, and a smooth compactly
-supported datum. This is the passage from Evans's classical hypotheses to the `FullEllipticOp`
-shape the interior-regularity chain runs on; only the global weak formulation against every
-member of `H01 Ω` remains, and it is the sibling interface a later module supplies. -/
+solution on an open `W ⋐ U` of an equation with a smooth compactly supported datum and the global
+bounded-measurable coefficients `localOp` supplies. Those coefficients meet every mixin
+`interior_smooth` asks for. The step is the passage from Evans's classical hypotheses to the
+`FullEllipticOp` shape the interior-regularity chain runs on. Only the global weak formulation
+against every member of `H01 Ω` remains and it is the sibling interface a later module supplies. -/
 theorem localise (P : SmoothOpOn d U) (hU : IsOpen U) {f u : EuclideanSpace ℝ (Fin d) → ℝ}
     {G : Fin d → EuclideanSpace ℝ (Fin d) → ℝ} (hf : ContDiffOn ℝ (⊤ : ℕ∞) f U)
     (hsol : LocalWeakSol U P.a P.b P.c f u G)

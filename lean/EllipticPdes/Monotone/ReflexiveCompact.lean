@@ -21,13 +21,13 @@ public import Mathlib.Analysis.LocallyConvex.WeakSpace
 Brezis (`brezis-2011-fun-ana-sob`, Theorem 3.17 (Kakutani), p. 67) shows that the closed unit
 ball of a reflexive Banach space is compact in the weak topology. Mazur's theorem (Theorem 3.7,
 p. 60) says that a convex set is weakly closed exactly when it is norm closed. Together they give
-weak compactness of every bounded closed convex set, which is the compactness input of the direct
+weak compactness of every bounded closed convex set. This compactness is the input of the direct
 method of the calculus of variations.
 
 Mathlib has Banach–Alaoglu (`WeakDual.isCompact_closedBall`), Mazur
 (`Convex.toWeakSpace_closure`) and the transfer `NormedSpace.isCompact_closure_of_isBounded`
-from the weak-star bidual back to the weak topology. It has no statement for reflexive spaces,
-so the three results below supply it.
+from the weak-star bidual back to the weak topology. Since Mathlib has no statement for reflexive
+spaces, the three results below supply it.
 
 ## Main declarations
 
