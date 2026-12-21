@@ -54,7 +54,7 @@ def IsBoundedLinear (A : X →ₗ[ℝ] Y) : Prop :=
   BddAbove ((fun u => ‖A u‖) '' Metric.closedBall (0 : X) 1)
 
 /-- A linear operator is bounded on the unit ball iff it is continuous. Evans checks that a
-bounded operator is continuous (Appendix D.3, p. 721), and the converse is proved here. -/
+bounded operator is continuous (Appendix D.3, p. 721). The converse is proved here. -/
 theorem isBoundedLinear_iff_continuous (A : X →ₗ[ℝ] Y) :
     IsBoundedLinear A ↔ Continuous A := by
   constructor
@@ -83,8 +83,8 @@ theorem isBoundedLinear_iff_continuous (A : X →ₗ[ℝ] Y) :
       _ ≤ ‖B‖ * 1 := mul_le_mul_of_nonneg_left hu' (norm_nonneg _)
       _ = ‖B‖ := mul_one _
 
-/-- A continuous linear map is a bounded linear operator, and the supremum of `‖A u‖` over the
-closed unit ball is its operator norm. Evans Appendix D.3 (Definition of a bounded linear
+/-- A continuous linear map is a bounded linear operator. The supremum of `‖A u‖` over the closed
+unit ball is its operator norm. Evans Appendix D.3 (Definition of a bounded linear
 operator, p. 721). -/
 theorem IsBoundedLinear.sSup_eq_opNorm (A : X →L[ℝ] Y) :
     IsBoundedLinear (A : X →ₗ[ℝ] Y) ∧
@@ -107,7 +107,7 @@ theorem exists_dual_iff (f : X →ₗ[ℝ] ℝ) :
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 /-- **Riesz representation.** On a real Hilbert space every bounded linear functional is the
-inner product against a unique vector, and the assignment is a linear equivalence from the dual
+inner product against a unique vector. The assignment is a linear equivalence from the dual
 space onto `H`. Evans Appendix D.3 (Theorem 2, p. 722). -/
 theorem riesz_representation [CompleteSpace H] :
     (∀ f : StrongDual ℝ H, ∃! u : H, ∀ v, f v = ⟪u, v⟫_ℝ) ∧

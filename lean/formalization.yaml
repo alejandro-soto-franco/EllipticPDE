@@ -18,7 +18,7 @@ project:
     uniqueness of the weak solution with no drift and a nonnegative zeroth-order
     coefficient, the Fredholm alternative, solvability against the transpose problem,
     the discrete set of exceptional shifts and boundedness of the inverse. They ask only
-    that Ω be bounded and open, and the compact embedding of H_0^1(Ω) in L²(Ω) is
+    that Ω be bounded and open and the compact embedding of H_0^1(Ω) in L²(Ω) is
     proved. Interior regularity at every order, the maximum principles and the Dirichlet
     eigenvalue sequence are also proved in the library and appear without a Comparator
     configuration. Built on Mathlib with only Lean's standard axioms.
@@ -49,17 +49,18 @@ classification:
 status:
   scope: >-
     Solvability theory of linear second-order elliptic operators in divergence form on a
-    bounded domain, with bounded measurable coefficients and a non-zero drift, so the
-    bilinear form is in general non-symmetric. The library proves existence and
+    bounded domain with bounded measurable coefficients and a non-zero drift. The bilinear
+    form is in general non-symmetric. The library proves existence and
     uniqueness through Lax-Milgram, the Gårding inequality, the Fredholm alternative with
     its index and solvability clauses, the resolvent bound, spectral compactness, interior
     H² regularity, higher interior regularity at every order, infinite differentiability
     in the interior, and interior Hölder continuity at exponent 1/2 in dimensions one, two
-    and three. Above that base it proves the maximum principles, weak and classical, with
-    Hopf's lemma and the uniqueness statements they give; the W^{1,p} extension operator
-    across a C¹ boundary, with global approximation, Rellich-Kondrachov on H^1(Ω) and the
-    Poincaré-Wirtinger inequality; and the variational spectral theory, the Dirichlet
-    eigenvalue sequence and the sharp Poincaré constant among it. Boundary H² regularity
+    and three. Above that base it proves the weak and classical maximum principles together
+    with Hopf's lemma and the uniqueness statements they give. It also proves the W^{1,p}
+    extension operator across a C¹ boundary together with global approximation,
+    Rellich-Kondrachov on H^1(Ω) and the Poincaré-Wirtinger inequality. Its variational
+    spectral theory includes the Dirichlet eigenvalue sequence and the sharp Poincaré
+    constant. Boundary H² regularity
     has its foundations in place and its headline estimate open. This Comparator
     configuration selects six declarations, the
     solvability theory listed above: the Gårding inequality, existence and uniqueness
@@ -244,58 +245,58 @@ automation:
         "claude-sonnet-5", "claude-sonnet-5-5"]
       framework: "Claude Code"
       tool_setup: >-
-        Claude Code in a terminal on a local workstation, running lake and the repository's
-        own checks directly. No retrieval harness or proof-search tool was involved, and
-        no model beyond those named.
+        Claude Code in a terminal on a local workstation ran lake and the repository's own
+        checks directly. No retrieval harness or proof-search tool was involved and no model
+        beyond those named.
       cost:
         wall_time: "about eighteen weeks, 2026-06-01 to 2026-10-07"
         spend_usd: "subscription"
         hardware: "API-only, on a local workstation"
       prompting_notes: >-
         Statement-first: a target theorem was named with its literature locator, the
-        declaration and its hypotheses were fixed by hand, and the proof was developed
+        declaration and its hypotheses were fixed by hand and the proof was developed
         against `lake build`. Sorries were permitted on a branch and never on the default
-        branch, which CI enforces.
+        branch, a rule that CI enforces.
   spend_usd: "subscription-based usage"
   notes: >-
-    The development was written with substantial assistance from the models named above,
-    under Claude Code, directed and reviewed by the author throughout. Claude Opus 4.5 wrote
-    the work to 2026-08-19 and Claude Opus 5 the work to 2026-10-05, with Claude Fable 5.1 and
-    Claude Sonnet 5 on a minority of edits and on search. The refactor of 2026-10-06 and
-    2026-10-07, which shortened the proofs and added the coordinate-free statements over a
-    general inner product space, was planned by Claude Opus 5.5 and written mostly by Claude
-    Sonnet 5.5 under the author's direction, with every statement the earlier work exposed
-    kept byte-identical by a signature check. The statements of the six compared results and
+    The development was written with substantial assistance from the models named above
+    under Claude Code. The author directed and reviewed it throughout. Claude Opus 4.5 wrote
+    the work to 2026-08-19 and Claude Opus 5 the work to 2026-10-05. Claude Fable 5.1 and
+    Claude Sonnet 5 worked on a minority of edits and on search. The refactor of 2026-10-06
+    and 2026-10-07 shortened the proofs and added the coordinate-free statements over a
+    general inner product space. Claude Opus 5.5 planned it and Claude Sonnet 5.5 wrote most
+    of it under the author's direction. A signature check kept every statement the earlier
+    work exposed byte-identical. The statements of the six compared results and
     of the coordinate headline results were chosen and read by the author. The axiom set of
-    each headline result, the general ones included, is checked in `lean/AxiomAudit.lean`;
-    `proofsense/manifest.json` pairs the coordinate results with their literature statements,
+    each headline result, the general ones included, is checked in `lean/AxiomAudit.lean`.
+    `proofsense/manifest.json` pairs the coordinate results with their literature statements
     and `verify/proofsense_coverage.py` points every general result at the coordinate result
-    it generalises, both checked in CI. Wall time spans the private manuscript
-    repository from 2026-06-01; the public repository dates from 2026-08-02.
+    it generalises. CI checks both. Wall time spans the private manuscript
+    repository from 2026-06-01 and the public repository dates from 2026-08-02.
 
 fidelity:
   divergences: >-
     Compactness of the embedding H_0^1(Ω) ↪ L²(Ω) is derived, not assumed. Five of the six
-    compared statements hypothesise only that Ω is bounded and open, and the library proves
-    the Rellich-Kondrachov compact embedding from boundedness and measurability alone; the
-    Gårding inequality hypothesises nothing about Ω. The library states its solvability
-    theory for a bounded measurable Ω, and the compared statements narrow that to an open
-    Ω, because a test function has tsupport φ ⊆ Ω: on a set of positive measure with
-    empty interior every test function vanishes, H_0^1(Ω) collapses to zero and unique
-    solvability becomes vacuous, expressing no Dirichlet problem. Openness is what makes the
+    compared statements hypothesise only that Ω is bounded and open and the library proves
+    the Rellich-Kondrachov compact embedding from boundedness and measurability alone. The
+    Gårding inequality hypothesises nothing about Ω. For a bounded measurable Ω the library
+    states its solvability theory. The compared statements narrow that to an open Ω because
+    a test function has tsupport φ ⊆ Ω: on a set of positive measure with empty interior
+    every test function vanishes, H_0^1(Ω) collapses to zero and unique solvability becomes
+    vacuous and expresses no Dirichlet problem. Openness is what makes the
     conclusions have content. No statement in this submission takes
-    compactness, or any boundary regularity, as a hypothesis. The library does state
-    theorems conditioned on compactness directly, `fredholm_alternative_rellich` and
-    `fredholm_alternative` among them, and those are not the declarations compared here.
-    Evans works on a bounded open U under the standing hypotheses of §6.2, which include
-    boundary regularity; the compared statements ask less of the domain than that.
-    The right-hand side of the Fredholm alternative and of the solvability criterion is a
-    bounded linear functional on H_0^1(Ω) rather than an f ∈ L²(Ω); the L² case is the
-    image of f under the pairing v ↦ ∫_Ω f v. Coefficients are measurable and bounded on
-    ℝ^d, with the bounds valid almost everywhere for Lebesgue measure, rather than being
-    defined on Ω alone. H_0^1(Ω) is realised as the closure of the test-function graphs
-    inside L²(Ω) × (L²(Ω))^d, so a member has its weak gradient as data rather than
-    through a weak-derivative predicate; the challenge spells that encoding out and reads
+    compactness, or any boundary regularity, as a hypothesis. The theorems the library does
+    state conditioned on compactness, `fredholm_alternative_rellich` and
+    `fredholm_alternative` among them, are not the declarations compared here.
+    Evans works on a bounded open U under the standing hypotheses of §6.2 and these include
+    boundary regularity. The compared statements ask less of the domain.
+    For the Fredholm alternative and the solvability criterion the right-hand side is a
+    bounded linear functional on H_0^1(Ω) in place of an f ∈ L²(Ω). The L² case is the
+    image of f under the pairing v ↦ ∫_Ω f v. Coefficients are defined on all of ℝ^d, where
+    they are measurable and bounded with bounds valid almost everywhere for Lebesgue
+    measure. H_0^1(Ω) is realised as the closure of the test-function graphs
+    inside L²(Ω) × (L²(Ω))^d. A member therefore has its weak gradient as data and no
+    weak-derivative predicate is involved. The challenge spells that encoding out and reads
     the bilinear form off the graph coordinates.
 
 review:
@@ -317,13 +318,13 @@ alignment:
       status: "proved"
       note: >-
         Evans states the two energy estimates with unnamed constants α, β > 0 and γ ≥ 0.
-        The formal statement fixes β = λ/2 and γ = λ/2 + C + d B²/(2λ), which is the value
-        the proof produces, and asks nothing of Ω. B and C are the bounds the operator
-        structure supplies, satisfying |b_i| ≤ B and |c| ≤ C almost everywhere; neither is
-        asked to be an essential supremum, so a caller supplying a loose bound obtains a
-        larger shift than the sharp inequality would give. The shift cannot be dropped
-        at that generality: coercivity in the H¹ norm needs a Poincaré inequality, which
-        the next result obtains from boundedness.
+        The formal statement asks nothing of Ω and fixes β = λ/2 and γ = λ/2 + C + d
+        B²/(2λ), the value the proof produces. B and C are the bounds the operator structure
+        supplies and satisfy |b_i| ≤ B and |c| ≤ C almost everywhere. Neither is asked to be
+        an essential supremum. A caller supplying a loose bound therefore obtains a larger
+        shift than the sharp inequality would give. The shift cannot be dropped
+        at that generality: coercivity in the H¹ norm needs a Poincaré inequality that the
+        next result obtains from boundedness.
     - source: "Evans §6.2.2, Theorem 3, p. 319 (First Existence Theorem for weak solutions)"
       lean: "Palomar.weak_solution_of_nonneg_zeroth"
       module: "Solution.lean"
@@ -331,8 +332,8 @@ alignment:
       note: >-
         Stated at b = 0 and c ≥ 0 almost everywhere on Ω, where Evans asks for the
         conditions on U. The constant C_P is existentially quantified after both Ω and the
-        operator and has no Poincaré property in the statement, so the a-priori bound
-        ‖u‖ ≤ ((C_P + 1)/λ) ‖f‖ asserts the existence of some constant rather than
+        operator and has no Poincaré property in the statement. Hence the a-priori bound ‖u‖
+        ≤ ((C_P + 1)/λ) ‖f‖ asserts the existence of some constant and does not assert
         dependence on the domain alone. The proof supplies a Poincaré constant of Ω.
     - source: "Evans §6.2.3, Theorem 4(i), p. 321 (Second Existence Theorem for weak solutions)"
       lean: "Palomar.fredholm_alternative"
@@ -350,29 +351,29 @@ alignment:
       status: "proved"
       note: >-
         Evans states solvability as orthogonality to the solution space of the adjoint
-        problem L* w = 0. The formal statement writes that space by its defining property,
-        B[v, w] = 0 for every v, so no differentiability is asked of a coefficient and the
+        problem L* w = 0. The formal statement writes that space by its defining property
+        B[v, w] = 0 for every v. No differentiability is then asked of a coefficient and the
         adjoint appears only through the transposed form.
     - source: "Evans §6.2.3, Theorem 5, p. 323 (Third Existence Theorem for weak solutions)"
       lean: "Palomar.existence_three"
       module: "Solution.lean"
       status: "proved"
       note: >-
-        The equation is L u = μ u + f, in Evans's eigenvalue convention, so the weak form
+        In Evans's eigenvalue convention the equation is L u = μ u + f and the weak form
         reads B[u, v] = μ ⟨u, v⟩ + ⟨f, v⟩ and Σ is the set of eigenvalues of L. Evans
-        records Σ as at most countable and, if infinite, tending to infinity. The formal
+        records Σ as at most countable and as tending to infinity if infinite. The formal
         statement fixes Σ by the solvability property and states discreteness as finiteness
-        below every level, which is the form the proof establishes.
+        below every level, the form the proof establishes.
     - source: "Evans §6.2.3, Theorem 6, p. 324 (Boundedness of the inverse)"
       lean: "Palomar.resolvent_bound"
       module: "Solution.lean"
       status: "proved"
       note: >-
-        The hypothesis is unique solvability at the shift for every right-hand side rather
-        than membership of the complement of Σ; the two are equivalent by the previous
-        result. The bound is on the L² norm of the solution, as in Evans.
+        The hypothesis is unique solvability at the shift for every right-hand side in place
+        of membership of the complement of Σ and the two are equivalent by the previous
+        result. As in Evans, the bound is on the L² norm of the solution.
 
 acknowledgements: >-
-  Built on Mathlib. The Sobolev layer realises H_0^1(Ω) inside the graph space, and its
-  weak derivative is Mathlib's distributional derivative on test functions, so nothing in
-  it depends on a Sobolev-space API that Mathlib does not yet have.
+  Built on Mathlib. The Sobolev layer realises H_0^1(Ω) inside the graph space and its weak
+  derivative is Mathlib's distributional derivative on test functions. Nothing in it
+  therefore depends on a Sobolev-space API that Mathlib does not yet have.

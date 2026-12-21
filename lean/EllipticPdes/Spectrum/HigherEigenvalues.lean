@@ -16,12 +16,12 @@ infimum of the Rayleigh quotient over the unit `L²` sphere. Minimising over the
 sphere `L²`-orthogonal to a finite family of eigenfunctions names the next one, and repeating the
 step names them all. This file supplies the step.
 
-Two things have to be checked. The constraint is weakly closed, so
-`EllipticPdes.Sobolev.exists_rayleigh_minimiser_on` applies to it and the minimum is attained;
-and the minimiser is a weak eigenfunction of the whole space rather than only of the constrained
-subspace. The second is where the multipliers drop out: a test vector splits as an admissible part
-plus a combination of the `wᵢ`, and both `B[U, wᵢ]` and `⟪U, wᵢ⟫_{L²}` vanish, the first because
-`wᵢ` is an eigenfunction and `U` is orthogonal to it, the second by the constraint itself.
+Two things have to be checked. Since the constraint is weakly closed,
+`EllipticPdes.Sobolev.exists_rayleigh_minimiser_on` applies to it and the minimum is attained. The
+minimiser is also a weak eigenfunction of the whole space. The second is where the multipliers drop
+out: a test vector splits as an admissible part plus a combination of the `wᵢ`, and both `B[U, wᵢ]`
+and `⟪U, wᵢ⟫_{L²}` vanish, the first because `wᵢ` is an eigenfunction and `U` is orthogonal to it,
+the second by the constraint itself.
 
 ## Main declarations
 
@@ -29,7 +29,7 @@ plus a combination of the `wᵢ`, and both `B[U, wᵢ]` and `⟪U, wᵢ⟫_{L²}
 * `EllipticPdes.Variational.orthSubmodule_weaklyClosed`: the constraint passes to weak limits.
 * `EllipticPdes.Variational.rayleigh_euler_lagrange_on`: the equation inside a submodule.
 * `EllipticPdes.Variational.euler_lagrange_of_orthogonal_eigen`: the equation on the whole space.
-* `EllipticPdes.Variational.exists_higher_eigenpair`: the constrained eigenpair, with its eigenvalue
+* `EllipticPdes.Variational.exists_higher_eigenpair`: the constrained eigenpair whose eigenvalue is
   at least the principal one.
 
 ## References
@@ -89,7 +89,7 @@ lemma orthSubmodule_weaklyClosed {n : ℕ} (w : Fin n → V) (u : ℕ → V) (z 
 /-! ### The Rayleigh bound and the equation inside a submodule -/
 
 omit [CompleteSpace V] [CompleteSpace L] in
-/-- **Rayleigh bound inside a submodule.** Rescaling stays in the submodule, so the bound of
+/-- **Rayleigh bound inside a submodule.** Since rescaling stays in the submodule, the bound of
 `principalEigenvalue_mul_norm_sq_le` runs there unchanged. -/
 theorem eigenvalueOn_mul_norm_sq_le (hco : IsCoercive B) (K : Submodule ℝ V) {U : V}
     (hUK : U ∈ K) :
@@ -151,9 +151,9 @@ theorem rayleigh_euler_lagrange_on (hco : IsCoercive B) (hsymm : ∀ U W : V, B 
 
 omit [CompleteSpace V] [CompleteSpace L] in
 /-- **Constrained minimiser as a weak eigenfunction of the whole space.** Split a test vector
-into its admissible part and a combination of the `wᵢ`; the second half contributes nothing to
-either side. `B[U, wᵢ]` vanishes because `wᵢ` is an eigenfunction and `U` is orthogonal to it, and
-`⟪U, wᵢ⟫_{L²}` vanishes by the constraint. -/
+into its admissible part and a combination of the `wᵢ`. The second half contributes nothing to
+either side. `B[U, wᵢ]` vanishes because `wᵢ` is an eigenfunction and `U` is orthogonal to it. The
+term `⟪U, wᵢ⟫_{L²}` vanishes by the constraint. -/
 theorem euler_lagrange_of_orthogonal_eigen (hco : IsCoercive B)
     (hsymm : ∀ U W : V, B U W = B W U) {n : ℕ} {w : Fin n → V} {lam : Fin n → ℝ}
     (hwnorm : ∀ i, ‖emb (w i)‖ = 1)

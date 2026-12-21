@@ -10,24 +10,25 @@ public import EllipticPdes.Regularity.HigherInterior
 public import EllipticPdes.Regularity.InteriorHolderFinite
 
 /-!
-# Interior `C^{k,1/2}` estimate for the weak solution, in every dimension
+# Interior `C^{k,1/2}` estimate for the weak solution in every dimension
 
 `EllipticPdes.Regularity.exists_contDiffOn_holder_ball` is case (ii) of the embedding
 of Evans §5.6.3 Theorem 6 at `p = 2`: `m` orders of weak derivative on `V` give a `C^{k,1/2}`
-representative on a ball whenever `k + 1 + ⌊d/2⌋ ≤ m`. It is stated over an abstract supply of
-weak derivatives, which is what the iterated Sobolev ladder
-`EllipticPdes.Embedding.memLp_of_gradClosed_fullStep` consumes: `⌊d/2⌋` rungs of the full step
-`1/d`, one weak derivative each.
+representative on a ball whenever `k + 1 + ⌊d/2⌋ ≤ m`. The theorem is stated over an abstract supply
+of weak derivatives. The iterated Sobolev ladder
+`EllipticPdes.Embedding.memLp_of_gradClosed_fullStep` consumes that supply: `⌊d/2⌋` rungs of the
+full step `1/d`, one weak derivative each.
 
 This file discharges that supply from the equation.
 `EllipticPdes.Regularity.higher_interior_regularity` at order `j` gives `j + 2` orders of weak
-derivative of the solution on any compact `V ⊆ Ω`, so running it at `j = k + 1 + ⌊d/2⌋` covers the
-embedding condition with room to spare, and the composition is the interior `C^{k,1/2}` estimate for
-the weak solution itself, in every dimension and at every finite order `k`.
+derivative of the solution on any compact `V ⊆ Ω`. Running it at `j = k + 1 + ⌊d/2⌋` therefore
+covers the embedding condition with room to spare and the composition is the interior `C^{k,1/2}`
+estimate for the weak solution itself, in every dimension and at every finite order `k`.
 
 `EllipticPdes.Regularity.interior_smooth` is the same composition run at every order at once, and
 concludes `C^∞` on the interior of `V`. The finite-order statement here asks finitely much of the
-coefficients and of the datum, and adds the Hölder seminorm bound, which the `C^∞` statement drops.
+coefficients and of the datum and adds the Hölder seminorm bound. The `C^∞` statement drops that
+bound.
 
 ## Main declarations
 
@@ -58,8 +59,8 @@ solution of `L u = f` has a representative on every interior ball that is `C^k` 
 `k`-th derivatives are Hölder of exponent `1/2`.
 
 The order asked of the datum and the coefficients is the threshold `k + 1 + ⌊d/2⌋` plus the
-two orders `higher_interior_regularity` supplies from the equation, so the dimension enters the
-hypotheses and not the conclusion. -/
+two orders `higher_interior_regularity` supplies from the equation. The dimension therefore enters
+the hypotheses and not the conclusion. -/
 theorem interior_holder_of_weakSolution (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)
     (hA1 : IsLipCoeff Op.toEllipticCoeff) (k : ℕ)

@@ -14,7 +14,7 @@ public import EllipticPdes.Regularity.IteratedNorm
 # Interior regularity with coefficients on the domain
 
 Evans, *Partial Differential Equations* (2nd ed.), §6.3.1 poses its interior regularity theorems
-on a bounded open `U ⊂ ℝⁿ` for coefficients given on `U` alone, with no bound on `a^{ij}` over
+on a bounded open `U ⊂ ℝⁿ` for coefficients given on `U` alone and with no bound on `a^{ij}` over
 `U`, and for `u ∈ H¹(U)` with no boundary condition. The local chain of this development
 (`higher_interior_regularity_W12`) runs on a global `FullEllipticOp`. This file reads the local
 chain back on plain functions on `U`.
@@ -22,7 +22,7 @@ chain back on plain functions on `U`.
 For an open `V` with `closure V` compact in `U`, `exists_localOp_C1` or `exists_localOp_Ck` gives an
 open `W` between `closure V` and `U` and a global operator agreeing with the given coefficients on
 `W`. The solution restricted to `W` is a local weak solution of that operator in `W12 W`
-(`isLocalWeakSolution_of_localWeakSol`), and the local chain on `W` at the compact `closure V`
+(`isLocalWeakSolution_of_localWeakSol`) and the local chain on `W` at the compact `closure V`
 gives the family on `V` (`exists_family_of_localWeakSol`). The constant is fixed by `V`, `U` and
 the coefficients before the solution and the datum are, as in Evans.
 
@@ -80,7 +80,7 @@ theorem ae_abs_le_toReal_eLpNorm_top {U : Set (EuclideanSpace ℝ (Fin d))}
 /-- **Transfer of the local chain to plain functions on `U`.** Let `Op` agree with `a, b, c` on an
 open `W ⊆ U` (everywhere for `a`, almost everywhere for `b` and `c`) and satisfy the order-`k`
 conclusion of the local chain on `W`. For a compact `K ⊆ W` and a measurable `V ⊆ K` there is a
-constant such that every `u` with weak gradient `G`, both in `L²(U)`, solving the local weak
+constant such that every `u` with weak gradient `G`, both in `L²(U)`, that solves the local weak
 formulation on `U` with a datum `f` whose family of `k` weak derivatives on `U` is bounded by
 `M`, has weak derivatives up to order `k + 2` on `V`, bounded by `C (M + ‖u‖_{L²(U)})`. -/
 theorem exists_family_of_localWeakSol {n : ℕ} {U W K V : Set (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -147,7 +147,7 @@ def HasIteratedWeakDerivOn.ofFinZero {V : Set (EuclideanSpace ℝ (Fin 0))} (k :
   D_nil := rfl
   D_step m := m.elim0
 
-/-- The coefficients of Theorem 1 as a `C1OpOn`, with one essential bound for all transport
+/-- The coefficients of Theorem 1 as a `C1OpOn` with one essential bound for all transport
 components. -/
 def C1OpOn.ofMemLp {U : Set (EuclideanSpace ℝ (Fin d))}
     {a : EuclideanSpace ℝ (Fin d) → Fin d → Fin d → ℝ} {b : EuclideanSpace ℝ (Fin d) → Fin d → ℝ}
@@ -176,20 +176,19 @@ def C1OpOn.ofMemLp {U : Set (EuclideanSpace ℝ (Fin d))}
   c_bdd := ae_abs_le_toReal_eLpNorm_top hc
 
 /-- **Interior `H²`-regularity (Evans, *Partial Differential Equations* (2nd ed.), §6.3.1,
-Theorem 1, p. 327), with Evans's hypotheses.** `U ⊆ ℝᵈ` is bounded and open,
+Theorem 1, p. 327) with Evans's hypotheses.** `U ⊆ ℝᵈ` is bounded and open,
 `a^{ij} ∈ C¹(U)`, `b^i, c ∈ L^∞(U)`, the operator is uniformly elliptic with a constant `θ > 0`
-for almost every `x ∈ U` (§6.1.1, (4)), and `a^{ij} = a^{ji}`. For each open `V ⊂⊂ U` there is
-a constant `C`, depending on `V`, `U` and the coefficients alone, such that every
-`u ∈ H¹(U)`, given as `u` and its weak gradient `G` in `L²(U)`, that is a weak solution of
-`L u = f` in `U` for `f ∈ L²(U)` has weak derivatives up to order two in `L²(V)`, which is
-`u ∈ H²(V)`, with
+for almost every `x ∈ U` (§6.1.1, (4)), and `a^{ij} = a^{ji}`. For each open `V ⊂⊂ U` there is a
+constant `C` depending on `V`, `U` and the coefficients alone such that every `u ∈ H¹(U)` that is a
+weak solution of `L u = f` in `U` for `f ∈ L²(U)`, given as `u` and its weak gradient `G` in
+`L²(U)`, has weak derivatives up to order two in `L²(V)`. Equivalently `u ∈ H²(V)` with
 
 `‖u‖_{H²(V)} ≤ C (‖f‖_{L²(U)} + ‖u‖_{L²(U)})`.
 
 Since every `V ⊂⊂ U` is covered, this is also `u ∈ H²_loc(U)`. The norm is `iteratedNorm`, the
 sum over lists of directions. The weak formulation is tested against `C_c^∞(U)`, as in Remark
-(ii) after the theorem; a solution tested against `H₀¹(U)` is one. The boundedness of `U` and the
-symmetry of `a^{ij}` are hypotheses only because Evans assumes them, and the proof uses neither. -/
+(ii) after the theorem. A solution tested against `H₀¹(U)` is one. The boundedness of `U` and the
+symmetry of `a^{ij}` are hypotheses only because Evans assumes them. The proof uses neither. -/
 @[nolint unusedArguments]
 theorem interior_H2_regularity_evans {U : Set (EuclideanSpace ℝ (Fin d))} (hU : IsOpen U)
     (_hUb : Bornology.IsBounded U)
@@ -235,19 +234,19 @@ theorem interior_H2_regularity_evans {U : Set (EuclideanSpace ℝ (Fin d))} (hU 
     exact ⟨H, (iteratedNorm_le hH).trans (le_of_eq (by ring))⟩
 
 /-- **Higher interior regularity (Evans, *Partial Differential Equations* (2nd ed.), §6.3.1,
-Theorem 2, p. 332), with Evans's hypotheses.** Let `m` be a nonnegative integer, `U ⊆ ℝᵈ`
+Theorem 2, p. 332) with Evans's hypotheses.** Let `m` be a nonnegative integer, `U ⊆ ℝᵈ`
 bounded and open, `a^{ij}, b^i, c ∈ C^{m+1}(U)`, the operator uniformly elliptic with a constant
 `θ > 0` for almost every `x ∈ U` (§6.1.1, (4)), and `a^{ij} = a^{ji}`. For each open `V ⊂⊂ U`
-there is a constant `C`, depending on `m`, `U`, `V` and the coefficients alone, such that every
+there is a constant `C` depending on `m`, `U`, `V` and the coefficients alone such that every
 `u ∈ H¹(U)` that is a weak solution of `L u = f` in `U` for `f ∈ H^m(U)` has weak derivatives up
-to order `m + 2` in `L²(V)`, which is `u ∈ H^{m+2}(V)`, with
+to order `m + 2` in `L²(V)`. Equivalently `u ∈ H^{m+2}(V)` with
 
 `‖u‖_{H^{m+2}(V)} ≤ C (‖f‖_{H^m(U)} + ‖u‖_{L²(U)})`.
 
 Since every `V ⊂⊂ U` is covered, this is also `u ∈ H^{m+2}_loc(U)`. `f ∈ H^m(U)` is `f ∈ L²(U)`
 with a family `Hf` of weak derivatives up to order `m` in `L²(U)`, and both norms are
 `iteratedNorm`. The weak formulation is tested against `C_c^∞(U)`. The boundedness of `U` and the
-symmetry of `a^{ij}` are hypotheses only because Evans assumes them, and the proof uses neither. -/
+symmetry of `a^{ij}` are hypotheses only because Evans assumes them. The proof uses neither. -/
 @[nolint unusedArguments]
 theorem higher_interior_regularity_evans {U : Set (EuclideanSpace ℝ (Fin d))} (hU : IsOpen U)
     (_hUb : Bornology.IsBounded U) (m : ℕ)

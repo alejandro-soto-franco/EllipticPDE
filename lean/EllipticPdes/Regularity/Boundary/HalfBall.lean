@@ -15,14 +15,14 @@ The special case of the boundary `H²` estimate (Evans, *Partial Differential Eq
 (2nd ed.), §6.3.2, Theorem 4, proof steps 1–5) is set on the half-ball
 `U = B^0(0, 1) ∩ ℝ^n_+` with the smaller half-ball `V := B^0(0, 1/2) ∩ ℝ^n_+` as the region
 where the estimate is proved. This file provides that geometry: the half-ball as a set,
-its openness (hence measurability), its interior and closure, and the fact that a
-*tangential* translation of a point in the smaller half-ball stays in the larger one at a
-small enough parameter: the geometric fact that makes the difference-quotient method run
+its openness (hence measurability) and its interior and closure. It also states that a *tangential*
+translation of a point in the smaller half-ball stays in the larger one at a small enough parameter.
+That geometric fact makes the difference-quotient method run
 in directions parallel to the flat boundary, exactly as `hshift`-translation staying inside
 a compact-in-open pair (`EllipticPdes.Regularity.exists_margin_of_isCompact_subset_isOpen`,
 `Regularity/CutoffTower.lean`) makes it run in the interior.
 
-Coordinate `0` plays the role of Evans' outward normal direction `x_n`, matching Mathlib's
+Coordinate `0` plays the role of Evans' outward normal direction `x_n` and matches Mathlib's
 convention for `EuclideanHalfSpace`. Tangential directions are then `k.succ` for `k : Fin d`,
 since `Fin.succ` is exactly the injection `Fin d → Fin (d + 1)` missing `0`.
 
@@ -32,8 +32,8 @@ since `Fin.succ` is exactly the injection `Fin d → Fin (d + 1)` missing `0`.
 * `isOpen_halfBall`, `measurableSet_halfBall`, `interior_halfBall`, `closure_halfBall`.
 * `tangential_add_hshift_mem_halfBall`: a tangential translation of a point in the half-ball
   `V := halfBall d (r / 2)` stays in `U := halfBall d r`, for any step below the margin
-  `r / 2`: the coordinate-`0` value is untouched by a tangential shift, so this is exact
-  geometry, not a compactness-derived margin.
+  `r / 2`. Since the coordinate-`0` value is untouched by a tangential shift, the statement is exact
+  geometry with no compactness-derived margin.
 -/
 
 @[expose] public section
@@ -49,8 +49,7 @@ namespace EllipticPdes.Regularity
 
 /-- The open half-ball of radius `r` centred at the origin in `ℝ^{d+1}`: the metric ball
 intersected with the open coordinate half-space `{x | 0 < x 0}`. Coordinate `0` is the
-outward normal direction (Evans' `x_n`), matching Mathlib's `EuclideanHalfSpace`
-convention. -/
+outward normal direction (Evans' `x_n`) and matches Mathlib's `EuclideanHalfSpace` convention. -/
 def halfBall (d : ℕ) (r : ℝ) : Set (EuclideanSpace ℝ (Fin (d + 1))) :=
   Metric.ball 0 r ∩ {x | 0 < x 0}
 
@@ -71,7 +70,7 @@ theorem measurableSet_halfBall (d : ℕ) (r : ℝ) : MeasurableSet (halfBall d r
 
 /-- **Closure of the half-ball.** The closure of the open half-ball of radius `r` is the closed
 ball intersected with the closed coordinate half-space `{x | 0 ≤ x 0}`: the half-ball is the
-interior of that convex set, and the closure of the interior of a convex set with nonempty
+interior of that convex set and the closure of the interior of a convex set with nonempty
 interior is its closure. -/
 theorem closure_halfBall (d : ℕ) {r : ℝ} (hr : 0 < r) :
     closure (halfBall d r) = Metric.closedBall 0 r ∩ {x | 0 ≤ x 0} := by
@@ -104,9 +103,9 @@ theorem closure_halfBall (d : ℕ) {r : ℝ} (hr : 0 < r) :
 direction `k.succ` (any coordinate other than the normal coordinate `0`) never changes the
 normal coordinate: `(x + h • e_{k.succ}) 0 = x 0`. Consequently, for `x` in the smaller
 half-ball `V := halfBall d (r / 2)` and any step `|h| < r / 2`, the translate stays in the
-larger half-ball `U := halfBall d r`. This is the geometric fact underlying the boundary
-`H²` estimate's difference-quotient step (Evans, *Partial Differential Equations* (2nd ed.),
-§6.3.2, Theorem 4, proof step 3): translating tangentially near the flat part of `∂U`
+larger half-ball `U := halfBall d r`. The boundary `H²` estimate's difference-quotient step (Evans,
+*Partial Differential Equations* (2nd ed.), §6.3.2, Theorem 4, proof step 3) rests on this geometric
+fact: translating tangentially near the flat part of `∂U`
 cannot cross it, unlike a translation in the normal direction. -/
 theorem tangential_add_hshift_mem_halfBall (d : ℕ) (r : ℝ) (k : Fin d) {h : ℝ}
     (hh : |h| < r / 2) {x : EuclideanSpace ℝ (Fin (d + 1))} (hx : x ∈ halfBall d (r / 2)) :

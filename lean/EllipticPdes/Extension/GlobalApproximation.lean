@@ -16,17 +16,17 @@ public import EllipticPdes.Embedding.DomainSobolev
 
 On a bounded domain with `C¹` boundary, a class with an `Lᵖ` weak gradient is the `W^{1,p}(Ω)`
 limit of smooth compactly supported functions on the whole space. Evans proves this by shifting
-the class into the domain near each boundary point, mollifying, and patching with a partition of
-unity. The extension operator makes the shift unnecessary: the class
-extends to a compactly supported class on `ℝᵈ` with a weak gradient there, the mollifications
-of the extension are smooth, compactly supported, and converge to it in `Lᵖ(ℝᵈ)` together with
-their gradients, and the extension agrees with the class on `Ω`. Restricting to `Ω` gives the
-theorem, with approximants that are restrictions of `C_c^∞(ℝᵈ)` functions, which is a stronger
-conclusion than membership of `C^∞` up to the boundary.
+the class into the domain near each boundary point, by mollifying and by patching with a partition
+of unity. The extension operator makes the shift unnecessary: the class
+extends to a compactly supported class on `ℝᵈ` with a weak gradient there and the extension agrees
+with the class on `Ω`. The mollifications of the extension are smooth, compactly supported and
+converge to it in `Lᵖ(ℝᵈ)` together with their gradients. Restricting to `Ω` gives the theorem with
+approximants that are restrictions of `C_c^∞(ℝᵈ)` functions. This conclusion is stronger than
+membership of `C^∞` up to the boundary.
 
 The gradient of the approximant is identified with the mollified weak gradient of the
-extension by `EllipticPdes.Embedding.partialD_convolution_eq_of_hasWeakGradOn`, and the
-mollified weak gradient is read back against the class's own gradient by uniqueness of the weak
+extension by `EllipticPdes.Embedding.partialD_convolution_eq_of_hasWeakGradOn`. The mollified weak
+gradient is then read back against the class's own gradient by uniqueness of the weak
 gradient on the open set `Ω`.
 
 ## Main declarations
@@ -35,8 +35,8 @@ gradient on the open set `Ω`.
   its gradient given as functions.
 * `EllipticPdes.Extension.hasWeakGradOn_of_mem_W12`: an element of the graph space `W12 Ω` has
   its gradient coordinates as a weak gradient.
-* `EllipticPdes.Extension.exists_smooth_tendsto_of_mem_W12`: the theorem at `p = 2` for the
-  graph space, which is density of the smooth functions in `H¹(Ω)`.
+* `EllipticPdes.Extension.exists_smooth_tendsto_of_mem_W12`: the theorem at `p = 2` for the graph
+  space. The statement is density of the smooth functions in `H¹(Ω)`.
 
 ## References
 
@@ -194,8 +194,8 @@ theorem hasWeakGradOn_of_mem_W12 {U : H1amb Ω} (hU : U ∈ W12 Ω) :
 /-- **Density of the smooth functions in `H¹(Ω)`** (Evans §5.3.3 Theorem 3 at `k = 1`,
 `p = 2`). On a bounded open domain with `C¹` boundary, every element of the graph space
 `W12 Ω` is the `H¹(Ω)` limit of smooth compactly supported functions on `ℝᵈ`: the functions
-converge to its function coordinate in `L²(Ω)`, and their partial derivatives to its gradient
-coordinates. -/
+converge to its function coordinate in `L²(Ω)` and their partial derivatives converge to its
+gradient coordinates. -/
 theorem exists_smooth_tendsto_of_mem_W12 (hd : 0 < d) (hΩopen : IsOpen Ω)
     (hΩb : Bornology.IsBounded Ω) (hC1 : HasC1Boundary Ω) {U : H1amb Ω} (hU : U ∈ W12 Ω) :
     ∃ v : ℕ → EuclideanSpace ℝ (Fin d) → ℝ,

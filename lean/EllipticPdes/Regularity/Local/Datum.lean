@@ -16,15 +16,15 @@ public import EllipticPdes.Regularity.CollarIdentify
 The cutoff reduction of `Local/Reduction.lean` hands `η U` an equation whose datum pairs `f`,
 `U₀` and the gradient coordinates of `U` against bounded weights supported in `tsupport η`. The
 higher-order induction of Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 2
-applies the `H₀¹` theorem at order `k` to `η U`, and so asks the datum for `k` weak derivatives
-with a bound.
+applies the `H₀¹` theorem at order `k` to `η U` and therefore asks the datum for `k` weak
+derivatives with a bound.
 
-Every term of the datum is a cutoff, a `W^{k,∞}` coefficient and a coordinate of `U`, which is
-the shape `exists_datum_of_pieces` assembles. The coordinates of `U` are only asked for `k`
-weak derivatives on the support of the cutoff, which is what the induction has available one
-order down; the datum `f` is asked for them on `Ω`. The derivative of the principal coefficient
-is the first member of its `W^{k+1,∞}` family, through `IsWkInftyCoeff.coeffWeakGrad`, so the
-pairing reads off `reduction_testFn` with no classical derivative anywhere.
+Every term of the datum has the shape `exists_datum_of_pieces` assembles: a cutoff, a `W^{k,∞}`
+coefficient and a coordinate of `U`. The coordinates of `U` are only asked for `k`
+weak derivatives on the support of the cutoff because the induction has that many available one
+order down. The datum `f` is asked for them on `Ω`. Since the derivative of the principal
+coefficient is the first member of its `W^{k+1,∞}` family through `IsWkInftyCoeff.coeffWeakGrad`,
+the pairing reads off `reduction_testFn` with no classical derivative anywhere.
 
 ## Main declarations
 
@@ -75,10 +75,10 @@ section Datum
 
 variable {n : ℕ}
 
-/-- **Datum of the cutoff reduction at order `k`, as a pairing.** For a cutoff `η` supported in
-`N ⊆ Ω`, with `W^{k+1,∞}` principal and `W^{k,∞}` transport coefficients, there is a constant `K`
-such that every `U` whose coordinates have `k` weak derivatives on `N`, and every datum `f` with
-`k` weak derivatives on `Ω`, all bounded by `B`, give a pairing with a test function that is that
+/-- **Datum of the cutoff reduction at order `k`, as a pairing.** For `W^{k+1,∞}` principal and
+`W^{k,∞}` transport coefficients and a cutoff `η` supported in `N ⊆ Ω`, there is a constant `K` such
+that every `U` whose coordinates have `k` weak derivatives on `N` and every datum `f` with `k` weak
+derivatives on `Ω`, all bounded by `B`, give a pairing with a test function that is that
 of an `L²(Ω)` class with `k` weak derivatives bounded by `K B`, namely the datum of
 `reduction_testFn`. -/
 theorem exists_reductionDatumPairing (Op : FullEllipticOp (n + 1))
@@ -153,10 +153,10 @@ theorem exists_reductionDatumPairing (Op : FullEllipticOp (n + 1))
     setIntegral_cutoff_restrict_eq hΩm (hηDD _ _).2.2]
   rfl
 
-/-- **Datum of the cutoff reduction at order `k`.** For a cutoff `η` supported in `N ⊆ Ω`, with
-`W^{k+1,∞}` principal and `W^{k,∞}` transport coefficients, there is a constant `K` such that
-every `U` whose coordinates have `k` weak derivatives on `N`, and every datum `f` with `k` weak
-derivatives on `Ω`, all bounded by `B`, give an `L²(Ω)` class with `k` weak derivatives bounded
+/-- **Datum of the cutoff reduction at order `k`.** For a cutoff `η` supported in `N ⊆ Ω` with
+`W^{k+1,∞}` principal and `W^{k,∞}` transport coefficients, there is a constant `K` such that every
+`U` whose coordinates have `k` weak derivatives on `N` and every datum `f` with `k` weak derivatives
+on `Ω`, all bounded by `B`, give an `L²(Ω)` class with `k` weak derivatives bounded
 by `K B` pairing against a test function as the datum of `reduction_testFn`. -/
 theorem exists_reductionDatum (Op : FullEllipticOp (n + 1))
     {Ω N : Set (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -190,8 +190,8 @@ theorem exists_reductionDatum (Op : FullEllipticOp (n + 1))
 end Datum
 
 /-- **Inductive family moved to the collar from a weak derivative on the outer set.** The
-statement of `exists_collarFamily`, with the whole-space weak derivative of `g` replaced by one
-on `W`. A solution with no boundary condition has its gradient as a weak derivative on `Ω` and
+statement of `exists_collarFamily` with the whole-space weak derivative of `g` replaced by one on
+`W`. A solution with no boundary condition has its gradient as a weak derivative on `Ω` and
 on every subset, and never on the whole space after extension by zero. -/
 theorem exists_collarFamily_of_weakDerivOn {Ω W N : Set (EuclideanSpace ℝ (Fin d))}
     (hΩm : MeasurableSet Ω) (hWm : MeasurableSet W) (hNm : MeasurableSet N) (hNW : N ⊆ W)

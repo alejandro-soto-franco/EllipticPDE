@@ -24,10 +24,10 @@ and the uniform ellipticity condition):
   is bounded by the ambient `H¹` norm.
 * **Energy identity / lower bound** (`bilin_self_ge`): `B_A[U, U] = ∫_Ω ∑ᵢⱼ aᵢⱼ ∂ᵢu ∂ⱼu`, and
   pointwise ellipticity `∑ᵢⱼ aᵢⱼ ξᵢ ξⱼ ≥ λ |ξ|²` integrates to `B_A[U, U] ≥ λ · ‖∇u‖²`.
-* **Coercivity** (`α = λ / (C_P + 1)`): the density Poincaré inequality `poincare_H01` controls
-  the function part, so `B_A` dominates the full `H¹` norm.
+* **Coercivity** (`α = λ / (C_P + 1)`): since the density Poincaré inequality `poincare_H01`
+  controls the function part, `B_A` dominates the full `H¹` norm.
 
-This is the closing Examples remark of Evans §6.2.2: the symmetric, transport-free,
+This case is the closing Examples remark of Evans §6.2.2: the symmetric, transport-free,
 `c = 0` case where `γ = 0` in the Gårding inequality and coercivity is immediate from
 ellipticity plus Poincaré. It mirrors
 the technique of DeGiorgi `WeakFormulation/CoefficientOperator.lean`
@@ -87,8 +87,8 @@ def EllipticCoeff.bilinₗ (A : EllipticCoeff d)
     (by intro c U V; simp only [Submodule.coe_smul, PiLp.smul_apply,
           real_inner_smul_right, smul_eq_mul, Finset.mul_sum])
 
-/-- The general divergence-form bilinear form as a bounded (continuous) bilinear form,
-with operator-norm bound `d² Λ`. -/
+/-- The general divergence-form bilinear form as a bounded (continuous) bilinear form with
+operator-norm bound `d² Λ`. -/
 def EllipticCoeff.bilin (A : EllipticCoeff d)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) :
     (H01 Ω) →L[ℝ] (H01 Ω) →L[ℝ] ℝ :=

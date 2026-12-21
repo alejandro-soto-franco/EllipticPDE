@@ -13,15 +13,14 @@ public import EllipticPdes.Regularity.DiffQuotientBound
 
 The `H^k` bootstrap of Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 2
 runs the interior `H²` estimate on a directional derivative `∂_ℓ u`. In the graph encoding of
-`EllipticPdes.Sobolev.Basic` that derivative has to be produced as a limit of the discrete
-family `Dₖ^h u`, and the limit is taken weakly, so this file supplies the weak-limit facts the
+`EllipticPdes.Sobolev.Basic` that derivative has to be produced as a limit of the discrete family
+`Dₖ^h u`. Since the limit is taken weakly, this file supplies the weak-limit facts the
 bootstrap needs. Weak sequential compactness of a bounded sequence in a separable real Hilbert
 space is `exists_weak_limit_of_bounded_hilbert`, in `DiffQuotientBound`. The facts here are the
 density upgrade for weak convergence and weak `L²` convergence of the difference quotients
-themselves. The bound
-`norm_diffQuot_le_of_hasWeakDeriv` makes the family uniformly bounded, and against a smooth
-compactly supported test the discrete integration-by-parts identity together with the strong
-convergence `Dₖ^{-h} φ → ∂ₖφ` identifies the limit as the weak derivative; density of the
+themselves. The bound `norm_diffQuot_le_of_hasWeakDeriv` makes the family uniformly bounded. Against
+a smooth compactly supported test the discrete integration-by-parts identity together with the
+strong convergence `Dₖ^{-h} φ → ∂ₖφ` identifies the limit as the weak derivative. Density of the
 smooth compactly supported classes then upgrades the test class to an arbitrary one.
 
 ## Main declarations
@@ -101,7 +100,7 @@ theorem tendsto_inner_of_dense_of_bounded {E : Type*} [NormedAddCommGroup E]
 `k`-derivative of `g` in `L²(ℝᵈ)` and the steps `ηₘ → 0` are nonzero, then
 `Dₖ^{ηₘ} g ⇀ g'` weakly in `L²`. Against a smooth compactly supported test the discrete
 integration-by-parts identity `⟪Dₖ^h g, φ⟫ = -⟪g, Dₖ^{-h} φ⟫` together with the strong
-convergence `Dₖ^{-ηₘ} φ → ∂ₖφ` gives the limit `-⟪g, ∂ₖφ⟫ = ⟪g', φ⟫`, and the uniform bound
+convergence `Dₖ^{-ηₘ} φ → ∂ₖφ` gives the limit `-⟪g, ∂ₖφ⟫ = ⟪g', φ⟫`. The uniform bound
 `‖Dₖ^h g‖ ≤ ‖g'‖` extends it to every test class by density. -/
 theorem tendsto_inner_diffQuot_of_hasWeakDeriv (k : Fin d) {g g' : EucL2 d}
     (hg : HasWeakDeriv k g g') {η : ℕ → ℝ} (hη0 : ∀ m, η m ≠ 0)

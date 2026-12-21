@@ -13,10 +13,10 @@ public import EllipticPdes.Regularity.LowerOrderWkInfty
 # Moving a derivative onto the solution
 
 Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 2 differentiates the weak
-equation in a direction `ℓ`. Each term of the equation has the shape `∫_V a·g·∂_ℓψ`, and the
-Leibniz rule `HasWeakDerivOn.mul_isWkInfty_left` moves `∂_ℓ` onto the product `a·g`. The
-coefficients enter only through the pair `(a, ∂_ℓ a)`, which `WeakBddPair` records, so one
-identity serves a `C¹` coefficient and a `W^{1,∞}` coefficient alike: the first supplies its
+equation in a direction `ℓ`. Each term of the equation has the shape `∫_V a·g·∂_ℓψ` and the Leibniz
+rule `HasWeakDerivOn.mul_isWkInfty_left` moves `∂_ℓ` onto the product `a·g`. The
+coefficients enter only through the pair `(a, ∂_ℓ a)` that `WeakBddPair` records. One identity
+therefore serves a `C¹` coefficient and a `W^{1,∞}` coefficient alike: the first supplies its
 classical derivative and the second a representative from a `W^{k,∞}` bundle (the induction in the
 proof of Evans, *Partial Differential Equations* (2nd ed.), §6.3.1 Theorem 2).
 
@@ -115,8 +115,8 @@ end IsWkInfty
 
 /-! ### Weights with a weak derivative -/
 
-/-- **A bounded weight with a bounded weak derivative.** The function `a` is measurable and
-essentially bounded, and so is `a'`, which is its weak `ℓ`-derivative. This is the hypothesis of
+/-- **A bounded weight with a bounded weak derivative.** The function `a` and its weak
+`ℓ`-derivative `a'` are both measurable and essentially bounded. This structure is the hypothesis of
 `HasWeakDerivOn.mul_isWkInfty_left`. -/
 structure WeakBddPair (ℓ : Fin d) (a a' : EuclideanSpace ℝ (Fin d) → ℝ) : Prop where
   /-- The weight is measurable. -/
@@ -203,9 +203,9 @@ theorem WeakBddPair.integral_mul_partialD_eq {ℓ : Fin d} {a a' : EuclideanSpac
 
 /-- **Differentiated weak formulation (divergence-datum form).** Evans, *Partial Differential
 Equations* (2nd ed.), §6.3.1, Theorem 2. Let `u` satisfy the localised weak identity `hLoc` on
-`V`, with first and second weak derivatives `Du` and `D2`. If every coefficient is a
-`WeakBddPair` in the direction `ℓ`, with derivatives `da`, `db` and `dc`, then for every test
-function `φ` supported in `V`,
+`V` and have first and second weak derivatives `Du` and `D2`. If every coefficient is a
+`WeakBddPair` in the direction `ℓ` together with derivatives `da`, `db` and `dc`, then for every
+test function `φ` supported in `V`,
 `∑ ∫_V a_{ij}(∂ₗ∂ᵢu) ∂ⱼφ + ∑ ∫_V (∂_ℓ a_{ij})(∂ᵢu) ∂ⱼφ = ∫_V (∂_ℓf) φ
   - ∑ ∫_V [(∂_ℓ b_i)(∂ᵢu)+b_i(∂ₗ∂ᵢu)] φ - ∫_V [(∂_ℓ c)u + c(∂_ℓu)] φ`.
 
@@ -257,11 +257,10 @@ theorem differentiated_weakForm_div_of_pairs {V : Set (EuclideanSpace ℝ (Fin d
 /-- **Differentiated weak formulation (strong-datum form).** Evans, *Partial Differential
 Equations* (2nd ed.), §6.3.1, Theorem 2, equation (34). In addition to the data of
 `differentiated_weakForm_div_of_pairs`, the derivative `da i j` of each principal coefficient
-is a `WeakBddPair` in every direction `j`, with derivative `dda i j`, and `D2` is the full
-family of second derivatives of `Du`. Moving `∂ⱼ` off the commutator merges the second block of
-the left-hand side into the datum, leaving
-`∑ ∫_V a_{ij}(∂ₗ∂ᵢu) ∂ⱼφ = ∫_V f_ℓ · φ` with the datum `f_ℓ` delivered as an explicit sum of
-integrals. -/
+is a `WeakBddPair` in every direction `j` with derivative `dda i j` and `D2` is the full family of
+second derivatives of `Du`. Moving `∂ⱼ` off the commutator merges the second block of the left-hand
+side into the datum and leaves `∑ ∫_V a_{ij}(∂ₗ∂ᵢu) ∂ⱼφ = ∫_V f_ℓ · φ` with the datum `f_ℓ`
+delivered as an explicit sum of integrals. -/
 theorem differentiated_weakForm_of_pairs {V : Set (EuclideanSpace ℝ (Fin d))}
     (Op : FullEllipticOp d) (ℓ : Fin d)
     (da dda : Fin d → Fin d → EuclideanSpace ℝ (Fin d) → ℝ)
@@ -296,8 +295,8 @@ theorem differentiated_weakForm_of_pairs {V : Set (EuclideanSpace ℝ (Fin d))}
   linarith [hdiv]
 
 /-- **Differentiated weak formulation for `W^{2,∞}` principal and `W^{1,∞}` lower-order
-coefficients.** The strong-datum form with every derivative of a coefficient read off a
-`W^{k,∞}` bundle, so that no coefficient is asked to be differentiable. -/
+coefficients.** The strong-datum form with every derivative of a coefficient read off a `W^{k,∞}`
+bundle. No coefficient is asked to be differentiable. -/
 theorem differentiated_weakForm_wkInfty {V : Set (EuclideanSpace ℝ (Fin d))}
     (Op : FullEllipticOp d) {k m : ℕ} (hA : IsWkInftyCoeff Op.toEllipticCoeff (k + 2))
     (hbc : IsWkInftyLower Op (m + 1)) (ℓ : Fin d)

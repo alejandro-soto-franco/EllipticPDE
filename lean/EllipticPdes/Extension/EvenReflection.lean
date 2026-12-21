@@ -12,15 +12,14 @@ public import EllipticPdes.Extension.HalfSpace
 # Extension across a flat boundary by reflection
 
 A Sobolev class on the half space extends across the interface by reflecting it: the value at a
-point below the interface is the value at its mirror image. The gradient extends the same way,
-with a sign in the normal direction, and the extended pair is a weak gradient on the whole
-space.
+point below the interface is the value at its mirror image. The gradient extends the same way and
+acquires a sign in the normal direction. The extended pair is a weak gradient on the whole space.
 
 The identity is tested against an arbitrary test function of the whole space. Splitting the
 integral at the interface and reflecting the lower half turns it into an integral over the half
-space, tested against `φ + s (φ ∘ R)` with `s` the sign of the direction. In the normal
-direction that combination is odd, so it vanishes on the interface, which is exactly the
-hypothesis under which the boundary term of `EllipticPdes.Extension.integral_partialD_of_eq`
+space, tested against `φ + s (φ ∘ R)` with `s` the sign of the direction. Since that combination is
+odd in the normal direction, it vanishes on the interface. That vanishing is exactly the hypothesis
+under which the boundary term of `EllipticPdes.Extension.integral_partialD_of_eq`
 disappears.
 
 ## Main declarations
@@ -99,7 +98,7 @@ theorem setIntegral_halfSpaceNeg (j : Fin d) (f : EuclideanSpace ℝ (Fin d) →
   rw [preimage_reflectLI_halfSpaceNeg] at h
   exact h.symm
 
-/-- **Reflection of the lower half space onto the upper one**, preserving measure. -/
+/-- **Reflection of the lower half space onto the upper one** that preserves measure. -/
 theorem measurePreserving_reflectLI_halfSpaceNeg (j : Fin d) :
     MeasurePreserving (reflectLI j) (volume.restrict (halfSpaceNeg j))
       (volume.restrict (halfSpace j)) := by
@@ -125,7 +124,7 @@ theorem abs_reflectSign (j k : Fin d) : |reflectSign j k| = 1 := by
 /-! ### The extension by a signed reflection -/
 
 /-- **Extension by a signed reflection**: below the interface it takes `s` times the value at the
-mirror image. It is linear in the function. -/
+mirror image. The extension is linear in the function. -/
 def signedExt (j : Fin d) (s : ℝ) :
     (EuclideanSpace ℝ (Fin d) → ℝ) →ₗ[ℝ] (EuclideanSpace ℝ (Fin d) → ℝ) where
   toFun f x := if 0 ≤ x j then f x else s * f (reflectLI j x)
@@ -185,8 +184,8 @@ theorem integrable_signedExt (hf : IntegrableOn f (halfSpace j) volume) :
   exact ((hf.integrable_indicator (measurableSet_halfSpace j)).add
     (hr.integrable_indicator (measurableSet_halfSpaceNeg j))).congr signedExt_ae_eq.symm
 
-/-- **Bound for the extension in every `Lᵖ` seminorm.** The reflection preserves measure and `s`
-has absolute value `1`, so each side contributes the seminorm on the half space. -/
+/-- **Bound for the extension in every `Lᵖ` seminorm.** Since the reflection preserves measure and
+`s` has absolute value `1`, each side contributes the seminorm on the half space. -/
 theorem eLpNorm_signedExt_le {p : ℝ≥0∞} (hp : 1 ≤ p) (hs : |s| = 1)
     (hf : AEStronglyMeasurable f (volume.restrict (halfSpace j))) :
     eLpNorm (signedExt j s f) p volume ≤ 2 * eLpNorm f p (volume.restrict (halfSpace j)) := by
@@ -246,15 +245,15 @@ mirror image. -/
 def evenExt (j : Fin d) : (EuclideanSpace ℝ (Fin d) → ℝ) →ₗ[ℝ] (EuclideanSpace ℝ (Fin d) → ℝ) :=
   signedExt j 1
 
-/-- **Reflected extension of a gradient**, with a sign in the normal direction. -/
+/-- **Reflected extension of a gradient** with a sign in the normal direction. -/
 def evenExtGrad (j : Fin d) (g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ) (k : Fin d) :
     EuclideanSpace ℝ (Fin d) → ℝ :=
   signedExt j (reflectSign j k) (g k)
 
 /-- **Weak gradient of the reflected extension on the whole space.** Splitting the integral
-at the interface and reflecting the lower half tests the class against `φ + s (φ ∘ R)`, which in
-the normal direction is odd and so vanishes on the interface. That is the hypothesis under which
-no boundary term survives. -/
+at the interface and reflecting the lower half tests the class against `φ + s (φ ∘ R)`. Since that
+combination is odd in the normal direction, it vanishes on the interface. That vanishing is the
+hypothesis under which no boundary term survives. -/
 theorem hasWeakGradOn_evenExt {j : Fin d} {u : EuclideanSpace ℝ (Fin d) → ℝ}
     {g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
     (hu : IntegrableOn u (halfSpace j) volume)

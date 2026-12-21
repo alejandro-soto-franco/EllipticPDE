@@ -13,7 +13,7 @@ public import EllipticPdes.SobolevP.GraphW12
 # Divergence-form bilinear form on the graph space of a normed space
 
 The transfer along `toEuclidean` extended from `W₀^{1,2}(Ω)` to the whole graph space
-`W1pGraph 2 μ Ω`, and the bilinear form of a normed divergence-form operator on it. The graph
+`W1pGraph 2 μ Ω` and the bilinear form of a normed divergence-form operator on it. The graph
 transfer sends `W^{1,2}(Ω)` into `H1Graph.W12` and restricts to `transferEquiv` on `W₀^{1,2}(Ω)`.
 
 ## Main declarations

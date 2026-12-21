@@ -61,8 +61,8 @@ def CkBar (k : ℕ) (U : Set (EuclideanSpace ℝ (Fin d))) (u : EuclideanSpace �
   ContDiffOn ℝ k u U ∧ ∀ α : Sobolev.MultiIdx d k, ∀ B : Set (EuclideanSpace ℝ (Fin d)),
     Bornology.IsBounded B → UniformContinuousOn (classicalDeriv α u) (U ∩ B)
 
-/-- A function uniformly continuous on the bounded pieces `U ∩ B` of `U` extends continuously
-to the closure of `U`, and the extension agrees with the function on `U`. Evans's remark that
+/-- A function uniformly continuous on the bounded pieces `U ∩ B` of `U` extends continuously to the
+closure of `U` with an extension that agrees with the function on `U`. Evans's remark that
 `D^α u` continuously extends to `Ū` for `u ∈ C^k(Ū)`. -/
 theorem CkBar.exists_extension (_hU : IsOpen U) (h : CkBar k U u) (α : Sobolev.MultiIdx d k) :
     ∃ g : EuclideanSpace ℝ (Fin d) → ℝ,

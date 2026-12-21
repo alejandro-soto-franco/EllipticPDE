@@ -16,7 +16,7 @@ Infinite differentiability in the interior for a divergence-form operator on a f
 real normed space with an additive Haar measure. The transfer along `toEuclidean` sends the
 operator to `FullEllipticOp.transfer`, whose coefficients stay smooth with bounded derivatives of
 every order (`Regularity.IsSmoothBdd.comp_clm`). It sends the weak solution, the datum and the
-compact set to their images, and `DivForm.FullEllipticOp.interior_smooth_haar` applies on the
+compact set to their images. The result `DivForm.FullEllipticOp.interior_smooth_haar` applies on the
 Euclidean image. The smooth representative comes back by composition with `toEuclidean`.
 
 ## Main declarations
@@ -162,7 +162,7 @@ variable (Op : FullEllipticOp μ) {Ω : Set E}
 /-- **Infinite differentiability in the interior (Evans, *Partial Differential Equations*
 (2nd ed.), §6.3.1, Theorem 3, p. 334), over a finite-dimensional real normed space.** For an
 operator whose coefficients `a`, `b`, `c` are smooth with bounded derivatives of every order, a
-datum `f ∈ L²(Ω)` that is the restriction of a smooth compactly supported function `g`, and a
+datum `f ∈ L²(Ω)` that is the restriction of a smooth compactly supported function `g` and a
 weak solution `u ∈ W₀^{1,2}(Ω)` of `B[u, v] = ⟪f, v⟫`, the function part of `u` has a
 representative that is smooth on the interior of every compact `V ⊆ Ω`. -/
 theorem interior_smooth {n : ℕ} (hd : finrank ℝ E = n + 1) (hΩm : MeasurableSet Ω)

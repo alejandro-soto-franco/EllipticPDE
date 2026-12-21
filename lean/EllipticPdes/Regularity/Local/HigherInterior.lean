@@ -16,22 +16,22 @@ Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 2 (p. 332): 
 `a^{ij}, b^i, c ∈ C^{m+1}(U)`, `f ∈ H^m(U)` and a weak solution `u ∈ H¹(U)` of `L u = f`,
 `u ∈ H^{m+2}_loc(U)` with `‖u‖_{H^{m+2}(V)} ≤ C (‖f‖_{H^m(U)} + ‖u‖_{L²(U)})` for `V ⋐ U`.
 
-The statement here is for a local weak solution `U ∈ W12 Ω` with no boundary condition. It is
-read off `higher_interior_regularity`, stated for `H₀¹` solutions, through the cutoff reduction,
+The statement here is for a local weak solution `U ∈ W12 Ω` with no boundary condition. The result
+is read off `higher_interior_regularity`, stated for `H₀¹` solutions, through the cutoff reduction,
 by induction on the order.
 
 * Order `k` at `V`. Take `η = 1` near `V`, supported in `Ω`. `η U ∈ H₀¹(Ω)` solves an equation
   whose datum pairs `f` and the coordinates of `U` against weights supported in `tsupport η`
   (`reduction_testFn`). If every coordinate of `U` has `k` weak derivatives on `tsupport η`, the
-  datum has `k` weak derivatives on `Ω` (`exists_reductionDatum`), the `H₀¹` theorem at order
-  `k` gives `η U₀` in `H^{k+2}(V)`, and `η = 1` on `V`
-  (`restrictL2_extendL2_cutoffMul`) makes that `U₀`.
+  datum has `k` weak derivatives on `Ω` (`exists_reductionDatum`), the `H₀¹` theorem at order `k`
+  gives `η U₀` in `H^{k+2}(V)`. Since `η = 1` on `V` (`restrictL2_extendL2_cutoffMul`), the same
+  conclusion holds for `U₀`.
 * The hypothesis at order `k + 1` on a compact `W` is the conclusion at order `k` on
   `tsupport θ` for `θ = 1` near `W`: `U₀` has `k + 2` weak derivatives there, and on `W` the
   first of them are the gradient coordinates of `U` by uniqueness of the weak derivative after
   the cutoff `θ` (`exists_collarFamily_of_weakDerivOn`). At order `0` the hypothesis asks for
-  the `L²` norms of the coordinates on `W`, which the Caccioppoli estimate
-  `exists_norm_mulTest_grad_le` bounds by `‖f‖ + ‖U₀‖`.
+  the `L²` norms of the coordinates on `W`. The Caccioppoli estimate `exists_norm_mulTest_grad_le`
+  bounds them by `‖f‖ + ‖U₀‖`.
 
 The bound has `‖U₀‖_{L²(Ω)}` on the right, as in Evans.
 
@@ -40,8 +40,8 @@ The bound has `‖U₀‖_{L²(Ω)}` on the right, as in Evans.
 * `LocalRegularityAt`: the order-`k` conclusion for local weak solutions.
 * `LocalFamiliesAt`: the order-`k` hypothesis on the coordinates of the solution.
 * `localRegularityAt_of_localFamiliesAt`, `localFamiliesAt_zero`, `localFamiliesAt_succ`.
-* `higher_interior_regularity_W12`: the theorem, with `a^{ij} ∈ W^{k+1,∞}` and `C¹`, and
-  `b^i, c ∈ W^{k,∞}`.
+* `higher_interior_regularity_W12`: the theorem for `b^i, c ∈ W^{k,∞}` and `a^{ij} ∈ W^{k+1,∞}` of
+  class `C¹`.
 * `localRegularityAt_zero_of_isC1Coeff`: order zero from `C¹` principal coefficients alone.
 -/
 
@@ -57,8 +57,8 @@ open EllipticPdes.Sobolev
 
 variable {n : ℕ}
 
-/-- **Order-`k` interior conclusion for local weak solutions.** For every compact `V ⊆ Ω` there
-is a constant, quantified before the solution and the datum, bounding every weak derivative of
+/-- **Order-`k` interior conclusion for local weak solutions.** For every compact `V ⊆ Ω` there is a
+constant quantified before the solution and the datum that bounds every weak derivative of
 `U₀` of order at most `k + 2` on `V` by `M + ‖U₀‖`, for a datum with `k` weak derivatives
 bounded by `M`. -/
 def LocalRegularityAt (Op : FullEllipticOp (n + 1))
@@ -84,7 +84,7 @@ def LocalFamiliesAt (Op : FullEllipticOp (n + 1))
           IteratedL2Bound H (C * (M + ‖U 0‖))
 
 /-- **Hypothesis at order zero.** At order zero the hypothesis on the coordinates asks only for
-their `L²` norms on `W`. `‖U₀‖` bounds the function, and the gradient, cut off by `ζ = 1` near
+their `L²` norms on `W`. `‖U₀‖` bounds the function. The gradient, cut off by `ζ = 1` near
 `W`, is bounded by `‖f‖ + ‖U₀‖` through the Caccioppoli estimate. -/
 theorem localFamiliesAt_zero (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω) :
@@ -115,7 +115,7 @@ theorem localFamiliesAt_zero (Op : FullEllipticOp (n + 1))
       _ ≤ (1 + Cg) * (M + ‖U 0‖) := by nlinarith
 
 /-- **Hypothesis at `k + 1` from the conclusion at `k`.** For a compact `W`, the conclusion at
-order `k` on `tsupport θ`, with `θ = 1` near `W`, gives `U₀` its `k + 2` weak derivatives on
+order `k` on `tsupport θ` for `θ = 1` near `W` gives `U₀` its `k + 2` weak derivatives on
 `W`, whose first entries are the gradient coordinates of `U` by
 `exists_collarFamily_of_weakDerivOn`. Each coordinate then has `k + 1`. -/
 theorem localFamiliesAt_succ (Op : FullEllipticOp (n + 1))
@@ -147,8 +147,8 @@ theorem localFamiliesAt_succ (Op : FullEllipticOp (n + 1))
 
 /-- **Conclusion at order `k` from the hypothesis at order `k`.** The step that reads the
 `H₀¹` theorem `higher_interior_regularity` off the cutoff reduction: for `η = 1` near `V`, the
-datum of `η U` has `k` weak derivatives once the coordinates of `U` have them on `tsupport η`,
-and the conclusion for `η U` on `V` is the conclusion for `U`. -/
+datum of `η U` has `k` weak derivatives once the coordinates of `U` have them on `tsupport η`. The
+conclusion for `η U` on `V` is the conclusion for `U`. -/
 theorem localRegularityAt_of_localFamiliesAt (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)
     (hA1 : IsC1Coeff Op.toEllipticCoeff) {k : ℕ}
@@ -222,8 +222,8 @@ def isWkInftyLowerZero (Op : FullEllipticOp (n + 1)) : IsWkInftyLower Op 0 where
   c_le _ := le_max_right _ _
 
 /-- **Higher interior regularity for a weak solution in `H¹` (Evans, *Partial Differential
-Equations* (2nd ed.), §6.3.1, Theorem 2, p. 332).** A local weak solution `U ∈ W12 Ω` of
-`L U = f`, with no boundary condition, `W^{k+1,∞}` principal coefficients of class `C¹`,
+Equations* (2nd ed.), §6.3.1, Theorem 2, p. 332).** A local weak solution `U ∈ W12 Ω` of `L U = f`
+with no boundary condition, `W^{k+1,∞}` principal coefficients of class `C¹`,
 `W^{k,∞}` lower-order coefficients and a datum with `k` weak derivatives bounded by `M`, has weak
 derivatives of every order up to `k + 2` on each compact `V ⊆ Ω`, bounded by `C (M + ‖U₀‖)`
 with `C` quantified before the solution and the datum. -/
@@ -242,8 +242,8 @@ theorem higher_interior_regularity_W12 (Op : FullEllipticOp (n + 1))
       (localFamiliesAt_succ Op hΩm hΩo (ih (hA.mono (by omega)) (hbc.mono (by omega))))
 
 /-- **Order zero with `C¹` principal coefficients alone.** The interior `H²` conclusion for a
-local weak solution asks nothing of the lower-order coefficients beyond `FullEllipticOp`, and
-nothing of the principal part beyond a bounded derivative (Evans, *Partial Differential
+local weak solution asks nothing of the lower-order coefficients beyond `FullEllipticOp` and nothing
+of the principal part beyond a bounded derivative (Evans, *Partial Differential
 Equations* (2nd ed.), §6.3.1, Theorem 1, p. 327). -/
 theorem localRegularityAt_zero_of_isC1Coeff (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)

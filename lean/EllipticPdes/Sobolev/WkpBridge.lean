@@ -30,7 +30,7 @@ equivalence that matches the two pairs of submodules.
 * `EllipticPdes.Sobolev.mem_W0kp_one_two_iff`: it maps `W_0^{1,2}(U)` onto `H01 U`.
 * `EllipticPdes.Sobolev.mem_Wkp_one_two_iff_W12` and
   `EllipticPdes.Sobolev.norm_h1Equiv_symm_toH1amb`: the same for the general graph space
-  `H1Graph.W12`, with the norm.
+  `H1Graph.W12` with the norm.
 * `EllipticPdes.Sobolev.hasWeakFDerivOn_iff_forall_hasWeakDeriv`: the weak Fréchet derivative
   is the family of coordinate weak derivatives.
 * `EllipticPdes.Sobolev.hasWeakDeriv_single_iff_hasWeakDerivOn`: the coordinate weak derivative

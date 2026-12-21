@@ -14,9 +14,9 @@ public import Mathlib.Analysis.Calculus.ImplicitContDiff
 
 A domain with `C¹` boundary keeps a `C¹` boundary under every continuous linear equivalence of
 `ℝᵈ`, isometric or not. Near a boundary point the domain is the positive set of a `C¹` function
-with nonzero derivative, and after a linear map it still is. The graph lemma turns such a set back
+with nonzero derivative and after a linear map it still is. The graph lemma turns such a set back
 into the region above a `C¹` graph: the implicit function theorem gives the graph near the point,
-monotonicity along the graph direction identifies the positive set with the region above it, and a
+monotonicity along the graph direction identifies the positive set with the region above it and a
 cutoff in the tangential directions makes the graph globally `C¹`.
 
 ## Main declarations
@@ -29,7 +29,7 @@ cutoff in the tangential directions makes the graph globally `C¹`.
 * `EllipticPdes.Extension.HasC1Boundary.image_linearEquiv`: invariance under a continuous linear
   equivalence of `ℝᵈ`.
 * `EllipticPdes.Extension.HasC1BoundaryNormed`: `C¹` boundary in a finite-dimensional real normed
-  space, with `hasC1BoundaryNormed_iff` and `HasC1BoundaryNormed.image_linearEquiv`.
+  space, together with `hasC1BoundaryNormed_iff` and `HasC1BoundaryNormed.image_linearEquiv`.
 -/
 
 @[expose] public section
@@ -128,7 +128,7 @@ def implicitFn (hH : ContDiff ℝ 1 H) (hpos : 0 < fderiv ℝ H p (EuclideanSpac
   (Internal.contDiffAt_param (j := j) (p := p) hH).implicitFunction one_ne_zero
     (Internal.isInvertible_param hH hpos)
 
-/-- **Implicit graph.** The implicit function read on the tangential part of `y`, so that it does
+/-- **Implicit graph.** The implicit function read on the tangential part of `y` so that it does
 not depend on the `j`-th coordinate. -/
 def implicitGraph (hH : ContDiff ℝ 1 H) (hpos : 0 < fderiv ℝ H p (EuclideanSpace.single j (1 : ℝ)))
     (y : EuclideanSpace ℝ (Fin d)) : ℝ :=
@@ -545,7 +545,7 @@ theorem HasC1BoundaryNormed.image_linearEquiv {Ω : Set E} (h : HasC1BoundaryNor
   (hasC1BoundaryNormed_iff (A.symm.trans toEuclidean)).2
     (by simpa [HasC1BoundaryNormed, image_image] using h)
 
-/-- **A half space has `C¹` boundary**, so `HasC1BoundaryNormed` holds on every
+/-- **A half space has `C¹` boundary.** The predicate `HasC1BoundaryNormed` therefore holds on every
 finite-dimensional real normed space. -/
 theorem hasC1BoundaryNormed_halfSpace (j : Fin (finrank ℝ E)) :
     HasC1BoundaryNormed ((toEuclidean : E ≃L[ℝ] _) ⁻¹' halfSpace j) := by

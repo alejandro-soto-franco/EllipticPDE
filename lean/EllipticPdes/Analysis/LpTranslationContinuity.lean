@@ -12,12 +12,12 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 /-!
 # Continuity of translation in `Lᵖ`
 
-An `Lᵖ` function is close in `Lᵖ` to its own translates by small vectors. This is the statement
-the global approximation theorem shifts on: a function is moved into the domain by a small
-translation, and the shift has to be small in the norm the approximation is measured in.
+An `Lᵖ` function is close in `Lᵖ` to its own translates by small vectors. The global approximation
+theorem shifts on this statement. Since a function is moved into the domain by a small translation,
+the shift has to be small in the norm the approximation is measured in.
 
-Mathlib states continuity of the action of `Eᵈᵃᵃ` on `Lᵖ` (`Lp.instContinuousVAddDomAddAct`),
-and a translate is the action of the translation vector. The `eLpNorm` form follows from
+Mathlib states continuity of the action of `Eᵈᵃᵃ` on `Lᵖ` (`Lp.instContinuousVAddDomAddAct`). A
+translate is the action of the translation vector. The `eLpNorm` form follows from
 continuity at zero.
 
 ## Main declarations

@@ -11,19 +11,19 @@ public import EllipticPdes.Extension.BoundaryChart
 /-!
 # Domains with `C¹` boundary
 
-The extension operator asks that the boundary be `C¹`, and this file states that hypothesis as
-Evans states it (§C.1, p. 710): the boundary `∂U` is `C^k` when for each `x⁰ ∈ ∂U` there are
+The extension operator asks that the boundary be `C¹`. This file states that hypothesis as Evans
+states it (§C.1, p. 710): the boundary `∂U` is `C^k` when for each `x⁰ ∈ ∂U` there are
 `r > 0` and a `C^k` function `γ : ℝ^{n-1} → ℝ` such that, upon relabelling and reorienting the
 coordinate axes if necessary, `U ∩ B(x⁰, r) = {x ∈ B(x⁰, r) | xₙ > γ(x₁, …, x_{n-1})}`.
 
 Two points of encoding. The relabelling and reorientation of the axes is a linear isometry of
 the whole space, split here between that isometry and the direction the graph is taken in. A
-function of the coordinates other than the `j`-th is a function of all of them that does not
-depend on the `j`-th, which is `IndepCoord`.
+function of the coordinates other than the `j`-th is a function of all of them that does not depend
+on the `j`-th. That condition is `IndepCoord`.
 
-Nothing else is added. In particular the chart asks for no bound on the gradient of the graph,
-which the statements about the shear all need: `exists_bounded_graph` supplies one instead, by
-cutting the graph off in the tangential directions outside the ball the chart describes, where
+Nothing else is added. In particular the chart asks for no bound on the gradient of the graph. Every
+statement about the shear needs such a bound: `exists_bounded_graph` supplies one by cutting the
+graph off in the tangential directions outside the ball the chart describes, where
 the chart constrains nothing.
 
 ## Main declarations
@@ -156,9 +156,9 @@ theorem apply_tangential {j : Fin d} {f : EuclideanSpace ℝ (Fin d) → ℝ} (h
   rw [tangential_eq_tangentialBy]
   exact apply_tangentialBy hind y
 
-/-- **Boundedness on a cylinder of a continuous function independent of a coordinate.** The
-function factors through the projection, so its values on the cylinder are its values on a
-closed ball, which is compact. -/
+/-- **Boundedness on a cylinder of a continuous function independent of a coordinate.** Since the
+function factors through the projection, its values on the cylinder are its values on a closed ball
+that is compact. -/
 theorem exists_bound_on_cylinder {j : Fin d} {f : EuclideanSpace ℝ (Fin d) → ℝ}
     (hf : Continuous f) (hind : IndepCoord j f) (z : EuclideanSpace ℝ (Fin d)) (R : ℝ) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ y : EuclideanSpace ℝ (Fin d),
@@ -192,8 +192,8 @@ def cylinderBump (j : Fin d) (z : EuclideanSpace ℝ (Fin d)) {r : ℝ} (hr : 0 
   tangentialBump j z hr (tangential j y)
 
 /-- **Truncation of a graph.** The graph is read as itself on the cylinder about the axis through
-`z` and as the constant `γ z` far from it. A chart constrains its graph only on the ball it
-describes, so the truncation leaves the description alone and bounds the gradient. -/
+`z` and as the constant `γ z` away from it. Since a chart constrains its graph only on the ball it
+describes, the truncation leaves the description alone and bounds the gradient. -/
 def truncatedGraph (j : Fin d) (γ : EuclideanSpace ℝ (Fin d) → ℝ) (z : EuclideanSpace ℝ (Fin d))
     {r : ℝ} (hr : 0 < r) (y : EuclideanSpace ℝ (Fin d)) : ℝ :=
   cylinderBump j z hr y * (γ y - γ z) + γ z
@@ -299,10 +299,10 @@ theorem exists_bound_partialD_truncatedGraph (hγ : ContDiff ℝ 1 γ) (hind : I
 
 end truncatedGraph
 
-/-- **Every graph agrees on a ball with one of bounded gradient.** A chart constrains its graph
-only on the ball it describes, so cutting the graph off in the tangential directions leaves the
-description alone and bounds the gradient. This is what lets the chart ask for no bound while
-every statement about the shear has one. -/
+/-- **Every graph agrees on a ball with one of bounded gradient.** A chart constrains its graph only
+on the ball it describes. Cutting the graph off in the tangential directions therefore leaves the
+description alone and bounds the gradient. The lemma lets the chart ask for no bound while every
+statement about the shear has one. -/
 theorem exists_bounded_graph {j : Fin d} {γ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hγ : ContDiff ℝ 1 γ) (hind : IndepCoord j γ) (z : EuclideanSpace ℝ (Fin d)) {r : ℝ}
     (hr : 0 < r) :
@@ -315,15 +315,15 @@ theorem exists_bounded_graph {j : Fin d} {γ : EuclideanSpace ℝ (Fin d) → �
 
 /-! ### The boundary chart -/
 
-/-- **Boundary chart of class `C¹`.** The isometry is the relabelling and reorientation of the
-axes, the direction is the coordinate the graph is taken in, and the radius is the size of the
+/-- **Boundary chart of class `C¹`.** The isometry is the relabelling and reorientation of the axes.
+The direction is the coordinate the graph is taken in and the radius is the size of the
 neighbourhood the description covers. -/
 structure C1Chart (d : ℕ) where
   /-- The relabelling and reorientation of the coordinate axes. -/
   motion : EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d)
   /-- The coordinate the graph is taken in. -/
   dir : Fin d
-  /-- The graph, which depends on the coordinates other than `dir`. -/
+  /-- The graph that depends on the coordinates other than `dir`. -/
   graph : EuclideanSpace ℝ (Fin d) → ℝ
   /-- The radius of the neighbourhood the chart describes. -/
   radius : ℝ
@@ -358,7 +358,7 @@ theorem fits_ball {Ω : Set (EuclideanSpace ℝ (Fin d))} {x : EuclideanSpace �
   simpa [Set.preimage_inter, Set.preimage_image_eq _ c.motion.injective,
     c.motion.isometry.preimage_ball] using himg
 
-/-- The graph is differentiable, being of class `C¹`. -/
+/-- The graph is differentiable since it is of class `C¹`. -/
 theorem graph_differentiable : Differentiable ℝ c.graph :=
   c.graph_contDiff.differentiable (by simp)
 
@@ -376,15 +376,15 @@ theorem exists_bounded_graph (z : EuclideanSpace ℝ (Fin d)) :
 
 end C1Chart
 
-/-- **`Ω` has `C¹` boundary.** Every boundary point admits a chart, which is the hypothesis of
-Evans §5.4 Theorem 1. -/
+/-- **`Ω` has `C¹` boundary.** Every boundary point admits a chart. The condition is the hypothesis
+of Evans §5.4 Theorem 1. -/
 def HasC1Boundary (Ω : Set (EuclideanSpace ℝ (Fin d))) : Prop :=
   ∀ x ∈ frontier Ω, ∃ c : C1Chart d, c.Fits Ω x
 
 /-! ### Instances and consequences -/
 
-/-- The chart taken by a region that is already the region above a graph: the identity motion,
-and any radius. -/
+/-- The chart taken by a region that is already the region above a graph: the identity motion and
+any radius. -/
 def graphChart {j : Fin d} {γ : EuclideanSpace ℝ (Fin d) → ℝ} (hγ : ContDiff ℝ 1 γ)
     (hind : IndepCoord j γ) : C1Chart d where
   motion := LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin d))
@@ -410,18 +410,17 @@ theorem hasC1Boundary_halfSpace (j : Fin d) : HasC1Boundary (halfSpace j) := by
   rw [hset]
   exact hasC1Boundary_aboveGraph contDiff_const fun _ _ => rfl
 
-/-- **Compactness of the boundary of a bounded domain**, which is what a finite subcover of
-charts asks for. -/
+/-- **Compactness of the boundary of a bounded domain.** A finite subcover of charts requires it. -/
 theorem isCompact_frontier {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : Bornology.IsBounded Ω) :
     IsCompact (frontier Ω) :=
   Metric.isCompact_of_isClosed_isBounded isClosed_frontier
     (hΩ.closure.subset (frontier_subset_closure))
 
-/-- **Finite cover of the boundary by charts.** The boundary of a bounded domain is compact
-and a domain with `C¹` boundary has a chart at each of its points, so finitely many of the
-charts' balls cover it. The chart is returned as a function on the whole space, which asks the
-dimension to be positive: in dimension zero there is no direction for a graph to be taken in,
-and no chart at all. -/
+/-- **Finite cover of the boundary by charts.** Since the boundary of a bounded domain is compact
+and a domain with `C¹` boundary has a chart at each of its points, finitely many of the charts'
+balls cover it. The chart is returned as a function on the whole space and this requires the
+dimension to be positive: in dimension zero there is no direction in which a graph can be taken and
+no chart at all. -/
 theorem exists_finite_chart_cover (hd : 0 < d) {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (hΩ : Bornology.IsBounded Ω) (hC1 : HasC1Boundary Ω) :
     ∃ (F : Finset (EuclideanSpace ℝ (Fin d)))

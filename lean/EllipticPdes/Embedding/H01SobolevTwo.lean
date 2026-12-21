@@ -14,7 +14,7 @@ public import EllipticPdes.Embedding.H01Sobolev
 In dimension two the critical exponent of `H¹` is infinite and the Gagliardo-Nirenberg-Sobolev
 inequality at `p = 2` is unavailable, since it asks `p < d`. On a bounded domain the embedding
 into `L⁴` still follows from the inequality at `p = 3/2 < 2`, whose conjugate exponent is `6`,
-together with Hölder's inequality `‖∇u‖_{L^{3/2}(Ω)} ≤ |Ω|^{1/6} ‖∇u‖_{L²(Ω)}`. This is the
+together with Hölder's inequality `‖∇u‖_{L^{3/2}(Ω)} ≤ |Ω|^{1/6} ‖∇u‖_{L²(Ω)}`. The argument is the
 remark on `n = 2` in the proof of Gilbarg and Trudinger's Theorem 8.1, where any exponent above
 `2` serves.
 

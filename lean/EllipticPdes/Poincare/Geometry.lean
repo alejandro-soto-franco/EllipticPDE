@@ -19,8 +19,8 @@ The density Poincaré inequality `poincare_H01` and the coercivity theorems
   `‖(h.testGraph 0 : L2D Ω)‖² ≤ C_P · ∑ᵢ ‖h.testGraph i.succ‖²`   (`hbase`)
 
 as a hypothesis phrased through the **graph coordinates** (abstract `L²` norms). This file
-discharges it from the **domain Poincaré inequality** `poincare_domain`, which lives at the
-level of box integrals `∫_Ω φ²` and `∫_Ω (∂ᵢφ)²`. Two bridges do the work:
+discharges it from the **domain Poincaré inequality** `poincare_domain`, stated at the level of box
+integrals `∫_Ω φ²` and `∫_Ω (∂ᵢφ)²`. Two bridges do the work:
 
 * `norm_testGraph_zero_sq_eq` / `norm_testGraph_succ_sq_eq`: the squared `L²` norm of a graph
   coordinate **is** the box integral of the corresponding classical quantity
@@ -28,10 +28,10 @@ level of box integrals `∫_Ω φ²` and `∫_Ω (∂ᵢφ)²`. Two bridges do t
 * `poincare_testfn`: feeding the per-direction slice bounds `∫_Ω φ² ≤ C ∫_Ω (∂ᵢφ)²` (the
   slab Poincaré inequality `integral_sq_le_of_tsupport_subset_slab`) into `poincare_domain`'s
   averaging yields `hbase` with `C_P = C / d`. For a box of maximal side `L` the slice bound
-  holds with `C = L²/2`, giving the diameter constant `C_P = L²/(2d)`.
+  holds with `C = L²/2` and gives the diameter constant `C_P = L²/(2d)`.
 
 The per-direction slice bound on a coordinate box is `slice_bound_euclBox`
-(`Poincare/BoxSlice.lean`); this file turns it into the abstract-norm `hbase` the Hilbert-space
+(`Poincare/BoxSlice.lean`). This file turns it into the abstract-norm `hbase` the Hilbert-space
 layer wants.
 -/
 
@@ -67,7 +67,7 @@ lemma norm_testGraph_succ_sq_eq {Ω : Set (EuclideanSpace ℝ (Fin d))}
 /-- **Test-function Poincaré bound from box geometry.** If on the box `Ω` every test
 function obeys the per-direction slice bound `∫_Ω φ² ≤ C ∫_Ω (∂ᵢφ)²` (the slab Poincaré
 inequality `integral_sq_le_of_tsupport_subset_slab`), then it obeys the graph-coordinate bound
-`hbase` with Poincaré constant `C_P = C / d`. This is `poincare_domain` (averaging the `d`
+`hbase` with Poincaré constant `C_P = C / d`. The statement is `poincare_domain` (averaging the `d`
 directions) re-expressed through the `L²` self-inner products. -/
 theorem poincare_testfn {Ω : Set (EuclideanSpace ℝ (Fin d))} (hd : 0 < d) (C : ℝ)
     (hslice : ∀ {φ : EuclideanSpace ℝ (Fin d) → ℝ} (_h : IsTestFn Ω φ) (i : Fin d),

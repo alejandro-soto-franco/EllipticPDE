@@ -16,16 +16,15 @@ public import EllipticPdes.Analysis.DirectMethodForm
 # Direct method under a subcritical constraint
 
 Minimising the `H₀¹` norm over the functions of unit `L^q(Ω)` norm has a solution when
-`q < 2⋆`. This is the direct method of the calculus of variations, and it is where the two
-halves of the compactness chapter meet: `EllipticPdes.Analysis.exists_weakLimit` supplies a
-weak limit of a minimising sequence, and
-`EllipticPdes.Embedding.rellichEmbL_isCompact_of_lt` supplies the strong `L^q` convergence
-that takes the constraint to that limit.
+`q < 2⋆`. This argument is the direct method of the calculus of variations, in which the two halves
+of the compactness chapter meet: `EllipticPdes.Analysis.exists_weakLimit` supplies a
+weak limit of a minimising sequence and `EllipticPdes.Embedding.rellichEmbL_isCompact_of_lt`
+supplies the strong `L^q` convergence that takes the constraint to that limit.
 
-At `q = 2⋆` the second half fails, which `EllipticPdes.Embedding.not_isCompactOperator_critEmb`
-records, and the minimum need not be attained. That is the exponent restriction `p + 1 < 2⋆` for the
-semilinear problem `-Δu = u^p`, whose Euler-Lagrange equation this
-minimiser solves once the constraint is differentiated.
+At `q = 2⋆` the second half fails, as `EllipticPdes.Embedding.not_isCompactOperator_critEmb`
+records. The minimum need not then be attained. The failure is the exponent restriction `p + 1 < 2⋆`
+for the semilinear problem `-Δu = u^p`, whose Euler-Lagrange equation this minimiser solves once the
+constraint is differentiated.
 
 ## Main declarations
 
@@ -68,8 +67,8 @@ private lemma norm_rellichEmbL_eq (hΩb : IsBounded (ball (0 : EuclideanSpace �
   rw [Lp.norm_def, eLpNorm_congr_ae hcoe]
 
 /-- **Direct method.** Below the critical exponent the `H₀¹` norm attains its minimum on the
-functions of unit `L^q` norm. It is the minimisation of the inner product, a coercive symmetric
-form, over `{U | ‖T U‖ = 1}` for the compact embedding `T`. -/
+functions of unit `L^q` norm. The statement is the minimisation of the inner product, a coercive
+symmetric form, over `{U | ‖T U‖ = 1}` for the compact embedding `T`. -/
 theorem exists_minimiser_of_lt (hΩb : IsBounded (ball (0 : EuclideanSpace ℝ (Fin d)) 1))
     (hd : 2 < d) (hq : ((2 : ℝ≥0) : ℝ)⁻¹ - (d : ℝ)⁻¹ ≤ (q : ℝ)⁻¹) (hq0 : q ≠ 0)
     (hp' : (p' : ℝ)⁻¹ = ((2 : ℝ≥0) : ℝ)⁻¹ - (d : ℝ)⁻¹) (hp'0 : p' ≠ 0) (hqlt : q < p')
@@ -117,9 +116,9 @@ theorem exists_norm_rellichEmbL_eq_one
 
 /-- **Minimiser as a weak solution.** Differentiating the constraint through
 `EllipticPdes.Analysis.euler_lagrange_of_norm_min` turns the subcritical minimiser into a weak
-solution of `-Δu + u = λ|u|^{q-2}u` on the unit ball, with `λ = ‖u‖²_{H₀¹}`: the graph inner
-product `⟪U, V⟫` is `∫ uv + ∫ ∇u · ∇v`, so the identity below is the weak form of that equation.
-The multiplier is the square of the minimum, so no unknown constant survives. -/
+solution of `-Δu + u = λ|u|^{q-2}u` on the unit ball, where `λ = ‖u‖²_{H₀¹}`. Since the graph inner
+product `⟪U, V⟫` is `∫ uv + ∫ ∇u · ∇v`, the identity below is the weak form of that equation.
+Because the multiplier is the square of the minimum, no unknown constant survives. -/
 theorem exists_weakSolution_semilinear_of_lt
     (hΩb : IsBounded (ball (0 : EuclideanSpace ℝ (Fin d)) 1))
     (hd : 2 < d) (hq : ((2 : ℝ≥0) : ℝ)⁻¹ - (d : ℝ)⁻¹ ≤ (q : ℝ)⁻¹) (hq0 : q ≠ 0)

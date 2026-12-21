@@ -88,9 +88,9 @@ theorem fredholm_alternative_rellich (hRellich : IsCompactOperator (embL2 Ω)) :
       ∨ (∀ f : H01 Ω →L[ℝ] ℝ, ∃! u : H01 Ω, ∀ v : H01 Ω, Op.fullBilin Ω u v = f v) :=
   Op.fredholm_alternative Ω (Op.opK_isCompact Ω hRellich)
 
-/-- **Fredholm corollary on the Rellich embedding hypothesis**: if the homogeneous problem
-`Lu = 0` has only the trivial weak solution, then `Lu = f` has a unique weak solution for every
-`f`, assuming the Rellich-Kondrachov compact embedding. -/
+/-- **Fredholm corollary on the Rellich embedding hypothesis**: if the Rellich-Kondrachov embedding
+is compact and the homogeneous problem `Lu = 0` has only the trivial weak solution, then `Lu = f`
+has a unique weak solution for every `f`. -/
 theorem fredholm_unique_imp_exists_rellich (hRellich : IsCompactOperator (embL2 Ω))
     (huniq : ∀ u : H01 Ω, (∀ v : H01 Ω, Op.fullBilin Ω u v = 0) → u = 0)
     (f : H01 Ω →L[ℝ] ℝ) :

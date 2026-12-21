@@ -15,7 +15,7 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 # Sharpness of the Sobolev embedding
 
 The embedding of `H₀¹(Ω)` into `L^q(Ω)` is compact below the Sobolev conjugate and at the
-conjugate itself is bounded. It is not compact there, and the obstruction is scaling: the
+conjugate itself is bounded. Compactness fails there and the obstruction is scaling: the
 dilates of a fixed test function, renormalised to keep their `L^{2⋆}` norm, keep their gradient
 norm as well and lose their `L²` norm.
 
@@ -126,7 +126,7 @@ lemma isTestFn_sharpBump : IsTestFn (ball (0 : EuclideanSpace ℝ (Fin d)) 1) (�
 lemma sharpBump_zero : (sharpBump d) 0 = 1 :=
   (sharpBump d).one_of_mem_closedBall (mem_closedBall_self (sharpBump d).rIn_pos.le)
 
-/-- The bump has positive `Lᵖ` seminorm, being continuous and nonzero at the origin. -/
+/-- The bump has positive `Lᵖ` seminorm since it is continuous and nonzero at the origin. -/
 lemma eLpNorm_sharpBump_ne_zero {p : ℝ≥0∞} (hp0 : p ≠ 0) :
     eLpNorm (⇑(sharpBump d)) p volume ≠ 0 := by
   rw [Ne, eLpNorm_eq_zero_iff hp0]
@@ -172,7 +172,7 @@ private lemma rpow_pow_mul {lam : ℝ} (hlam : 0 < lam) (n : ℕ) (t : ℝ) :
     (lam ^ n) ^ t = lam ^ ((n : ℝ) * t) := by
   rw [← Real.rpow_natCast lam n, ← Real.rpow_mul hlam.le]
 
-/-- The `Lᵖ` seminorm of a renormalised dilate, with the two powers of `lam` collected. -/
+/-- The `Lᵖ` seminorm of a renormalised dilate with the two powers of `lam` collected. -/
 lemma eLpNorm_sharpFamily {lam : ℝ} (h0 : 0 < lam) {p : ℝ≥0∞} (hp0 : p ≠ 0) (hpt : p ≠ ∞) :
     eLpNorm (sharpFamily d lam) p volume
       = ENNReal.ofReal (lam ^ (1 - (d : ℝ) / 2 + (d : ℝ) * (1 / p.toReal)))
@@ -186,7 +186,7 @@ lemma eLpNorm_sharpFamily {lam : ℝ} (h0 : 0 < lam) {p : ℝ≥0∞} (hp0 : p �
     rpow_pow_mul h0, ← ENNReal.ofReal_mul (le_of_lt (Real.rpow_pos_of_pos h0 _)),
     ← Real.rpow_add h0]
 
-/-- The same for a gradient coordinate, which picks up one further power of the dilation. -/
+/-- The same for a gradient coordinate that picks up one further power of the dilation. -/
 lemma eLpNorm_partialD_sharpFamily {lam : ℝ} (h0 : 0 < lam) {p : ℝ≥0∞} (hp0 : p ≠ 0)
     (hpt : p ≠ ∞) (i : Fin d) :
     eLpNorm (partialD i (sharpFamily d lam)) p volume
@@ -307,7 +307,7 @@ lemma norm_critEmb (hd : 0 < d) (hp' : (p' : ℝ)⁻¹ = ((2 : ℝ≥0) : ℝ)�
 end Crit
 
 /-- **A bounded sequence with images of fixed norm that vanish under an injective map is no
-compact family.** If `‖T xₙ‖ = c > 0` with `‖xₙ‖ ≤ 1`, and `S` is continuous and injective with
+compact family.** If `‖T xₙ‖ = c > 0` with `‖xₙ‖ ≤ 1` and `S` is continuous and injective with
 `S (T xₙ) → 0`, then `T` is not compact: a convergent subsequence of `T xₙ` would have a limit of
 norm `c` which `S` sends to `0`. -/
 theorem not_isCompactOperator_of_tendsto_zero {X Y Z : Type*} [NormedAddCommGroup X]
@@ -347,11 +347,11 @@ lemma two_le_of_sobolevConj {p' : ℝ≥0} (hp'0 : p' ≠ 0)
   linarith
 
 /-- **Failure of compactness at the critical exponent.** The renormalised dilates
-stay in the unit ball of `H₀¹`, keep the `L^{2⋆}` norm of the bump, and lose their `L²` norm, so
-their images have no convergent subsequence.
+stay in the unit ball of `H₀¹`, keep the `L^{2⋆}` norm of the bump, and lose their `L²` norm. Their
+images therefore have no convergent subsequence.
 
-Compactness below the critical exponent is `rellichEmbL_isCompact_of_lt`. This is where that
-range stops. -/
+Compactness below the critical exponent is `rellichEmbL_isCompact_of_lt`. That range stops at the
+critical exponent. -/
 theorem not_isCompactOperator_critEmb (_hd : 2 < d) (hdpos : 0 < d) {p' : ℝ≥0}
     [Fact (1 ≤ (p' : ℝ≥0∞))] (hp'0 : p' ≠ 0)
     (hp' : (p' : ℝ)⁻¹ = ((2 : ℝ≥0) : ℝ)⁻¹ - (d : ℝ)⁻¹) :

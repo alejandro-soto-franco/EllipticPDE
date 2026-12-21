@@ -15,13 +15,13 @@ public import EllipticPdes.Embedding.Convolution
 
 Mollifying a function near the boundary of its domain asks for values the function does not
 have. The global approximation theorem answers by shifting first: the function is translated
-into the domain far enough that the mollifier of the shift only ever sees points where the
-function is defined, and then the shift and the mollifier radius are sent to zero together.
+into the domain far enough that the mollifier of the shift only ever sees points where the function
+is defined. The shift and the mollifier radius are then sent to zero together.
 
-This file proves that the two limits compose, so that a shifted mollification converges to the
+This file proves that the two limits compose so that a shifted mollification converges to the
 function it started from. The identity that makes it work is that convolution commutes with
-translation, so the mollification error of the shift is the shift of the mollification error,
-which has the same norm.
+translation. The mollification error of the shift is therefore the shift of the mollification error
+and has the same norm.
 
 ## Main declarations
 
@@ -60,13 +60,13 @@ theorem convolution_comp_translate (f ρ : EuclideanSpace ℝ (Fin d) → ℝ)
   refine integral_congr_ae (Filter.Eventually.of_forall (fun t => ?_))
   simp only [harg]
 
-/-- **Convergence of a shifted mollification.** For `f` in `Lᵖ`, translating by `hᵢ` and
-mollifying at radius `(φ i).rOut` gives a family converging to `f` in `Lᵖ`, as soon as both the
-shift and the radius tend to zero.
+/-- **Convergence of a shifted mollification.** For `f` in `Lᵖ` the family obtained by translating
+by `hᵢ` and mollifying at radius `(φ i).rOut` converges to `f` in `Lᵖ` as soon as both the shift and
+the radius tend to zero.
 
-The error splits into the mollification error of the shift and the shift error. The first is the
-shift of the mollification error, by `convolution_comp_translate`, and translation is an `Lᵖ`
-isometry, so it has the norm of the mollification error of `f` itself. -/
+The error splits into the mollification error of the shift and the shift error. By
+`convolution_comp_translate` the first is the shift of the mollification error. Since translation is
+an `Lᵖ` isometry, it has the norm of the mollification error of `f` itself. -/
 theorem tendsto_eLpNorm_translate_convolution_sub {p : ℝ} (hp : 1 ≤ p)
     {f : EuclideanSpace ℝ (Fin d) → ℝ} (hf : MemLp f (ENNReal.ofReal p) volume)
     {ι : Type*} {l : Filter ι} {φ : ι → ContDiffBump (0 : EuclideanSpace ℝ (Fin d))} {K : ℝ}

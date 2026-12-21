@@ -13,8 +13,8 @@ public import EllipticPdes.SobolevP.Graph
 
 A continuous linear equivalence `L : E ≃L[ℝ] F` of finite-dimensional real normed spaces sends
 `W1pGraph p μ Ω` to `W1pGraph p (μ.map L) (L '' Ω)`. The function part is `u ↦ u ∘ L.symm` and
-the gradient part is `g ↦ fun y => (g (L.symm y)).comp L.symm`. The map sends test graphs to test
-graphs, so it restricts to a continuous linear equivalence of the `W1p0` spaces.
+the gradient part is `g ↦ fun y => (g (L.symm y)).comp L.symm`. Since the map sends test graphs to
+test graphs, it restricts to a continuous linear equivalence of the `W1p0` spaces.
 
 ## Main declarations
 
@@ -270,7 +270,7 @@ lemma Transfer.mapFwd_mapBwd (L : E ≃L[ℝ] F) (U : W1p0 p (μ.map L) (L '' Ω
     (measurePreserving_restrict_image L μ Ω) (measurePreserving_symm_restrict_image L μ Ω) _
 
 /-- **Change of variables on `W₀^{1,p}`.** A continuous linear equivalence `L` induces a
-continuous linear equivalence `W₀^{1,p}(Ω) ≃L W₀^{1,p}(L '' Ω)`, with respect to the pushforward
+continuous linear equivalence `W₀^{1,p}(Ω) ≃L W₀^{1,p}(L '' Ω)` for the pushforward
 measure. -/
 def mapEquiv (L : E ≃L[ℝ] F) :
     W1p0 p μ Ω ≃L[ℝ] W1p0 p (μ.map L) (L '' Ω) :=

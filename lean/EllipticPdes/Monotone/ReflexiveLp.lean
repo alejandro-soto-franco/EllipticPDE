@@ -17,15 +17,15 @@ public import Mathlib.Analysis.Normed.Lp.ProdLp
 
 For `1 < p < ∞` and a finite measure the space `L^p` is reflexive. The proof composes the two
 Riesz identifications `L^q ≅ (L^p)*` and `L^p ≅ (L^q)*` given by `lpDualMap`: a functional on
-`(L^p)*` pulls back along `lpDualMap μ p q` to a functional on `L^q`, which is an element `f` of
-`L^p`, and `f` evaluates every `ξ = lpDualMap μ p q g` as `∫ f g`.
+`(L^p)*` pulls back along `lpDualMap μ p q` to a functional on `L^q`. That functional is an element
+`f` of `L^p` and `f` evaluates every `ξ = lpDualMap μ p q g` as `∫ f g`.
 
 A closed subspace of a reflexive space is reflexive. A functional on the dual of the subspace
-pulls back along restriction to an evaluation at a point `x` of the ambient space, and the
-Hahn–Banach separation theorem puts `x` in the subspace (Brezis Proposition 3.20, p. 70).
-A space which is a finite sum of retracts of a reflexive space is reflexive. This gives the product
-`WithLp p (X × Y)`, transport along a continuous linear equivalence, and vector-valued `L^p` over a
-finite-dimensional codomain.
+pulls back along restriction to an evaluation at a point `x` of the ambient space. The Hahn–Banach
+separation theorem puts `x` in the subspace (Brezis Proposition 3.20, p. 70).
+A space which is a finite sum of retracts of a reflexive space is reflexive. This result gives the
+product `WithLp p (X × Y)`, transport along a continuous linear equivalence, and vector-valued `L^p`
+over a finite-dimensional codomain.
 
 The file uses `namespace EllipticPdes.Analysis` so that `Analysis.IsReflexive` takes dot
 notation, as in `hX.submodule`.
@@ -64,8 +64,8 @@ private def precompDual (T : X →L[ℝ] Y) : StrongDual ℝ Y →L[ℝ] StrongD
 private theorem precompDual_apply (T : X →L[ℝ] Y) (ξ : StrongDual ℝ Y) (x : X) :
     precompDual T ξ x = ξ (T x) := rfl
 
-/-- **Reflexivity from a finite family of retractions.** Elementary; no source states it.
-If `z = ∑ ιᵢ (πᵢ z)` for continuous linear maps `πᵢ : Z → X` and `ιᵢ : X → Z` and `X` is
+/-- **Reflexivity from a finite family of retractions.** The statement is elementary and no source
+states it. If `z = ∑ ιᵢ (πᵢ z)` for continuous linear maps `πᵢ : Z → X` and `ιᵢ : X → Z` and `X` is
 reflexive, then `Z` is reflexive. -/
 theorem isReflexive_of_sum_retract {ι : Type*} [Fintype ι] (hX : IsReflexive X)
     (incl : ι → X →L[ℝ] Z) (proj : ι → Z →L[ℝ] X) (h : ∀ z, ∑ i, incl i (proj i z) = z) :
@@ -164,8 +164,8 @@ section Lp
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {p : ℝ≥0∞}
 
 /-- **Reflexivity of `L^p`.** For `1 < p < ∞` and a finite measure, `L^p` is reflexive. A
-functional `Φ` on the dual of `L^p` pulls back along `lpDualMap μ p q` to a functional on `L^q`,
-which is `lpDualMap μ q p f` for some `f ∈ L^p`. Then `Φ ξ = ξ f` for `ξ = lpDualMap μ p q g`.
+functional `Φ` on the dual of `L^p` pulls back along `lpDualMap μ p q` to a functional on `L^q` of
+the form `lpDualMap μ q p f` for some `f ∈ L^p`. Then `Φ ξ = ξ f` for `ξ = lpDualMap μ p q g`.
 Brezis Theorem 4.10 (p. 95). -/
 theorem isReflexive_Lp [Fact (1 ≤ p)] [IsFiniteMeasure μ] (hp1 : 1 < p) (hpt : p ≠ ∞) :
     IsReflexive (Lp ℝ p μ) := by

@@ -12,10 +12,10 @@ public import EllipticPdes.Existence.ClassicalMaximum
 # A priori bound from the maximum principle
 
 For a subsolution of `L u = f` on a bounded open set lying in a slab of width `D` in a
-direction `e`, with `c ≥ 0`, the supremum of `u` is bounded by the supremum of its
+direction `e` and for `c ≥ 0`, the supremum of `u` is bounded by the supremum of its
 positive part over the boundary plus `(e^{(B/θ + 1) D} - 1)` times the bound on `f` over `θ`.
-The comparison function is `sup u⁺ + (F/θ)(e^{αD} - e^{α (⟪e, x⟫ - m)})` at `α = B/θ + 1`,
-whose image under `L` is at least `F`, so the comparison principle applies. A solution is
+The comparison function is `sup u⁺ + (F/θ)(e^{αD} - e^{α (⟪e, x⟫ - m)})` at `α = B/θ + 1`. Since its
+image under `L` is at least `F`, the comparison principle applies. A solution is
 bounded in absolute value by the same expression with the boundary supremum of `|u|`.
 
 ## Main declarations
@@ -74,10 +74,10 @@ theorem slab_closure {e : E} {m D : ℝ} (hslab : ∀ x ∈ U, m ≤ ⟪e, x⟫ 
 
 namespace nondivOperator
 
-/-- **Slab barrier.** On a set inside the slab `m ≤ x_{i₀} ≤ m + D`, with `c ≥ 0`, there is a
-smooth function that is at least `K ≥ 0` and at most `K + (e^{(B/θ + 1) D} - 1) F/θ` on the
-closure and whose image under `L` is at least `F`. It is
-`K + (F/θ)(e^{αD} - e^{α (⟪e, x⟫ - m)})` at `α = B/θ + 1`. -/
+/-- **Slab barrier.** If `c ≥ 0`, then on a set inside the slab `m ≤ x_{i₀} ≤ m + D` there is a
+smooth function that is at least `K ≥ 0` and at most `K + (e^{(B/θ + 1) D} - 1) F/θ` on the closure
+and whose image under `L` is at least `F`. The function is `K + (F/θ)(e^{αD} - e^{α (⟪e, x⟫ - m)})`
+at `α = B/θ + 1`. -/
 theorem exists_slab_barrier (hA : IsUniformlyElliptic A U θ) {e : E}
     (he : ‖e‖ = 1) (hB0 : 0 ≤ B) (hb : ∀ x ∈ U, ⟪b x, e⟫ ≤ B) (hc : ∀ x ∈ U, 0 ≤ c x)
     {m D : ℝ} (hslab : ∀ x ∈ U, m ≤ ⟪e, x⟫ ∧ ⟪e, x⟫ ≤ m + D) {F : ℝ} (hF0 : 0 ≤ F) {K : ℝ}
@@ -139,8 +139,8 @@ theorem exists_slab_barrier (hA : IsUniformlyElliptic A U θ) {e : E}
       linarith [mul_le_mul_of_nonneg_left hprin hF']
 
 /-- **Maximum-principle bound for a subsolution** (Gilbarg and Trudinger
-Theorem 3.7). On a bounded open set inside the slab `m ≤ x_{i₀} ≤ m + D`, with `c ≥ 0`, a function
-with `L u ≤ f` and `f ≤ F` is bounded by the maximum of its positive part over the boundary
+Theorem 3.7). On a bounded open set inside the slab `m ≤ x_{i₀} ≤ m + D` and with `c ≥ 0`, a
+function with `L u ≤ f` and `f ≤ F` is bounded by the maximum of its positive part over the boundary
 plus `(e^{(B/θ + 1) D} - 1) F/θ`. -/
 theorem apriori_bound_sub (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hUne : U.Nonempty)
     (hA : IsUniformlyElliptic A U θ) {e : E} (he : ‖e‖ = 1) (hB0 : 0 ≤ B)
@@ -168,8 +168,8 @@ theorem apriori_bound_sub (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hUne : 
   linarith [(hvbd x hx).2]
 
 /-- **Maximum-principle bound for a solution** (Gilbarg and Trudinger
-Theorem 3.7). On a bounded open set inside the slab `m ≤ x_{i₀} ≤ m + D`, with `c ≥ 0`, a function
-with `L u = f` and `|f| ≤ F` is bounded in absolute value by the maximum of `|u|` over the
+Theorem 3.7). On a bounded open set inside the slab `m ≤ x_{i₀} ≤ m + D` and with `c ≥ 0`, a
+function with `L u = f` and `|f| ≤ F` is bounded in absolute value by the maximum of `|u|` over the
 boundary plus `(e^{(B/θ + 1) D} - 1) F/θ`. -/
 theorem apriori_bound_abs (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hUne : U.Nonempty)
     (hA : IsUniformlyElliptic A U θ) {e : E} (he : ‖e‖ = 1) (hB0 : 0 ≤ B)
@@ -211,8 +211,8 @@ end General
 variable {d : ℕ}
 
 /-- **Maximum-principle bound for a subsolution** (Gilbarg and Trudinger
-Theorem 3.7). On a bounded open set inside the slab `m ≤ x_{i₀} ≤ m + D`, with `c ≥ 0`, a function
-with `L u ≤ f` and `f ≤ F` is bounded by the maximum of its positive part over the boundary
+Theorem 3.7). On a bounded open set inside the slab `m ≤ x_{i₀} ≤ m + D` and with `c ≥ 0`, a
+function with `L u ≤ f` and `f ≤ F` is bounded by the maximum of its positive part over the boundary
 plus `(e^{(B/θ + 1) D} - 1) F/θ`. -/
 theorem apriori_bound_sub (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
     (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hUne : U.Nonempty)
@@ -244,8 +244,8 @@ theorem apriori_bound_sub (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
     (fun x hx => by rw [← nondivOp_eq_of_contDiffOn hU hu hx]; exact hsub x hx) hF0 hF
 
 /-- **Maximum-principle bound for a solution** (Gilbarg and Trudinger
-Theorem 3.7). On a bounded open set inside the slab `m ≤ x_{i₀} ≤ m + D`, with `c ≥ 0`, a function
-with `L u = f` and `|f| ≤ F` is bounded in absolute value by the maximum of `|u|` over the
+Theorem 3.7). On a bounded open set inside the slab `m ≤ x_{i₀} ≤ m + D` and with `c ≥ 0`, a
+function with `L u = f` and `|f| ≤ F` is bounded in absolute value by the maximum of `|u|` over the
 boundary plus `(e^{(B/θ + 1) D} - 1) F/θ`. -/
 theorem apriori_bound_abs (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
     (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hUne : U.Nonempty)

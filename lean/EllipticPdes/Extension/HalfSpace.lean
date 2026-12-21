@@ -16,19 +16,19 @@ public import EllipticPdes.Extension.Basic
 
 The extension of a Sobolev class across a flat boundary is by reflection, and what has to be
 proved is that the reflected class has a weak gradient across the interface. The identity of a
-weak gradient on the open half space applies only to test functions supported strictly inside
-it, so the test function is first multiplied by `slabCut ℓ ε`, with `ℓ` the `j`-th coordinate,
-and the slab is then let shrink.
+weak gradient on the open half space applies only to test functions supported strictly inside it.
+The test function is therefore first multiplied by `slabCut ℓ ε` for `ℓ` the `j`-th coordinate and
+the slab is then let shrink.
 
 Two terms survive the product rule. The one with the cutoff's own derivative vanishes
 identically in the directions along the interface, since the cutoff depends on the `j`-th
-coordinate alone. In the remaining direction it is the boundary term, and it vanishes in the
-limit whenever the test function vanishes on the interface, which is exactly what the odd part
-of a reflection does.
+coordinate alone. In the remaining direction it is the boundary term and vanishes in the limit
+whenever the test function vanishes on the interface. The odd part of a reflection does exactly
+this.
 
 The half space is `{x | 0 < ℓ x}` for a nonzero continuous linear functional `ℓ` on a
-finite-dimensional real normed space with an additive Haar measure, and the weak derivative is
-along a vector `w` (`HasWeakDerivAlong`). The coordinate statements, for `ℓ` the `j`-th
+finite-dimensional real normed space with an additive Haar measure. The weak derivative is along a
+vector `w` (`HasWeakDerivAlong`). The coordinate statements, for `ℓ` the `j`-th
 coordinate and `w` a basis vector, are the instances `integral_partialD_of_ne` and
 `integral_partialD_of_eq`.
 
@@ -78,8 +78,8 @@ theorem isOpen_posHalfSpace (ℓ : E →L[ℝ] ℝ) : IsOpen (posHalfSpace ℓ) 
 theorem measurableSet_posHalfSpace (ℓ : E →L[ℝ] ℝ) : MeasurableSet (posHalfSpace ℓ) :=
   (isOpen_posHalfSpace ℓ).measurableSet
 
-/-- **A hyperplane is null.** The kernel of a nonzero linear functional is a proper subspace,
-and a proper subspace has measure zero for an additive Haar measure. -/
+/-- **A hyperplane is null.** The kernel of a nonzero linear functional is a proper subspace and a
+proper subspace has measure zero for an additive Haar measure. -/
 theorem measure_ker_eq_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] {ℓ : E →L[ℝ] ℝ} (hℓ : ℓ ≠ 0) : μ {x | ℓ x = 0} = 0 :=
@@ -87,7 +87,7 @@ theorem measure_ker_eq_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
     hℓ (ContinuousLinearMap.coe_injective (LinearMap.ker_eq_top.1 h))
 
 /-- **A `C¹` function vanishing on a hyperplane is bounded by its gradient and the distance to
-it.** This is what makes the boundary term vanish in the limit. -/
+it.** The estimate makes the boundary term vanish in the limit. -/
 theorem abs_le_of_vanishes_on_hyperplane {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {ψ : E → ℝ} (hψ : Differentiable ℝ ψ) {M : ℝ} (hM : ∀ z, ‖fderiv ℝ ψ z‖ ≤ M)
     {ℓ : E →L[ℝ] ℝ} {v : E} (hv : ℓ v = 1) (hzero : ∀ z, ℓ z = 0 → ψ z = 0) (x : E) :
@@ -121,7 +121,7 @@ private theorem cutoff_identity (hwg : HasWeakDerivAlong μ w (posHalfSpace ℓ)
 
 omit [MeasurableSpace E] [OpensMeasurableSpace E] in
 /-- The cutoffs of width `1 / (n + 1)` converge to `1` on the open half space. -/
-private theorem tendsto_slabCut {x : E} (hx : x ∈ posHalfSpace ℓ) :
+theorem tendsto_slabCut {x : E} (hx : x ∈ posHalfSpace ℓ) :
     Tendsto (fun n : ℕ => slabCut ℓ ((n + 1 : ℝ)⁻¹) x) atTop (𝓝 1) := by
   obtain ⟨m, hm⟩ := exists_nat_gt (2 / ℓ x)
   refine tendsto_const_nhds.congr' ?_
@@ -172,8 +172,8 @@ private theorem integral_fderiv_apply_aux (hu : IntegrableOn u (posHalfSpace ℓ
   exact tendsto_nhds_unique
     ((by simpa using hbdry.add hlim1 : Tendsto _ atTop _).congr hsplit) hlim2.neg
 
-/-- **No boundary term along the interface.** If `ℓ w = 0` the cutoff has no derivative along
-`w`, so the identity passes to a test function that need not vanish near the interface. -/
+/-- **No boundary term along the interface.** If `ℓ w = 0` the cutoff has no derivative along `w`.
+The identity therefore passes to a test function that need not vanish near the interface. -/
 theorem integral_fderiv_apply_of_apply_eq_zero (hw : ℓ w = 0)
     (hu : IntegrableOn u (posHalfSpace ℓ) μ) (hg : IntegrableOn g (posHalfSpace ℓ) μ)
     (hwg : HasWeakDerivAlong μ w (posHalfSpace ℓ) u g) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -182,15 +182,13 @@ theorem integral_fderiv_apply_of_apply_eq_zero (hw : ℓ w = 0)
   refine integral_fderiv_apply_aux hu hg hwg hψ hψcs ?_
   simp [fderiv_slabCut, hw]
 
-/-- **No boundary term across the interface either**, for a test function vanishing on the
-interface. Where the cutoff's derivative is `C/ε` the test function is at most `2ε` times its
-gradient, so the product is bounded uniformly and supported in a slab that shrinks to nothing. -/
-theorem integral_fderiv_apply_of_vanishes {v : E} (hv : ℓ v = 1)
-    (hu : IntegrableOn u (posHalfSpace ℓ) μ) (hg : IntegrableOn g (posHalfSpace ℓ) μ)
-    (hwg : HasWeakDerivAlong μ v (posHalfSpace ℓ) u g) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
+/-- A test vanishing on the plane cancels the normal derivative of the
+shrinking cutoff against any integrable weight. -/
+theorem tendsto_slabCut_term {v : E} (hv : ℓ v = 1)
+    (hu : IntegrableOn u (posHalfSpace ℓ) μ) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψcs : HasCompactSupport ψ) (hzero : ∀ z, ℓ z = 0 → ψ z = 0) :
-    ∫ x in posHalfSpace ℓ, u x * fderiv ℝ ψ x v ∂μ = - ∫ x in posHalfSpace ℓ, g x * ψ x ∂μ := by
-  refine integral_fderiv_apply_aux hu hg hwg hψ hψcs ?_
+    Tendsto (fun n : ℕ => ∫ x in posHalfSpace ℓ,
+      u x * (fderiv ℝ (slabCut ℓ ((n + 1 : ℝ)⁻¹)) x v * ψ x) ∂μ) atTop (𝓝 0) := by
   obtain ⟨C, hC0, hC⟩ := exists_bound_deriv_smoothTransition
   obtain ⟨M, hM⟩ := (hψcs.fderiv ℝ).exists_bound_of_continuous
     (hψ.continuous_fderiv (by simp))
@@ -234,6 +232,18 @@ theorem integral_fderiv_apply_of_vanishes {v : E} (hv : ℓ v = 1)
       linarith
     rw [fderiv_slabCut_eq_zero_of_notMem (by positivity) (fun h => h.2.not_gt hgt), zero_mul]
 
+/-- **No boundary term across the interface either**, for a test function vanishing on the
+interface. Where the cutoff's derivative is `C/ε` the test function is at most `2ε` times its
+gradient. The product is therefore bounded uniformly and supported in a slab that shrinks to
+nothing. -/
+theorem integral_fderiv_apply_of_vanishes {v : E} (hv : ℓ v = 1)
+    (hu : IntegrableOn u (posHalfSpace ℓ) μ) (hg : IntegrableOn g (posHalfSpace ℓ) μ)
+    (hwg : HasWeakDerivAlong μ v (posHalfSpace ℓ) u g) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
+    (hψcs : HasCompactSupport ψ) (hzero : ∀ z, ℓ z = 0 → ψ z = 0) :
+    ∫ x in posHalfSpace ℓ, u x * fderiv ℝ ψ x v ∂μ = - ∫ x in posHalfSpace ℓ, g x * ψ x ∂μ := by
+  exact integral_fderiv_apply_aux hu hg hwg hψ hψcs
+    (tendsto_slabCut_term hv hu hψ hψcs hzero)
+
 end General
 
 variable {d : ℕ}
@@ -254,7 +264,7 @@ theorem isOpen_halfSpace (j : Fin d) : IsOpen (halfSpace j) :=
 theorem measurableSet_halfSpace (j : Fin d) : MeasurableSet (halfSpace j) :=
   (isOpen_halfSpace j).measurableSet
 
-/-- **Nullity of the interface**, being a hyperplane. -/
+/-- **Nullity of the interface** as a hyperplane. -/
 theorem volume_interface (j : Fin d) :
     volume {x : EuclideanSpace ℝ (Fin d) | x j = 0} = 0 :=
   measure_ker_eq_zero volume (ℓ := EuclideanSpace.proj j) fun h => by

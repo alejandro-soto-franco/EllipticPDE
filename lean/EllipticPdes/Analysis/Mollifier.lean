@@ -15,8 +15,8 @@ public import Mathlib.Analysis.Calculus.ContDiff.Convolution
 
 On a finite-dimensional real normed space `E` with an additive Haar measure `μ`, the family
 `mollifier hr n` of bumps of outer radius `r / (n + 1)` mollifies any locally integrable
-function `h : E → F` into a `C^∞` function, with compact support when `h` has compact support,
-bounded by the supremum of `h`, and supported in the closed thickening of the support of `h` by
+function `h : E → F` into a `C^∞` function that has compact support when `h` has compact support, is
+bounded by the supremum of `h` and is supported in the closed thickening of the support of `h` by
 the radius of the bump.
 
 ## Main declarations
@@ -95,8 +95,8 @@ theorem hasCompactSupport_normed_convolution (ρ : ContDiffBump (0 : E)) {h : E 
     HasCompactSupport (ρ.normed μ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] h) :=
   HasCompactSupport.convolution _ ρ.hasCompactSupport_normed hh
 
-/-- **Bound on a mollification by what it mollifies.** The normed bump is a probability
-density, so the convolution is an average and inherits the bound. -/
+/-- **Bound on a mollification by what it mollifies.** Since the normed bump is a probability
+density, the convolution is an average and inherits the bound. -/
 theorem norm_normed_convolution_le (ρ : ContDiffBump (0 : E)) {h : E → F} (hc : Continuous h)
     {M : ℝ} (hM : ∀ y, ‖h y‖ ≤ M) (x : E) :
     ‖(ρ.normed μ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] h) x‖ ≤ M := by

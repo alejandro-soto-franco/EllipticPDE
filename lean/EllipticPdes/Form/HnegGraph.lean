@@ -17,7 +17,7 @@ dual `H⁻¹` of `H1Graph.H01 μ Ω` is represented by pairs `(f₀, F)` with `f
 
   `⟨f, v⟩ = ⟪f₀, v⟫ - ⟪F, ∇v⟫ = ∫_Ω (f₀ v - ⟪F, ∇v⟫)`,
 
-that is `f = f₀ - div F`. The norm `‖f‖` is the least value of `‖(f₀, F)‖`, attained at the
+equivalently `f = f₀ - div F`. The norm `‖f‖` is the least value of `‖(f₀, F)‖`, attained at the
 Riesz representative.
 
 ## Main declarations
@@ -127,7 +127,7 @@ theorem hneg_norm_isLeast (f : H01 μ Ω →L[ℝ] ℝ) :
 
 /-- **Characterisation of `H⁻¹(Ω)`** over a finite-dimensional inner product space `E`. Every
 `f ∈ H₀¹(Ω)'` is `f = f₀ - div F` with `f₀ ∈ L²(Ω)` and `F ∈ L²(Ω; E)`, that is
-`⟨f, v⟩ = ∫_Ω (f₀ v - ⟪F, ∇v⟫)`, and the pair can be chosen with `‖(f₀, F)‖ = ‖f‖`, the least
+`⟨f, v⟩ = ∫_Ω (f₀ v - ⟪F, ∇v⟫)`. The pair can be chosen with `‖(f₀, F)‖ = ‖f‖`, the least
 norm among all representing pairs. -/
 theorem hneg_characterization (f : H01 μ Ω →L[ℝ] ℝ) :
     ∃ (f₀ : Lp ℝ 2 (μ.restrict Ω)) (F : Lp E 2 (μ.restrict Ω)),

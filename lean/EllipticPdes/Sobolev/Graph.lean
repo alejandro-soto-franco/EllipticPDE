@@ -17,13 +17,13 @@ public import Mathlib.MeasureTheory.Function.L2Space
 For a finite-dimensional real inner product space `E`, a measure `μ` on `E` and a set `Ω ⊆ E`,
 `H1Graph μ Ω` is `L²(Ω) × L²(Ω; E)` with the `H¹` inner product `⟪u, v⟫ + ⟪∇u, ∇v⟫`. A vector
 `U` has a function part `fnL U` and a gradient part `gradL U`. Test functions embed as the graphs
-`φ ↦ (φ, ∇φ)`; `H01 μ Ω` is the closure of those graphs and `W12 μ Ω` is the orthogonal
-complement of the constraint vectors `(∂_v φ, φ v)`, so that membership of `W12` is the weak
-derivative identity. Both are closed subspaces of a Hilbert space, hence complete.
+`φ ↦ (φ, ∇φ)`. The space `H01 μ Ω` is the closure of those graphs. Since `W12 μ Ω` is the orthogonal
+complement of the constraint vectors `(∂_v φ, φ v)`, membership of `W12` is the weak derivative
+identity. Both are closed subspaces of a Hilbert space and hence complete.
 
 ## Main declarations
 
-* `EllipticPdes.H1Graph`: the graph space, with `fnL`, `gradL`, `mk`, `partialL`.
+* `EllipticPdes.H1Graph`: the graph space with `fnL`, `gradL`, `mk`, `partialL`.
 * `EllipticPdes.testFunctions`: smooth functions with compact support in `Ω`.
 * `EllipticPdes.H1Graph.testGraphₗ`: the linear map `φ ↦ (φ, ∇φ)`.
 * `EllipticPdes.H1Graph.W12`, `EllipticPdes.H1Graph.H01`: the Sobolev spaces.
@@ -396,10 +396,10 @@ def W12 : Submodule ℝ (H1Graph μ Ω) :=
 def H01 : Submodule ℝ (H1Graph μ Ω) :=
   (LinearMap.range (testGraphₗ μ Ω)).topologicalClosure
 
-/-- `W^{1,2}(Ω)` is complete, being an orthogonal complement in a Hilbert space. -/
+/-- `W^{1,2}(Ω)` is complete as an orthogonal complement in a Hilbert space. -/
 instance : CompleteSpace (W12 μ Ω) := by unfold W12; infer_instance
 
-/-- `H₀¹(Ω)` is complete, being a closed subspace of a Hilbert space. -/
+/-- `H₀¹(Ω)` is complete as a closed subspace of a Hilbert space. -/
 instance : CompleteSpace (H01 μ Ω) := by unfold H01; infer_instance
 
 /-- The inclusion `H₀¹(Ω) → L²(Ω)`. -/
@@ -496,7 +496,7 @@ lemma integral_fderiv_mul_eq_neg (φ ψ : testFunctions Ω) (v : E) :
   simpa using h
 
 /-- A test graph lies in `W^{1,2}(Ω)`: its function part has its classical gradient as weak
-gradient. This is integration by parts, with no boundary term by compact support. -/
+gradient. The statement is integration by parts with no boundary term by compact support. -/
 theorem testGraphₗ_mem_W12 (φ : testFunctions Ω) : testGraphₗ μ Ω φ ∈ W12 μ Ω := by
   rw [mem_W12_iff]
   intro ψ v

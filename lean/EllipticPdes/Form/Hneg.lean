@@ -13,7 +13,7 @@ public import EllipticPdes.Form.BilinearForm
 
 Evans §5.9.1, Theorem 1.
 
-`H⁻¹(Ω)` is the topological dual of `H₀¹(Ω)`; in the graph encoding it is the type
+`H⁻¹(Ω)` is the topological dual of `H₀¹(Ω)`. In the graph encoding it is the type
 `H01 Ω →L[ℝ] ℝ`. The characterisation theorem says every `f ∈ H⁻¹(Ω)` is represented by
 an `(n+1)`-tuple `(f₀, f₁, …, fₙ)` of `L²(Ω)` functions through the pairing
 
@@ -31,7 +31,7 @@ on the Hilbert space `H₀¹(Ω)`:
 
 * existence with `‖F‖ = ‖f‖`: flip the Riesz representative of `f`;
 * minimality: any representing tuple `G` gives `f` as `⟪gradFlip G, ·⟫` restricted to
-  `H₀¹`, so `‖f‖ ≤ ‖gradFlip G‖ = ‖G‖` by Cauchy-Schwarz.
+  `H₀¹`. Then `‖f‖ ≤ ‖gradFlip G‖ = ‖G‖` by Cauchy-Schwarz.
 
 The `L² ⊆ H⁻¹` embedding `l2Functional` (Evans §5.9.1, Theorem 1(iii)) is the instance
 with the tuple `(f, 0, …, 0)`.
@@ -53,7 +53,7 @@ variable {d : ℕ}
 /-! ### Gradient flip -/
 
 /-- The sign convention adopted here: flip the gradient
-coordinates, keeping the function coordinate. A norm-preserving involution of the
+coordinates and keep the function coordinate. A norm-preserving involution of the
 ambient space. -/
 def gradFlip {Ω : Set (EuclideanSpace ℝ (Fin d))} (F : H1amb Ω) : H1amb Ω :=
   WithLp.toLp 2 (Fin.cons (F 0) (fun i => -(F i.succ)))

@@ -15,7 +15,7 @@ public import EllipticPdes.Form.DivFormGarding
 For a `DivForm.FullEllipticOp μ` on a finite-dimensional real inner product space `E`, the full
 form on `H₀¹(Ω)` is a `GardingForm` over `L²(Ω)` (`gardingForm`): its Gårding inequality is
 `FullEllipticOp.garding_embL2`. Every theorem of the abstract Fredholm layer is therefore an
-instance, with the Rellich-Kondrachov hypothesis `IsCompactOperator (H1Graph.embL2 μ Ω)`.
+instance under the Rellich-Kondrachov hypothesis `IsCompactOperator (H1Graph.embL2 μ Ω)`.
 
 ## Main declarations
 
@@ -37,8 +37,8 @@ namespace EllipticPdes.DivForm.FullEllipticOp
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [IsFiniteMeasureOnCompacts μ]
 
-/-- The operator as a Gårding form on `H₀¹(Ω)` over `L²(Ω)`: the form is `Op.formOn`, the
-embedding is `H1Graph.embL2`, and the Gårding inequality has constants `λ / 2` and `gardingγ`. -/
+/-- The operator as a Gårding form on `H₀¹(Ω)` over `L²(Ω)`: the form is `Op.formOn`, the embedding
+is `H1Graph.embL2` and the Gårding inequality has constants `λ / 2` and `gardingγ`. -/
 def gardingForm (Op : FullEllipticOp μ) (Ω : Set E) :
     GardingForm (H1Graph.H01 μ Ω) (Lp ℝ 2 (μ.restrict Ω)) where
   form := Op.formOn Ω (H1Graph.H01 μ Ω)

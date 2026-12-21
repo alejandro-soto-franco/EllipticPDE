@@ -17,14 +17,14 @@ Evans §6.2.3, Theorem 4.
 
 For the full divergence-form operator `Lu = -Dⱼ(aᵢⱼDᵢu) + bᵢDᵢu + cu` the Gårding inequality
 makes the shifted form `B_γ = B + γ⟨·,·⟩_{L²}` coercive (`shiftedBilin_coercive`). The operator
-is therefore an abstract `GardingForm` on `H₀¹(Ω)` over `L²(Ω)` (`gardingForm`), and the
-reduction of the weak problem `Lu = f` to the compact-operator equation `(1 - K)u = h` is the
-one proved in `GardingForm.lean`; this file names its pieces for the elliptic operator.
+is therefore an abstract `GardingForm` on `H₀¹(Ω)` over `L²(Ω)` (`gardingForm`). The reduction of
+the weak problem `Lu = f` to the compact-operator equation `(1 - K)u = h` is the one proved in
+`GardingForm.lean`. This file names its pieces for the elliptic operator.
 
 * `opA` / `opT`: the Riesz representatives of the full form `B` and of the `L²` form
-  `⟨u₀, v₀⟩` as bounded operators on `H₀¹(Ω)` (`InnerProductSpace.continuousLinearMapOfBilin`),
-  with `⟪opA u, v⟫ = B[u,v]` and `⟪opT u, v⟫ = ⟨u₀, v₀⟩`.
-* `opE`: the coercive Lax-Milgram equivalence of `B_γ` (for `γ = gardingγ`), so
+  `⟨u₀, v₀⟩` as bounded operators on `H₀¹(Ω)` (`InnerProductSpace.continuousLinearMapOfBilin`) with
+  `⟪opA u, v⟫ = B[u,v]` and `⟪opT u, v⟫ = ⟨u₀, v₀⟩`.
+* `opE`: the coercive Lax-Milgram equivalence of `B_γ` (for `γ = gardingγ`). This equivalence gives
   `opA = opE - γ·opT` (`opA_eq`) and hence `opA = opE ∘ (1 - opK)` (`opA_factor`) with
   `opK = γ·opE⁻¹·opT`.
 * `opA_eq_toDual_symm_iff`: the weak problem `B[u, ·] = f` is the equation `opA u = g` for the
@@ -49,7 +49,7 @@ variable (Op : FullEllipticOp d) (Ω : Set (EuclideanSpace ℝ (Fin d)))
 /-! ### The Gårding form of the operator -/
 
 /-- The operator `Op` on `H₀¹(Ω)` as an abstract Gårding form over `L²(Ω)`: the form is
-`fullBilin`, the embedding is `U ↦ U₀`, and the constants are `λ/2` and `gardingγ`. -/
+`fullBilin`, the embedding is `U ↦ U₀` and the constants are `λ/2` and `gardingγ`. -/
 def gardingForm : GardingForm (H01 Ω) (L2D Ω) where
   form := Op.fullBilin Ω
   emb := coordL Ω 0

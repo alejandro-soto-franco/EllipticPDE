@@ -19,7 +19,7 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 For `1 < p < ∞`, a finite-dimensional real inner-product space `E`, an additive Haar measure
 `μ`, a set `Ω` of finite measure and `0 < c`, the energy
 `pEnergy c u = (1/p) ∫ ‖∇u‖^p + (c/p) ∫ |u|^p` on `W₀^{1,p}(Ω)` is convex, continuous and
-Gateaux differentiable, and its derivative `pOp` is coercive. The space is reflexive, so the
+Gateaux differentiable and its derivative `pOp` is coercive. Since the space is reflexive, the
 direct method of `Monotone/Potential.lean` gives a weak solution of
 `∫ ‖∇u‖^{p-2} ⟪∇u, ∇v⟫ + c ∫ |u|^{p-2} u v = f v` for every `f` in the dual. Strict convexity
 of the energy gives uniqueness.
@@ -421,7 +421,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {J : X → ℝ}
 
 /-- **Strict convexity gives strict monotonicity.** The Gateaux derivative of a strictly convex
 functional is strictly monotone. Strict convexity at the midpoint, combined with the gradient
-inequality at the base point, gives `⟨A u, v - u⟩ < J v - J u` for `u ≠ v`; adding the two
+inequality at the base point, gives `⟨A u, v - u⟩ < J v - J u` for `u ≠ v`. Adding the two
 instances yields the claim. -/
 theorem isStrictlyMonotoneOp_of_strictConvex_gateaux (hJs : StrictConvexOn ℝ Set.univ J)
     (hJ : ∀ u v, HasDerivAt (fun t : ℝ => J (u + t • v)) (A u v) 0) :
@@ -467,13 +467,13 @@ def PLap.dualE : StrongDual ℝ E ≃ₗᵢ[ℝ] E where
   right_inv := fun x => (InnerProductSpace.toDual ℝ E).symm_apply_apply x
   norm_map' := (InnerProductSpace.toDual ℝ E).symm.norm_map
 
-/-- The energy `(1/p) ∫ ‖∇u‖^p + (c/p) ∫ |u|^p` of the screened `p`-Laplacian on `W₀^{1,p}(Ω)`,
-with the integrals over `Ω`. -/
+/-- The energy `(1/p) ∫ ‖∇u‖^p + (c/p) ∫ |u|^p` of the screened `p`-Laplacian on `W₀^{1,p}(Ω)` with
+the integrals over `Ω`. -/
 def pEnergy (c : ℝ) (U : W1p0 (ENNReal.ofReal p) μ Ω) : ℝ :=
   (1 / p) * ∫ x, ‖W1p0.gradL U x‖ ^ p ∂(μ.restrict Ω) +
     (c / p) * ∫ x, |W1p0.fnL U x| ^ p ∂(μ.restrict Ω)
 
-/-- The weak form `∫ ‖∇u‖^{p-2} ⟪∇u, ∇v⟫ + c ∫ |u|^{p-2} u v` of the screened `p`-Laplacian, with
+/-- The weak form `∫ ‖∇u‖^{p-2} ⟪∇u, ∇v⟫ + c ∫ |u|^{p-2} u v` of the screened `p`-Laplacian with
 `∇u` read in `E` by `PLap.dualE`. -/
 def pForm (c : ℝ) (U V : W1p0 (ENNReal.ofReal p) μ Ω) : ℝ :=
   (∫ x, ‖W1p0.gradL U x‖ ^ (p - 2) *
@@ -521,7 +521,7 @@ theorem pEnergy_convex (hp : 1 < p) {c : ℝ} (hc : 0 ≤ c) :
   have k2 := mul_le_mul_of_nonneg_left h2 (show 0 ≤ c / p by positivity)
   nlinarith [k1, k2]
 
-/-- The derivative of `pEnergy c` at `u` as a continuous linear functional on `W₀^{1,p}(Ω)`; its
+/-- The derivative of `pEnergy c` at `u` as a continuous linear functional on `W₀^{1,p}(Ω)`. Its
 value at `v` is `pForm c u v`. -/
 def pOp (hp : 1 < p) (c : ℝ) (U : W1p0 (ENNReal.ofReal p) μ Ω) :
     StrongDual ℝ (W1p0 (ENNReal.ofReal p) μ Ω) :=
@@ -700,7 +700,7 @@ lemma pOp_zero (hp : 1 < p) (c : ℝ) :
   simp
 
 /-- The operator `pOp` is coercive for a positive screening coefficient: `⟨A v, v⟩` is bounded
-below by `min 1 c · ‖v‖^p`, and `p > 1`. -/
+below by `min 1 c · ‖v‖^p` and `p > 1`. -/
 theorem isCoerciveOp_pOp (hp : 1 < p) {c : ℝ} (hc : 0 < c) :
     IsCoerciveOp Set.univ (pOp (p := p) (μ := μ) (Ω := Ω) hp c) := by
   have hp0 : 0 < p := by linarith
@@ -740,13 +740,14 @@ theorem hasDerivAt_pOp (hp : 1 < p) (c : ℝ) (U V : W1p0 (ENNReal.ofReal p) μ 
 /-- **Existence for the screened `p`-Laplacian.** Let `E` be a finite-dimensional real
 inner-product space with an additive Haar measure `μ`, `Ω` a set of finite measure, `1 < p < ∞`
 and `0 < c`. For every `f` in the dual of `W₀^{1,p}(Ω)` there is `u` with
-`∫ ‖∇u‖^{p-2} ⟪∇u, ∇v⟫ + c ∫ |u|^{p-2} u v = f v` for all `v`, where `∇u` is the gradient part
-of `u` read in `E` through the Riesz isometry `PLap.dualE` (this is the pairing `∇u(∇v)`). The
-energy `pEnergy` is a convex, continuous, coercive potential of this operator on the reflexive
-space `W₀^{1,p}(Ω)`, so the direct method applies (Brezis, Corollary 3.23, p. 71). The screening
-coefficient `c = 0` would need a `p`-Poincaré inequality on `W₀^{1,p}` for coercivity, which the
-library does not yet have. The proof takes `E` to be an inner-product space so that `‖·‖^p` is
-differentiable. Callers supply `[Fact (1 ≤ ENNReal.ofReal p)]` with `fact_one_le_ofReal hp`. -/
+`∫ ‖∇u‖^{p-2} ⟪∇u, ∇v⟫ + c ∫ |u|^{p-2} u v = f v` for all `v`, where `∇u` denotes the gradient part
+of `u` read in `E` through the Riesz isometry `PLap.dualE` (this is the pairing `∇u(∇v)`). Since the
+energy `pEnergy` is a convex, continuous, coercive potential of this operator on the reflexive space
+`W₀^{1,p}(Ω)`, the direct method applies (Brezis, Corollary 3.23, p. 71). The screening
+coefficient `c = 0` would need a `p`-Poincaré inequality on `W₀^{1,p}` for coercivity. This
+inequality is not yet in the library. The proof takes `E` to be an inner-product space so that
+`‖·‖^p` is differentiable. Callers supply `[Fact (1 ≤ ENNReal.ofReal p)]` with
+`fact_one_le_ofReal hp`. -/
 theorem exists_weakSolution_pLaplacian (hΩ : μ Ω ≠ ∞) (hp : 1 < p) {c : ℝ} (hc : 0 < c)
     (f : StrongDual ℝ (W1p0 (ENNReal.ofReal p) μ Ω)) :
     ∃ u : W1p0 (ENNReal.ofReal p) μ Ω, ∀ v : W1p0 (ENNReal.ofReal p) μ Ω,
@@ -759,9 +760,9 @@ theorem exists_weakSolution_pLaplacian (hΩ : μ Ω ≠ ∞) (hp : 1 < p) {c : �
   exact ⟨u, fun v => by rw [← pOp_apply hp c u v, hu]⟩
 
 /-- **Uniqueness for the screened `p`-Laplacian.** The weak solution of
-`exists_weakSolution_pLaplacian` is unique. The energy is strictly convex for `c > 0` and
-`p > 1`, since `‖·‖^p` is strictly convex pointwise and the graph norm sees both parts, so its
-derivative is strictly monotone. Callers supply `[Fact (1 ≤ ENNReal.ofReal p)]` with
+`exists_weakSolution_pLaplacian` is unique. Since `‖·‖^p` is strictly convex pointwise and the graph
+norm sees both parts, the energy is strictly convex for `c > 0` and `p > 1`. Its derivative is
+therefore strictly monotone. Callers supply `[Fact (1 ≤ ENNReal.ofReal p)]` with
 `fact_one_le_ofReal hp`. -/
 theorem existsUnique_weakSolution_pLaplacian (hΩ : μ Ω ≠ ∞) (hp : 1 < p) {c : ℝ} (hc : 0 < c)
     (f : StrongDual ℝ (W1p0 (ENNReal.ofReal p) μ Ω)) :

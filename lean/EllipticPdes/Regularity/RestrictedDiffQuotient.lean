@@ -14,8 +14,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 The interior second-derivative estimate (Evans, *Partial Differential Equations* (2nd ed.),
 §6.3.1; Gilbarg-Trudinger, *Elliptic PDE of Second Order*, Theorem 8.8) needs a difference
-quotient that stays on the restricted-domain space `L2D Ω`. Rather than build a
-self-contained restricted translation calculus (translation by `h eₖ` is not an
+quotient that stays on the restricted-domain space `L2D Ω`. In place of building a self-contained
+restricted translation calculus (translation by `h eₖ` is not an
 endomorphism of `L2D Ω`, since it maps into `Lp ℝ 2 (volume.restrict (Ω - h eₖ))`), this
 file *conjugates the whole-space difference-quotient engine*
 (`EllipticPdes.Regularity.diffQuot`) through the extension-by-zero bridge
@@ -66,7 +66,7 @@ theorem coeFn_restrictL2 (g : EucL2 d) :
 /-- **Restriction is a left inverse of extension by zero.** Extending a class by zero to
 the whole space and restricting back to `Ω` recovers the original class.
 
-The companion of `extendL2_inner_restrictL2`, which states the adjoint law and is the form
+The companion of the lemma `extendL2_inner_restrictL2` that states the adjoint law and is the form
 the difference-quotient argument takes. -/
 theorem restrictL2_extendL2 (hΩm : MeasurableSet Ω) (g : L2D Ω) :
     restrictL2 (extendL2 hΩm g) = g := by
@@ -76,9 +76,9 @@ theorem restrictL2_extendL2 (hΩm : MeasurableSet Ω) (g : L2D Ω) :
   rw [hx1, hx2, Set.indicator_of_mem hx3]
 
 /-- **`restrictL2` is the adjoint of `extendL2`.** Every restricted inner product against
-`restrictL2 w` equals the whole-space inner product of `extendL2 hΩm g` against `w`,
-turning restricted-domain inner products into whole-space ones so that
-`diffQuot_inner_adjoint` can be applied directly. -/
+`restrictL2 w` equals the whole-space inner product of `extendL2 hΩm g` against `w`. The identity
+turns restricted-domain inner products into whole-space ones so that `diffQuot_inner_adjoint` can be
+applied directly. -/
 theorem extendL2_inner_restrictL2 (hΩm : MeasurableSet Ω) (g : L2D Ω) (w : EucL2 d) :
     ⟪extendL2 hΩm g, w⟫ = ⟪g, restrictL2 w⟫ := by
   have hLHS : ⟪extendL2 hΩm g, w⟫ = ∫ x in Ω, (g x : ℝ) * (w x : ℝ) ∂volume := by
@@ -99,9 +99,9 @@ theorem extendL2_inner_restrictL2 (hΩm : MeasurableSet Ω) (g : L2D Ω) (w : Eu
 /-! ### Interior difference quotient on `L2D Ω` -/
 
 /-- **Interior difference quotient** `Dₖʰ` on `L2D Ω`: extend by zero, translate on the
-whole space, restrict back. A bounded operator for every `h` (no support hypothesis needed
-for boundedness; the identity with the whole-space difference quotient needs a
-support condition, see `extendL2_diffQuotD_eq`). Evans, *Partial Differential Equations*
+whole space, restrict back. A bounded operator for every `h` with no support hypothesis needed for
+boundedness. The identity with the whole-space difference quotient needs a support condition (see
+`extendL2_diffQuotD_eq`). Evans, *Partial Differential Equations*
 (2nd ed.), §6.3.1. -/
 def diffQuotD (k : Fin d) (h : ℝ) (hΩm : MeasurableSet Ω) : L2D Ω →L[ℝ] L2D Ω :=
   h⁻¹ • ((restrictL2).comp
@@ -143,8 +143,8 @@ theorem restrictL2_diffQuot_extendL2 (k : Fin d) (h : ℝ) (hΩm : MeasurableSet
   rw [h1, h2, h3, h4, Set.indicator_of_mem h5]
 
 /-- A whole-space weak derivative restricts to a weak derivative on any measurable `V`: test
-functions supported in `V` see only the restricted classes, and the whole-space
-integration-by-parts identity localises because both integrands vanish off `V`. -/
+functions supported in `V` see only the restricted classes. The whole-space integration-by-parts
+identity localises because both integrands vanish off `V`. -/
 theorem hasWeakDerivOn_of_hasWeakDeriv {V : Set (EuclideanSpace ℝ (Fin d))}
     (k : Fin d) {g w : EucL2 d} (h : HasWeakDeriv k g w) :
     HasWeakDerivOn V k (restrictL2 g) (restrictL2 w) := by
@@ -171,8 +171,8 @@ theorem hasWeakDerivOn_of_hasWeakDeriv {V : Set (EuclideanSpace ℝ (Fin d))}
 
 /-! ### Graph-level interior difference quotient -/
 
-/-- **Graph-level interior difference quotient** `diffQuotG k h : H1amb Ω →L[ℝ] H1amb Ω`,
-applying `diffQuotD k h` in every ambient coordinate. Assembled exactly as `cutoffMul`
+/-- **Graph-level interior difference quotient** `diffQuotG k h : H1amb Ω →L[ℝ] H1amb Ω` that
+applies `diffQuotD k h` in every ambient coordinate. Assembled exactly as `cutoffMul`
 (`EllipticPdes.Regularity.cutoffMul`), by conjugating the coordinatewise pi-map with
 `PiLp.continuousLinearEquiv`. Since `Dₖʰ` commutes with weak differentiation coordinatewise,
 this is `(Dₖʰ u₀, Dₖʰ ∂₁u, …, Dₖʰ ∂ₙu)` on graphs (Evans, *Partial Differential Equations*

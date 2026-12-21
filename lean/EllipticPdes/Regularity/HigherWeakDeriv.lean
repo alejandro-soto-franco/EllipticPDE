@@ -12,29 +12,29 @@ public import EllipticPdes.Regularity.Interior
 # Iterated weak derivatives on a region
 
 The interior `H²` estimate `EllipticPdes.Regularity.interior_H2_estimate` produces one weak
-derivative of one weak derivative, indexed by an explicit pair `(k, i)`. Higher regularity
-iterates that step, so the pair has to become a list and the statement has to quantify over
+derivative of one weak derivative, indexed by an explicit pair `(k, i)`. Since higher regularity
+iterates that step, the pair has to become a list and the statement has to quantify over
 its length. This file supplies the indexed object.
 
 `HasIteratedWeakDerivOn V k u` names a family `D : List (Fin d) → L²(V)` with `D [] = u` and
-each `D (l :: α)` a weak `l`-derivative of `D α`, for every list shorter than `k`. It is the
-`L²`-level reading of `u ∈ H^k(V)`, given as data rather than as an existential, so that a proof
-can name a particular derivative and hand it on.
+each `D (l :: α)` a weak `l`-derivative of `D α`, for every list shorter than `k`. The family is the
+`L²`-level reading of `u ∈ H^k(V)` and is given as data. A proof can therefore name a particular
+derivative and hand it on.
 
 ## Choice of a list of directions
 
 The same choice as in `EllipticPdes.Regularity.IsWkInftyCoeff`, and for the same reason: one
 step of the recursion is `cons`. A multi-index in `Fin d →₀ ℕ` would need equality of mixed
-partials before the recursion could even be stated, and that equality is a theorem about the
-family rather than part of its definition. Nothing here presumes it.
+partials before the recursion could even be stated. That equality is a theorem about the family and
+lies outside its definition. Nothing here presumes it.
 
 ## Main declarations
 
 * `HasIteratedWeakDerivOn`: weak derivatives up to order `k` on `V`, given as a family.
 * `HasIteratedWeakDerivOn.mono`: an order-`k` family is an order-`l` family for `l ≤ k`.
 * `HasIteratedWeakDerivOn.deriv`: the order-`k` family of a first derivative, extracted from an
-  order-`k+1` family by appending the direction on the right. This is the step the induction
-  in the proof of Evans, *Partial Differential Equations* (2nd ed.), §6.3.1 Theorem 2 runs on.
+  order-`k+1` family by appending the direction on the right. The induction in the proof of Evans,
+  *Partial Differential Equations* (2nd ed.), §6.3.1 Theorem 2 runs on this step.
 * `IteratedL2Bound`: a uniform bound on every member of the family up to order `k`.
 -/
 
@@ -51,10 +51,9 @@ open EllipticPdes.Sobolev
 variable {d : ℕ} {V : Set (EuclideanSpace ℝ (Fin d))} {k l : ℕ}
 
 /-- **Iterated weak derivatives on a region.** A family of `L²(V)` classes indexed by lists of
-directions, with the empty list the function itself and each `cons` a weak derivative of its
-parent. Giving the family as data rather than asserting existence at each order lets a consumer
-name `D [i, j]` and pass it on, which the induction in the proof of Evans, *Partial Differential
-Equations* (2nd ed.), §6.3.1 Theorem 2 requires. -/
+directions. The empty list is the function itself and each `cons` is a weak derivative of its
+parent. Giving the family as data lets a consumer name `D [i, j]` and pass it on. The induction in
+the proof of Evans, *Partial Differential Equations* (2nd ed.), §6.3.1 Theorem 2 requires this. -/
 structure HasIteratedWeakDerivOn (V : Set (EuclideanSpace ℝ (Fin d))) (k : ℕ) (u : L2D V)
     where
   /-- The chosen representative of the iterated weak derivative along a list of directions. -/
@@ -84,7 +83,7 @@ def mono (hu : HasIteratedWeakDerivOn V k u) (hlk : l ≤ k) :
   D_nil := hu.D_nil
   D_step m α hα := hu.D_step m α (lt_of_lt_of_le hα hlk)
 
-/-- **Transport along an equality of the subject.** The family is unchanged; only the proof
+/-- **Transport along an equality of the subject.** The family is unchanged. Only the proof
 that its empty entry is the function moves. Stated because the induction reaches the derivative
 of `u` through a cutoff, whose function coordinate agrees with the derivative on the region of
 interest without being the same term. -/
@@ -95,13 +94,12 @@ def congr {g : L2D V} (hu : HasIteratedWeakDerivOn V k u) (h : u = g) :
   D_step := hu.D_step
 
 /-- **Induction step.** From weak derivatives up to order `k + 1` of `u`, the direction
-`l` first derivative `D [l]` has weak derivatives up to order `k`, with family
-`α ↦ D (α ++ [l])`. Appending on the right rather than consing on the left is what makes the
-lengths line up: `(α ++ [l]).length < k + 1` is exactly `α.length < k`, so every step the new
-family needs is a step the old family already has.
+`l` first derivative `D [l]` has weak derivatives up to order `k`. Those derivatives form the family
+`α ↦ D (α ++ [l])`. Appending on the right makes the lengths line up: `(α ++ [l]).length < k + 1` is
+exactly `α.length < k`. Hence every step the new family needs is a step the old family already has.
 
-This is the reduction that turns Evans §6.3.1 Theorem 2 into an induction on `k`: an
-`H^{k+2}` conclusion for `u` is an `H^{k+1}` conclusion for each `∂_l u`, and `∂_l u` solves a
+This reduction turns Evans §6.3.1 Theorem 2 into an induction on `k`: an `H^{k+2}` conclusion for
+`u` is an `H^{k+1}` conclusion for each `∂_l u`. Each `∂_l u` solves a
 differentiated equation of the same form. -/
 def deriv (hu : HasIteratedWeakDerivOn V (k + 1) u) (l : Fin d) :
     HasIteratedWeakDerivOn V k (hu.D [l]) where
@@ -113,8 +111,8 @@ def deriv (hu : HasIteratedWeakDerivOn V (k + 1) u) (l : Fin d) :
     simpa using hu.D_step m (α ++ [l]) hlen
 
 /-- **First derivative two orders down.** The datum of the induction step multiplies
-derivatives of the solution of order at most two, and asks each of them for `k` weak
-derivatives of its own. Naming the two cases here rather than inlining them keeps the
+derivatives of the solution of order at most two and asks each of them for `k` weak
+derivatives of its own. Naming the two cases here keeps the
 definitional unfolding of `deriv` out of the assembly, where it is repeated a dozen times. -/
 def deriv₁ (hu : HasIteratedWeakDerivOn V (k + 2) u) (i : Fin d) :
     HasIteratedWeakDerivOn V k (hu.D [i]) :=
@@ -132,7 +130,7 @@ theorem hasWeakDerivOn_D_singleton (hu : HasIteratedWeakDerivOn V (k + 1) u) (m 
   have h := hu.D_step m [] (Nat.succ_pos k)
   rwa [hu.D_nil] at h
 
-/-- The assembly a family is read off: the empty list is the function, and a nonempty list is
+/-- The assembly a family is read off: the empty list is the function and a nonempty list is
 the family of its last direction's derivative, indexed by what remains. Reversing is what makes
 the last direction visible, since `D_step` conses on the left. -/
 def famAux (u : L2D V) (E : Fin d → List (Fin d) → L2D V) :
@@ -142,10 +140,10 @@ def famAux (u : L2D V) (E : Fin d → List (Fin d) → L2D V) :
 
 /-- **Inverse of `deriv`.** Weak derivatives in every direction, each with its own order-`k`
 family, assemble into an order-`k + 1` family of the function itself. The index of the assembled
-family reads `β ++ [ℓ]` as the `β`-entry of the family of `∂_ℓ u`, which is the convention
-`deriv` uses in the other direction.
+family reads `β ++ [ℓ]` as the `β`-entry of the family of `∂_ℓ u` by the convention that `deriv`
+uses in the other direction.
 
-This is the step that brings the conclusion of the induction in the proof of Evans, *Partial
+This step brings the conclusion of the induction in the proof of Evans, *Partial
 Differential Equations* (2nd ed.), §6.3.1 Theorem 2 back to the solution:
 the induction hypothesis is applied to each `∂_ℓ u` and its conclusions are reassembled here. -/
 def ofDeriv {u : L2D V} {Du : Fin d → L2D V} (hu : ∀ ℓ, HasWeakDerivOn V ℓ u (Du ℓ))
@@ -178,8 +176,8 @@ end HasIteratedWeakDerivOn
 
 /-- **Uniform `L²` bound on an iterated family.** Every derivative up to order `k` is
 bounded by `C` in `L²(V)`. Kept apart from `HasIteratedWeakDerivOn` so that existence and
-estimate can be proved and consumed separately, matching the shape of
-`interior_H2_estimate`, which returns the derivative and its bound as separate conjuncts. -/
+estimate can be proved and consumed separately. The shape matches `interior_H2_estimate`. That
+estimate returns the derivative and its bound as separate conjuncts. -/
 def IteratedL2Bound {u : L2D V} (hu : HasIteratedWeakDerivOn V k u) (C : ℝ) : Prop :=
   ∀ α : List (Fin d), α.length ≤ k → ‖hu.D α‖ ≤ C
 

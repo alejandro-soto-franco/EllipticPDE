@@ -17,13 +17,13 @@ Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 1 (p. 327): 
 `a^{ij} ∈ C¹(U)`, `b^i, c ∈ L^∞(U)`, `f ∈ L²(U)` and a weak solution `u ∈ H¹(U)` of `L u = f`,
 `u ∈ H²_loc(U)` with `‖u‖_{H²(V)} ≤ C (‖f‖_{L²(U)} + ‖u‖_{L²(U)})` for `V ⋐ U`.
 
-The statement here asks nothing of `u` at the boundary. It is read off the `H₀¹` estimate
+The statement here asks nothing of `u` at the boundary. The result is read off the `H₀¹` estimate
 `interior_H2_estimate` through the cutoff reduction: for `η` equal to `1` near `V` and supported
 in `Ω`, the element `η U ∈ H₀¹(Ω)` solves an equation whose datum `redDatum` pairs `f`, `U₀` and
-the gradient of `U` against weights supported in `tsupport η`, and the cutoff is invisible on
-`V`. The gradient enters the datum only through `ζ ∇U` for a cutoff `ζ` equal to `1` on
-`tsupport η` (`exists_norm_redDatum_le`), and `exists_norm_mulTest_grad_le`, the Caccioppoli
-estimate, bounds that by `‖f‖ + ‖U₀‖`. The right-hand side is then Evans's.
+the gradient of `U` against weights supported in `tsupport η` and the cutoff is invisible on `V`.
+The gradient enters the datum only through `ζ ∇U` for a cutoff `ζ` equal to `1` on
+`tsupport η` (`exists_norm_redDatum_le`) and the Caccioppoli estimate `exists_norm_mulTest_grad_le`
+bounds that by `‖f‖ + ‖U₀‖`. The right-hand side is then Evans's.
 
 ## Main declarations
 
@@ -98,9 +98,8 @@ theorem weightL_mulTest_eq {c ψ ζ : EuclideanSpace ℝ (Fin d) → ℝ}
   · rw [image_eq_zero_of_notMem_tsupport hx]; ring
 
 /-- **Bound on the reduction datum.** For a cutoff `ζ` equal to `1` on `tsupport η`,
-`‖F‖ ≤ K (‖f‖ + ‖U₀‖ + Σ ‖ζ ∂_i U‖)`, with `K` depending on the coefficients and `η` alone. The
-gradient of `U` enters only where `η` lives, which is what lets the Caccioppoli estimate remove
-it. -/
+`‖F‖ ≤ K (‖f‖ + ‖U₀‖ + Σ ‖ζ ∂_i U‖)` with `K` depending on the coefficients and `η` alone. The
+gradient of `U` enters only where `η` lives. That lets the Caccioppoli estimate remove it. -/
 theorem exists_norm_redDatum_le (Op : FullEllipticOp d) (D : CoeffWeakGrad Op.toEllipticCoeff)
     {η : EuclideanSpace ℝ (Fin d) → ℝ} (hη : IsTestFn Ω η) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {ζ : EuclideanSpace ℝ (Fin d) → ℝ} (hζ : IsTestFn Ω ζ),
@@ -205,7 +204,7 @@ theorem restrictL2_extendL2_cutoffMul {V : Set (EuclideanSpace ℝ (Fin d))} (h�
 
 /-- **Interior `H²` estimate for a weak solution in `H¹(Ω)` (Evans, *Partial Differential
 Equations* (2nd ed.), §6.3.1, Theorem 1, p. 327).** For `C¹` principal coefficients with a
-bounded derivative and a local weak solution `U ∈ W12 Ω` of `L U = f` on an open `Ω`, with no
+bounded derivative and a local weak solution `U ∈ W12 Ω` of `L U = f` on an open `Ω` with no
 boundary condition, each gradient coordinate of `U` has every weak first derivative on a compact
 `V ⊆ Ω`, bounded by `C (‖f‖ + ‖U₀‖)` with `C` quantified before `U` and `f`. -/
 theorem interior_H2_estimate_W12 {n : ℕ} (Op : FullEllipticOp (n + 1))

@@ -11,14 +11,14 @@ public import EllipticPdes.Extension.Basic
 /-!
 # Rigid motion of a boundary chart
 
-A boundary chart relabels and reorients the coordinate axes before reading the domain off a
-graph, and that relabelling and reorientation is a linear isometry of the whole space. This
+A boundary chart relabels and reorients the coordinate axes before reading the domain off a graph.
+That relabelling and reorientation is a linear isometry of the whole space. This
 file moves a weak gradient through one.
 
-A linear isometry is its own derivative, so the weak derivative along `v` of `u ∘ e` is the weak
+Since a linear isometry is its own derivative, the weak derivative along `v` of `u ∘ e` is the weak
 derivative of `u` along `e v`, composed with `e`. The `k`-th partial derivative is therefore a
-sum over the directions that `e` sends the `k`-th one to, and the finite sum passes through an
-integral, which is where the integrability hypotheses enter.
+sum over the directions that `e` sends the `k`-th one to. The finite sum passes through an integral
+and the integrability hypotheses enter there.
 
 ## Main declarations
 
@@ -47,9 +47,9 @@ open EllipticPdes.Sobolev (partialD)
 
 variable {d : ℕ}
 
-/-- **Weak gradient through a linear isometry.** The isometry is its own derivative, so the
-gradient transforms by its transpose, which in coordinates is the sum over the directions the
-isometry sends the `k`-th one to. -/
+/-- **Weak gradient through a linear isometry.** Since the isometry is its own derivative, the
+gradient transforms by its transpose. In coordinates the transpose is the sum over the directions
+the isometry sends the `k`-th one to. -/
 theorem hasWeakGradOn_comp_linearIsometry {B : Set (EuclideanSpace ℝ (Fin d))}
     {u : EuclideanSpace ℝ (Fin d) → ℝ} {g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
     (hu : IntegrableOn u B volume) (hgi : ∀ k, IntegrableOn (g k) B volume)
@@ -126,8 +126,8 @@ theorem eLpNorm_comp_linearIsometry {B : Set (EuclideanSpace ℝ (Fin d))} {p : 
   eLpNorm_comp_measurePreserving hf
     (e.measurePreserving.restrict_preimage_emb e.toHomeomorph.measurableEmbedding B)
 
-/-- **Seminorm of the gradient through a linear isometry.** Each coordinate of the
-image of a unit direction is at most one, so the transported component is bounded by the sum of
+/-- **Seminorm of the gradient through a linear isometry.** Since each coordinate of the image of a
+unit direction is at most one, the transported component is bounded by the sum of
 the components it mixes. -/
 theorem eLpNorm_grad_comp_linearIsometry_le {p : ℝ≥0∞} (hp : 1 ≤ p)
     {B : Set (EuclideanSpace ℝ (Fin d))} {g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}

@@ -17,7 +17,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 # Integration by parts against a `C¹` test function
 
 `HasWeakGradOn` asks for the integration-by-parts identity against smooth test functions. The
-extension operator needs it against a `C¹` one: a boundary chart of a `C¹` domain is `C¹`, so a
+extension operator needs it against a `C¹` one. Since a boundary chart of a `C¹` domain is `C¹`, a
 smooth test function pulled back through it is `C¹` and no better.
 
 Mollification supplies the smooth test functions. The mollification of a `C¹` class of compact
@@ -64,9 +64,9 @@ theorem partialD_convolution_normed (ρ : ContDiffBump (0 : EuclideanSpace ℝ (
       (EuclideanSpace.single k (1 : ℝ))]
   rfl
 
-/-- **Integration by parts against a `C¹` test function.** A weak gradient on an open set
-satisfies its defining identity against every `C¹` function of compact support inside the set,
-and not only against the smooth ones the definition names. -/
+/-- **Integration by parts against a `C¹` test function.** The defining identity of a weak gradient
+on an open set extends from the smooth functions that the definition names to every `C¹` function of
+compact support inside the set. -/
 theorem hasWeakGradOn_contDiffOne {B : Set (EuclideanSpace ℝ (Fin d))} (hBopen : IsOpen B)
     {u : EuclideanSpace ℝ (Fin d) → ℝ} {g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
     (hu : IntegrableOn u B volume) (hgi : ∀ k, IntegrableOn (g k) B volume)

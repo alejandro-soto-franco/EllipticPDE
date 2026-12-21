@@ -17,15 +17,15 @@ formulation with `v_h = -Dₖ^{-h}(ζ²·Dₖ^h u)`. For this test element to be
 vector we must know that the cutoff of the interior difference quotient of an `H₀¹` element
 is again in `H₀¹`.
 
-The composite `cutoffMul ζ ∘ diffQuotG k h` is a **continuous** linear map and `H₀¹(Ω)` is
-**closed**, so membership need only be checked on the spanning set `testGraphSet Ω`. On a
-test graph `testGraph φ` (`φ ∈ C_c^∞(Ω)`) the diagram collapses: `diffQuotG k h` acts
-coordinatewise as `diffQuotD k h` on `φ`'s function/gradient classes; because `φ` is a
-smooth function that vanishes off its support in `Ω`, its extension by zero *is*
-`φ`, so the interior difference quotient equals the whole-space one, and multiplying
-by `ζ` returns the graph of `ζ · Dₖ^h φ`, where `Dₖ^h φ (x) = (φ(x + h eₖ) - φ(x))/h`.
-Since `ζ` localises the support, `ζ · Dₖ^h φ` is a test function **for every** `φ`, so its
-graph lies in the span, hence in `H₀¹(Ω)`. This mirrors `cutoffMul_mem_H01` exactly.
+Since the composite `cutoffMul ζ ∘ diffQuotG k h` is a **continuous** linear map and `H₀¹(Ω)` is
+**closed**, membership need only be checked on the spanning set `testGraphSet Ω`. On a test graph
+`testGraph φ` (`φ ∈ C_c^∞(Ω)`) the diagram collapses: `diffQuotG k h` acts coordinatewise as
+`diffQuotD k h` on `φ`'s function/gradient classes. Because `φ` is a smooth function that vanishes
+off its support in `Ω`, its extension by zero *is* `φ`. The interior difference quotient therefore
+equals the whole-space one. Multiplying by `ζ` returns the graph of the product `ζ · Dₖ^h φ`, where
+`Dₖ^h φ (x) = (φ(x + h eₖ) - φ(x))/h`. Since `ζ` localises the support, `ζ · Dₖ^h φ` is a test
+function **for every** `φ`. Its graph therefore lies in the span and so in `H₀¹(Ω)`. This mirrors
+`cutoffMul_mem_H01` exactly.
 
 ## Main results
 
@@ -74,15 +74,15 @@ theorem mulTest_diffQuotD_eq_of_small (hζ : IsTestFn Ω ζ) (k : Fin d) {h : �
 /-! ### Smoothness and support of `ζ · Dₖ^h φ` -/
 
 /-- The pointwise difference quotient `Dₖ^h φ (x) = (φ(x + h eₖ) - φ(x))/h` of a smooth
-function is smooth: a translation, a subtraction, and a division by a constant. -/
+function is smooth: a translation, a subtraction and a division by a constant. -/
 private lemma contDiff_diffQuotFn (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (k : Fin d) (h : ℝ) :
     ContDiff ℝ (⊤ : ℕ∞) (fun x => (φ (x + hshift k h) - φ x) / h) :=
   ((hφ.comp (contDiff_id.add contDiff_const)).sub hφ).div_const h
 
 /-- **Cutoff of a difference quotient as a test function.** For a cutoff `ζ` (a test
 function) and a smooth `φ` (a test function), `ζ · Dₖ^h φ` is smooth (`ContDiff.mul`),
-compactly supported (inherited from `ζ`), and supported inside `tsupport ζ ⊆ Ω`; the cutoff
-`ζ` localises the support of the difference quotient uniformly in `φ`. -/
+compactly supported (inherited from `ζ`), and supported inside `tsupport ζ ⊆ Ω`. The cutoff `ζ`
+localises the support of the difference quotient uniformly in `φ`. -/
 private lemma isTestFn_cutoff_diffQuotFn (hζ : IsTestFn Ω ζ) (hφ : IsTestFn Ω φ)
     (k : Fin d) (h : ℝ) :
     IsTestFn Ω (fun x => ζ x * ((φ (x + hshift k h) - φ x) / h)) := by
@@ -91,8 +91,8 @@ private lemma isTestFn_cutoff_diffQuotFn (hζ : IsTestFn Ω ζ) (hφ : IsTestFn 
   · exact (closure_mono (Function.support_mul_subset_left _ _)).trans hζ.2.2
 
 /-- **Commutation of the difference quotient with the partial derivative.**
-`∂ᵢ(Dₖ^h φ) = Dₖ^h(∂ᵢφ)`: the shift map has derivative the identity, so the shift and the
-derivative commute, and dividing by `h` scales the derivative. -/
+`∂ᵢ(Dₖ^h φ) = Dₖ^h(∂ᵢφ)`: since the shift map has derivative the identity, the shift and the
+derivative commute. Dividing by `h` scales the derivative. -/
 private lemma partialD_diffQuotFn (hφ : Differentiable ℝ φ) (i k : Fin d) (h : ℝ) :
     partialD i (fun x => (φ (x + hshift k h) - φ x) / h)
       = fun x => (partialD i φ (x + hshift k h) - partialD i φ x) / h := by
@@ -115,10 +115,10 @@ private lemma partialD_diffQuotFn (hφ : Differentiable ℝ φ) (i k : Fin d) (h
 
 /-- **Discrete graph identity.** On a test-function graph, the cutoff of the interior
 difference quotient is the graph of the product `ζ · Dₖ^h φ`:
-`cutoffMul ζ (diffQuotG k h (testGraph φ)) = testGraph (ζ · Dₖ^h φ)`. This is the discrete
-analogue of `cutoffMul_testGraph`; coordinatewise the interior difference quotient of `φ`'s
-classes equals the difference quotient of `φ` (its extension by zero being `φ`
-itself), and the Leibniz rule `∂ᵢ(ζ · Dₖ^h φ) = ζ · ∂ᵢ(Dₖ^h φ) + (∂ᵢζ) · Dₖ^h φ` together
+`cutoffMul ζ (diffQuotG k h (testGraph φ)) = testGraph (ζ · Dₖ^h φ)`. The statement is the discrete
+analogue of `cutoffMul_testGraph`. Coordinatewise the interior difference quotient of `φ`'s classes
+equals the difference quotient of `φ` (its extension by zero being `φ` itself). The Leibniz rule
+`∂ᵢ(ζ · Dₖ^h φ) = ζ · ∂ᵢ(Dₖ^h φ) + (∂ᵢζ) · Dₖ^h φ` together
 with `partialD_diffQuotFn` matches the successor coordinates. -/
 private lemma cutoffMul_diffQuotG_testGraph (hζ : IsTestFn Ω ζ) (hφ : IsTestFn Ω φ)
     (hΩm : MeasurableSet Ω) (k : Fin d) (h : ℝ) :
@@ -190,7 +190,7 @@ private lemma cutoffMul_diffQuotG_testGraph (hζ : IsTestFn Ω ζ) (hφ : IsTest
 is again in `H₀¹(Ω)`. Since `cutoffMul ζ ∘ diffQuotG k h` is continuous and sends every
 test-function graph into `H₀¹(Ω)` (by `cutoffMul_diffQuotG_testGraph`, as `ζ · Dₖ^h φ` is a
 test function for every `φ`), it maps the closure `H₀¹(Ω)` into the closed set `H₀¹(Ω)`.
-This is what makes `v_h = -Dₖ^{-h}(ζ²·Dₖ^h u)` a legal test element (Evans, *Partial
+The element `v_h = -Dₖ^{-h}(ζ²·Dₖ^h u)` is therefore a legal test element (Evans, *Partial
 Differential Equations* (2nd ed.), §6.3.1). -/
 theorem cutoffMul_diffQuotG_mem_H01 (hζ : IsTestFn Ω ζ) (k : Fin d) {h : ℝ}
     (hΩm : MeasurableSet Ω)

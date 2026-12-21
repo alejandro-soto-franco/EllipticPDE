@@ -19,18 +19,18 @@ A weak solution with a representative that is twice continuously differentiable 
 subset of the domain satisfies the equation there, almost everywhere and in the classical
 divergence form
 `-∑ᵢⱼ ∂ⱼ(aᵢⱼ ∂ᵢu) + ∑ᵢ bᵢ ∂ᵢu + c u = f`,
-the diffusion being `C¹`. This is the step the interior theory leaves to the fundamental lemma
-of the calculus of variations: the weak formulation tested against a function supported in the
-open set, integrated by parts once more with the classical derivatives of the representative in
-place of the weak ones, says that the residual of the equation integrates to zero against every
-test function, so it vanishes almost everywhere.
+the diffusion being `C¹`. The interior theory leaves this step to the fundamental lemma of the
+calculus of variations: the weak formulation tested against a function supported in the open set,
+integrated by parts once more with the classical derivatives of the representative in place of the
+weak ones, says that the residual of the equation integrates to zero against every test function.
+The residual therefore vanishes almost everywhere.
 
 Two identifications feed the argument. The classical gradient of a `C¹` function on an open
 set is a weak gradient there, by the integration by parts a test function's compact support
-allows, and the weak gradient on an open set is unique, so the gradient coordinates of the
-solution agree almost everywhere with the classical partials of the representative on every
-ball whose closure lies in the set, and a countable subcover of the set by such balls makes
-that agreement hold on the whole set.
+allows. Since the weak gradient on an open set is unique, the gradient coordinates of the solution
+agree almost everywhere with the classical partials of the representative on every ball whose
+closure lies in the set. A countable subcover of the set by such balls makes that agreement hold on
+the whole set.
 
 ## Main declarations
 
@@ -88,9 +88,9 @@ theorem ae_restrict_of_forall_closedBall_subset {W : Set (EuclideanSpace ℝ (Fi
 
 /-! ### The classical gradient as a weak gradient -/
 
-/-- **Classical gradient of a `C¹` function on an open set is a weak gradient there.** A test
-function supported in the set has compact support, so the integration by parts has no boundary
-term, and the function need only be differentiable on that support. -/
+/-- **Classical gradient of a `C¹` function on an open set is a weak gradient there.** Since a test
+function supported in the set has compact support, the integration by parts has no boundary term and
+the function need only be differentiable on that support. -/
 theorem hasWeakGradOn_of_contDiffOn {W : Set (EuclideanSpace ℝ (Fin d))} (hW : IsOpen W)
     {v : EuclideanSpace ℝ (Fin d) → ℝ} (hv : ContDiffOn ℝ 1 v W) :
     HasWeakGradOn W v fun k => partialD k v :=
@@ -113,7 +113,7 @@ private lemma continuousOn_partialD_flux (Op : FullEllipticOp d)
     ).continuousOn_fderiv_of_isOpen hWo le_rfl).clm_apply continuousOn_const
 
 /-- On every ball whose closure lies in an open set `W`, the weak gradient of a `W^{1,2}`
-function agrees almost everywhere with the classical gradient of a `C²` representative, hence
+function agrees almost everywhere with the classical gradient of a `C²` representative and therefore
 on `W`. -/
 private lemma grad_ae_eq_partialD {Ω W : Set (EuclideanSpace ℝ (Fin d))} (u : H01 Ω)
     (hWo : IsOpen W) (hWΩ : W ⊆ Ω) {u' : EuclideanSpace ℝ (Fin d) → ℝ}
@@ -341,8 +341,8 @@ theorem weakSolution_ae_eq_of_contDiffOn (Op : FullEllipticOp d)
 bounded domain, for an operator with no transport term and a nonnegative zeroth-order
 coefficient, whose diffusion is `C¹` and whose coefficients lie in `W^{k,∞}` at every order,
 and for a datum with weak derivatives of every order bounded in `L²`, the Dirichlet problem has
-a weak solution whose class has a `C^∞` representative on the interior of every compact subset
-of the domain, and that representative satisfies the equation there almost everywhere. -/
+a weak solution whose class has a `C^∞` representative on the interior of every compact subset of
+the domain. That representative satisfies the equation there almost everywhere. -/
 theorem exists_weakSolution_interior_classical {n : ℕ}
     (Op : FullEllipticOp (n + 1)) {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)

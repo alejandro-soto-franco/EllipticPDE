@@ -13,29 +13,28 @@ public import EllipticPdes.Regularity.CoeffCk
 # `W^{k,∞}` coefficients
 
 The induction in the proof of Evans, *Partial Differential Equations* (2nd ed.), §6.3.1,
-Theorem 2 asks `C^{m+1}` coefficients and uses only bounds on their derivatives, so it
-runs over `a_{ij} ∈ W^{k+1,∞}(Ω)` and `b_i, c ∈ W^{k,∞}(Ω)`. The development here asks `W^{k+1,∞}`
+Theorem 2 asks `C^{m+1}` coefficients and uses only bounds on their derivatives. It therefore runs
+over `a_{ij} ∈ W^{k+1,∞}(Ω)` and `b_i, c ∈ W^{k,∞}(Ω)`. The development here asks `W^{k+1,∞}`
 for `a_{ij}` and
 `W^{k,∞}` for `b_i, c` (`higher_interior_regularity`). This file states the hypothesis: weak
-derivatives up to order `k`, each essentially bounded, with no continuity assumed anywhere.
+derivatives up to order `k` that are each essentially bounded and need no continuity assumption
+anywhere.
 
 ## Choice of a new weak-derivative predicate
 
-`HasWeakDerivOn` is typed on `Lp ℝ 2 (volume.restrict V)` classes, which suits a solution on a
-bounded domain. A coefficient is a bounded measurable function on all of `EuclideanSpace ℝ (Fin
-d)`, and on an unbounded domain such a function need not be `L²`, so it has no `Lp 2` class to
-represent it. `HasWeakPartial` below is the same integration-by-parts identity stated for plain
-functions, which is where a locally integrable coefficient lives.
+`HasWeakDerivOn` is typed on `Lp ℝ 2 (volume.restrict V)` classes and suits a solution on a bounded
+domain. A coefficient is a bounded measurable function on all of `EuclideanSpace ℝ (Fin d)`. On an
+unbounded domain such a function need not be `L²` and then has no `Lp 2` class to represent it.
+`HasWeakPartial` below is the same integration-by-parts identity stated for plain
+functions, the setting in which a locally integrable coefficient lives.
 
 ## Indexing of the derivative family
 
-The iterated derivative is indexed by a `List (Fin d)` of directions rather than by a
-multi-index in `Fin d →₀ ℕ`. The Leibniz rule expands `D^α` over
-`β ≤ α`, and both indexings support that; a list is chosen because one step of the recursion
-is `cons`, matching `D_step`, whereas a finitely-supported function would need the order of
-differentiation to be quotiented out before the recursion could be stated. Equality of mixed
-partials is a theorem about the family rather than part of its definition, so nothing here
-presumes it.
+The iterated derivative is indexed by a `List (Fin d)` of directions rather than by a multi-index in
+`Fin d →₀ ℕ`. The Leibniz rule expands `D^α` over `β ≤ α` and both indexings support that. A list is
+chosen because `cons` is one step of the recursion and corresponds to `D_step`. A finitely-supported
+function would need the order of differentiation to be quotiented out before the recursion could be
+stated. Since equality of mixed partials is a theorem about the family, nothing here presumes it.
 
 The family is data, not an existential: `D α i j` names the chosen representative of the
 order-`α.length` derivative of the `(i,j)` entry. `D_nil` pins the empty list to the
@@ -49,10 +48,10 @@ coefficient itself and `D_step` makes each successive entry a weak derivative of
 
 ## Relation to the classical hypotheses
 
-`IsCkCoeff.toIsWkInftyCoeff` (in `CoeffBridge`) shows a `Cᵏ` bundle to be a `W^{k,∞}` bundle, and
+`IsCkCoeff.toIsWkInftyCoeff` (in `CoeffBridge`) shows a `Cᵏ` bundle to be a `W^{k,∞}` bundle and
 `IsLipCoeff.toIsWkInftyCoeff` (in `CoeffLipWeakGrad`) does the same for a Lipschitz bundle. The
-converse for `k = 1` is the statement that a `W^{1,∞}` function has a Lipschitz representative,
-which Mathlib does not have. Rademacher's theorem
+converse for `k = 1` is the statement that a `W^{1,∞}` function has a Lipschitz representative.
+Mathlib does not have that statement. Rademacher's theorem
 (`LipschitzWith.ae_differentiableAt`) is the opposite direction.
 -/
 
@@ -69,8 +68,8 @@ open EllipticPdes.Sobolev
 variable {d : ℕ}
 
 /-- `f'` is the weak `k`-th partial derivative of `f`: integration by parts against every
-smooth compactly supported test function holds with no boundary term. Stated for plain
-functions, so that a bounded measurable coefficient on `EuclideanSpace ℝ (Fin d)` is in
+smooth compactly supported test function holds with no boundary term. Stated for plain functions so
+that a bounded measurable coefficient on `EuclideanSpace ℝ (Fin d)` is in
 scope where the `Lp 2`-typed `HasWeakDerivOn` is not. -/
 def HasWeakPartial (k : Fin d) (f f' : EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
   ∀ φ : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
@@ -79,9 +78,8 @@ def HasWeakPartial (k : Fin d) (f f' : EuclideanSpace ℝ (Fin d) → ℝ) : Pro
 /-- A `W^{k,∞}` ellipticity bundle, the weakening of the `C^{m+1}` hypothesis of Evans,
 *Partial Differential Equations* (2nd ed.), §6.3.1 Theorem 2 that its induction admits:
 every coefficient entry has weak derivatives up to order `k`, each measurable and essentially
-bounded, with no continuity
-assumed. The derivative family is indexed by a list of directions, one `cons` per
-differentiation. -/
+bounded, where no continuity is assumed. The derivative family is indexed by a list of directions,
+one `cons` per differentiation. -/
 structure IsWkInftyCoeff (A : EllipticCoeff d) (k : ℕ) where
   /-- The chosen representative of the iterated weak derivative of the `(i,j)` entry along a
   list of directions. -/
@@ -98,8 +96,8 @@ structure IsWkInftyCoeff (A : EllipticCoeff d) (k : ℕ) where
   bound : ℕ → ℝ
   /-- Every bound is nonnegative. -/
   bound_nonneg : ∀ m, 0 ≤ bound m
-  /-- Each derivative of order `m ≤ k` is bounded by `bound m` almost everywhere. The bound
-  is essential rather than pointwise, which is what `W^{k,∞}` asserts. -/
+  /-- Each derivative of order `m ≤ k` is bounded by `bound m` almost everywhere. The bound is
+  essential, as `W^{k,∞}` asserts. -/
   ess_bdd : ∀ i j α, α.length ≤ k →
     ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), |D α i j x| ≤ bound α.length
 
@@ -107,8 +105,8 @@ namespace IsWkInftyCoeff
 
 variable {A : EllipticCoeff d} {k l : ℕ}
 
-/-- An order-`k` bundle is an order-`l` bundle for every `l ≤ k`: the family and its bounds
-are inherited, and each hypothesis is asked of fewer orders. -/
+/-- An order-`k` bundle is an order-`l` bundle for every `l ≤ k`: the family and its bounds are
+inherited and each hypothesis is asked of fewer orders. -/
 def mono (hA : IsWkInftyCoeff A k) (hlk : l ≤ k) : IsWkInftyCoeff A l where
   D := hA.D
   D_nil := hA.D_nil

@@ -17,8 +17,8 @@ To pass from the Poisson form `∑ᵢ ⟪∂ᵢu, ∂ᵢv⟫` to the general div
 bounded measurable coefficient and still land in `L²`. This file provides
 
 * `mulCoeffL` : a bounded measurable scalar `f` (`|f| ≤ M`) acting on `L²(Ω)` as a
-  continuous linear map `g ↦ [f · g]`, the Hölder action of `L^∞` on `L²`;
-* `mulCoeffL_coeFn` : its pointwise a.e. representative `x ↦ f x · g x`;
+  continuous linear map `g ↦ [f · g]`, the Hölder action of `L^∞` on `L²`.
+* `mulCoeffL_coeFn` : its pointwise a.e. representative `x ↦ f x · g x`.
 * `EllipticCoeff` : the bundle of a measurable, bounded, uniformly elliptic coefficient
   matrix `a` (Evans §6.1.1: `∑ aᵢⱼ ξᵢ ξⱼ ≥ λ |ξ|²`).
 
@@ -97,12 +97,12 @@ lemma inner_mulCoeffL_eq {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- A measurable, bounded coefficient matrix `a` that is **uniformly elliptic** with
 ellipticity constant `lam > 0` and sup bound `Λ`: `∑ᵢⱼ aᵢⱼ(x) ξᵢ ξⱼ ≥ lam · |ξ|²` and
-`|aᵢⱼ(x)| ≤ Λ` for almost every `x` (Evans §6.1.1). The bounds hold `volume`-almost
-everywhere on `ℝᵈ`, so they hold almost everywhere on every domain `Ω`.
+`|aᵢⱼ(x)| ≤ Λ` for almost every `x` (Evans §6.1.1). Since the bounds hold `volume`-almost everywhere
+on `ℝᵈ`, they hold almost everywhere on every domain `Ω`.
 
 The matrix need not be symmetric: `elliptic` constrains the quadratic form
-`ξ ↦ ∑ᵢⱼ aᵢⱼ ξᵢ ξⱼ`, which the antisymmetric part annihilates, and `bdd` constrains the
-entries one at a time. -/
+`ξ ↦ ∑ᵢⱼ aᵢⱼ ξᵢ ξⱼ` that the antisymmetric part annihilates. The field `bdd` constrains the entries
+one at a time. -/
 structure EllipticCoeff (d : ℕ) where
   /-- The coefficient matrix entries. -/
   a : EuclideanSpace ℝ (Fin d) → Fin d → Fin d → ℝ

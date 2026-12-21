@@ -11,13 +11,13 @@ public import EllipticPdes.Existence.WeakMaximum
 public import EllipticPdes.Sobolev.H01Lattice
 
 /-!
-# Weak maximum principle with a transport term, in coordinates
+# Weak maximum principle with a transport term in coordinates
 
 Gilbarg and Trudinger's Theorem 8.1 with the transport term present, in dimension at least
 two. The theorem is `EllipticPdes.DivForm.FullEllipticOp.weak_maximum_principle_transport`,
-over a finite-dimensional inner product space, and the truncations at every level above the
-boundary value are `EllipticPdes.H1Graph.exists_truncation_mem_H01`. The coordinate statements
-here are their transport along `EllipticPdes.H1Graph.h1Equiv`, with the coordinate operator read
+over a finite-dimensional inner product space and the truncations at every level above the boundary
+value are `EllipticPdes.H1Graph.exists_truncation_mem_H01`. The coordinate statements
+here are their transport along `EllipticPdes.H1Graph.h1Equiv`, where the coordinate operator is read
 as a divergence-form operator by `EllipticPdes.DivForm.FullEllipticOp.ofCoord`.
 
 ## Main declarations
@@ -84,7 +84,7 @@ theorem exists_truncation_mem_H01 (hΩopen : IsOpen Ω) (_hΩb : Bornology.IsBou
 /-- **Weak maximum principle with a transport term** (Gilbarg and Trudinger Theorem 8.1, in
 dimension at least two). Let `Ω` be a bounded open set in dimension at least two, `L` a
 divergence-form operator with bounded transport term and nonnegative zeroth-order coefficient,
-and `U ∈ H¹(Ω)` a weak subsolution, meaning the bilinear pairing of `U` against every
+and `U ∈ H¹(Ω)` a weak subsolution: the bilinear pairing of `U` against every
 nonnegative `V ∈ H₀¹(Ω)` is nonpositive. If `k ≥ 0` and `(u - k)⁺` is the function coordinate
 of some element of `H₀¹(Ω)`, then `u ≤ k` almost everywhere on `Ω`. -/
 theorem weak_maximum_principle_transport (hd : 2 ≤ d) (hΩopen : IsOpen Ω)

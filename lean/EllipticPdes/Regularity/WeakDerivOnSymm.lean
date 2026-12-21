@@ -17,22 +17,22 @@ unknown is the vector `(∂_ℓ∂ᵢu)ᵢ`, one derivative in the differentiati
 first derivative of the solution. The induction in the proof of Evans, *Partial Differential
 Equations* (2nd ed.), §6.3.1 Theorem 2 consumes it as an equation for `∂_ℓu`,
 whose gradient is `(∂ᵢ∂_ℓu)ᵢ`. Those two vectors agree only because mixed weak derivatives
-commute, and `HasIteratedWeakDerivOn` is deliberately built without presuming it.
+commute. The predicate `HasIteratedWeakDerivOn` is deliberately built without presuming that fact.
 
 ## Absence of local integrability
 
 Testing shows only that the difference of the two second derivatives annihilates every test
-function supported in the region, and the fundamental lemma of the calculus of variations turns
-that into vanishing almost everywhere on an open set. Reaching for it here would drag in local
-integrability of an `L²` class, which is a detour.
+function supported in the region. The fundamental lemma of the calculus of variations turns that
+into vanishing almost everywhere on an open set. Reaching for it here would drag in local
+integrability of an `L²` class and so make a detour.
 
 A cutoff is shorter and is the form every consumer below takes anyway. For a test function `χ`
-supported in the region, `χ·ρ` is admissible for every whole-space test function `ρ`, so the
-whole-space class of `χ·w` annihilates every test class and
-`EllipticPdes.Regularity.annihilates_of_forall_testCls` kills it outright. Every term the
-induction rewrites has a factor of the middle cutoff or one of its derivatives, and the outer
-cutoff of the tower is identically `1` on a neighbourhood of that support, so the cut-off
-identity is all that is ever asked for.
+supported in the region, `χ·ρ` is admissible for every whole-space test function `ρ`. The
+whole-space class of `χ·w` therefore annihilates every test class and
+`EllipticPdes.Regularity.annihilates_of_forall_testCls` kills it outright. Since every term the
+induction rewrites has a factor of the middle cutoff or one of its derivatives and the outer cutoff
+of the tower is identically `1` on a neighbourhood of that support, the cut-off identity is all that
+is ever asked for.
 
 ## Main declarations
 
@@ -60,10 +60,10 @@ variable {d : ℕ}
 every test function supported in `V`, then `χ·w = 0` for any test function `χ` supported in
 `V`.
 
-For a whole-space test function `ρ`, the product `χ·ρ` is supported in `tsupport χ ⊆ V`, so it
-is one of the functions the hypothesis covers. The whole-space extension of `χ·w` therefore
-annihilates every test class, and `annihilates_of_forall_testCls` makes it zero. Extension by
-zero preserves the norm, so `χ·w` itself is zero. -/
+Since the product `χ·ρ` is supported in `tsupport χ ⊆ V` for a whole-space test function `ρ`, it is
+one of the functions the hypothesis covers. The whole-space extension of `χ·w` therefore annihilates
+every test class. The lemma `annihilates_of_forall_testCls` makes it zero. Since extension by zero
+preserves the norm, `χ·w` itself is zero. -/
 theorem mulTest_eq_zero_of_forall_testFn {V : Set (EuclideanSpace ℝ (Fin d))}
     (hVm : MeasurableSet V) {χ : EuclideanSpace ℝ (Fin d) → ℝ} (hχ : IsTestFn V χ) {w : L2D V}
     (h : ∀ φ : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
@@ -114,13 +114,12 @@ private theorem setIntegral_sub_mul_testFn_symm {V : Set (EuclideanSpace ℝ (Fi
     rw [hx, Pi.sub_apply, sub_mul]
   rw [hcong, integral_sub hi1 hi2]
 
-/-- **Uniqueness of the weak derivative on a region after a cutoff.** Two weak `ℓ`-derivatives of
-the same class pair identically with every test function supported in the region, so their
+/-- **Uniqueness of the weak derivative on a region after a cutoff.** Since two weak `ℓ`-derivatives
+of the same class pair identically with every test function supported in the region, their
 difference is killed by any cutoff supported there.
 
-The region is not asked to be open, which is why the conclusion has the cutoff. A weak
-derivative on a set with empty interior is constrained by nothing, and the consumers multiply by
-a cutoff regardless. -/
+Since the region is not asked to be open, the conclusion has the cutoff. A weak derivative on a set
+with empty interior is constrained by nothing. The consumers multiply by a cutoff regardless. -/
 theorem mulTest_weakDerivOn_unique {V : Set (EuclideanSpace ℝ (Fin d))} (hVm : MeasurableSet V)
     {χ : EuclideanSpace ℝ (Fin d) → ℝ} (hχ : IsTestFn V χ) {ℓ : Fin d} {g w₁ w₂ : L2D V}
     (h₁ : HasWeakDerivOn V ℓ g w₁) (h₂ : HasWeakDerivOn V ℓ g w₂) :
@@ -136,15 +135,15 @@ theorem mulTest_weakDerivOn_unique {V : Set (EuclideanSpace ℝ (Fin d))} (hVm :
 
 /-! ### Mixed second weak derivatives commute -/
 
-/-- **Mixed second weak derivatives commute after a cutoff.** Where `uᵢ` and `u_ℓ` are weak
-first derivatives of `u` on `V`, and `u_{ℓi}` is a weak `ℓ`-derivative of `uᵢ` while `u_{iℓ}`
+/-- **Mixed second weak derivatives commute after a cutoff.** Where `uᵢ` and `u_ℓ` are weak first
+derivatives of `u` on `V` and `u_{ℓi}` is a weak `ℓ`-derivative of `uᵢ` while `u_{iℓ}`
 is a weak `i`-derivative of `u_ℓ`, the two agree once multiplied by any test function supported
 in `V`.
 
 Two integrations by parts move each of them onto `u`: `∫ u_{ℓi} φ = ∫ u ∂ᵢ∂_ℓφ` and
 `∫ u_{iℓ} φ = ∫ u ∂_ℓ∂ᵢφ`, admissibly, since a partial derivative of a test function supported
-in `V` is again one. `partialD_partialD_swap` identifies the two right-hand sides, so the difference
-annihilates every test function supported in `V`. -/
+in `V` is again one. Since `partialD_partialD_swap` identifies the two right-hand sides, the
+difference annihilates every test function supported in `V`. -/
 theorem mulTest_mixed_weakDeriv_comm {V : Set (EuclideanSpace ℝ (Fin d))}
     (hVm : MeasurableSet V) {χ : EuclideanSpace ℝ (Fin d) → ℝ} (hχ : IsTestFn V χ) {i ℓ : Fin d}
     {u ui ul uli uil : L2D V}

@@ -15,9 +15,9 @@ public import EllipticPdes.Spectrum.RellichHaar
 `DivForm.FullEllipticOp.interior_smooth` is stated for the canonical volume of a finite-dimensional
 real inner product space. An additive Haar measure is `c • volume` for some `c > 0`
 (`H1Graph.exists_eq_smul_volume`). An operator given for `c • ν` is the same operator for `ν`
-(`FullEllipticOp.ofSmul`), its form scales by `c` (`form_ofSmul`), and so does the `L²` pairing
-(`H1Graph.inner_eq_smul_inner_lpSmulL` in `Sobolev/GraphHaar.lean`). Weak solutions therefore
-correspond under the identity on representatives, and the volume theorem applies.
+(`FullEllipticOp.ofSmul`). Its form and the `L²` pairing both scale by `c` (`form_ofSmul` and
+`H1Graph.inner_eq_smul_inner_lpSmulL` in `Sobolev/GraphHaar.lean`). Weak solutions therefore
+correspond under the identity on representatives and the volume theorem applies.
 
 ## Main declarations
 

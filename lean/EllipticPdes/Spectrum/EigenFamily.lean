@@ -13,18 +13,18 @@ public import EllipticPdes.Spectrum.HigherEigenvalues
 
 `EllipticPdes.Sobolev.exists_higher_eigenpair` produces one eigenpair orthogonal to a given
 finite family. Iterating it produces, for every `n`, an `L²`-orthonormal family of `n` weak
-eigenfunctions whose eigenvalues increase. That is the variational construction of the Dirichlet
-spectrum, and it names every eigenvalue by a Rayleigh quotient rather than one at a time through
-the spectral theorem, which is what `EllipticPdes.Sobolev.solOp_spectral` does.
+eigenfunctions whose eigenvalues increase. The result is the variational construction of the
+Dirichlet spectrum. It names every eigenvalue by a Rayleigh quotient. The result
+`EllipticPdes.Sobolev.solOp_spectral` names them one at a time through the spectral theorem.
 
 The induction records one thing beyond the conclusion: every eigenvalue produced so far is at
-most the infimum over the current constraint submodule. That is what makes the next eigenvalue
-the largest, since the next one is exactly that infimum, and the constraint submodule shrinks at
-each step, so the infima increase.
+most the infimum over the current constraint submodule. The invariant makes the next eigenvalue the
+largest because the next one is exactly that infimum. Since the constraint submodule shrinks at each
+step, the infima increase.
 
-The recursion needs a vector orthogonal to the family at every stage, which is infinite
-dimensionality of the `L²` image of `H₀¹(Ω)`. It is a hypothesis here, stated as the existence
-of a single vector at each stage rather than as a dimension count.
+The recursion needs a vector orthogonal to the family at every stage. That requirement is infinite
+dimensionality of the `L²` image of `H₀¹(Ω)`. Here the requirement is a hypothesis, stated as the
+existence of a single vector at each stage.
 
 ## Main declarations
 
@@ -35,7 +35,7 @@ of a single vector at each stage rather than as a dimension count.
 * `EllipticPdes.Variational.principalEigenvalue_le_of_eigen_family`: every eigenvalue of such a
   family is at least the principal one.
 * `EllipticPdes.Sobolev.dirichlet_eigen_family_of_bounded`: the instance at `-Δ` on a bounded
-  measurable domain, reading `0 < λ₁ ≤ ⋯ ≤ λₙ`.
+  measurable domain in the form `0 < λ₁ ≤ ⋯ ≤ λₙ`.
 
 ## References
 
@@ -91,11 +91,11 @@ lemma orthSubmodule_snoc_subset {n : ℕ} (w : Fin n → V) (U : V) :
 
 /-- **Eigenvalue sequence.** For every `n` there is an `L²`-orthonormal family of `n` weak
 eigenfunctions of `B` whose eigenvalues increase with the index. The hypothesis `hdim` supplies,
-at each stage, a vector of nonzero `L²` class orthogonal to the family built so far; on a bounded
+at each stage, a vector of nonzero `L²` class orthogonal to the family built so far. On a bounded
 domain it is the infinite dimensionality of `H₀¹(Ω)`.
 
 The fifth conclusion is the induction's own invariant: every eigenvalue produced so far is at
-most the infimum over the current constraint submodule, which is what the next step returns. -/
+most the infimum over the current constraint submodule. The next step returns that infimum. -/
 theorem exists_eigen_family (hco : IsCoercive B) (hsymm : ∀ U W : V, B U W = B W U)
     (hemb : IsCompactOperator (emb))
     (hdim : ∀ (m : ℕ) (v : Fin m → V), ∃ U ∈ orthSubmodule emb v, emb U ≠ 0) (n : ℕ) :
@@ -135,8 +135,8 @@ theorem exists_eigen_family (hco : IsCoercive B) (hsymm : ∀ U W : V, B U W = B
 
 omit [CompleteSpace V] [CompleteSpace L] in
 /-- **Every eigenvalue of an orthonormal family is at least the principal one.** A member of the
-family has unit `L²` norm and so is nonzero, which is what
-`principalEigenvalue_le_of_weak_eigenvector` asks for. -/
+family has unit `L²` norm and so is nonzero, as `principalEigenvalue_le_of_weak_eigenvector`
+requires. -/
 theorem principalEigenvalue_le_of_eigen_family (hco : IsCoercive B) {n : ℕ} {w : Fin n → V}
     {lam : Fin n → ℝ} (hwnorm : ∀ i, ‖emb (w i)‖ = 1)
     (hweig : ∀ i, ∀ W : V, B (w i) W = lam i * ⟪emb (w i), emb W⟫) (i : Fin n) :
@@ -175,11 +175,11 @@ lemma orthSubmodule_snoc_subset {n : ℕ} (w : Fin n → H01 Ω) (U : H01 Ω) :
 
 /-- **Eigenvalue sequence.** For every `n` there is an `L²`-orthonormal family of `n` weak
 eigenfunctions of `B` whose eigenvalues increase with the index. The hypothesis `hdim` supplies,
-at each stage, a vector of nonzero `L²` class orthogonal to the family built so far; on a bounded
+at each stage, a vector of nonzero `L²` class orthogonal to the family built so far. On a bounded
 domain it is the infinite dimensionality of `H₀¹(Ω)`.
 
 The fifth conclusion is the induction's own invariant: every eigenvalue produced so far is at
-most the infimum over the current constraint submodule, which is what the next step returns. -/
+most the infimum over the current constraint submodule. The next step returns that infimum. -/
 theorem exists_eigen_family (hco : IsCoercive B) (hsymm : ∀ U V : H01 Ω, B U V = B V U)
     (hRellich : IsCompactOperator (embL2 Ω))
     (hdim : ∀ (m : ℕ) (v : Fin m → H01 Ω), ∃ U ∈ orthSubmodule v, embL2 Ω U ≠ 0) (n : ℕ) :
@@ -200,8 +200,8 @@ theorem principalEigenvalue_le_of_eigen_family (hco : IsCoercive B) {n : ℕ} {w
 
 /-- **Dirichlet eigenvalue sequence on a bounded domain.** For every `n` there is an
 `L²`-orthonormal family of `n` weak solutions of `-Δw = λw` with `0 < λ₁ ≤ ⋯ ≤ λₙ`. Boundedness
-and measurability of `Ω` discharge coercivity and the compact embedding; `hdim` is the infinite
-dimensionality of `H₀¹(Ω)`, stated as a vector at each stage. -/
+and measurability of `Ω` discharge coercivity and the compact embedding. The hypothesis `hdim` is
+the infinite dimensionality of `H₀¹(Ω)`, stated as a vector at each stage. -/
 theorem dirichlet_eigen_family_of_bounded {m : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin (m + 1))))
     (hΩm : MeasurableSet Ω) (hΩb : Bornology.IsBounded Ω)
     (hdim : ∀ (k : ℕ) (v : Fin k → H01 Ω), ∃ U ∈ orthSubmodule v, embL2 Ω U ≠ 0) (n : ℕ) :

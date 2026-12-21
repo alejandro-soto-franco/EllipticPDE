@@ -17,15 +17,15 @@ public import Mathlib.Analysis.Normed.Operator.NormedSpace
 /-!
 # A continuous weak derivative is a classical derivative
 
-On an open set `Ω` of a finite-dimensional real normed space, a function `u` that is continuous
-on `Ω`, with a weak Fréchet derivative `G` continuous on `Ω`, is Fréchet differentiable at every
-point of `Ω`, with derivative `G`.
+On an open set `Ω` of a finite-dimensional real normed space, a function `u` that is continuous on
+`Ω` and has a weak Fréchet derivative `G` continuous on `Ω` is Fréchet differentiable at every point
+of `Ω` with derivative `G`.
 
 The proof mollifies. Near a point `x`, `u` and `G` are cut to a compact ball `K ⊆ Ω` around `x`
 and convolved with normed bumps `ρₙ` of radius tending to zero. Each `ρₙ ⋆ u` is differentiable
 with derivative `ρₙ ⋆ G` on a smaller ball, because the derivative of a convolution falls on the
 bump and the weak derivative moves it back onto `u`. Both mollifications converge uniformly on
-the smaller ball, since `u` and `G` are uniformly continuous on `K`, and
+the smaller ball, since `u` and `G` are uniformly continuous on `K`. Then
 `hasFDerivAt_of_tendstoUniformlyOn` identifies the derivative of the limit.
 
 ## Main declarations
@@ -51,8 +51,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Uniform convergence of mollifications.** Let `h` be continuous on a compact set `K`, and
-`s` a set whose closed `σ`-thickening lies in `K`. Mollifications of `h` by normed bumps of
+/-- **Uniform convergence of mollifications.** Let `h` be continuous on a compact set `K` and `s` a
+set whose closed `σ`-thickening lies in `K`. Mollifications of `h` by normed bumps of
 outer radius at most `σ` and tending to zero converge to `h` uniformly on `s`. -/
 theorem tendstoUniformlyOn_normed_convolution {ι : Type*} {l : Filter ι} {K s : Set E}
     (hK : IsCompact K) {h : E → F} (hh : ContinuousOn h K) (hm : AEStronglyMeasurable h μ)
@@ -149,7 +149,7 @@ theorem hasFDerivAt_convolution_of_forall_integral_eq {K : Set E}
 
 omit [CompleteSpace F] in
 /-- **The derivative of a mollification is the mollification of the weak derivative.** Let `G`
-be the weak Fréchet derivative of `u` on `Ω`, and `K ⊆ Ω` a measurable set on which `u` and `G`
+be the weak Fréchet derivative of `u` on `Ω` and `K ⊆ Ω` a measurable set on which `u` and `G`
 are integrable. If the closed ball of radius `ρ.rOut` around `y` lies in `K`, then the
 mollification of the extension of `u` by zero outside `K` has derivative at `y` the
 mollification of the extension of `G`. -/
@@ -193,8 +193,8 @@ theorem HasWeakFDerivOn.locallyIntegrableOn (hw : HasWeakFDerivOn Ω u G μ) :
   rwa [← hG] at key
 
 /-- **A continuous weak derivative is a Fréchet derivative.** If `u` is continuous on the open
-set `Ω` and has a weak Fréchet derivative `G` continuous on `Ω`, then `u` is differentiable at
-every point `x` of `Ω`, with derivative `G x`. -/
+set `Ω` and has a weak Fréchet derivative `G` continuous on `Ω`, then `u` is differentiable at every
+point `x` of `Ω` with derivative `G x`. -/
 theorem HasWeakFDerivOn.hasFDerivAt (hw : HasWeakFDerivOn Ω u G μ) (hu : ContinuousOn u Ω)
     (hG : ContinuousOn G Ω) {x : E} (hx : x ∈ Ω) : HasFDerivAt u (G x) x := by
   obtain ⟨R, hR, hRΩ⟩ := Metric.isOpen_iff.1 Ω.isOpen x hx

@@ -15,9 +15,9 @@ public import EllipticPdes.Sobolev.GraphEuclidean
 
 `Sobolev.embW12_isCompact` states Rellich on `W^{1,2}(Ω)` in coordinates for a bounded open set
 with `C¹` boundary. `H1Graph.w12Equiv` transfers it to the graph space `H1Graph.W12 volume Ω`.
-Rescaling the measure by `c > 0` rescales the inner product of the graph space by `c`, so the
-identity on representatives sends `W^{1,2}` for `c • volume` onto `W^{1,2}` for `volume`, and the
-embedding stays compact.
+Since rescaling the measure by `c > 0` rescales the inner product of the graph space by `c`, the
+identity on representatives sends `W^{1,2}` for `c • volume` onto `W^{1,2}` for `volume`. The
+embedding therefore stays compact.
 
 ## Main declarations
 

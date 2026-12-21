@@ -20,21 +20,20 @@ continuous linear `T` into `L^q(μ)` with `q > 1`, satisfies
 
 `L = Q U ∫ |TU|^{q-2} (TU) (TV)`,
 
-where `L` is the coefficient of `2t` in `Q (U + tV)`. The multiplier is the minimum itself, so no
+where `L` is the coefficient of `2t` in `Q (U + tV)`. Since the multiplier is the minimum itself, no
 unknown constant survives.
 
 Two instances follow. At `Q W = ‖W‖²` the coefficient is `⟪U, V⟫` and the equation reads
 `⟪U, V⟫ = ‖U‖² ∫ |TU|^{q-2} (TU) (TV)`. At `Q W = B[W, W]` for a symmetric positive semidefinite
 `B` it is `B[U, V] = B[U, U] ∫ |TU|^{q-2} (TU) (TV)`. On `H₀¹(Ω)` the first gives
-`-Δu + u = λ|u|^{q-2}u`, since the graph inner product is `∫uv + ∫∇u·∇v`, and the second at the
-bilinear form of the Laplacian gives `-Δu = λ|u|^{q-2}u`, which is the nonlinear eigenvalue
-equation of Evans §8.4.1.
+`-Δu + u = λ|u|^{q-2}u`, since the graph inner product is `∫uv + ∫∇u·∇v`. The second at the bilinear
+form of the Laplacian gives `-Δu = λ|u|^{q-2}u`, the nonlinear eigenvalue equation of Evans §8.4.1.
 
-The argument is Fermat's theorem applied to `g(t) = Q (U + tV) - Q U ‖T(U + tV)‖²_{L^q}`, which
-vanishes at `t = 0` and is nonnegative everywhere: rescaling `U + tV` to the constraint set is
-admissible whenever its image is nonzero, and where the image vanishes the second term does too.
-`EllipticPdes.Analysis.hasDerivAt_integral_abs_rpow` differentiates the constraint, and the chain
-rule through `x ↦ x^{2/q}` turns that into the derivative of the squared `L^q` norm.
+The argument is Fermat's theorem applied to `g(t) = Q (U + tV) - Q U ‖T(U + tV)‖²_{L^q}`. That
+function vanishes at `t = 0` and is nonnegative everywhere: rescaling `U + tV` to the constraint set
+is admissible whenever its image is nonzero, and where the image vanishes the second term does too.
+`EllipticPdes.Analysis.hasDerivAt_integral_abs_rpow` differentiates the constraint. The chain rule
+through `x ↦ x^{2/q}` turns that into the derivative of the squared `L^q` norm.
 
 ## Main declarations
 
@@ -112,8 +111,8 @@ has unit `L^q` norm. If `Q (U + tV) = Q U + 2tL + t²S`, then
 
 `L = Q U ∫ |TU|^{q-2} (TU) (TV)`.
 
-The two hypotheses on `Q` are exactly what the rescaling argument uses: homogeneity returns
-`U + tV` to the constraint set, and nonnegativity covers the vectors the constraint map kills. -/
+The two hypotheses on `Q` are exactly what the rescaling argument uses: homogeneity returns `U + tV`
+to the constraint set and nonnegativity covers the vectors the constraint map kills. -/
 theorem euler_lagrange_of_quadratic_min {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp0 : p ≠ 0) (hptop : p ≠ ∞)
     (hp1 : 1 < p.toReal) (T : H →L[ℝ] Lp ℝ p μ) {Q : H → ℝ} (hQnonneg : ∀ W : H, 0 ≤ Q W)
     (hQsmul : ∀ (c : ℝ) (W : H), Q (c • W) = c ^ 2 * Q W) {U V : H} {L S : ℝ}
@@ -180,7 +179,7 @@ symmetric positive semidefinite `B`, a minimiser of `B[·, ·]` on the unit `L^q
 
 `B[U, V] = B[U, U] ∫ |TU|^{q-2} (TU) (TV)`.
 
-At the bilinear form of the Laplacian on `H₀¹(Ω)` this is the weak form of `-Δu = λ|u|^{q-2}u`, with
+At the bilinear form of the Laplacian on `H₀¹(Ω)` this is the weak form of `-Δu = λ|u|^{q-2}u` with
 `λ = ∫ |∇u|²`. -/
 theorem euler_lagrange_of_bilin_min {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp0 : p ≠ 0) (hptop : p ≠ ∞)
     (hp1 : 1 < p.toReal) (T : H →L[ℝ] Lp ℝ p μ) (B : H →L[ℝ] H →L[ℝ] ℝ)
@@ -211,7 +210,7 @@ minimises `‖·‖` over the vectors whose image has unit `L^q` norm, then for 
 
 `⟪U, V⟫ = ‖U‖² ∫ |TU|^{q-2} (TU) (TV)`.
 
-The multiplier is the square of the minimum, so the equation names its own constant. -/
+Since the multiplier is the square of the minimum, the equation names its own constant. -/
 theorem euler_lagrange_of_norm_min {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp0 : p ≠ 0) (hptop : p ≠ ∞)
     (hp1 : 1 < p.toReal) (T : H →L[ℝ] Lp ℝ p μ) {U : H} (hU : ‖T U‖ = 1)
     (hmin : ∀ W : H, ‖T W‖ = 1 → ‖U‖ ≤ ‖W‖) (V : H) :

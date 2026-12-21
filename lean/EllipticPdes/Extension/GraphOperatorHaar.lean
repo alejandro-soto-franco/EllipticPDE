@@ -274,8 +274,8 @@ end Haar
 
 /-- **Extension operator in the graph space for any additive Haar measure** (Evans §5.4
 Theorem 1 at `p = 2`). The statement of `exists_extW12G` with the volume replaced by an additive
-Haar measure `μ`. The target set `T` is any set equal to `univ`, which the transfer to a normed
-space supplies as an image. -/
+Haar measure `μ`. The target set `T` is any set equal to `univ` and the transfer to a normed space
+supplies it as an image. -/
 theorem exists_extW12G_haar (hd : 0 < d) (μ : Measure (EuclideanSpace ℝ (Fin d)))
     [μ.IsAddHaarMeasure] {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩo : IsOpen Ω)
     (hΩb : Bornology.IsBounded Ω) (hC1 : Extension.HasC1Boundary Ω)

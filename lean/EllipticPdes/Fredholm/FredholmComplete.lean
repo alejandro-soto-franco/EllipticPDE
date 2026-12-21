@@ -22,7 +22,7 @@ as instances of the abstract theorems: the space
   `N = {u ∈ H₀¹(Ω) : B[u, v] = 0 for all v}`
 
 of weak solutions of the homogeneous problem is the eigenspace of `opK` at `1`, the adjoint
-problem is the transpose form `B(·, v)`, and the solvability criterion `Lu = f` solvable
+problem is the transpose form `B(·, v)` and the solvability criterion `Lu = f` solvable
 `↔ f ⊥ N*` holds with `dim N = dim N*`.
 -/
 
@@ -62,7 +62,7 @@ lemma solSpace_eq_eigenspace :
 half of Evans §6.2.3, Theorem 4(ii)).
 Under the Rellich-Kondrachov input (`opK` compact), the space of weak solutions of the
 homogeneous problem `Lu = 0` is finite-dimensional: it is the eigenspace of the compact
-operator `opK` at the nonzero eigenvalue `1`, and Riesz theory makes such eigenspaces
+operator `opK` at the nonzero eigenvalue `1`. Riesz theory makes such eigenspaces
 finite-dimensional. -/
 theorem finiteDimensional_solSpace (hK : IsCompactOperator (Op.opK Ω)) :
     FiniteDimensional ℝ (Op.solSpace Ω) :=
@@ -71,17 +71,17 @@ theorem finiteDimensional_solSpace (hK : IsCompactOperator (Op.opK Ω)) :
 /-- **Closed range of the elliptic operator** (towards Evans §6.2.3, Theorem
 4(ii)-(iii)). Under the Rellich-Kondrachov input the range of `opA` (the set of Riesz
 representatives of solvable right-hand sides) is closed: `opA = opE ∘ (1 - opK)` with `opE` a
-homeomorphism, and `1 - opK` has closed range by Riesz theory. This is the geometric
-input for the solvability criterion `Lu = f solvable ↔ f ⊥ N*`. -/
+homeomorphism. The operator `1 - opK` has closed range by Riesz theory. This closure is the
+geometric input for the solvability criterion `Lu = f solvable ↔ f ⊥ N*`. -/
 theorem isClosed_range_opA (hK : IsCompactOperator (Op.opK Ω)) :
     IsClosed (Set.range (Op.opA Ω)) :=
   (Op.gardingForm Ω).isClosed_range_opA hK
 
-/-- The **adjoint solution space** `N*`: the kernel of the Hilbert adjoint of `opA`,
-which is exactly the space of weak solutions of the **transpose problem**
+/-- The **adjoint solution space** `N*`: the kernel of the Hilbert adjoint of `opA`. That kernel is
+exactly the space of weak solutions of the **transpose problem**
 `B[v, u] = 0` for all `v` (the adjoint bilinear form and adjoint problem defined ahead
-of Evans §6.2.3, Theorem 4: the adjoint problem is the transpose form, with no
-differentiability demanded of the coefficients). -/
+of Evans §6.2.3, Theorem 4: the adjoint problem is the transpose form and demands no
+differentiability of the coefficients). -/
 def solSpaceStar : Submodule ℝ (H01 Ω) := (Op.gardingForm Ω).solSpaceStar
 
 /-- Membership in `solSpaceStar` is exactly being a weak solution of the transpose
@@ -106,8 +106,8 @@ theorem solvable_iff_orthogonal_solSpaceStar (hK : IsCompactOperator (Op.opK Ω)
 /-- **`dim N = dim N*` for the elliptic problem** (Evans §6.2.3, Theorem 4(ii)). The space of
 weak solutions of the homogeneous problem and the space of weak solutions of the transpose
 problem have the same (finite) dimension. The factorisation `opA = opE ∘ (1 - opK)` maps
-`solSpaceStar = ker(opA†)` onto `ker(1 - opK†)` along the bijection `(opE)†`, and the abstract
-index theorem `finrank_ker_one_sub_adjoint_eq` applies. -/
+`solSpaceStar = ker(opA†)` onto `ker(1 - opK†)` along the bijection `(opE)†`. The abstract index
+theorem `finrank_ker_one_sub_adjoint_eq` applies. -/
 theorem finrank_solSpaceStar_eq_finrank_solSpace (hK : IsCompactOperator (Op.opK Ω)) :
     Module.finrank ℝ (Op.solSpaceStar Ω) = Module.finrank ℝ (Op.solSpace Ω) :=
   (Op.gardingForm Ω).finrank_solSpaceStar_eq_finrank_solSpace hK

@@ -16,8 +16,8 @@ A bounded domain with `C¹` boundary is, near a boundary point and after a rotat
 above the graph of a `C¹` function `γ` of the remaining coordinates. The map that flattens the
 boundary is the shear `y ↦ y + γ(y) • n` along a vector `n`, whose inverse is the shear by `-γ`
 when `γ` is constant along `n`, and whose derivative is the identity plus a rank-one map that
-annihilates its own direction. Its determinant is therefore `1`, so it preserves every additive
-Haar measure and the change of variables leaves every integral unchanged.
+annihilates its own direction. Its determinant is therefore `1`. The shear then preserves every
+additive Haar measure and the change of variables leaves every integral unchanged.
 
 The results are stated for a vector `n` in any finite-dimensional real normed space with an
 additive Haar measure (`shearBy`, `IndepAlong`). The coordinate shear `shear j` is `shearBy` along
@@ -58,8 +58,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- **Shear along a vector.** The point `y` moves along `n` by `γ y`. -/
 def shearBy (n : E) (γ : E → ℝ) (y : E) : E := y + γ y • n
 
-/-- `γ` is constant along the direction `n`, which is what makes the shear along `n`
-invertible by a shear and its derivative nilpotent. -/
+/-- Constancy of `γ` along the direction `n` makes the shear along `n` invertible by a shear and its
+derivative nilpotent. -/
 def IndepAlong (n : E) (γ : E → ℝ) : Prop := ∀ (y : E) (t : ℝ), γ (y + t • n) = γ y
 
 /-- **Inversion of the shear by `γ`.** -/
@@ -121,9 +121,9 @@ def shearHomeomorphBy {n : E} {γ : E → ℝ} (hγ : Continuous γ) (hind : Ind
   continuous_toFun := continuous_shearBy hγ
   continuous_invFun := continuous_shearBy hγ.neg
 
-/-- **Derivative through a shear.** The derivative of the shear is the identity plus a rank-one
-map in the direction `n`, so the derivative of a composition adds to the derivative of the outer
-function the derivative of the chart times its derivative along `n`. -/
+/-- **Derivative through a shear.** Since the derivative of the shear is the identity plus a
+rank-one map in the direction `n`, the derivative of a composition adds to the derivative of the
+outer function the derivative of the chart times its derivative along `n`. -/
 theorem fderiv_comp_shearBy {n : E} {γ φ : E → ℝ} (hγ : Differentiable ℝ γ)
     (hφ : Differentiable ℝ φ) (y : E) :
     fderiv ℝ (fun z => φ (shearBy n γ z)) y
@@ -142,22 +142,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
 omit [FiniteDimensional ℝ E] in
-/-- The shear is a measurable embedding, being a homeomorphism. -/
+/-- The shear is a measurable embedding since it is a homeomorphism. -/
 theorem measurableEmbedding_shearBy {n : E} {γ : E → ℝ} (hγ : Continuous γ)
     (hind : IndepAlong n γ) : MeasurableEmbedding (shearBy n γ) :=
   (shearHomeomorphBy hγ hind).measurableEmbedding
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Determinant `1` of the shear derivative.** It is the identity plus a rank-one map that
-annihilates its own direction. -/
+/-- **Determinant `1` of the shear derivative.** The derivative is the identity plus a rank-one map
+that annihilates its own direction. -/
 theorem det_shearDerivBy {n : E} {γ : E → ℝ} (hγ : Differentiable ℝ γ) (hind : IndepAlong n γ)
     (y : E) : (shearDerivBy n γ y).det = 1 := by
   have h := LinearMap.det_id_add_smulRight (fderiv ℝ γ y : E →ₗ[ℝ] ℝ) n
   simpa [ContinuousLinearMap.det, shearDerivBy, fderiv_apply_eq_zero_of_indepAlong hγ hind y]
     using h
 
-/-- **Preservation of Haar measure by a shear.** Its inverse is the shear by `-γ`, whose
-derivative has determinant `1`, so the image of a measurable set has the measure of the set. -/
+/-- **Preservation of Haar measure by a shear.** Since its inverse is the shear by `-γ`, whose
+derivative has determinant `1`, the image of a measurable set has the measure of the set. -/
 theorem measurePreserving_shearBy {n : E} {γ : E → ℝ} (hγ : Differentiable ℝ γ)
     (hind : IndepAlong n γ) : MeasurePreserving (shearBy n γ) μ μ := by
   have hcont : Continuous (shearBy n γ) := continuous_shearBy hγ.continuous
@@ -180,8 +180,8 @@ def shear (j : Fin d) (γ : EuclideanSpace ℝ (Fin d) → ℝ) (y : EuclideanSp
     EuclideanSpace ℝ (Fin d) :=
   y + γ y • EuclideanSpace.single j (1 : ℝ)
 
-/-- `γ` does not depend on the `j`-th coordinate, which is what makes the shear invertible by a
-shear and its derivative nilpotent. -/
+/-- Independence of `γ` from the `j`-th coordinate makes the shear invertible by a shear and its
+derivative nilpotent. -/
 def IndepCoord (j : Fin d) (γ : EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
   IndepAlong (EuclideanSpace.single j (1 : ℝ)) γ
 
@@ -212,8 +212,8 @@ def shearDeriv (j : Fin d) (γ : EuclideanSpace ℝ (Fin d) → ℝ) (y : Euclid
   ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin d))
     + (fderiv ℝ γ y).smulRight (EuclideanSpace.single j (1 : ℝ))
 
-/-- **Determinant `1` of the shear derivative.** It is the identity plus a rank-one map that
-annihilates its own direction. -/
+/-- **Determinant `1` of the shear derivative.** The derivative is the identity plus a rank-one map
+that annihilates its own direction. -/
 theorem det_shearDeriv {j : Fin d} {γ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hγ : Differentiable ℝ γ) (hind : IndepCoord j γ) (y : EuclideanSpace ℝ (Fin d)) :
     (shearDeriv j γ y).det = 1 :=
@@ -244,7 +244,7 @@ def shearHomeomorph {j : Fin d} {γ : EuclideanSpace ℝ (Fin d) → ℝ} (hγ :
   continuous_toFun := continuous_shear hγ
   continuous_invFun := continuous_shear hγ.neg
 
-/-- The shear is a measurable embedding, being a homeomorphism. -/
+/-- The shear is a measurable embedding since it is a homeomorphism. -/
 theorem measurableEmbedding_shear {j : Fin d} {γ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hγ : Continuous γ) (hind : IndepCoord j γ) : MeasurableEmbedding (shear j γ) :=
   measurableEmbedding_shearBy hγ hind

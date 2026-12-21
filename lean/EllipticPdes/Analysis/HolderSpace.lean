@@ -14,9 +14,9 @@ public import EllipticPdes.Analysis.FunctionSpaces
 
 Evans defines, for `0 < γ ≤ 1`, the supremum norm `‖u‖_{C(Ū)}`, the `γ`-th Hölder seminorm
 `[u]_{C^{0,γ}(Ū)}` and norm, and the Hölder space `C^{k,γ}(Ū)` of the functions in `C^k(Ū)` with
-finite norm `Σ_{|α|≤k} ‖D^α u‖_{C(Ū)} + Σ_{|α|=k} [D^α u]_{C^{0,γ}(Ū)}`. This file states
-these as Evans does, with values in `ℝ≥0∞` so that finiteness is the membership condition. It
-proves that a finite Hölder seminorm is Mathlib's `HolderOnWith`, and that `C^{0,γ}(Ū)` is the
+finite norm `Σ_{|α|≤k} ‖D^α u‖_{C(Ū)} + Σ_{|α|=k} [D^α u]_{C^{0,γ}(Ū)}`. This file states these as
+Evans does with values in `ℝ≥0∞` so that finiteness is the membership condition. It proves that a
+finite Hölder seminorm is Mathlib's `HolderOnWith` and that `C^{0,γ}(Ū)` is the
 bounded functions in `C^0(Ū)` satisfying a Hölder condition.
 
 ## Main declarations
@@ -73,8 +73,8 @@ def HolderSpace (k : ℕ) (γ : ℝ≥0) (U : Set (EuclideanSpace ℝ (Fin d))) 
 
 /-- A function satisfies a Hölder condition with constant `C` and exponent `γ` on `U` exactly
 when its Hölder seminorm on `U` is at most `C`. Evans §5.1 Def (ii) (p. 254). The converse
-Both directions are proved: a Hölder seminorm at most `C` gives `|u x - u y| ≤ C |x - y|^γ` on
-`U`, and that inequality gives a seminorm at most `C`.
+Both directions are proved: a Hölder seminorm at most `C` gives `|u x - u y| ≤ C |x - y|^γ` on `U`.
+That inequality gives a seminorm at most `C`.
 Evans assumes `0 < γ ≤ 1`. The proof does not use it and the statement keeps it. -/
 theorem holderOnWith_iff_holderSeminorm_le (_hγ : 0 < γ) (C : ℝ≥0) :
     HolderOnWith C γ u U ↔ holderSeminorm γ U u ≤ C := by
@@ -127,8 +127,8 @@ theorem holderNorm_zero (γ : ℝ≥0) :
   rw [this, hder]
 
 /-- The space `C^{0,γ}(Ū)` is the set of `u ∈ C^0(Ū)` that are bounded on `U` and satisfy a
-Hölder condition of exponent `γ` on `U`. Evans §5.1 Def (Hölder space) (p. 255), with his
-hypothesis `0 < γ ≤ 1`. The statement keeps `γ ≤ 1` as Evans's hypothesis.
+Hölder condition of exponent `γ` on `U`. Evans §5.1 Def (Hölder space) (p. 255) with his hypothesis
+`0 < γ ≤ 1`. The statement keeps `γ ≤ 1` as Evans's hypothesis.
 The proof uses `0 < γ` only. -/
 theorem mem_holderSpace_zero_iff (hγ : 0 < γ) (_hγ1 : γ ≤ 1) :
     u ∈ HolderSpace 0 γ U ↔ CkBar 0 U u ∧ supNorm U u < ⊤ ∧ ∃ C, HolderOnWith C γ u U := by

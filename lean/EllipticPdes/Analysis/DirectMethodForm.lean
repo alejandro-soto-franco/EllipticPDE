@@ -18,18 +18,18 @@ public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
 A symmetric coercive form `B` on a real Hilbert space `H` attains its minimum on the set
 `{U : ‖T U‖ = 1}`, for any compact `T : H →L[ℝ] E` into a normed space whose unit sphere the
-image meets. This is the abstract direct method of the calculus of variations, where
-compactness of the constraint map is what takes the constraint to a weak limit.
+image meets. This statement is the abstract direct method of the calculus of variations, where
+compactness of the constraint map takes the constraint to a weak limit.
 
-Three ingredients. Coercivity bounds a minimising sequence in `H`, so
+Three ingredients. Since coercivity bounds a minimising sequence in `H`,
 `EllipticPdes.Analysis.exists_weakLimit` supplies a weak limit `w`. Compactness of `T` takes a
 further subsequence to a strong limit `z` in `E`, and duality identifies `z` with `T w`, whence
-`‖T w‖ = 1`. Weak lower semicontinuity of `B`, which is the expansion of `0 ≤ B[uₖ - w, uₖ - w]`
-against `B[uₖ, w] → B[w, w]`, gives `B[w, w] ≤ inf`.
+`‖T w‖ = 1`. By the expansion of `0 ≤ B[uₖ - w, uₖ - w]` against `B[uₖ, w] → B[w, w]`, weak lower
+semicontinuity of `B` gives `B[w, w] ≤ inf`.
 
-The identification of `z` needs no adjoint, and so asks nothing of `E` beyond a norm: for a
-functional `g` on `E` the composite `g ∘ T` is a functional on `H`, Riesz names the vector it
-pairs against, and the weak convergence in `H` gives `g (T uₖ) → g (T w)`. Two elements of `E` on
+The identification of `z` needs no adjoint and so asks nothing of `E` beyond a norm. For a
+functional `g` on `E` the composite `g ∘ T` is a functional on `H`. Riesz names the vector it pairs
+against and the weak convergence in `H` gives `g (T uₖ) → g (T w)`. Two elements of `E` on
 which every functional agrees are equal.
 
 Taking `E = L²(Ω)` and `T` the Rellich embedding recovers the Rayleigh problem of
@@ -77,8 +77,8 @@ lemma bilin_sub_self (hsymm : ∀ U V : H, B U V = B V U) (U V : H) :
   ring
 
 /-- **Weak lower semicontinuity of a symmetric coercive form.** If `uₖ` converges weakly to `w`
-and `B[uₖ, uₖ]` converges to `L`, then `B[w, w] ≤ L`. Positive semidefiniteness applied to
-`uₖ - w` is the whole argument; no Cauchy-Schwarz for `B` is needed. -/
+and `B[uₖ, uₖ]` converges to `L`, then `B[w, w] ≤ L`. Positive semidefiniteness applied to `uₖ - w`
+is the whole argument. No Cauchy-Schwarz for `B` is needed. -/
 theorem bilin_le_of_weakLimit (hco : IsCoercive B) (hsymm : ∀ U V : H, B U V = B V U)
     {u : ℕ → H} {w : H} {L : ℝ}
     (hweak : ∀ v : H, Tendsto (fun k => ⟪u k, v⟫) atTop (𝓝 ⟪w, v⟫))

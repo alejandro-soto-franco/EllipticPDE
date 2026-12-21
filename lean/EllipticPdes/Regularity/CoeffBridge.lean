@@ -17,21 +17,20 @@ public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 Differential Equations* (2nd ed.), §6.3.1, Theorem 2: every entry is `Cᵏ` with a uniform bound
 on each `iteratedFDeriv`. `EllipticPdes.Regularity.IsWkInftyCoeff` states the weaker hypothesis
 that the higher interior regularity theorem here uses: weak derivatives up to order `k`,
-essentially bounded. This file connects them, so
-that a theorem proved under the `W^{k,∞}` hypothesis applies to smooth coefficients with no further
-work.
+essentially bounded. This file connects them so that a theorem proved under the `W^{k,∞}` hypothesis
+applies to smooth coefficients with no further work.
 
 The bridge needs two facts and nothing else. A classical partial derivative of a `C¹` function
-is a weak partial derivative, which is integration by parts against a compactly supported test
-function. A classical iterated partial derivative is a value of `iteratedFDeriv` on unit
-vectors, so the operator-norm bound of `IsCkCoeff` transfers to it pointwise, and a pointwise
-bound is in particular an essential bound.
+is a weak partial derivative. That fact is integration by parts against a compactly supported test
+function. Since a classical iterated partial derivative is a value of `iteratedFDeriv` on unit
+vectors, the operator-norm bound of `IsCkCoeff` transfers to it pointwise. A pointwise bound is in
+particular an essential bound.
 
 ## Iterated classical partial derivative
 
-`iterPartial f α` applies `partialD` once per entry of `α`, outermost first, so that
-`iterPartial f (l :: α) = ∂_l (iterPartial f α)`. This is the `cons` convention of
-`IsWkInftyCoeff.D`, which is what makes `iterPartial` a legal choice of `D`.
+`iterPartial f α` applies `partialD` once per entry of `α`, outermost first. It follows that
+`iterPartial f (l :: α) = ∂_l (iterPartial f α)`. The ordering is the `cons` convention of
+`IsWkInftyCoeff.D` and makes `iterPartial` a legal choice of `D`.
 
 ## Main declarations
 
@@ -57,7 +56,7 @@ variable {d : ℕ}
 /-! ### Unit vectors along a list of directions -/
 
 /-- The tuple of coordinate unit vectors named by a list of directions, in the order the list
-gives them. This is the argument `iteratedFDeriv` is evaluated at to produce an iterated
+gives them. That tuple is the argument `iteratedFDeriv` is evaluated at to produce an iterated
 partial derivative. -/
 def dirVec : (α : List (Fin d)) → Fin α.length → EuclideanSpace ℝ (Fin d)
   | [] => Fin.elim0
@@ -73,7 +72,7 @@ theorem dirVec_cons_zero (l : Fin d) (α : List (Fin d)) :
 theorem dirVec_cons_tail (l : Fin d) (α : List (Fin d)) :
     Fin.tail (dirVec (l :: α)) = dirVec α := rfl
 
-/-- Every entry of `dirVec` is a unit vector, so a multilinear bound evaluated on it loses
+/-- Since every entry of `dirVec` is a unit vector, a multilinear bound evaluated on it loses
 nothing. -/
 theorem norm_dirVec (α : List (Fin d)) (i : Fin α.length) : ‖dirVec α i‖ = 1 := by
   induction α with
@@ -126,9 +125,9 @@ theorem contDiff_iterPartial {f : EuclideanSpace ℝ (Fin d) → ℝ} :
 
 /-- **Iterated partial derivative as a value of `iteratedFDeriv`.** Applying `partialD`
 once per entry of `α` produces `iteratedFDeriv ℝ |α| f x` evaluated on the unit vectors `α`
-names. The proof peels the head with `iteratedFDeriv_succ_apply_left`, which differentiates
-the `|α|`-th derivative once more, and commutes that derivative past the evaluation at a
-fixed tuple, which is a continuous linear map. -/
+names. The proof peels the head with `iteratedFDeriv_succ_apply_left`, a lemma that differentiates
+the `|α|`-th derivative once more, and commutes that derivative past the evaluation at a fixed
+tuple. That evaluation is a continuous linear map. -/
 theorem iterPartial_eq_iteratedFDeriv {f : EuclideanSpace ℝ (Fin d) → ℝ} :
     ∀ (α : List (Fin d)) {n : ℕ}, α.length ≤ n → ContDiff ℝ ((n : ℕ) : ℕ∞) f →
       ∀ x, iterPartial f α x = iteratedFDeriv ℝ α.length f x (dirVec α) := by
@@ -173,7 +172,7 @@ theorem integrable_of_continuousOn_of_eq_zero_off_compact {W K : Set (EuclideanS
 
 /-- **Integration by parts for a `C¹` function on an open set.** For `f` of class `C¹` on an
 open set `W` and a test function `φ` supported in `W`, `∫_W f ∂ⱼφ = -∫_W (∂ⱼf) φ`. The compact
-support of `φ` leaves no boundary term, and `f` need only be differentiable on that support. -/
+support of `φ` leaves no boundary term and `f` need only be differentiable on that support. -/
 theorem setIntegral_mul_partialD_eq_neg {W : Set (EuclideanSpace ℝ (Fin d))} (hW : IsOpen W)
     {f : EuclideanSpace ℝ (Fin d) → ℝ} (hf : ContDiffOn ℝ 1 f W)
     {φ : EuclideanSpace ℝ (Fin d) → ℝ} (hφc : ContDiff ℝ (⊤ : ℕ∞) φ)
@@ -220,13 +219,12 @@ theorem hasWeakPartial_partialD {f : EuclideanSpace ℝ (Fin d) → ℝ}
 /-! ### Bridge -/
 
 /-- **`Cᵏ` coefficient bundle as a `W^{k,∞}` bundle.** The classical iterated
-partial derivatives serve as the weak derivative family, each step is integration by parts,
+partial derivatives are the weak derivative family, each step is integration by parts,
 and the pointwise `iteratedFDeriv` bound of `IsCkCoeff` is in particular an essential bound.
 
 The `W^{k,∞}` hypothesis is therefore no stronger than that of Evans, *Partial Differential
-Equations* (2nd ed.), §6.3.1, Theorem 2 as far as the coefficients go, and a result proved under
-`IsWkInftyCoeff` applies
-to smooth coefficients through this map. -/
+Equations* (2nd ed.), §6.3.1, Theorem 2 as far as the coefficients go. A result proved under
+`IsWkInftyCoeff` applies to smooth coefficients through this map. -/
 def IsCkCoeff.toIsWkInftyCoeff {A : EllipticCoeff d} {k : ℕ} (hA : IsCkCoeff A k) :
     IsWkInftyCoeff A k where
   D α i j := iterPartial (fun x => A.a x i j) α

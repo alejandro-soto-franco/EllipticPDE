@@ -17,7 +17,7 @@ connected, open domain with `C¹` boundary, one constant bounds the `L²` distan
 `W^{1,2}(Ω)` from its mean by the `L²` norm of its gradient. `graphTransfer` sends `W^{1,2}(Ω)` into
 `W^{1,2}` of the Euclidean image, where `H1Graph.Internal.exists_const_le_haar` gives a class
 almost everywhere equal to a constant within `C ‖∇v‖` of the image. The inverse of `transferLp` is
-an isometry and takes that class to a class almost everywhere equal to the same constant, and the
+an isometry and takes that class to a class almost everywhere equal to the same constant. The
 gradient norm grows by at most `‖L.symm‖` under the transfer. `L2Mean.norm_sub_mean_le_of_exists`
 then puts the mean in place of the constant.
 

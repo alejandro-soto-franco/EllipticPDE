@@ -17,9 +17,10 @@ the eigenvalues sit and how large the eigenspaces are both follow from what is a
 hand.
 
 Positivity is the Rayleigh bound: `principalEigenvalue_le_of_weak_eigenvector` places every weak
-eigenvalue above `λ₁`, and `principalEigenvalue_pos` places `λ₁` above the coercivity constant.
+eigenvalue above `λ₁`. Also `principalEigenvalue_pos` places `λ₁` above the coercivity constant.
 Finite multiplicity is the compactness of the solution operator, through Mathlib's
-`ContinuousLinearMap.finite_dimensional_eigenspace`, which the Rellich embedding supplies.
+`ContinuousLinearMap.finite_dimensional_eigenspace`. The Rellich embedding supplies that
+compactness.
 
 ## Main declarations
 
@@ -28,7 +29,7 @@ Finite multiplicity is the compactness of the solution operator, through Mathlib
   eigenvalue of the solution operator is finite dimensional.
 * `EllipticPdes.Sobolev.dirichlet_eigenvalue_pos_of_bounded` and
   `EllipticPdes.Sobolev.dirichlet_finiteDimensional_eigenspace_of_bounded`: the two at `-Δ` on a
-  bounded domain, with boundedness the only hypothesis beyond the eigenpair.
+  bounded domain, where boundedness is the only hypothesis beyond the eigenpair.
 
 ## References
 
@@ -52,7 +53,8 @@ variable {V L : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Complet
 
 omit [CompleteSpace V] [CompleteSpace L] in
 /-- **Every weak eigenvalue is positive.** A nonzero weak eigenvector has eigenvalue at least
-the principal eigenvalue, which exceeds the coercivity constant over `‖emb‖ ^ 2`. -/
+the principal eigenvalue. The principal eigenvalue exceeds the coercivity constant over
+`‖emb‖ ^ 2`. -/
 theorem weak_eigenvalue_pos (hco : IsCoercive B) (hne : ∃ W : V, emb W ≠ 0)
     {lam : ℝ} {U : V} (hU : U ≠ 0)
     (heig : ∀ W : V, B U W = lam * ⟪emb U, emb W⟫) : 0 < lam :=
@@ -75,7 +77,7 @@ open EllipticPdes.Analysis
 variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))} {B : H01 Ω →L[ℝ] H01 Ω →L[ℝ] ℝ}
 
 /-- **Every weak Dirichlet eigenvalue is positive.** A nonzero weak eigenfunction has eigenvalue
-at least `λ₁`, and `λ₁` exceeds the coercivity constant. -/
+at least `λ₁`. The eigenvalue `λ₁` exceeds the coercivity constant. -/
 theorem weak_eigenvalue_pos (hco : IsCoercive B) (hne : ∃ V : H01 Ω, embL2 Ω V ≠ 0)
     {lam : ℝ} {U : H01 Ω} (hU : U ≠ 0)
     (heig : ∀ V : H01 Ω, B U V = lam * ⟪embL2 Ω U, embL2 Ω V⟫) : 0 < lam :=
@@ -88,8 +90,7 @@ theorem solOp_finiteDimensional_eigenspace (hco : IsCoercive B)
     FiniteDimensional ℝ (Module.End.eigenspace (solOp B hco : Module.End ℝ (L2D Ω)) μ) :=
   Variational.solOp_finiteDimensional_eigenspace (embL2 Ω) hco hRellich hμ
 
-/-- **Positivity at `-Δ` on a bounded domain**, with the Poincaré inequality supplying
-coercivity. -/
+/-- **Positivity at `-Δ` on a bounded domain.** The Poincaré inequality supplies coercivity. -/
 theorem dirichlet_eigenvalue_pos_of_bounded {n : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin (n + 1))))
     (hΩb : Bornology.IsBounded Ω) (hne : ∃ V : H01 Ω, embL2 Ω V ≠ 0)
     {lam : ℝ} {U : H01 Ω} (hU : U ≠ 0)

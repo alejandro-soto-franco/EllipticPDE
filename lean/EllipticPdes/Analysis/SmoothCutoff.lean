@@ -14,7 +14,7 @@ public import Mathlib.Topology.Compactness.Compact
 # Smooth cutoffs on a finite-dimensional space
 
 A compact set `K` inside an open set `U` of a finite-dimensional real normed space has a smooth
-function equal to one on `K`, with compact support inside `U`, and with values in `[0, 1]`.
+function that equals one on `K`, has compact support inside `U` and takes values in `[0, 1]`.
 -/
 
 @[expose] public section

@@ -13,26 +13,26 @@ public import EllipticPdes.Embedding.SobolevLadder
 # Hölder continuity at a general base exponent
 
 `EllipticPdes.Embedding.contDiffOn_holder_of_gradClosed` runs the ladder from `L²` and reads
-the Hölder exponent off Morrey's inequality at the exponent the ladder reaches. Morrey is already
-stated for every exponent above the dimension, and the rung count and the landing exponent are
-already free there, so the base exponent is the only thing left at `2`. This file frees it, which
-is the second case of Evans, *Partial Differential Equations*, §5.6.3 Theorem 6, at the
+the Hölder exponent off Morrey's inequality at the exponent the ladder reaches. Since Morrey is
+already stated for every exponent above the dimension and the rung count and the landing exponent
+are already free there, the base exponent is the only thing left at `2`. This file frees it. The
+result is the second case of Evans, *Partial Differential Equations*, §5.6.3 Theorem 6, at the
 exponent it quantifies over.
 
 ## Landing exponent
 
-Running `s` rungs from `p₀` lands at the reciprocal `1/p₀ - s/d`, and Morrey at that exponent
-gives the Hölder exponent `1 - d/P = s + 1 - d/p₀`. At `s = ⌊d/p₀⌋` that is the
-`⌊n/p⌋ + 1 - n/p` of the cited statement. When `d/p₀` is an integer the reciprocal reaches `0`,
-the ladder reaches every finite exponent, and the Hölder exponent is free in `(0,1)`, which is
-the other case that statement separates out.
+Running `s` rungs from `p₀` lands at the reciprocal `1/p₀ - s/d`. Morrey at that exponent gives the
+Hölder exponent `1 - d/P = s + 1 - d/p₀`. At `s = ⌊d/p₀⌋` that is the
+`⌊n/p⌋ + 1 - n/p` of the cited statement. When `d/p₀` is an integer the reciprocal reaches `0`. The
+ladder then reaches every finite exponent and the Hölder exponent is free in `(0,1)`. That situation
+is the other case that statement separates out.
 
 ## Main declarations
 
 * `EllipticPdes.Embedding.exists_holderOnWith_of_gradClosed_general`: the Hölder clause at a
   general base exponent.
-* `EllipticPdes.Embedding.morreyExponent_eq_ladder`: the exponent it lands on is the one the
-  cited statement names.
+* `EllipticPdes.Embedding.morreyExponent_eq_ladder`: the exponent it lands on is that named by the
+  cited statement.
 * `EllipticPdes.Embedding.exists_nnreal_morreyExponent_eq`: every Hölder exponent in `(0, 1)` is
   a Morrey exponent.
 * `EllipticPdes.Embedding.exists_holderOnWith_of_gradClosed_even`: the free Hölder exponent in
@@ -55,8 +55,8 @@ namespace EllipticPdes.Embedding
 variable {d : ℕ}
 
 /-- **Hölder clause at a general base exponent.** The ladder run for `s` rungs from `L^{p₀}`
-lands at any `P` the reciprocal relation `1/p₀ - s/d ≤ 1/P` admits, and Morrey at `P > d` reads
-off the exponent `1 - d/P`. -/
+lands at any `P` the reciprocal relation `1/p₀ - s/d ≤ 1/P` admits. Morrey at `P > d` then reads off
+the exponent `1 - d/P`. -/
 theorem exists_holderOnWith_of_gradClosed_general (hd : 1 < d) (c : EuclideanSpace ℝ (Fin d))
     {r R : ℝ} (hr : 0 < r) (hrR : r < R)
     {ι : Type*} {F : ι → EuclideanSpace ℝ (Fin d) → ℝ} {nxt : ι → Fin d → ι}
@@ -90,8 +90,8 @@ theorem exists_holderOnWith_of_gradClosed_general (hd : 1 < d) (c : EuclideanSpa
   exact ⟨w, hwae, ⟨_, hwhol⟩⟩
 
 /-- **Agreement of the ladder's exponent with the cited one.** At the landing
-reciprocal `1/P = 1/p₀ - s/d`, Morrey's exponent is `s + 1 - d/p₀`, which at `s = ⌊d/p₀⌋` is the
-`⌊n/p⌋ + 1 - n/p` of Evans §5.6.3 Theorem 6. -/
+reciprocal `1/P = 1/p₀ - s/d`, Morrey's exponent is `s + 1 - d/p₀`. At `s = ⌊d/p₀⌋` that exponent is
+the `⌊n/p⌋ + 1 - n/p` of Evans §5.6.3 Theorem 6. -/
 theorem morreyExponent_eq_ladder (hd : 0 < d) {p₀ P : ℝ≥0} {s : ℕ}
     (hp₀ : 0 < (p₀ : ℝ)) (hPd : (d : ℝ) ≤ (P : ℝ))
     (hP : (P : ℝ)⁻¹ = (p₀ : ℝ)⁻¹ - (s : ℝ) * (d : ℝ)⁻¹) :
@@ -125,11 +125,11 @@ theorem exists_nnreal_morreyExponent_eq (hd : 0 < d) {γ : ℝ≥0} (hγ0 : 0 < 
   field_simp
   ring
 
-/-- **Free Hölder exponent in even dimension.** When `d/2` is an integer, which at `p = 2`
-is the case `n/p ∈ ℕ` of Evans §5.6.3 Theorem 6, the ladder reaches every finite exponent, so the
-Hölder exponent may be
-any value in `(0,1)`. In odd dimension the reciprocal `1/2 - ⌊d/2⌋/d = 1/(2d)` caps the exponent
-at `2d` and the Hölder exponent at `1/2`, which is the other case of that theorem. -/
+/-- **Free Hölder exponent in even dimension.** When `d/2` is an integer, the ladder reaches every
+finite exponent and the Hölder exponent may therefore be any value in `(0,1)`. At `p = 2` this is
+the case `n/p ∈ ℕ` of Evans §5.6.3 Theorem 6. In odd dimension the reciprocal
+`1/2 - ⌊d/2⌋/d = 1/(2d)` caps the exponent at `2d` and the Hölder exponent at `1/2`. Odd dimension
+is the other case of that theorem. -/
 theorem exists_holderOnWith_of_gradClosed_even (hd : 0 < d) (hdeven : 2 * (d / 2) = d)
     (c : EuclideanSpace ℝ (Fin d)) {r R : ℝ} (hr : 0 < r) (hrR : r < R)
     {ι : Type*} {F : ι → EuclideanSpace ℝ (Fin d) → ℝ} {nxt : ι → Fin d → ι}

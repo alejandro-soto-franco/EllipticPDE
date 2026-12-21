@@ -19,25 +19,24 @@ analysis.
 
 Two observations do the work.
 
-* **Agreement of the local representatives on their overlap.** Both are continuous on the
-  intersection of their balls, which is open, and agree almost everywhere with the same class
-  there. A nonempty open set has positive Lebesgue measure, so two continuous functions agreeing
-  almost everywhere on one agree on it.
+* **Agreement of the local representatives on their overlap.** Both are continuous on the open
+  intersection of their balls and agree almost everywhere with the same class there. Since a
+  nonempty open set has positive Lebesgue measure, two continuous functions agreeing almost
+  everywhere on one agree on it.
 * **So no gluing is needed.** Sending `x` to the value at `x` of the representative attached to
   `x` itself already agrees with every local representative on all of that representative's
-  ball, by the previous point. Smoothness is then local, and the almost everywhere identity
-  follows from a countable subcover.
+  ball, by the previous point. Smoothness is then local and the almost everywhere identity follows
+  from a countable subcover.
 
 ## Main declarations
 
 * `eqOn_of_ae_eq_of_continuousOn`: continuous functions agreeing almost everywhere on an open
   set agree on it.
 * `exists_contDiffOn_of_locally_ae`: local smooth representatives assemble into one.
-* `exists_contDiffOn_of_compact_ae`: the same, with the local hypothesis stated over compact
-  subsets rather than open balls, which is the shape a bootstrap run on a compact exhaustion
-  supplies.
-* `exists_contDiffOn_of_closedBall_ae`: the same, stated over closed balls, which is what a
-  bootstrap such as `interior_smooth` supplies directly.
+* `exists_contDiffOn_of_compact_ae`: the same with the local hypothesis stated over compact subsets.
+  A bootstrap run on a compact exhaustion supplies that shape.
+* `exists_contDiffOn_of_closedBall_ae`: the same, stated over closed balls. A bootstrap such as
+  `interior_smooth` supplies that hypothesis directly.
 -/
 
 @[expose] public section
@@ -51,8 +50,7 @@ namespace EllipticPdes.Regularity
 variable {d : ℕ}
 
 /-- **Almost everywhere equality upgrades to equality for continuous functions on an open set.**
-Where they differ at a point they differ on an open neighbourhood, which has positive Lebesgue
-measure. -/
+Where they differ at a point they differ on an open neighbourhood of positive Lebesgue measure. -/
 theorem eqOn_of_ae_eq_of_continuousOn {W : Set (EuclideanSpace ℝ (Fin d))} (hW : IsOpen W)
     {f g : EuclideanSpace ℝ (Fin d) → ℝ} (hf : ContinuousOn f W) (hg : ContinuousOn g W)
     (hae : f =ᵐ[volume.restrict W] g) : Set.EqOn f g W := by
@@ -77,8 +75,9 @@ open ball inside `U` on which some smooth function agrees almost everywhere with
 single smooth function does so on all of `U`.
 
 No gluing construction appears. The value at `x` is taken from the representative attached to
-`x`, and `eqOn_of_ae_eq_of_continuousOn` makes that choice agree with every other representative
-on all of its own ball, which is what turns pointwise selection into a locally smooth function. -/
+`x`. The lemma `eqOn_of_ae_eq_of_continuousOn` makes that choice agree with every other
+representative on all of its own ball so that pointwise selection becomes a locally smooth
+function. -/
 theorem exists_contDiffOn_of_locally_ae {U : Set (EuclideanSpace ℝ (Fin d))} (hUo : IsOpen U)
     (u : EuclideanSpace ℝ (Fin d) → ℝ)
     (h : ∀ x ∈ U, ∃ B : Set (EuclideanSpace ℝ (Fin d)), IsOpen B ∧ x ∈ B ∧ B ⊆ U ∧
@@ -143,9 +142,9 @@ theorem exists_contDiffOn_of_locally_ae {U : Set (EuclideanSpace ℝ (Fin d))} (
 /-- **Local smooth representatives on compact sets assemble into one.** A version of
 `exists_contDiffOn_of_locally_ae` whose local hypothesis is stated over compact subsets of `U`
 rather than open balls: if every compact `V ⊆ U` has a smooth representative agreeing with `u`
-almost everywhere on the interior of `V`, then a single smooth function does so on all of `U`.
-This is the shape a bootstrap run on a compact exhaustion, such as `interior_smooth`, supplies
-its conclusion in, one exhaustion piece at a time, with nothing relating two different pieces;
+almost everywhere on the interior of `V`, then a single smooth function does so on all of `U`. A
+bootstrap run on a compact exhaustion, such as `interior_smooth`, supplies its conclusion in this
+shape, one exhaustion piece at a time and with nothing relating two different pieces. The result
 `interior_smooth_global` glues them through this lemma into one representative on the whole
 region. -/
 theorem exists_contDiffOn_of_compact_ae {U : Set (EuclideanSpace ℝ (Fin d))} (hUo : IsOpen U)
@@ -166,9 +165,9 @@ theorem exists_contDiffOn_of_compact_ae {U : Set (EuclideanSpace ℝ (Fin d))} (
     Metric.ball_subset_closedBall.trans hcl, v, hvc.mono hBint, ?_⟩
   exact hvae.filter_mono (ae_mono (Measure.restrict_mono hBint le_rfl))
 
-/-- A version of `exists_contDiffOn_of_compact_ae` asking only for closed balls, which is what
-the local hypotheses of a difference-quotient bootstrap supply directly, with no compact set to
-name first. -/
+/-- A version of `exists_contDiffOn_of_compact_ae` asking only for closed balls. The local
+hypotheses of a difference-quotient bootstrap supply closed balls directly and no compact set has to
+be named first. -/
 theorem exists_contDiffOn_of_closedBall_ae {U : Set (EuclideanSpace ℝ (Fin d))} (hUo : IsOpen U)
     (u : EuclideanSpace ℝ (Fin d) → ℝ)
     (h : ∀ x r, 0 < r → Metric.closedBall x r ⊆ U →

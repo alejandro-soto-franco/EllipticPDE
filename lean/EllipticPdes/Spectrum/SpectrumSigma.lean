@@ -14,7 +14,7 @@ public import EllipticPdes.Spectrum.GardingSigma
 
 The Euclidean instance of the abstract exceptional set (`GardingSigma.lean`): the set
 `Σ = {λ : γ/(γ+λ) is an eigenvalue of opK}` of `Op.gardingForm Ω` is countable with finite
-intersections with every `Set.Iic C`, and `λ ∉ Σ` holds exactly when the weak problem
+intersections with every `Set.Iic C`. Also `λ ∉ Σ` holds exactly when the weak problem
 `Lu = λu + f` is uniquely solvable for every right-hand side. The `∫ f · v₀` shapes of the
 statements come from `L2.real_inner_eq_integral`.
 -/

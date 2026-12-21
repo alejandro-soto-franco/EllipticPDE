@@ -16,13 +16,13 @@ public import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
 
 On a finite-dimensional real normed space `E` of dimension `d` with an additive Haar measure
 `μ`, a compactly supported function `w : E → F` into a finite-dimensional normed space whose weak
-Fréchet derivative `G` lies in `Lᵖ` (with `1 ≤ p`, `0 < d`) lies in `Lᵖ'` for `1/p' = 1/p - 1/d`,
-and `‖w‖_{Lᵖ'} ≤ K ‖G‖_{Lᵖ}` with a constant depending only on `E`, `F`, `μ` and `p`.
+Fréchet derivative `G` lies in `Lᵖ` (with `1 ≤ p`, `0 < d`) lies in `Lᵖ'` for `1/p' = 1/p - 1/d` and
+satisfies `‖w‖_{Lᵖ'} ≤ K ‖G‖_{Lᵖ}` with a constant depending only on `E`, `F`, `μ` and `p`.
 
-Mathlib's `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq` asks for `ContDiff ℝ 1`. A weak
-derivative reaches it through mollification: the derivative of `ρₙ ⋆ w` is `ρₙ ⋆ G`, Young's
-inequality keeps its `Lᵖ` seminorm below that of `G`, and Fatou's lemma passes the bound to the
-almost everywhere limit.
+Mathlib's `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq` asks for `ContDiff ℝ 1`. A weak derivative
+reaches it through mollification. Since the derivative of `ρₙ ⋆ w` is `ρₙ ⋆ G`, Young's inequality
+keeps its `Lᵖ` seminorm below that of `G` and Fatou's lemma passes the bound to the almost
+everywhere limit.
 
 ## Main declarations
 
@@ -45,7 +45,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-- **Gagliardo-Nirenberg-Sobolev inequality for a compactly supported weak derivative.** If
 `w : E → F` has compact support and a weak Fréchet derivative `G` on the whole space with `G` in
-`Lᵖ`, then `w` lies in `Lᵖ'` for `1/p' = 1/p - 1/d`, with `‖w‖_{Lᵖ'} ≤ K ‖G‖_{Lᵖ}` for a
+`Lᵖ`, then `w` lies in `Lᵖ'` for `1/p' = 1/p - 1/d` and satisfies `‖w‖_{Lᵖ'} ≤ K ‖G‖_{Lᵖ}` for a
 constant `K` independent of `w` and `G`. -/
 theorem exists_eLpNorm_le_of_hasWeakFDerivOn_top {d : ℕ} (hE : finrank ℝ E = d) (hd : 0 < d)
     {p p' : ℝ≥0} (hp : 1 ≤ p) (hpp' : (p' : ℝ)⁻¹ = (p : ℝ)⁻¹ - (d : ℝ)⁻¹) :
@@ -87,8 +87,8 @@ theorem exists_eLpNorm_le_of_hasWeakFDerivOn_top {d : ℕ} (hE : finrank ℝ E =
 
 omit [μ.IsAddHaarMeasure] [FiniteDimensional ℝ F] in
 /-- **The cut-off weak derivative in `Lᵖ`.** For a cutoff `η` with `|η| ≤ 1`, `‖Dη‖ ≤ M` and
-support in a measurable set `B`, the weak derivative `η G + Dη ⊗ v` of `η v`, which vanishes off
-`B`, has `Lᵖ` seminorm at most `‖G‖_{Lᵖ(B)} + M ‖v‖_{Lᵖ(B)}`. -/
+support in a measurable set `B`, the weak derivative `η G + Dη ⊗ v` of `η v` that vanishes off `B`
+has `Lᵖ` seminorm at most `‖G‖_{Lᵖ(B)} + M ‖v‖_{Lᵖ(B)}`. -/
 theorem eLpNorm_cutoff_deriv_le {B : Set E} (hB : MeasurableSet B) {η : E → ℝ} {M : ℝ≥0}
     (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη1 : ∀ x, ‖η x‖ ≤ 1) (hM : ∀ x, ‖fderiv ℝ η x‖ ≤ M)
     (hηB : tsupport η ⊆ B) {p : ℝ≥0∞} (hp : 1 ≤ p) {v : E → F} {G : E → E →L[ℝ] F}
@@ -125,9 +125,9 @@ theorem eLpNorm_cutoff_deriv_le {B : Set E} (hB : MeasurableSet B) {η : E → �
               exact mul_le_mul_of_nonneg_right (hM x) (norm_nonneg _)) p
       _ = M * eLpNorm v p (μ.restrict B) := by rw [ENNReal.ofReal_coe_nnreal]
 
-/-- **The Sobolev conjugate bound on a ball.** Let `v : E → F` and `G` lie in `Lᵖ` of the ball
-`ball c R`, with `G` the weak Fréchet derivative of `v` there. Then for `r < R`, `v` lies in `Lᵖ'`
-of the smaller ball `ball c r`, `1/p' = 1/p - 1/d`, and
+/-- **The Sobolev conjugate bound on a ball.** Let `v : E → F` and `G` lie in `Lᵖ` over the ball
+`ball c R`, where `G` is the weak Fréchet derivative of `v` there. Then for `r < R` and
+`1/p' = 1/p - 1/d`, `v` lies in `Lᵖ'` of the smaller ball `ball c r` and
 `‖v‖_{Lᵖ'(ball c r)} ≤ K (‖v‖_{Lᵖ(ball c R)} + ‖G‖_{Lᵖ(ball c R)})` for a constant `K`
 independent of `v` and `G`. -/
 theorem exists_eLpNorm_le_of_hasWeakFDerivOn_ball {d : ℕ} (hE : finrank ℝ E = d) (hd : 0 < d)

@@ -16,7 +16,7 @@ The differentiated-equation identity (Evans, *Partial Differential Equations* (2
 §6.3.1, Theorem 2) needs one order of differentiability beyond the interior `H²` estimate:
 the coefficient gradient `∂_ℓ aᵢⱼ` must itself be treated as a `C¹` weight. This file bundles
 that hypothesis as `IsC2Coeff`, a mixin on top of `EllipticCoeff` one derivative order above
-`IsC1Coeff` (a mechanical copy of `CoeffC1.lean`), leaving every existing consumer of
+`IsC1Coeff` (a mechanical copy of `CoeffC1.lean`) and leaves every existing consumer of
 `EllipticCoeff` and `IsC1Coeff` untouched.
 -/
 
@@ -34,8 +34,8 @@ open EllipticPdes.Sobolev
 variable {d : ℕ}
 
 /-- A `C²` ellipticity bundle: every coefficient entry is twice continuously differentiable
-with uniform bounds `A1` on the first and `A2` on the second derivatives. Layered on
-`EllipticCoeff`, leaving every existing consumer untouched (as `IsC1Coeff` is). -/
+with uniform bounds `A1` on the first and `A2` on the second derivatives. Layered on `EllipticCoeff`
+and leaving every existing consumer untouched (as `IsC1Coeff` is). -/
 structure IsC2Coeff (A : EllipticCoeff d) where
   /-- Every coefficient entry is twice continuously differentiable. -/
   contDiff : ∀ i j, ContDiff ℝ 2 (fun x => A.a x i j)

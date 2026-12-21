@@ -13,8 +13,8 @@ public import EllipticPdes.Spectrum.RellichGeneral
 # The Rellich-Kondrachov theorem for any additive Haar measure
 
 An additive Haar measure `μ` on a finite-dimensional real inner product space is `c • volume` for
-a positive `c : ℝ≥0` (`MeasureTheory.Measure.isAddLeftInvariant_eq_smul`). Rescaling the measure
-preserves compactness of the embedding (`H1Graph.embL2_isCompact_smul`), so the theorem for
+a positive `c : ℝ≥0` (`MeasureTheory.Measure.isAddLeftInvariant_eq_smul`). Since rescaling the
+measure preserves compactness of the embedding (`H1Graph.embL2_isCompact_smul`), the theorem for
 `volume` (`H1Graph.embL2_isCompact`) gives the theorem for `μ`.
 
 ## Main declarations

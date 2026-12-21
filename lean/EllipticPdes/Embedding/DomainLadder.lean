@@ -19,24 +19,24 @@ iteration.
 
 `EllipticPdes.Embedding.memLp_of_gradClosed_general` runs the same iteration on a ball inside a
 ball, each rung shrinking the domain because the whole-space inequality is fed through a cutoff.
-On a bounded domain with `C¹` boundary the extension operator supplies the cutoff once and for
-all, so no rung shrinks anything and the estimate is on `Ω` throughout. That is what makes a
-constant possible: one number, depending on the domain, the dimension, the base exponent, the
-rung count and the target exponent, takes a uniform `L^{p₀}` bound on the family to an `L^q`
+On a bounded domain with `C¹` boundary the extension operator supplies the cutoff once and for all.
+No rung then shrinks anything and the estimate is on `Ω` throughout. A constant is therefore
+possible: one number that depends on the domain, the dimension, the base exponent, the rung count
+and the target exponent takes a uniform `L^{p₀}` bound on the family to an `L^q`
 bound on the member.
 
 ## Two regimes of a rung
 
-The step onto the target `q` consumes the exponent `p` with `1/p = 1/q + 1/d`, which is
+The step onto the target `q` consumes the exponent `p` with `1/p = 1/q + 1/d`. That exponent is
 admissible when `1/q + 1/d ≤ 1`. Below that the target sits under the conjugate exponent and one
-rung from `p₀` overshoots it; the exponent is then lowered onto the target by the finite measure
+rung from `p₀` overshoots it. The exponent is then lowered onto the target by the finite measure
 of the domain, at the price of a factor `|Ω|^{1/q - 1/P}` the constant absorbs. Both regimes are
 what `EllipticPdes.Embedding.memLp_of_gradClosed_general` separates on a ball.
 
 ## Main declarations
 
-* `EllipticPdes.Embedding.exists_const_memLp_of_gradClosed_domain`: the ladder on the domain,
-  with a constant taken before the family.
+* `EllipticPdes.Embedding.exists_const_memLp_of_gradClosed_domain`: the ladder on the domain with a
+  constant taken before the family.
 
 ## References
 
@@ -58,10 +58,10 @@ variable {d : ℕ}
 
 /-- **Sobolev ladder on a bounded domain with `C¹` boundary and its constant.** Let `F`
 assign a class to each index of `ι`, let `nxt i k` name a weak `k`-derivative of `F i` on `Ω`,
-and let `dep` record how far an index sits above the root, so that differentiating adds at most
-one. At rung `s` with `p₀ s ≤ d`, one constant takes a uniform `L^{p₀}` bound on the members of
+and let `dep` record how far an index sits above the root in such a way that differentiating adds at
+most one. At rung `s` with `p₀ s ≤ d`, one constant takes a uniform `L^{p₀}` bound on the members of
 depth at most `m` to an `L^q` bound on every member of depth at most `m - s`, for any `q ≥ p₀`
-whose reciprocal is at least `1/p₀ - s/d`. This is the embedding's case (i), read on a
+whose reciprocal is at least `1/p₀ - s/d`. The statement is the embedding's case (i), read on a
 family closed under weak differentiation with a depth function in place of `D^α u`. -/
 theorem exists_const_memLp_of_gradClosed_domain (hd : 1 < d)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)

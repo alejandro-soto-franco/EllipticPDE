@@ -23,11 +23,10 @@ mollification that the rule needs, for a measurable weight.
 
 * The sup bound holds with measurability alone: an essential bound makes the convolution
   integrand integrable.
-* The derivative of the mollification is the mollification of the *weak* derivative. This is
-  where the weak hypothesis does the work: the classical proof moves the derivative from the
-  kernel back onto the weight by integration by parts, and `HasWeakPartial` is that
-  integration-by-parts identity, applied to the reflected kernel `t ↦ ρ (x - t)`, which is a
-  legitimate test function.
+* The derivative of the mollification is the mollification of the *weak* derivative. Here the weak
+  hypothesis is used: the classical proof moves the derivative from the kernel back onto the weight
+  by integration by parts. Applied to the reflected kernel `t ↦ ρ (x - t)`, a legitimate test
+  function, `HasWeakPartial` is that integration-by-parts identity.
 
 ## Main declarations
 
@@ -51,7 +50,7 @@ open EllipticPdes.Sobolev
 variable {d : ℕ}
 
 /-- The scalar convolution written as an integral. `convolution_def` states it with the
-`lsmul` action; over `ℝ` that action is multiplication. -/
+`lsmul` action. Over `ℝ` that action is multiplication. -/
 theorem convolution_lsmul_apply (F K : EuclideanSpace ℝ (Fin d) → ℝ)
     (y : EuclideanSpace ℝ (Fin d)) :
     (F ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] K) y
@@ -63,7 +62,7 @@ theorem convolution_lsmul_apply (F K : EuclideanSpace ℝ (Fin d) → ℝ)
 /-! ### Sup bound with no continuity assumed -/
 
 /-- **Sup bound for a mollification of an essentially bounded weight.** If `h` is measurable and
-bounded by `M` almost everywhere, and `ρ` is a non-negative continuous compactly supported kernel
+bounded by `M` almost everywhere and `ρ` is a non-negative continuous compactly supported kernel
 of unit mass, then `h ⋆ ρ` is bounded by `M` at every point.
 
 Continuity of `h` is unused. It entered the `C¹` version only to make the integrand
@@ -114,14 +113,14 @@ theorem abs_convolution_le_of_measurable
 
 /-! ### Derivative of a mollification from the weak derivative -/
 
-/-- **Reflected kernel as a test function.** For a smooth compactly supported `ρ`, the map
-`t ↦ ρ (x - t)` is smooth with compact support, so `HasWeakPartial` may be applied to it. -/
+/-- **Reflected kernel as a test function.** Since the map `t ↦ ρ (x - t)` is smooth with compact
+support for a smooth compactly supported `ρ`, `HasWeakPartial` may be applied to it. -/
 theorem contDiff_reflect {ρ : EuclideanSpace ℝ (Fin d) → ℝ} (hρcd : ContDiff ℝ (⊤ : ℕ∞) ρ)
     (x : EuclideanSpace ℝ (Fin d)) : ContDiff ℝ (⊤ : ℕ∞) (fun t => ρ (x - t)) :=
   hρcd.comp (contDiff_const.sub contDiff_id)
 
 /-- The classical partial derivative of the reflected kernel is the reflection of the partial
-derivative, with a sign: `∂_ℓ (t ↦ ρ (x - t)) = -(∂_ℓ ρ) (x - t)`. -/
+derivative with a sign: `∂_ℓ (t ↦ ρ (x - t)) = -(∂_ℓ ρ) (x - t)`. -/
 theorem partialD_reflect {ρ : EuclideanSpace ℝ (Fin d) → ℝ} (hρcd : ContDiff ℝ (⊤ : ℕ∞) ρ)
     (ℓ : Fin d) (x t : EuclideanSpace ℝ (Fin d)) :
     partialD ℓ (fun s => ρ (x - s)) t = -(partialD ℓ ρ) (x - t) := by
@@ -138,10 +137,10 @@ theorem partialD_reflect {ρ : EuclideanSpace ℝ (Fin d) → ℝ} (hρcd : Cont
 derivative.** For `a` with weak `ℓ`-derivative `a'` and a smooth compactly supported kernel `ρ`,
 `∂_ℓ (a ⋆ ρ) = a' ⋆ ρ`.
 
-The derivative first passes to the kernel, `∂_ℓ (a ⋆ ρ) = a ⋆ ∂_ℓ ρ`, which needs only local
-integrability of `a`. Moving it back onto `a` is where the `C¹` proof integrates by parts, and
-here it is the hypothesis: `HasWeakPartial` applied to the reflected kernel `t ↦ ρ (x - t)`
-states exactly that identity, and `partialD_reflect` supplies the sign. -/
+The derivative first passes to the kernel, `∂_ℓ (a ⋆ ρ) = a ⋆ ∂_ℓ ρ`. This step needs only local
+integrability of `a`. Moving it back onto `a` is where the `C¹` proof integrates by parts. Here that
+step is the hypothesis: `HasWeakPartial` applied to the reflected kernel `t ↦ ρ (x - t)` states
+exactly that identity and `partialD_reflect` supplies the sign. -/
 theorem partialD_convolution_eq_of_hasWeakPartial {ℓ : Fin d}
     {a a' : EuclideanSpace ℝ (Fin d) → ℝ} (haLI : LocallyIntegrable a volume)
     (ha : HasWeakPartial ℓ a a')

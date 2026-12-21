@@ -16,26 +16,26 @@ public import EllipticPdes.Extension.BoundaryChart
 
 The proof of Evans §5.4 Theorem 1 glues a local extension for each chart: a class on the
 chart's neighbourhood agreeing with the original on the part of the domain that neighbourhood
-meets. This file proves that statement, which is the whole content of the local step once the
-chart is in hand.
+meets. This file proves that statement. That statement is the whole content of the local step once
+the chart is in hand.
 
 The extension is the composite of four linear maps on pairs of a class and a gradient: a cutoff
 between two balls makes the class reach the whole region above the chart's graph, the rigid
-motion of the chart takes it into the coordinates the graph is written in, the reflection
-extends it across the graph, and the motion takes the result back. Each map is linear by
-construction, so the extension is linear in the class. Evans works with a function smooth up to
-the boundary and reads the chain rule off it; here every step is a weak gradient.
+motion of the chart takes it into the coordinates the graph is written in, the reflection extends it
+across the graph and the motion takes the result back. Since each map is linear by construction, the
+extension is linear in the class. Evans works with a function smooth up to
+the boundary and reads the chain rule off it. Here every step is a weak gradient.
 
-Two points where the statement is narrower than the machinery. The chart asks nothing of the
-gradient of its graph, as Evans' definition does not, so the construction runs on the truncated
-graph `truncatedGraph`, whose region agrees with the chart's on exactly the ball in play. The
-conclusion is on a ball strictly inside the chart's, which is where the cutoff is one, and is
-what a partition of unity subordinate to the cover asks for anyway.
+Two points where the statement is narrower than the machinery. Since the chart asks nothing of the
+gradient of its graph, as Evans' definition does not, the construction runs on the truncated graph
+`truncatedGraph`, whose region agrees with the chart's on exactly the ball in play. The conclusion
+is on a ball strictly inside the chart's, where the cutoff is one. Such a conclusion is what a
+partition of unity subordinate to the cover asks for anyway.
 
 ## Constant before the class
 
-Clause (iii) of the theorem asks for a constant quantified before the class. The truncated
-graph and the cutoff depend on the chart and the two radii alone, so the constant of
+Clause (iii) of the theorem asks for a constant quantified before the class. Since the truncated
+graph and the cutoff depend on the chart and the two radii alone, the constant of
 `localOp_bound` depends on them and not on the class.
 
 ## Main declarations
@@ -194,7 +194,7 @@ theorem localConst_ne_top (d : ℕ) (B M : ℝ) : localConst d B M ≠ ⊤ := by
 /-- **A pair cut off and moved by an isometry.** Cutting by `ξ`, supported in `W` where the region
 `A'` lies in `Ω`, and moving by `e` gives integrable components over the preimage of `A'`, whose
 seminorms there are bounded by those of the pair over `Ω`: the function by `B` times the pair
-seminorm, and each gradient component by `d` times that. -/
+seminorm and each gradient component by `d` times that. -/
 theorem eLpNorm_motionOp_cutOp_le {A' W Ω : Set (EuclideanSpace ℝ (Fin d))}
     (e : EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
     (hA'm : MeasurableSet A') (hW : MeasurableSet W) (hΩm : MeasurableSet Ω)
@@ -235,7 +235,7 @@ theorem eLpNorm_motionOp_cutOp_le {A' W Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- **Bound on the local extension in every `Lᵖ` seminorm.** The cutoff multiplies the pair by a
 factor of at most `B`, the motion preserves the seminorm and mixes the `d` components of the
-gradient, the chart doubles and adds `4 M` times the normal component, and the motion back mixes
+gradient, the chart doubles and adds `4 M` times the normal component and the motion back mixes
 the components once more. -/
 theorem localOp_bound {c : C1Chart d} {Ω : Set (EuclideanSpace ℝ (Fin d))}
     {x : EuclideanSpace ℝ (Fin d)} {γ ξ : EuclideanSpace ℝ (Fin d) → ℝ} {M B : ℝ}
@@ -316,8 +316,8 @@ theorem localOp_fst_eq {c : C1Chart d} {γ ξ : EuclideanSpace ℝ (Fin d) → �
 /-- **Local boundary extension with its constant** (local step of the proof of Evans §5.4
 Theorem 1). Near a boundary point the class extends across the boundary: on any ball strictly inside
 the chart's, `localExt` has a weak gradient there and agrees with the original on the part of the
-domain the ball meets, and both it and its gradient are bounded in every `Lᵖ` seminorm by the
-class and its gradient over the domain, with one constant taken before the class. -/
+domain the ball meets, and both it and its gradient are bounded in every `Lᵖ` seminorm by the class
+and its gradient over the domain with one constant that is taken before the class. -/
 theorem localExtension_bound (c : C1Chart d) {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (hΩm : MeasurableSet Ω) {x : EuclideanSpace ℝ (Fin d)} (hfits : c.Fits Ω x) {r : ℝ}
     (hrc : r < c.radius) {p : ℝ≥0∞} (hp : 1 ≤ p) :
@@ -348,8 +348,8 @@ theorem localExtension_bound (c : C1Chart d) {Ω : Set (EuclideanSpace ℝ (Fin 
     exact hy'.1
   · exact hξ1 y (ball_subset_closedBall hy.2)
 
-/-- **Local boundary extension with its constant**, with the extension quantified away.
-This is the form the gluing step consumes. -/
+/-- **Local boundary extension with its constant** and the extension quantified away. The gluing
+step uses this form. -/
 theorem exists_localExtension_bound (c : C1Chart d) {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (hΩm : MeasurableSet Ω) {x : EuclideanSpace ℝ (Fin d)} (hfits : c.Fits Ω x) {r : ℝ}
     (hrc : r < c.radius) {p : ℝ≥0∞} (hp : 1 ≤ p) :

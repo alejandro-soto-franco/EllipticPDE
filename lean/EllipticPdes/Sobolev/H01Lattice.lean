@@ -14,18 +14,18 @@ public import EllipticPdes.Form.DivFormEuclidean
 public import EllipticPdes.Sobolev.GraphLattice
 
 /-!
-# Truncation in `H₀¹`, in coordinates
+# Truncation in `H₀¹` in coordinates
 
 `H₀¹(Ω)` is closed under the truncation `u ↦ (u - k)⁺` for `k ≥ 0`. The theorem is
-`EllipticPdes.H1Graph.exists_mem_H01_posPart_sub_const`, over a finite-dimensional inner product
-space, and the compact-support criterion it rests on is
-`EllipticPdes.H1Graph.mem_H01_of_hasCompactSupport`. The statements here are their transport
-along `EllipticPdes.H1Graph.h1Equiv`, which identifies the coordinate space `H1amb Ω` with the
+`EllipticPdes.H1Graph.exists_mem_H01_posPart_sub_const` over a finite-dimensional inner product
+space and rests on the compact-support criterion
+`EllipticPdes.H1Graph.mem_H01_of_hasCompactSupport`. The statements here are their transport along
+`EllipticPdes.H1Graph.h1Equiv`. That equivalence identifies the coordinate space `H1amb Ω` with the
 graph space.
 
-This is the step the proof of the weak maximum principle takes for granted when it tests
-against `(u - k)⁺`. With it, the principle applies to every subsolution in `H₀¹(Ω)`, and the
-uniqueness of the generalised Dirichlet problem follows by applying it to the solution and to
+When it tests against `(u - k)⁺`, the proof of the weak maximum principle takes this step for
+granted. With it, the principle applies to every subsolution in `H₀¹(Ω)`. The uniqueness of the
+generalised Dirichlet problem follows by applying it to the solution and to
 its negative.
 
 ## Main declarations
@@ -73,8 +73,9 @@ lemma memLp_toLp_of_forall {h : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
   exact congrArg (WithLp.toLp 2) (funext hx')
 
 /-- **Compactly supported classes with `L²` weak gradient lie in `H₀¹`.** A class on the whole
-space with an `L²` weak gradient whose support is a compact subset of the open set `Ω` is, with
-its gradient, the `H¹` limit of its mollifications, which are test functions of `Ω`. -/
+space with an `L²` weak gradient whose support is a compact subset of the open set `Ω` is the `H¹`
+limit of its mollifications together with its gradient. The mollifications are test functions of
+`Ω`. -/
 theorem mem_H01_of_hasCompactSupport (hΩ : IsOpen Ω) {w : EuclideanSpace ℝ (Fin d) → ℝ}
     {h : Fin d → EuclideanSpace ℝ (Fin d) → ℝ} (hwg : HasWeakGradOn univ w h)
     (hw : MemLp w 2 volume) (hh : ∀ k, MemLp (h k) 2 volume) (hwcs : HasCompactSupport w)
@@ -142,6 +143,40 @@ theorem exists_mem_H01_posPart_sub_const (hΩ : IsOpen Ω) {V : H1amb Ω} (hV : 
   · filter_upwards [hg, hf', hgV, hgW] with x h1 h2 h3 h4
     rw [← h4 i, h1, h2, ← h3 i]
     split_ifs <;> rfl
+
+/-- Absolute value preserves zero trace and does not increase any gradient coordinate norm. -/
+theorem exists_mem_H01_abs (hΩ : IsOpen Ω) {U : H1amb Ω} (hU : U ∈ H01 Ω) :
+    ∃ W ∈ H01 Ω,
+      (⇑(W 0) : EuclideanSpace ℝ (Fin d) → ℝ) =ᵐ[volume.restrict Ω]
+        (fun x => |U 0 x|) ∧
+      ∀ i : Fin d, ‖W i.succ‖ ≤ ‖U i.succ‖ := by
+  obtain ⟨P, hP, hp, hpg⟩ := exists_mem_H01_posPart_sub_const hΩ hU (k := 0) le_rfl
+  obtain ⟨N, hN, hn, hng⟩ :=
+    exists_mem_H01_posPart_sub_const hΩ ((H01 Ω).neg_mem hU) (k := 0) le_rfl
+  refine ⟨P + N, (H01 Ω).add_mem hP hN, ?_, fun i => ?_⟩
+  · simp only [PiLp.add_apply]
+    have hneg : (⇑((-U) 0) : EuclideanSpace ℝ (Fin d) → ℝ)
+        =ᵐ[volume.restrict Ω] fun x => -(U 0 x) := by
+      rw [PiLp.neg_apply]
+      filter_upwards [Lp.coeFn_neg (U 0)] with x hx using hx
+    filter_upwards [Lp.coeFn_add (P 0) (N 0), hp, hn, hneg] with x ha hb hc hd
+    simp only [Pi.add_apply, ha, hb, hc, hd, sub_zero]
+    rcases le_or_gt 0 (U 0 x) with h | h
+    · rw [abs_of_nonneg h, max_eq_left h, max_eq_right (neg_nonpos.mpr h), add_zero]
+    · rw [abs_of_neg h, max_eq_right h.le, max_eq_left (neg_nonneg.mpr h.le), zero_add]
+  · apply Lp.norm_le_norm_of_ae_le
+    simp only [PiLp.add_apply]
+    have hneg (j) : (⇑((-U) j) : EuclideanSpace ℝ (Fin d) → ℝ)
+        =ᵐ[volume.restrict Ω] fun x => -(U j x) := by
+      rw [PiLp.neg_apply]
+      filter_upwards [Lp.coeFn_neg (U j)] with x hx using hx
+    filter_upwards [Lp.coeFn_add (P i.succ) (N i.succ), hpg i, hng i,
+      hneg 0, hneg i.succ] with x ha hb hc hd he
+    simp only [Pi.add_apply, ha, hb, hc, hd, he]
+    rcases lt_trichotomy (U 0 x) 0 with h | h | h
+    · simp [h.not_gt, neg_pos.mpr h]
+    · simp [h]
+    · simp [h, (neg_neg_of_pos h).not_gt]
 
 /-! ### The maximum principle in `H₀¹` -/
 

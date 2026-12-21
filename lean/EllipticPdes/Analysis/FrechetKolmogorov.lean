@@ -24,14 +24,14 @@ public import EllipticPdes.Analysis.PoincareInequality
 # Fréchet-Kolmogorov precompactness criterion in `L²(ℝⁿ)`
 
 A family of `L²` functions that is uniformly bounded, supported in a fixed ball, and
-uniformly Lipschitz under translation is totally bounded in `L²(ℝⁿ)`. This is the
+uniformly Lipschitz under translation is totally bounded in `L²(ℝⁿ)`. This result is the
 Fréchet-Kolmogorov (Riesz-Kolmogorov) criterion, the precompactness engine behind the
 Rellich-Kondrachov compact embedding.
 
 The proof approximates each member of the family by its average over a fixed grid of
-axis-aligned cubes of side `η`. The averaging operator lands in the finite-dimensional
-span of the cube indicators, so its image is totally bounded; the approximation error is
-controlled by the translation modulus through a cube-averaging estimate that reuses the
+axis-aligned cubes of side `η`. Since the averaging operator lands in the finite-dimensional span of
+the cube indicators, its image is totally bounded. The approximation error is controlled by the
+translation modulus through a cube-averaging estimate that reuses the
 squared-Tonelli pattern of `EllipticPdes.Analysis.integral_sq_sub_translation_le`. A finite net of
 the averaged family, widened by the uniform approximation error, is a finite net of the
 original family.
@@ -358,9 +358,9 @@ theorem integrableOn_prod_sq_sub (g : EucL2 n) {s t : Set (EuclideanSpace ℝ (F
   nlinarith [sq_nonneg (g p.1 - g p.2), sq_nonneg (g p.1 + g p.2)]
 
 /-- **Displacement product integrability.** The squared difference `(g x - g (x + w)) ^ 2`
-is integrable over `ℝⁿ × D` for any finite-measure `D` of displacements. This is what admits the
-Tonelli swap in the cube-translation estimate: the `w`-marginal of the integrand is the constant
-`‖g‖ ^ 2` (translation is an `L²` isometry), so `integrable_prod_iff'` closes. -/
+is integrable over `ℝⁿ × D` for any finite-measure `D` of displacements. The integrability admits
+the Tonelli swap in the cube-translation estimate. Since the `w`-marginal of the integrand is the
+constant `‖g‖ ^ 2` (translation is an `L²` isometry), `integrable_prod_iff'` closes. -/
 theorem integrable_prod_displacement (g : EucL2 n) {D : Set (EuclideanSpace ℝ (Fin n))}
     (hμD : volume D ≠ ⊤) :
     Integrable (fun p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) =>
@@ -682,8 +682,8 @@ open FrechetKolmogorov
 
 /-- **Fréchet-Kolmogorov precompactness criterion.** A family `S` of `L²(ℝⁿ)` functions that
 is uniformly bounded in norm, uniformly supported in a fixed closed ball, and uniformly Lipschitz
-under translation (with modulus `Λ`) is totally bounded. This is the precompactness engine behind
-the Rellich-Kondrachov compact embedding. -/
+under translation (with modulus `Λ`) is totally bounded. This criterion is the precompactness engine
+behind the Rellich-Kondrachov compact embedding. -/
 theorem totallyBounded_of_lipschitz_translation (S : Set (EucL2 n)) {R M Λ : ℝ}
     (hbdd : ∀ g ∈ S, ‖g‖ ≤ M)
     (hsupp : ∀ g ∈ S, ∀ᵐ x ∂volume,
@@ -738,15 +738,15 @@ theorem totallyBounded_of_lipschitz_translation (S : Set (EucL2 n)) {R M Λ : �
 /-! ### Passing a translation modulus to `L²` limits
 
 The translation modulus that feeds `totallyBounded_of_lipschitz_translation` is closed under `L²`
-limits. This is the bridge from `EllipticPdes.Analysis.integral_sq_sub_translation_le`, which
-supplies the estimate for smooth compactly supported functions, to its consequence on the `L²`
-classes of Sobolev functions: a Sobolev function is an `L²` limit of smooth compactly supported
-functions whose gradients are uniformly bounded, and the modulus passes to the limit.
+limits. This bridge runs from the estimate `EllipticPdes.Analysis.integral_sq_sub_translation_le`
+for smooth compactly supported functions to its consequence on the `L²` classes of Sobolev
+functions. Since a Sobolev function is an `L²` limit of smooth compactly supported functions whose
+gradients are uniformly bounded, the modulus passes to the limit.
 -/
 
 /-- A sharper limit form of `transL2_sub_le_of_tendsto`: the per-term moduli `Λ k` need only
-converge to `Λ`, not be uniformly bounded by it. This is the form a Sobolev function uses, since
-its smooth approximants have gradient norms that converge to, but need not equal, its own. -/
+converge to `Λ`, not be uniformly bounded by it. A Sobolev function uses this form, since its smooth
+approximants have gradient norms that converge to, but need not equal, its own. -/
 theorem transL2_sub_le_of_tendsto' {g : EucL2 n} {Λ : ℝ} {gk : ℕ → EucL2 n} {Λk : ℕ → ℝ}
     (htend : Filter.Tendsto gk Filter.atTop (nhds g))
     (hΛ : Filter.Tendsto Λk Filter.atTop (nhds Λ))

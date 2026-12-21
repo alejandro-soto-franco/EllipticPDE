@@ -48,7 +48,7 @@ variable {d k : ℕ}
 /-- The jet of order `k`: the values `D^α u(x)` for the multi-indices of order at most `k`. -/
 abbrev Jet (d k : ℕ) : Type := Sobolev.MultiIdx d k → ℝ
 
-/-- The jet of `u` at `x`, with entries `D^α u(x)`. -/
+/-- The jet of `u` at `x` with entries `D^α u(x)`. -/
 def jet (k : ℕ) (u : EuclideanSpace ℝ (Fin d) → ℝ) (x : EuclideanSpace ℝ (Fin d)) : Jet d k :=
   fun α => classicalDeriv α u x
 

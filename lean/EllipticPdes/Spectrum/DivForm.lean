@@ -49,8 +49,8 @@ theorem notMem_sigmaSet_iff_solvable (hK : IsCompactOperator (H1Graph.embL2 μ �
         lam * ⟪H1Graph.embL2 μ Ω u, H1Graph.embL2 μ Ω v⟫ + ⟪f, H1Graph.embL2 μ Ω v⟫ :=
   (Op.gardingForm Ω).existence_three (Op.opK_isCompact Ω hK) |>.2.2 lam
 
-/-- **Existence III** (Evans §6.2.3, Theorem 5). The exceptional set is countable, meets every
-`(-∞, C]` in a finite set, and `lam` lies outside it exactly when the shifted weak problem is
+/-- **Existence III** (Evans §6.2.3, Theorem 5). The exceptional set is countable and meets every
+`(-∞, C]` in a finite set. Also `lam` lies outside it exactly when the shifted weak problem is
 uniquely solvable for every `f ∈ L²(Ω)`. -/
 theorem existence_three (hK : IsCompactOperator (H1Graph.embL2 μ Ω)) :
     (Op.sigmaSet Ω).Countable ∧ (∀ C : ℝ, (Op.sigmaSet Ω ∩ Set.Iic C).Finite) ∧

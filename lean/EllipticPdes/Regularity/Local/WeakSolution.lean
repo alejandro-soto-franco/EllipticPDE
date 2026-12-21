@@ -14,22 +14,22 @@ public import EllipticPdes.Extension.GraphOperator
 # Weak solutions with no boundary condition
 
 Evans, *Partial Differential Equations* (2nd ed.), §6.3.1 poses interior regularity for
-`u ∈ H¹(U)` solving `L u = f` weakly, with nothing asked of `u` on `∂U`. The interior chain of
+`u ∈ H¹(U)` solving `L u = f` weakly with nothing asked of `u` on `∂U`. The interior chain of
 this development (`interior_H2_estimate`, `higher_interior_regularity`, `interior_smooth`) is
 stated for `u ∈ H₀¹(Ω)`, tested against every `w ∈ H₀¹(Ω)`. This file states Evans's notion on
 the ambient graph space and supplies the two facts that reduce it to the `H₀¹` chain.
 
 * `IsLocalWeakSolution Op Ω U f`: `U ∈ W12 Ω` and `B[U, φ] = ∫ f φ` for every test function
-  `φ` of `Ω`. `IsLocalWeakSolution.weakForm` extends the identity to every `w ∈ H₀¹(Ω)` by
-  density, which is the form Evans writes.
+  `φ` of `Ω`. `IsLocalWeakSolution.weakForm` extends the identity to every `w ∈ H₀¹(Ω)` by density.
+  Evans writes the identity in that form.
 * `cutoffMul_mem_H01_of_mem_W12`: for a test function `η` of `Ω` and `U ∈ W12 Ω`, the product
   `η U` lies in `H₀¹(Ω)`. No closure argument is available, since `U` is not itself a limit of
-  test graphs; the whole-space weak gradient of `η U` is read off the `W12` constraint against
-  `η φ`, and `mem_H01_of_hasCompactSupport` does the rest.
+  test graphs. The whole-space weak gradient of `η U` is read off the `W12` constraint against `η φ`
+  and `mem_H01_of_hasCompactSupport` does the rest.
 
 The connection to the plain-representative predicate `LocalWeakSol` of `Localise/Datum.lean`
 is an equivalence once the representatives are identified almost everywhere
-(`isLocalWeakSolution_iff_localWeakSol`), and `isLocalWeakSolution_of_localWeakSol` builds the
+(`isLocalWeakSolution_iff_localWeakSol`) and `isLocalWeakSolution_of_localWeakSol` builds the
 ambient element from square-integrable representatives with a weak gradient.
 
 ## Main declarations
@@ -77,7 +77,7 @@ theorem memLp_weight_mul {g : EucL2 d} {η : EuclideanSpace ℝ (Fin d) → ℝ}
   simp only [Real.norm_eq_abs, abs_mul, abs_of_nonneg hM0]
   exact mul_le_mul_of_nonneg_right (hM x) (abs_nonneg _)
 
-/-- An integrand vanishing off `Ω`, with `g` replaced by its extension by zero, integrates to
+/-- An integrand vanishing off `Ω` with `g` replaced by its extension by zero integrates to
 the same value over the whole space as over `Ω`. -/
 theorem integral_extendL2_mul_eq {g : L2D Ω} (hΩm : MeasurableSet Ω)
     {ψ : EuclideanSpace ℝ (Fin d) → ℝ} (hψ : ∀ x, x ∉ Ω → ψ x = 0) :
@@ -163,13 +163,13 @@ theorem hasWeakGradOn_univ_cutoffMul (hΩm : MeasurableSet Ω) {η : EuclideanSp
   rw [hL, hR, e1, e2, e3]
   linarith [key, hsplit]
 
-/-- **Cutoff of an element of `W12 Ω` lies in `H₀¹(Ω)`.** For a test function `η` of an open
-`Ω`, the product `η U` of the cutoff-multiplication operator is in `H₀¹(Ω)` whenever `U` is in
-`W12 Ω`, with no boundary condition on `U`.
+/-- **Cutoff of an element of `W12 Ω` lies in `H₀¹(Ω)`.** For a test function `η` of an open `Ω`,
+the product `η U` of the cutoff-multiplication operator is in `H₀¹(Ω)` whenever `U` is in `W12 Ω`
+with no boundary condition on `U`.
 
 The closure argument of `cutoffMul_mem_H01` needs `U` to be a limit of test graphs. Here the
 whole-space weak gradient of `η U₀` is `η U_{k+1} + ∂_k η U₀`
-(`hasWeakGradOn_univ_cutoffMul`), and the mollification density `mem_H01_of_hasCompactSupport`
+(`hasWeakGradOn_univ_cutoffMul`) and the mollification density `mem_H01_of_hasCompactSupport`
 places a compactly supported element with a whole-space weak gradient in `H₀¹(Ω)`. -/
 theorem cutoffMul_mem_H01_of_mem_W12 (hΩo : IsOpen Ω) {η : EuclideanSpace ℝ (Fin d) → ℝ}
     (hη : IsTestFn Ω η) {U : H1amb Ω} (hU : U ∈ W12 Ω) :
@@ -260,7 +260,7 @@ theorem pairL_testGraph_eq (Op : FullEllipticOp d) (U : H1amb Ω)
 /-- **Local weak solution with no boundary condition.** `U ∈ W12 Ω`, the ambient encoding of
 Evans's `u ∈ H¹(U)`, and `B[U, φ] = ∫_Ω f φ` for every test function `φ` of `Ω`. Nothing is
 asked of `U` at `∂Ω`. `IsLocalWeakSolution.weakForm` gives the identity against every
-`w ∈ H₀¹(Ω)`, which is the formulation of Evans, *Partial Differential Equations* (2nd ed.),
+`w ∈ H₀¹(Ω)`. That identity is the formulation of Evans, *Partial Differential Equations* (2nd ed.),
 §6.3.1. -/
 def IsLocalWeakSolution (Op : FullEllipticOp d) (Ω : Set (EuclideanSpace ℝ (Fin d)))
     (U : H1amb Ω) (f : L2D Ω) : Prop :=
@@ -283,8 +283,8 @@ theorem isLocalWeakSolution_of_H01 (Op : FullEllipticOp d) (u : H01 Ω) (f : L2D
   filter_upwards [hφ.mem_lp.coeFn_toLp] with x hx
   rw [IsTestFn.testCls, hx]
 
-/-- **Density.** A local weak solution satisfies the identity against every `w ∈ H₀¹(Ω)`, with
-the pairing in the ambient space: Evans's formulation, `u ∈ H¹(U)` tested against
+/-- **Density.** A local weak solution satisfies the identity against every `w ∈ H₀¹(Ω)` with the
+pairing in the ambient space: Evans's formulation, `u ∈ H¹(U)` tested against
 `v ∈ H₀¹(U)`. -/
 theorem IsLocalWeakSolution.weakForm {Op : FullEllipticOp d} {U : H1amb Ω} {f : L2D Ω}
     (hsol : IsLocalWeakSolution Op Ω U f) {W : H1amb Ω} (hW : W ∈ H01 Ω) :
@@ -317,7 +317,7 @@ theorem IsLocalWeakSolution.weakForm {Op : FullEllipticOp d} {U : H1amb Ω} {f :
 /-! ### Plain representatives -/
 
 /-- **`IsLocalWeakSolution` is `LocalWeakSol` on representatives.** For `U ∈ W12 Ω` whose
-coordinates agree almost everywhere on `Ω` with plain functions `u` and `G`, and a datum class
+coordinates agree almost everywhere on `Ω` with plain functions `u` and `G` and for a datum class
 agreeing with `f`, the ambient local weak formulation is the plain-integral one of
 `Localise/Datum.lean`. -/
 theorem isLocalWeakSolution_iff_localWeakSol (Op : FullEllipticOp d) {U : H1amb Ω}
@@ -351,9 +351,9 @@ theorem isLocalWeakSolution_iff_localWeakSol (Op : FullEllipticOp d) {U : H1amb 
   · intro h
     exact ⟨hU, fun φ hφ => (hrw φ hφ).2 (h φ hφ.1 hφ.2.1 hφ.2.2)⟩
 
-/-- **Ambient local weak solution from representatives.** Square-integrable `u` and `G` on `Ω`,
-with `G` the weak gradient of `u` and the plain local weak formulation, give the ambient element
-`(u, G)` of `W12 Ω` as a local weak solution. -/
+/-- **Ambient local weak solution from representatives.** If `u` and `G` are square-integrable on
+`Ω`, `G` is the weak gradient of `u` and the plain local weak formulation holds, then the ambient
+element `(u, G)` of `W12 Ω` is a local weak solution. -/
 theorem isLocalWeakSolution_of_localWeakSol (Op : FullEllipticOp d)
     {u f : EuclideanSpace ℝ (Fin d) → ℝ} {G : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
     (hu : MemLp u 2 (volume.restrict Ω)) (hG : ∀ k, MemLp (G k) 2 (volume.restrict Ω))

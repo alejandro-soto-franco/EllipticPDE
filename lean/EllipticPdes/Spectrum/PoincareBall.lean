@@ -14,16 +14,15 @@ public import EllipticPdes.Analysis.Dilation
 /-!
 # Poincaré's inequality on a ball
 
-Evans §5.8.1 Theorem 2: one constant, depending on the dimension alone at `p = 2`, bounds the
+Evans §5.8.1 Theorem 2: one constant that depends on the dimension alone at `p = 2` bounds the
 `L²` distance of a class on any ball from its mean over that ball by the radius times the `L²`
-norm of its gradient. The case of the unit ball is `poincare_wirtinger_ball`; the general ball
-is taken onto it by the affine map `y ↦ r y + x`, under which Lebesgue measure scales by
-`r^d`, the mean is unchanged, a weak gradient picks up the factor `r`, and the `L²` seminorm
-on the unit ball is the seminorm on the ball scaled by `r^{-d/2}`, which cancels between the
-two sides.
+norm of its gradient. The case of the unit ball is `poincare_wirtinger_ball`. The general ball is
+taken onto it by the affine map `y ↦ r y + x`. Under that map Lebesgue measure scales by `r^d`, the
+mean is unchanged and a weak gradient picks up the factor `r`. The `L²` seminorm on the unit ball is
+the seminorm on the ball scaled by `r^{-d/2}`. That factor cancels between the two sides.
 
 The affine map is a measure-preserving map from the unit ball with Lebesgue measure to the
-ball with Lebesgue measure scaled by `r^{-d}`, which is what makes every transport a one-line
+ball with Lebesgue measure scaled by `r^{-d}`. That property makes every transport a one-line
 application of Mathlib's `MeasurePreserving` API.
 
 ## Main declarations
@@ -146,8 +145,8 @@ theorem average_comp_affineBall (x : EuclideanSpace ℝ (Fin d)) {r : ℝ} (hr :
 /-! ### The weak gradient through the affine map -/
 
 /-- **A test function on the unit ball pushed forward to the ball.** A smooth test function `φ`
-supported in the unit ball is `ψ ∘ affineBall x r` for a smooth `ψ` with compact support in the
-ball `B(x, r)`, and `∂ₖψ ∘ affineBall x r = r⁻¹ ∂ₖφ`. -/
+supported in the unit ball is `ψ ∘ affineBall x r` for a smooth `ψ` with compact support in the ball
+`B(x, r)`. Its derivatives satisfy `∂ₖψ ∘ affineBall x r = r⁻¹ ∂ₖφ`. -/
 theorem exists_affineBall_pushforward (x : EuclideanSpace ℝ (Fin d)) {r : ℝ} (hr : 0 < r)
     {φ : EuclideanSpace ℝ (Fin d) → ℝ} (hφc : ContDiff ℝ (⊤ : ℕ∞) φ) (hφcs : HasCompactSupport φ)
     (hφB : tsupport φ ⊆ ball (0 : EuclideanSpace ℝ (Fin d)) 1) (k : Fin d) :
@@ -191,9 +190,9 @@ theorem exists_affineBall_pushforward (x : EuclideanSpace ℝ (Fin d)) {r : ℝ}
   -- transport of the two integrals
   exact ⟨ψ, hψc, hψcs, hψB, fun y => by simp only [hψ, hA], hψdA⟩
 
-/-- **Weak gradient transported through the affine map**, which picks up the factor `r`. A test
-function on the unit ball is pushed forward to one on the ball, whose partial derivative is
-`r⁻¹` times the original's, and the integrals transport by the measure-preserving map. -/
+/-- **Weak gradient transported through the affine map.** The weak gradient picks up the factor `r`.
+A test function on the unit ball is pushed forward to one on the ball whose partial derivative is
+`r⁻¹` times the original's. The integrals transport by the measure-preserving map. -/
 theorem hasWeakGradOn_comp_affineBall (x : EuclideanSpace ℝ (Fin d)) {r : ℝ} (hr : 0 < r)
     {u : EuclideanSpace ℝ (Fin d) → ℝ} {g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
     (hw : HasWeakGradOn (ball x r) u g) :
@@ -288,8 +287,8 @@ theorem exists_W12_transport_ball (x : EuclideanSpace ℝ (Fin d)) {r : ℝ} (hr
     ring
   refine ⟨s.toReal, hspos, U, hL, hR⟩
 
-/-- **Poincaré's inequality on a ball** (Evans §5.8.1 Theorem 2 at `p = 2`). One constant,
-depending on the dimension alone, bounds the `L²` distance of a class on any ball from its
+/-- **Poincaré's inequality on a ball** (Evans §5.8.1 Theorem 2 at `p = 2`). One constant that
+depends on the dimension alone bounds the `L²` distance of a class on any ball from its
 mean over the ball by the radius times the `L²` norm of its gradient. -/
 theorem poincare_ball (hd : 0 < d) :
     ∃ C : ℝ, ∀ (x : EuclideanSpace ℝ (Fin d)) (r : ℝ), 0 < r →

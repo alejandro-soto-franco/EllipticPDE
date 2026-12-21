@@ -15,8 +15,8 @@ public import Mathlib.Topology.Semicontinuity.Basic
 
 Brezis (`brezis-2011-fun-ana-sob`, Corollary 3.23, p. 71) states that a convex, lower
 semicontinuous and coercive functional on a non-empty closed convex subset of a reflexive Banach
-space attains its minimum. The proof takes a sublevel set, which is convex, closed and bounded,
-hence weakly compact. A convex lower semicontinuous function has weakly closed sublevel sets, so
+space attains its minimum. The proof takes a sublevel set that is convex, closed and bounded and
+hence weakly compact. Since a convex lower semicontinuous function has weakly closed sublevel sets,
 it is weakly lower semicontinuous and attains its infimum on that compact set.
 
 ## Main declarations
@@ -72,8 +72,8 @@ theorem exists_isMinOn_of_convex_of_bounded (hX : Analysis.IsReflexive X) {K : S
 /-- **Direct method.** A convex, lower semicontinuous and coercive function attains its minimum on
 a non-empty closed convex subset of a reflexive Banach space (Brezis, Corollary 3.23, p. 71).
 Convexity of `K` comes from `ConvexOn ℝ K J`. `K.Nonempty` is required: on `K = ∅`
-the conclusion `∃ u ∈ K, ...` is false. The coercivity hypothesis is vacuous when `K` is bounded,
-so this theorem generalises `exists_isMinOn_of_convex_of_bounded`. -/
+the conclusion `∃ u ∈ K, ...` is false. Since the coercivity hypothesis is vacuous when `K` is
+bounded, this theorem generalises `exists_isMinOn_of_convex_of_bounded`. -/
 theorem exists_isMinOn_of_convex (hX : Analysis.IsReflexive X) {K : Set X}
     (hKcl : IsClosed K) (hKne : K.Nonempty) {J : X → ℝ}
     (hJc : ConvexOn ℝ K J) (hJl : LowerSemicontinuousOn J K)

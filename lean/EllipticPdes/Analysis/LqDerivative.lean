@@ -14,15 +14,15 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 /-!
 # Derivative of the `L^q` functional along a line
 
-For `u` and `v` in `L^q(μ)` with `q > 1`, the map `t ↦ ∫ |u + tv|^q` is differentiable at `0`,
-with derivative `q ∫ |u|^{q-2} u v`. This is the constraint derivative of the direct method: the
-subcritical minimiser of `EllipticPdes.Embedding.exists_minimiser_of_lt` lives on the unit sphere
-of `L^q`, and its Euler-Lagrange equation is this derivative set against the derivative of the
+For `u` and `v` in `L^q(μ)` with `q > 1`, the map `t ↦ ∫ |u + tv|^q` is differentiable at `0` with
+derivative `q ∫ |u|^{q-2} u v`. This formula is the constraint derivative of the direct method. The
+subcritical minimiser of `EllipticPdes.Embedding.exists_minimiser_of_lt` lives on the unit sphere of
+`L^q` and its Euler-Lagrange equation is this derivative set against the derivative of the
 `H₀¹` norm.
 
 The proof is differentiation under the integral sign.
 `hasDerivAt_integral_of_dominated_loc_of_deriv_le` asks for a dominating function on a
-neighbourhood of `0`, and Hölder's inequality supplies one: the integrand's `t`-derivative is
+neighbourhood of `0`. Hölder's inequality supplies one: the integrand's `t`-derivative is
 bounded on `|t| < 1` by `q(|u| + |v|)^{q-1}|v|`, whose first factor lies in `L^{q/(q-1)}` and whose
 second lies in `L^q`. Mathlib's `hasDerivAt_abs_rpow` supplies the pointwise derivative, including
 at the origin, where `q > 1` makes `|·|^q` differentiable with derivative zero.
@@ -49,8 +49,8 @@ namespace EllipticPdes.Analysis
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
 /-- The step that turns the pointwise derivative bound into the dominating function:
-`|y|^{q-2}|y| ≤ a^{q-1}` whenever `|y| ≤ a`. At `y = 0` the left side vanishes for every
-exponent, so no positivity of `y` is needed. -/
+`|y|^{q-2}|y| ≤ a^{q-1}` whenever `|y| ≤ a`. Since the left side vanishes at `y = 0` for every
+exponent, no positivity of `y` is needed. -/
 private lemma rpow_sub_two_mul_abs_le {r : ℝ} (hr : 1 < r) {y a : ℝ} (hy : ‖y‖ ≤ a) (ha : 0 ≤ a) :
     ‖y‖ ^ (r - 2) * ‖y‖ ≤ a ^ (r - 1) := by
   rcases eq_or_lt_of_le (norm_nonneg y) with h | h

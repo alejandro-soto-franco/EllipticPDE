@@ -14,14 +14,15 @@ public import EllipticPdes.Regularity.Caccioppoli
 # Cutting a locally smooth function off to a globally smooth one
 
 The interior-regularity chain runs on a `FullEllipticOp`, whose coefficients are global on
-`EuclideanSpace ℝ (Fin d)`, essentially bounded, and asked for no more. A datum smooth on an
+`EuclideanSpace ℝ (Fin d)`, essentially bounded and asked for no more. A datum smooth on an
 open set `U` alone, or coefficients smooth on `U` alone with no bound off it, do not meet that
 shape directly. Multiplying by a smooth cutoff supported in `U` and equal to `1` near the region
-of interest repairs this: the product is globally smooth, compactly supported, and so lies in
-`W^{k,∞}` at every order, with no bound needed on the factor itself.
+of interest repairs this: the product is globally smooth with compact support and therefore lies in
+`W^{k,∞}` at every order without needing a bound on the factor itself.
 
-This file supplies that cutting-off step in general, for a single scalar function; `LocalOp`
-applies it entrywise to build a global operator out of one with coefficients smooth on `U` alone.
+This file supplies that cutting-off step in general, for a single scalar function. The file
+`LocalOp` applies it entrywise to build a global operator out of one with coefficients smooth on `U`
+alone.
 
 ## Main declarations
 
@@ -76,7 +77,7 @@ theorem hasCompactSupport_mul {U : Set E} {χ g : E → ℝ} (hχ : IsTestFn U �
   hχ.2.1.mul_right (f' := g)
 
 /-- A compactly supported function of class `C^m` has every iterated derivative of order at
-most `m` bounded, with a nonnegative bound at each order. -/
+most `m` bounded by a nonnegative constant at each order. -/
 theorem exists_iteratedFDeriv_bound {g : E → ℝ} {m : ℕ∞} (hg : ContDiff ℝ m g)
     (hc : HasCompactSupport g) :
     ∃ B : ℕ → ℝ, (∀ j, 0 ≤ B j) ∧ ∀ j : ℕ, (j : ℕ∞) ≤ m → ∀ x, ‖iteratedFDeriv ℝ j g x‖ ≤ B j := by
@@ -104,9 +105,9 @@ theorem exists_iteratedFDeriv_bound_const_add {g : E → ℝ} {m : ℕ∞} (hg :
   rw [hadd, iteratedFDeriv_const_of_ne (by omega), Pi.zero_apply, zero_add]
   exact hB j hjm x
 
-/-- A compactly supported function of class `C^m` lies in `W^{k,∞}` for every `k ≤ m`: its
-classical iterated partials serve as the weak-derivative family, and
-`exists_iteratedFDeriv_bound` supplies the uniform bound each order needs. -/
+/-- A compactly supported function of class `C^m` lies in `W^{k,∞}` for every `k ≤ m`. Its classical
+iterated partials form the weak-derivative family and `exists_iteratedFDeriv_bound` supplies the
+uniform bound each order needs. -/
 theorem nonempty_isWkInfty {g : E → ℝ} {m : ℕ∞} {k : ℕ} (hk : (k : ℕ∞) ≤ m)
     (hg : ContDiff ℝ m g) (hc : HasCompactSupport g) : Nonempty (IsWkInfty g k) := by
   obtain ⟨B, hB0, hB⟩ := exists_iteratedFDeriv_bound hg hc

@@ -17,11 +17,11 @@ public import EllipticPdes.Regularity.CoeffCk
 of the differentiated identity except the weak `ℓ`-derivative of the datum, for `C²` principal
 and `C¹` lower-order coefficients. Evans, *Partial Differential Equations* (2nd ed.), §6.3.1
 Theorem 2 asks `C^{m+1}` coefficients. The development weakens that to `W^{k+2,∞}` principal
-and `W^{k+1,∞}` lower-order coefficients, and `differentiated_weakForm_of_weakSolution_wkInfty`
-is the bridge under that hypothesis.
+and `W^{k+1,∞}` lower-order coefficients. The bridge under that hypothesis is
+`differentiated_weakForm_of_weakSolution_wkInfty`.
 
 One hypothesis on the principal part remains beyond the bundles. The interior `H²`
-estimate is proved by difference quotients, which asks the Lipschitz estimate of
+estimate is proved by difference quotients and asks the Lipschitz estimate of
 `IsLipCoeff`, exactly as `higher_interior_regularity` asks for it in its base case. What
 the `W^{k,∞}` bundles remove is the second classical derivative of the principal part and the
 first of the lower-order coefficients.
@@ -30,8 +30,8 @@ first of the lower-order coefficients.
 
 * `differentiated_weakForm_of_weakSolution`: Evans's equation (34) for a weak solution with
   `C²` principal and `C¹` lower-order coefficients.
-* `differentiated_weakForm_of_weakSolution_wkInfty`: Evans's equation (34) for a weak solution,
-  with every coefficient derivative read off a `W^{k,∞}` bundle.
+* `differentiated_weakForm_of_weakSolution_wkInfty`: Evans's equation (34) for a weak solution with
+  every coefficient derivative read off a `W^{k,∞}` bundle.
 -/
 
 @[expose] public section
@@ -48,11 +48,11 @@ open EllipticPdes.Sobolev
 For a weak solution `u ∈ H₀¹(Ω)` of `L u = f` and any compact `V ⋐ Ω`, the second weak
 derivatives of `u` on `V` exist and are bounded by the data, and for every direction `ℓ` in
 which the datum has a weak derivative `Df`, the pair `(∂_ℓ∂ᵢu, Df)` satisfies Evans's equation
-(34) against every test function supported in `V`, with each coefficient derivative read off its
+(34) against every test function supported in `V`, where each coefficient derivative is read off its
 bundle.
 
 The `H²` estimate supplies the second derivatives and their bound,
-`hasWeakDeriv_extendL2_of_mem_H01` the first derivatives, and `localWeakForm_of_fullBilin` the
+`hasWeakDeriv_extendL2_of_mem_H01` the first derivatives and `localWeakForm_of_fullBilin` the
 localised weak identity. Only the
 weak derivative of `f` is left as a hypothesis, since Evans's datum (36) contains `D^α f`. -/
 theorem differentiated_weakForm_of_weakSolution_wkInfty {n : ℕ} (Op : FullEllipticOp (n + 1))
@@ -103,8 +103,8 @@ theorem differentiated_weakForm_of_weakSolution_wkInfty {n : ℕ} (Op : FullElli
     hφc hφcs hφV
 
 /-- **Differentiated-equation identity for a weak solution (Evans, *Partial Differential
-Equations* (2nd ed.), §6.3.1, Theorem 2).** For a weak solution `u ∈ H₀¹(Ω)` of `L u = f` with
-`C²` principal coefficients and `C¹` lower-order coefficients, and any compact `V ⋐ Ω`, the
+Equations* (2nd ed.), §6.3.1, Theorem 2).** For any compact `V ⋐ Ω` and a weak solution `u ∈ H₀¹(Ω)`
+of `L u = f` with `C²` principal coefficients and `C¹` lower-order coefficients, the
 second weak derivatives of `u` on `V` exist and are bounded by the data, and for every direction
 `ℓ` in which the datum has a weak derivative `Df`, the pair `(∂_ℓ∂ᵢu, Df)` satisfies Evans'
 equation (34) against every test function supported in `V`.

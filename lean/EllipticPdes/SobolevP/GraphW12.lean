@@ -13,10 +13,10 @@ public import EllipticPdes.SobolevP.RieszBridge
 # `W^{1,2}(Ω)` on a normed space
 
 The subspace of the graph space `W1pGraph 2 μ Ω` whose gradient part is the weak derivative of
-its function part. It is the intersection of the kernels of the continuous functionals
-`U ↦ ∫_Ω ∂_v φ u + ∫_Ω φ (g v)`, one for each test function `φ` and direction `v`, and so it is
-closed. On a finite-dimensional real inner product space the Riesz bridge identifies it with
-`H1Graph.W12`, and a continuous linear equivalence `L` sends it into the space on `L '' Ω`.
+its function part. This subspace is closed because it is the intersection of the kernels of the
+continuous functionals `U ↦ ∫_Ω ∂_v φ u + ∫_Ω φ (g v)`, one for each test function `φ` and direction
+`v`. On a finite-dimensional real inner product space the Riesz bridge identifies it with
+`H1Graph.W12`. A continuous linear equivalence `L` sends it into the space on `L '' Ω`.
 
 ## Main declarations
 
@@ -162,7 +162,7 @@ lemma Internal.integral_fderiv_mul_eq_neg (φ ψ : testFunctionsNormed Ω) (v : 
     ((ψ.2.1.of_le (by exact_mod_cast le_top)).contDiffOn)) v).integral_eq
     φ.2.1 φ.2.2.1 (by simp)
 
-/-- A test graph lies in `W^{1,2}(Ω)`: integration by parts, with no boundary term by compact
+/-- A test graph lies in `W^{1,2}(Ω)`: integration by parts with no boundary term by compact
 support. -/
 theorem testGraph_mem_W12 (ψ : testFunctionsNormed Ω) :
     testGraph (p := 2) (μ := μ) ψ ∈ W12 μ Ω :=

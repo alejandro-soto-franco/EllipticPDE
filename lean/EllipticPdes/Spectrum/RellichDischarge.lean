@@ -16,7 +16,7 @@ public import EllipticPdes.Analysis.EuclideanFunctionalNorm
 
 `Compactness.lean` reduces the Fredholm theory to the single analytic hypothesis
 `IsCompactOperator (embL2 Ω)`, the Rellich-Kondrachov compact embedding `H₀¹(Ω) ↪ L²(Ω)`. This
-file proves it for bounded measurable `Ω`, consuming the Fréchet-Kolmogorov engine built in
+file proves it for bounded measurable `Ω` and consumes the Fréchet-Kolmogorov engine built in
 `EllipticPdes.Analysis.*`.
 
 The argument sends `embL2 Ω U = U 0 ∈ L²(Ω)` to its extension by zero in `L²(ℝᵈ)`, where the
@@ -76,7 +76,7 @@ lemma partialCls_norm_sq_eq {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- The `L²(ℝᵈ)` gradient energy of a test function decomposes into the sum of its
 partial-derivative class norms: `∫ ‖∇φ‖² = ∑ᵢ ‖[∂ᵢφ]‖²`. Combines the Riesz identity
-`norm_sq_clm_eq_sum_apply_single` with the fact that each partial is supported in `Ω`. -/
+`norm_sq_clm_eq_sum_apply_single` with the support of each partial in `Ω`. -/
 lemma integral_grad_norm_sq_eq {Ω : Set (EuclideanSpace ℝ (Fin d))}
     {φ : EuclideanSpace ℝ (Fin d) → ℝ} (h : IsTestFn Ω φ) :
     ∫ x, ‖fderiv ℝ φ x‖ ^ 2 = ∑ i, ‖h.partialCls i‖ ^ 2 := by
@@ -98,8 +98,8 @@ lemma integral_grad_norm_sq_eq {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- **Per-test-function translation modulus (squared).** Through the extension by zero, the
 squared `L²(ℝᵈ)` translation increment of a test class is controlled by `‖hvec‖²` times the sum of
-its partial-derivative class norms. This is `integral_sq_sub_translation_le` transported to the
-extended class. -/
+its partial-derivative class norms. The estimate is `integral_sq_sub_translation_le` transported to
+the extended class. -/
 lemma mod_sq {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩm : MeasurableSet Ω)
     {φ : EuclideanSpace ℝ (Fin d) → ℝ} (h : IsTestFn Ω φ) (hvec : EuclideanSpace ℝ (Fin d)) :
     ‖transL2 hvec (lpExtendByZero volume 2 Ω hΩm h.testCls)
@@ -238,7 +238,7 @@ through `Compactness.lean` and `Spectrum.lean` is no longer assumed: every headl
 for a bounded measurable domain outright.
 -/
 
-/-- The Fredholm alternative for a bounded measurable domain, with no compactness hypothesis. -/
+/-- The Fredholm alternative for a bounded measurable domain without a compactness hypothesis. -/
 theorem FullEllipticOp.fredholm_alternative_of_bounded (Op : FullEllipticOp d)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) (hΩm : MeasurableSet Ω)
     (hΩb : Bornology.IsBounded Ω) :
@@ -256,8 +256,8 @@ theorem FullEllipticOp.fredholm_unique_imp_exists_of_bounded (Op : FullEllipticO
     ∃! u : H01 Ω, ∀ v : H01 Ω, Op.fullBilin Ω u v = f v :=
   Op.fredholm_unique_imp_exists_rellich Ω (embL2_isCompact hΩm hΩb) huniq f
 
-/-- **Spectral theorem for the Dirichlet Laplacian on a bounded measurable domain**, with the
-Rellich compact embedding discharged. -/
+/-- **Spectral theorem for the Dirichlet Laplacian on a bounded measurable domain** with the Rellich
+compact embedding discharged. -/
 theorem dirichlet_spectral_of_bounded (Ω : Set (EuclideanSpace ℝ (Fin d)))
     (hΩm : MeasurableSet Ω) (hΩb : Bornology.IsBounded Ω) (CP : ℝ) (hCP : 0 ≤ CP)
     (hbase : ∀ {φ : EuclideanSpace ℝ (Fin d) → ℝ} (h : IsTestFn Ω φ),
@@ -268,7 +268,7 @@ theorem dirichlet_spectral_of_bounded (Ω : Set (EuclideanSpace ℝ (Fin d)))
   dirichlet_spectral Ω CP hCP hbase (embL2_isCompact hΩm hΩb)
 
 /-- **Spectral theorem for the general symmetric divergence-form operator on a bounded measurable
-domain**, with the Rellich compact embedding discharged. -/
+domain.** The Rellich compact embedding is discharged. -/
 theorem symmetric_fullElliptic_spectral_of_bounded (Op : FullEllipticOp d)
     (Ω : Set (EuclideanSpace ℝ (Fin d))) (hΩm : MeasurableSet Ω) (hΩb : Bornology.IsBounded Ω)
     (hb : ∀ i, ∀ᵐ x ∂(volume.restrict Ω), Op.b x i = 0)

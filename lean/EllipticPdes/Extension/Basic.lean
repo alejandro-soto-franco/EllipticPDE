@@ -13,14 +13,14 @@ public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 /-!
 # Common tools of the extension
 
-The pairs of a class and a gradient that the extension operators act
-on, with the seminorm that bounds them, and the small lemmas on supports, integrability and
-seminorms that the files of the extension share.
+The pairs of a class and a gradient that the extension operators act on, together with the seminorm
+that bounds them and the small lemmas on supports, integrability and seminorms that the files of the
+extension share.
 
 ## Main declarations
 
 * `EllipticPdes.Extension.SobolevPair` and `EllipticPdes.Extension.pairNorm`: a class with its
-  gradient, and the seminorm of both.
+  gradient and the seminorm of both.
 * `EllipticPdes.Extension.integral_eq_neg_integral_of_tendsto`: an integration by parts identity
   passes to a limit of bounded test functions.
 -/
@@ -52,7 +52,7 @@ theorem eLpNorm_sum_mul_le {α ι : Type*} [MeasurableSpace α] [Fintype ι] {μ
 
 /-! ### Pairs of a class and a gradient -/
 
-/-- A class together with a candidate for its gradient. This is the module the extension
+/-- A class together with a candidate for its gradient. This type is the module the extension
 operator acts on. -/
 abbrev SobolevPair (d : ℕ) : Type :=
   (EuclideanSpace ℝ (Fin d) → ℝ) × (Fin d → EuclideanSpace ℝ (Fin d) → ℝ)

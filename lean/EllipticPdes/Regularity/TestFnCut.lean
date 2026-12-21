@@ -18,10 +18,10 @@ higher interior regularity (Evans, *Partial Differential Equations* (2nd ed.), �
 inside a compact `K ⊆ V`. Replacing the test function `φ` by `χ · φ` for a cutoff `χ`
 identically `1` near `K` and supported in `V` brings the two shapes together.
 
-The replacement is invisible to any factor supported in `K`: there `χ = 1` and `∂ⱼχ = 0`, so
-the Leibniz expansion of `∂ⱼ(χ φ)` collapses to `∂ⱼφ`. Both facts need `χ = 1` on a
-*neighbourhood* of `K`, which is the form `CutoffTower` (`EllipticPdes.Regularity.CutoffTower`)
-records its three cutoffs in.
+The replacement is invisible to any factor supported in `K`: since `χ = 1` and `∂ⱼχ = 0` there, the
+Leibniz expansion of `∂ⱼ(χ φ)` collapses to `∂ⱼφ`. Both facts need `χ = 1` on a
+*neighbourhood* of `K`. The structure `CutoffTower` (`EllipticPdes.Regularity.CutoffTower`) records
+its three cutoffs in that form.
 
 ## Main declarations
 
@@ -49,8 +49,8 @@ variable {d : ℕ}
 
 /-! ### Two pointwise facts -/
 
-/-- **Vanishing partials on `K` of a cutoff identically `1` near it.** At a point of `K` the
-function agrees with the constant `1` on a whole neighbourhood, so its Fréchet derivative is
+/-- **Vanishing partials on `K` of a cutoff identically `1` near it.** Since at a point of `K` the
+function agrees with the constant `1` on a whole neighbourhood, its Fréchet derivative is
 the derivative of a constant. -/
 theorem partialD_eq_zero_of_eventually_one {K : Set (EuclideanSpace ℝ (Fin d))}
     {χ : EuclideanSpace ℝ (Fin d) → ℝ} (hχ : ∀ᶠ x in 𝓝ˢ K, χ x = 1)
@@ -60,8 +60,8 @@ theorem partialD_eq_zero_of_eventually_one {K : Set (EuclideanSpace ℝ (Fin d))
     hloc.fderiv_eq
   simp [partialD, hfd]
 
-/-- **Cut of a smooth function as a test function on `V`.** Smoothness is `ContDiff.mul`,
-compact support comes from `χ`, and the support inclusion is the one `χ` has. Unlike
+/-- **Cut of a smooth function as a test function on `V`.** Smoothness is `ContDiff.mul` and compact
+support comes from `χ`. The support inclusion is the one `χ` has. Unlike
 `isTestFn_mul`, the second factor need not be compactly supported. -/
 theorem isTestFn_cut {V : Set (EuclideanSpace ℝ (Fin d))}
     {χ φ : EuclideanSpace ℝ (Fin d) → ℝ} (hχc : ContDiff ℝ (⊤ : ℕ∞) χ)
@@ -98,8 +98,8 @@ theorem mul_partialD_cut_eq {K : Set (EuclideanSpace ℝ (Fin d))}
 
 /-! ### Integral forms for an almost-everywhere supported weight -/
 
-/-- **Integral form of `mul_cut_eq`.** The weight is only required to vanish almost
-everywhere off `K`, which is the form an `L²` class supported in `K` supplies. -/
+/-- **Integral form of `mul_cut_eq`.** The weight is only required to vanish almost everywhere off
+`K`, the form an `L²` class supported in `K` supplies. -/
 theorem setIntegral_mul_cut_eq {S K : Set (EuclideanSpace ℝ (Fin d))}
     {χ φ w : EuclideanSpace ℝ (Fin d) → ℝ} (hχ : ∀ᶠ x in 𝓝ˢ K, χ x = 1)
     (hw : ∀ᵐ x ∂(volume.restrict S), x ∉ K → w x = 0) :

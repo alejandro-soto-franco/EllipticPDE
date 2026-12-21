@@ -16,17 +16,17 @@ Theorem 4, *Boundary `H²` regularity*) tests the weak formulation on the half-b
 `v = -Dₖ^{-h}(ζ² Dₖ^h u)` for a tangential direction `k`. Evans discharges the admissibility
 `v ∈ H₀¹(U)` in proof step 3 with the sentence "since `u = 0` along `{xₙ = 0}` in the trace
 sense and `ζ ≡ 0` near the curved portion of `∂U`, we see `v ∈ H₀¹(U)`". This file proves
-that admissibility in the project's `H₀¹` model, which is the closure of the test-function
-graphs rather than the kernel of a trace map, so no trace operator appears anywhere.
+that admissibility in the project's `H₀¹` model. Since that model is the closure of the
+test-function graphs, no trace operator appears anywhere.
 
 The argument is that of `cutoffMul_diffQuotG_mem_H01`
-(`EllipticPdes.Regularity.RestrictedDiffQuotientMem`): the composite
+(`EllipticPdes.Regularity.RestrictedDiffQuotientMem`): since the composite
 `cutoffMulOn Ω ζ ∘ tangDiffQuotG` is a **continuous** linear map and `H₀¹(Ω)` is **closed**,
-so membership need only be checked on the spanning set `testGraphSet Ω`, where the diagram
+membership need only be checked on the spanning set `testGraphSet Ω`, where the diagram
 collapses to the graph of `ζ · Dₖ^h φ`. Two things differ from the interior case, both
-recorded in `Regularity/Boundary/TangentialDiffQuotient.lean`: the cutoff reaches the flat
-boundary, and the direction is tangential, which is what keeps `ζ · Dₖ^h φ` supported inside
-the half-ball for **every** step `h`.
+recorded in `Regularity/Boundary/TangentialDiffQuotient.lean`: the cutoff reaches the flat boundary
+and the direction is tangential. That direction keeps `ζ · Dₖ^h φ` supported inside the half-ball
+for **every** step `h`.
 
 ## Main results
 
@@ -48,9 +48,9 @@ open EllipticPdes.Sobolev
 /-! ### Commutation of the difference quotient with the partial derivative -/
 
 /-- **Commutation of the difference quotient along a fixed vector with the partial derivative.**
-`∂ᵢ(D^v φ) = D^v(∂ᵢφ)`: the shift map has derivative the identity, so the shift and the
-derivative commute, and dividing by `h` scales the derivative. -/
-private lemma partialD_shiftDiffQuotFn {n : ℕ} {φ : EuclideanSpace ℝ (Fin n) → ℝ}
+`∂ᵢ(D^v φ) = D^v(∂ᵢφ)`: since the shift map has derivative the identity, the shift and the
+derivative commute and dividing by `h` scales the derivative. -/
+lemma partialD_shiftDiffQuotFn {n : ℕ} {φ : EuclideanSpace ℝ (Fin n) → ℝ}
     (hφ : Differentiable ℝ φ) (i : Fin n) (v : EuclideanSpace ℝ (Fin n)) (h : ℝ) :
     partialD i (fun x => (φ (x + v) - φ x) / h)
       = fun x => (partialD i φ (x + v) - partialD i φ x) / h := by
@@ -78,9 +78,9 @@ variable {d : ℕ} {r : ℝ} {ζ φ : EuclideanSpace ℝ (Fin (d + 1)) → ℝ}
 /-- **Tangential discrete graph identity.** On a test-function graph, the cutoff of the
 tangential difference quotient is the graph of the product `ζ · Dₖ^h φ`. Coordinatewise the
 restricted difference quotient of `φ`'s classes equals the difference quotient of `φ`
-(its extension by zero being `φ` itself), and the Leibniz rule
+(its extension by zero being `φ` itself). The Leibniz rule
 `∂ᵢ(ζ · Dₖ^h φ) = ζ · ∂ᵢ(Dₖ^h φ) + (∂ᵢζ) · Dₖ^h φ` together with `partialD_shiftDiffQuotFn`
-matches the successor coordinates. This is the boundary counterpart of
+matches the successor coordinates. The identity is the boundary counterpart of
 `cutoffMul_diffQuotG_testGraph` (`EllipticPdes.Regularity.RestrictedDiffQuotientMem`). -/
 private lemma cutoffMulOn_tangDiffQuotG_testGraph (hζ : IsTestFn (Metric.ball 0 r) ζ)
     (hφ : IsTestFn (halfBall d r) φ) (k : Fin d) (h : ℝ) :
@@ -156,9 +156,9 @@ private lemma cutoffMulOn_tangDiffQuotG_testGraph (hζ : IsTestFn (Metric.ball 0
 tangential difference quotient is again in `H₀¹(halfBall d r)`. Since
 `cutoffMulOn Ω ζ ∘ tangDiffQuotG` is continuous and sends every test-function graph into
 `H₀¹` (by `cutoffMulOn_tangDiffQuotG_testGraph`, as `ζ · Dₖ^h φ` is a test function on the
-half-ball for every `φ`), it maps the closure `H₀¹` into the closed set `H₀¹`. This is what
-makes `v = -Dₖ^{-h}(ζ² Dₖ^h u)` a legal test element in the boundary `H²` estimate, with no
-trace operator and no smallness condition on the step `h` (Evans, *Partial Differential
+half-ball for every `φ`), it maps the closure `H₀¹` into the closed set `H₀¹`. The element
+`v = -Dₖ^{-h}(ζ² Dₖ^h u)` is therefore a legal test element in the boundary `H²` estimate and needs
+no trace operator and no smallness condition on the step `h` (Evans, *Partial Differential
 Equations* (2nd ed.), §6.3.2, Theorem 4, proof step 3). -/
 theorem cutoffMulOn_tangDiffQuotG_mem_H01 (hζ : IsTestFn (Metric.ball 0 r) ζ) (k : Fin d)
     (h : ℝ) {U : H1amb (halfBall d r)} (hU : U ∈ H01 (halfBall d r)) :

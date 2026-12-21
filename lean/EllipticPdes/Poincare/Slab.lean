@@ -17,9 +17,9 @@ satisfies
 
   `∫ f² ≤ (b - a)² / 2 · ∫ (Df · v)²`
 
-for any additive Haar measure. The translate of `f` by `(b - a) • v` has support disjoint from
-that of `f`, so `∫ (f (· + h) - f)² = 2 ∫ f²`, and the directional `L²` translation estimate
-`EllipticPdes.Analysis.integral_sq_sub_translation_le_fderiv_apply` bounds the left side by
+for any additive Haar measure. Since the translate of `f` by `(b - a) • v` has support disjoint from
+that of `f`, the identity `∫ (f (· + h) - f)² = 2 ∫ f²` holds. The directional `L²` translation
+estimate `EllipticPdes.Analysis.integral_sq_sub_translation_le_fderiv_apply` bounds its left side by
 `(b - a)² ∫ (Df · v)²`. No coordinates and no Fubini decomposition are used.
 
 ## Main declarations

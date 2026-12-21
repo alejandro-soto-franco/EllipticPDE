@@ -17,12 +17,12 @@ form `Op.fullBilin`. Every localised step of interior regularity instead works w
 integrals over a compact `V ⊆ Ω` against a test function supported in `V`, on
 `Lp ℝ 2 (volume.restrict V)` classes. This file is the bridge between the two.
 
-A test function supported in `V` has its graph in `H₀¹(Ω)`, so the weak formulation applies to
-it. `fullBilin_testGraph_eq` expands the pairing into integrals over `Ω`, each integrand has a
-factor vanishing off `tsupport v ⊆ V`, so the integral shrinks to `V`, and the restriction of
+Since a test function supported in `V` has its graph in `H₀¹(Ω)`, the weak formulation applies to
+it. `fullBilin_testGraph_eq` expands the pairing into integrals over `Ω` in which each integrand has
+a factor vanishing off `tsupport v ⊆ V`. Each integral therefore shrinks to `V`. The restriction of
 the whole-space extension of each coordinate agrees with that coordinate on `V`.
 
-The localised identity is the hypothesis `hLoc` of `differentiated_weakForm_of_pairs`, so the
+Since the localised identity is the hypothesis `hLoc` of `differentiated_weakForm_of_pairs`, the
 differentiated-equation identity of Evans, *Partial Differential Equations* (2nd ed.), §6.3.1,
 Theorem 2, follows from the weak formulation itself.
 
@@ -50,9 +50,9 @@ variable {d : ℕ}
 Theorem 2).** A weak solution `u ∈ H₀¹(Ω)` of `L u = f`, stated through the bilinear pairing
 `Op.fullBilin` over all of `Ω`, satisfies the plain-integral identity `∑_{i,j} ∫_V a_{ij}(∂ᵢu)
 ∂ⱼv + ∑_i ∫_V b_i (∂ᵢu) v + ∫_V c u v = ∫_V f v` on any measurable `V ⊆ Ω`, for every test
-function `v` with `tsupport v ⊆ V`, with each coordinate read as the `V`-restriction of its
-whole-space extension by zero. This is the shape the differentiated-equation identity takes as
-its hypothesis `hLoc`. -/
+function `v` with `tsupport v ⊆ V`, where each coordinate is read as the `V`-restriction of its
+whole-space extension by zero. The differentiated-equation identity takes this shape as its
+hypothesis `hLoc`. -/
 theorem localWeakForm_of_fullBilin (Op : FullEllipticOp d)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩm : MeasurableSet Ω)
     {V : Set (EuclideanSpace ℝ (Fin d))} (hVm : MeasurableSet V) (hVΩ : V ⊆ Ω)

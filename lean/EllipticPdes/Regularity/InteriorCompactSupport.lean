@@ -21,10 +21,10 @@ solution and its Caccioppoli energy bound
 (`EllipticPdes.Regularity.Caccioppoli`).
 
 The two layers live on different measures: the difference-quotient engine is built on the
-whole-space space `EucL2 d = Lp ℝ 2 volume`, while the weak solution, the cutoff multiplication
-keystone, and the Caccioppoli estimate live on the restricted-domain space `L2D Ω = Lp ℝ 2
-(volume.restrict Ω)`. This file provides the bridge between them: extension by zero `L2D Ω
-→ₗᵢ[ℝ] EucL2 d`, packaged from the Mathlib linear isometry `MeasureTheory.lpExtendByZero`,
+whole-space space `EucL2 d = Lp ℝ 2 volume`. By contrast the weak solution, the cutoff
+multiplication keystone and the Caccioppoli estimate live on the restricted-domain space
+`L2D Ω = Lp ℝ 2 (volume.restrict Ω)`. This file provides the bridge between them: extension by zero
+`L2D Ω →ₗᵢ[ℝ] EucL2 d`, packaged from the Mathlib linear isometry `MeasureTheory.lpExtendByZero`,
 together with its compatibility with coefficient multiplication and with translated coefficients.
 -/
 
@@ -44,8 +44,8 @@ variable {d : ℕ}
 /-! ### Extension by zero as the restricted-to-whole-space bridge -/
 
 /-- **Extension by zero**, `L2D Ω →ₗᵢ[ℝ] EucL2 d`. A class on the restricted measure
-`volume.restrict Ω` is sent to the whole-space `L²(ℝ^d)` class of its extension by zero,
-with the `L²` norm preserved. This is the substrate bridge that lets the whole-space
+`volume.restrict Ω` is sent to the whole-space `L²(ℝ^d)` class of its extension by zero. The `L²`
+norm is preserved. This map is the substrate bridge that lets the whole-space
 difference-quotient engine act on restricted-domain gradient data (Evans, *Partial
 Differential Equations* (2nd ed.), §6.3.1). -/
 def extendL2 {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩm : MeasurableSet Ω) :
@@ -70,21 +70,21 @@ theorem extendL2_ae_eq_zero {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩm : Meas
     ∀ᵐ x ∂volume, x ∉ Ω → (extendL2 hΩm g : EuclideanSpace ℝ (Fin d) → ℝ) x = 0 :=
   lpExtendByZero_ae_eq_zero hΩm g
 
-/-! ### Leibniz for extension against a coefficient, and translated coefficients
+/-! ### Leibniz for extension against a coefficient and translated coefficients
 
 The interior second-derivative estimate runs the whole-space difference-quotient method
 against the coefficient-weighted energy form. These three lemmas supply the pointwise
 algebra: extension by zero commutes with coefficient multiplication (`extendL2_actL`), the
 discrete Leibniz rule splits the difference quotient of a coefficient-multiplied field into
-an elliptic leading term and a commutator term (`coeFn_diffQuot_mul_coeff`), and a
-translated coefficient bundle stays uniformly elliptic (`EllipticCoeff.translate`), which
-lets the leading term reuse the energy lower bound directly (Evans, *Partial Differential
+an elliptic leading term and a commutator term (`coeFn_diffQuot_mul_coeff`) and a translated
+coefficient bundle stays uniformly elliptic (`EllipticCoeff.translate`). That ellipticity lets the
+leading term reuse the energy lower bound directly (Evans, *Partial Differential
 Equations* (2nd ed.), §6.3.1; Gilbarg–Trudinger, *Elliptic Partial Differential Equations of
 Second Order*, Theorem 8.8).
 -/
 
 /-- **Extension commutes with coefficient multiplication.** Extending `A.actL i j g` by zero
-to the whole space agrees, `volume`-a.e., with multiplying the whole-space extension of `g`
+to the whole space agrees `volume`-a.e. with multiplying the whole-space extension of `g`
 by the coefficient `A.a · i j` (Evans, *Partial Differential Equations* (2nd ed.), §6.3.1). -/
 theorem extendL2_actL {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩm : MeasurableSet Ω)
     (A : EllipticCoeff d) (i j : Fin d) (g : L2D Ω) :
@@ -127,8 +127,8 @@ theorem coeFn_diffQuot_mul_coeff {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩm :
   ring
 
 /-- **Translated coefficients stay elliptic.** `A.translate v` is the coefficient bundle
-`(A.translate v).a x i j = A.a (x + v) i j`, with the same ellipticity constant `lam` and
-sup bound `Λ`; measurability, boundedness, and ellipticity transfer from `A` by
+`(A.translate v).a x i j = A.a (x + v) i j` with the same ellipticity constant `lam` and sup bound
+`Λ`. Measurability, boundedness, and ellipticity transfer from `A` by
 translation-invariance of `volume` (Evans, *Partial Differential Equations* (2nd ed.),
 §6.3.1). -/
 def _root_.EllipticPdes.Sobolev.EllipticCoeff.translate (A : EllipticCoeff d)

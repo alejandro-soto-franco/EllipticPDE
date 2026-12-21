@@ -20,6 +20,7 @@ public import EllipticPdes.Form.BilinearForm
 public import EllipticPdes.Form.Hneg
 public import EllipticPdes.Existence.Existence
 public import EllipticPdes.Form.GeneralForm
+public import EllipticPdes.Form.TrialTest
 public import EllipticPdes.Existence.FullOp
 public import EllipticPdes.Existence.Garding
 public import EllipticPdes.Regularity.Caccioppoli
@@ -77,6 +78,56 @@ public import EllipticPdes.Regularity.IteratedNorm
 public import EllipticPdes.Regularity.Local.Classical
 public import EllipticPdes.Regularity.ClassicalSolvability
 public import EllipticPdes.Regularity.PointwiseEquation
+public import EllipticPdes.Regularity.PowerBootstrap
+public import EllipticPdes.Regularity.CalderonZygmund
+public import EllipticPdes.Regularity.WholeSpace
+public import EllipticPdes.Regularity.LaplacianDensity
+public import EllipticPdes.Regularity.HessianDuality
+public import EllipticPdes.Regularity.Boundary.KernelSlope
+public import EllipticPdes.Regularity.Boundary.RadialAverage
+public import EllipticPdes.Regularity.Boundary.ComparisonHarmonic
+public import EllipticPdes.Regularity.Boundary.HessianLimit
+public import EllipticPdes.Regularity.Boundary.CoefficientScale
+public import EllipticPdes.Regularity.Boundary.ChartEnergy
+public import EllipticPdes.Regularity.Boundary.GradientDecay
+public import EllipticPdes.Regularity.Boundary.LocalFlux
+public import EllipticPdes.Regularity.Boundary.PatchPotential
+public import EllipticPdes.Regularity.Boundary.MeanIteration
+public import EllipticPdes.Regularity.Boundary.ChartIteration
+public import EllipticPdes.Regularity.Boundary.DirichletPatch
+public import EllipticPdes.Regularity.Boundary.ScaleCondition
+public import EllipticPdes.Regularity.Boundary.UniformGradient
+public import EllipticPdes.Regularity.Boundary.GradientTerms
+public import EllipticPdes.Regularity.Boundary.HessianStep
+public import EllipticPdes.Regularity.Boundary.FrozenTest
+public import EllipticPdes.Regularity.Boundary.PatchClosure
+public import EllipticPdes.Regularity.Boundary.WeightedFlux
+public import EllipticPdes.Regularity.Boundary.TangentialLimit
+public import EllipticPdes.Regularity.Boundary.NormalEntry
+public import EllipticPdes.Regularity.Boundary.NormalHolder
+public import EllipticPdes.Regularity.Boundary.HessianIteration
+public import EllipticPdes.Regularity.Boundary.WeakVariance
+public import EllipticPdes.Regularity.Boundary.BallComparison
+public import EllipticPdes.Regularity.Atom
+public import EllipticPdes.Regularity.BadCells
+public import EllipticPdes.Regularity.Exterior
+public import EllipticPdes.Regularity.Stopping
+public import EllipticPdes.Regularity.Dyadic
+public import EllipticPdes.Regularity.GoodPart
+public import EllipticPdes.Regularity.BadSum
+public import EllipticPdes.Regularity.DyadicExterior
+public import EllipticPdes.Regularity.TruncatedWeak
+public import EllipticPdes.Regularity.StrongPoisson
+public import EllipticPdes.Regularity.Subquadratic
+public import EllipticPdes.Regularity.Boundary.Schauder
+public import EllipticPdes.Regularity.Boundary.Localisation
+public import EllipticPdes.Regularity.Boundary.TangentialEquation
+public import EllipticPdes.Regularity.Boundary.TangentialDual
+public import EllipticPdes.Regularity.Boundary.FluxComparison
+public import EllipticPdes.Regularity.Boundary.OddPoisson
+public import EllipticPdes.Regularity.Boundary.ReflectionDecay
+public import EllipticPdes.Regularity.Boundary.FrozenIteration
+public import EllipticPdes.Regularity.Boundary.OscillationComparison
 public import EllipticPdes.Regularity.InteriorHolderFinite
 public import EllipticPdes.Regularity.DifferentiatedEquation
 public import EllipticPdes.Regularity.Boundary.HalfBall
@@ -250,6 +301,7 @@ public import EllipticPdes.Sobolev.GraphLattice
 public import EllipticPdes.Existence.DivFormMaximum
 public import EllipticPdes.Existence.DivFormMaximumTransport
 public import EllipticPdes.Sobolev.WeakDeriv
+public import EllipticPdes.Sobolev.WeakDerivProd
 public import EllipticPdes.Sobolev.WeakDerivClassical
 public import EllipticPdes.Sobolev.WeakDerivMulti
 public import EllipticPdes.Sobolev.Wkp
@@ -268,11 +320,11 @@ public import EllipticPdes.DivFormHaar
 # EllipticPdes
 
 Solvability and interior regularity for the linear second-order elliptic Dirichlet
-problem in divergence form on a bounded domain, with bounded measurable coefficients
-and a drift term, so the bilinear form is in general non-symmetric.
+problem in divergence form on a bounded domain with bounded measurable coefficients. The operator
+has a drift term and its bilinear form is therefore in general non-symmetric.
 
-Existence and uniqueness run from the one-dimensional Poincaré inequality through the
-domain inequality, continuity and coercivity of the form, and Lax-Milgram. The same
+Existence and uniqueness run from the one-dimensional Poincaré inequality through the domain
+inequality and the continuity and coercivity of the form to Lax-Milgram. The same
 operator then supports the Gårding inequality, the Fredholm alternative with its index
 and solvability clauses, the resolvent bound and spectral compactness, the interior
 `H²` estimate with its higher-order and smooth refinements, and interior Hölder

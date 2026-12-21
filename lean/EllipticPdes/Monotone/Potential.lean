@@ -14,8 +14,8 @@ public import EllipticPdes.Monotone.DirectMethod
 /-!
 # Potential operators and the variational inequality
 
-An operator `A : X → X*` which is the Gateaux derivative of a convex functional `J` is monotone,
-and a minimiser of `J` on a convex set `K` satisfies the variational inequality
+An operator `A : X → X*` which is the Gateaux derivative of a convex functional `J` is monotone. A
+minimiser of `J` on a convex set `K` satisfies the variational inequality
 `0 ≤ ⟨A u, v - u⟩` for `v` in `K`. The second argument adapts Ferreira–Gomes–Üçer
 (`ferreira-2025-sol-mea-gam`, Remark 2.17, p. 12), who pass from the weak to the strong
 variational inequality by testing with `(1 - t) u + t v` and letting `t → 0`. This file proves
@@ -24,7 +24,7 @@ the dual.
 
 The Gateaux hypothesis is `∀ u v, HasDerivAt (fun t : ℝ => J (u + t • v)) (A u v) 0`. Convexity
 gives the gradient inequality `J u + ⟨A u, v - u⟩ ≤ J v`. Applied at `v` and at the midpoint of `v`
-and the base point `v₀` of coercivity, it bounds `J v` below by the coercivity quotient, so that
+and the base point `v₀` of coercivity, it bounds `J v` below by the coercivity quotient. Hence
 `J - f` is coercive for every `f` in the dual.
 
 ## Main declarations
@@ -69,8 +69,8 @@ theorem gradient_inequality_of_convex_gateaux (hJc : ConvexOn ℝ univ J)
   linarith
 
 /-- **Monotonicity of a convex potential.** If `J` is convex and `A u` is its Gateaux derivative
-at `u`, then `A` is monotone on the whole space. This is the classical monotonicity of the
-derivative of a convex function, which follows from the gradient inequality at `u` and at `v`. -/
+at `u`, then `A` is monotone on the whole space. This statement is the classical monotonicity of the
+derivative of a convex function and follows from the gradient inequality at `u` and at `v`. -/
 theorem isMonotoneOp_of_convex_gateaux (hJc : ConvexOn ℝ univ J)
     (hJ : ∀ u v, HasDerivAt (fun t : ℝ => J (u + t • v)) (A u v) 0) :
     IsMonotoneOp univ A := by
@@ -84,9 +84,9 @@ theorem isMonotoneOp_of_convex_gateaux (hJc : ConvexOn ℝ univ J)
 
 /-- **Variational inequality.** A minimiser `u` of `J` on a convex set `K` satisfies
 `0 ≤ ⟨A u, v - u⟩` for every `v` in `K`. The proof adapts the argument of Ferreira–Gomes–Üçer,
-Remark 2.17, p. 12, which passes from the weak to the strong variational inequality by testing with
-`(1 - t) u + t v` and letting `t → 0`; here the test point lies in `K` by convexity and `u` is
-a minimiser of the Gateaux-differentiable `J`. -/
+Remark 2.17, p. 12. That argument passes from the weak to the strong variational inequality by
+testing with `(1 - t) u + t v` and letting `t → 0`. Here the test point lies in `K` by convexity and
+`u` is a minimiser of the Gateaux-differentiable `J`. -/
 theorem variationalInequality_of_isMinOn
     (hJ : ∀ u v, HasDerivAt (fun t : ℝ => J (u + t • v)) (A u v) 0) {K : Set X}
     (hKc : Convex ℝ K) {u : X} (hu : u ∈ K) (hmin : IsMinOn J K u) :
@@ -161,10 +161,10 @@ theorem tendsto_sub_of_coercive_potential (hJc : ConvexOn ℝ univ J)
   have hmax : b - J v₀ + f v₀ + 2 * L * ‖v₀‖ ≤ ‖m v‖ := (le_max_right _ _).trans hvn
   nlinarith [hQ, g1, g2, hle, hLd, hmax, hfv, hsub, hsub2]
 
-/-- **Surjectivity of a coercive potential monotone operator.** Let `X` be reflexive, `J` convex
-and lower semicontinuous with Gateaux derivative `A`, and `A` coercive. Then `A` is onto the dual.
-The proof minimises `J - f` by the direct method, whose minimiser satisfies the variational
-inequality of `A - f` on the whole space, which forces `A u = f` (the direct method
+/-- **Surjectivity of a coercive potential monotone operator.** Let `X` be reflexive, let `J` be
+convex and lower semicontinuous with Gateaux derivative `A` and let `A` be coercive. Then `A` is
+onto the dual. The proof minimises `J - f` by the direct method. The minimiser satisfies the
+variational inequality of `A - f` on the whole space and therefore `A u = f` (the direct method
 is Brezis, Corollary 3.23, p. 71). -/
 theorem exists_eq_of_potential (hX : Analysis.IsReflexive X)
     (hJc : ConvexOn ℝ univ J) (hJl : LowerSemicontinuous J)
@@ -214,9 +214,10 @@ section Hilbert
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
 /-- **Symmetric Lax–Milgram from a potential.** For a bounded, symmetric and coercive bilinear
-form `B` on a real Hilbert space, `J u = B u u / 2` is a convex potential of `u ↦ B u`, so
-`existsUnique_eq_of_potential` gives the unique solution of `B u v = f v` for all `v`. This agrees
-with `EllipticPdes.lax_milgram` (Brezis, Corollary 5.8, p. 140), which drops the symmetry. -/
+form `B` on a real Hilbert space, `J u = B u u / 2` is a convex potential of `u ↦ B u`. The theorem
+`existsUnique_eq_of_potential` therefore gives the unique solution of `B u v = f v` for all `v`.
+This agrees with `EllipticPdes.lax_milgram` (Brezis, Corollary 5.8, p. 140). That theorem drops the
+symmetry hypothesis. -/
 theorem laxMilgram_symm_of_potential {B : H →L[ℝ] H →L[ℝ] ℝ} (hB : IsCoercive B)
     (hsymm : ∀ u v : H, B u v = B v u) (f : H →L[ℝ] ℝ) :
     ∃! u : H, ∀ v : H, B u v = f v := by

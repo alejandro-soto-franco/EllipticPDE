@@ -20,8 +20,8 @@ only almost everywhere, and only where a cutoff is invisible.
 
 `EllipticPdes.Regularity.mulTest_weakDerivOn_unique` gives the agreement after a cutoff. On an
 open collar where the outer cutoff of the tower is identically `1`, the cutoff drops out and the
-two families become equal as `L²` classes on the collar. Running the induction step there rather
-than on the compact set is what lets a single family supply every derivative the datum needs.
+two families become equal as `L²` classes on the collar. Running the induction step there lets a
+single family supply every derivative the datum needs.
 
 ## Main declarations
 
@@ -86,9 +86,9 @@ theorem restrictL2_extendL2_eq_of_mulTest_eq {W N : Set (EuclideanSpace ℝ (Fin
   rw [hone, one_mul, one_mul] at hkey
   rw [h1, h2, h3, h4, Set.indicator_of_mem (hNW h6), Set.indicator_of_mem (hNW h6), hkey]
 
-/-- **Two weak derivatives of one class are equal on the collar.** The inductive family's first
-entries and the ambient element's gradient coordinates are both weak derivatives of the
-solution, so they agree there. -/
+/-- **Two weak derivatives of one class are equal on the collar.** Since the inductive family's
+first entries and the ambient element's gradient coordinates are both weak derivatives of the
+solution, they agree there. -/
 theorem restrictL2_extendL2_congr_of_weakDerivOn {W N : Set (EuclideanSpace ℝ (Fin d))}
     (hWm : MeasurableSet W) (hNm : MeasurableSet N) (hNW : N ⊆ W)
     {θ : EuclideanSpace ℝ (Fin d) → ℝ} (hθW : IsTestFn W θ) (hθN : Set.EqOn θ 1 N)
@@ -108,8 +108,8 @@ theorem exists_restrictFamily {Ω N : Set (EuclideanSpace ℝ (Fin d))}
   ⟨H.restrict hΩm hNm hNΩ, IteratedL2Bound.restrict hC⟩
 
 /-- **Inductive family moved to the collar.** A family on `W` for the whole-space
-extension of `g`, restricted to `N`, is a family there for the same class, with the same bound,
-and its first entries are the given weak derivatives of `g`.
+extension of `g`, restricted to `N`, is a family there for the same class with the same bound and
+has as its first entries the given weak derivatives of `g`.
 
 The three conclusions travel together because the induction step needs all three and each is a
 unification the elaborator should do once. Doing them inline takes minutes, since the step's

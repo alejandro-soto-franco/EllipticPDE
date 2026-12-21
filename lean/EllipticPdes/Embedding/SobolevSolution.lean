@@ -16,15 +16,15 @@ public import EllipticPdes.Existence.Garding
 element of `H₀¹(Ω)` by its gradient coordinates, for every `q` up to the Sobolev conjugate of `2`.
 `EllipticPdes.Sobolev.FullEllipticOp.weak_solution_L2_of_nonneg_zeroth_of_bounded` bounds the
 `H¹` norm of the weak solution by the `L²` norm of the datum. Composing them takes the solution
-out of `L²` and up to the critical exponent, with a bound by the datum alone.
+out of `L²` and up to the critical exponent and gives a bound by the datum alone.
 
 The two hypotheses are those of the existence theorem, no drift and a nonnegative zeroth-order
-coefficient, together with `2 < d`, which is what the critical exponent asks for.
+coefficient, together with `2 < d`. The critical exponent asks for this last condition.
 
 ## Main declarations
 
 * `EllipticPdes.Embedding.eLpNorm_weakSolution_le`: the weak solution lies in `L^q(Ω)` for every
-  `q` up to the critical exponent, with `‖u‖_{L^q} ≤ K ‖f‖_{L²}`.
+  `q` up to the critical exponent and satisfies `‖u‖_{L^q} ≤ K ‖f‖_{L²}`.
 
 ## References
 
@@ -44,13 +44,14 @@ open EllipticPdes.Sobolev
 
 variable {n : ℕ}
 
-/-- **Weak solution above `L²`.** On a bounded measurable domain in dimension greater than
-two, with no drift and a nonnegative zeroth-order coefficient, the weak solution of `L u = f`
-lies in `L^q(Ω)` for every exponent `q` up to the Sobolev conjugate of `2`, and its `L^q`
-seminorm is bounded by the `L²` norm of the datum.
+/-- **Weak solution above `L²`.** On a bounded measurable domain in dimension greater than two with
+no drift and a nonnegative zeroth-order coefficient, the weak solution of `L u = f`
+lies in `L^q(Ω)` for every exponent `q` up to the Sobolev conjugate of `2` and its `L^q` seminorm is
+bounded by the `L²` norm of the datum.
 
 The constant is the Sobolev constant times the dimension times the constant of the existence
-theorem, so it depends on the domain, the operator and the exponent, and not on the datum. -/
+theorem. It therefore depends on the domain, the operator and the exponent and is independent of the
+datum. -/
 theorem eLpNorm_weakSolution_le (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω)
     (hΩb : Bornology.IsBounded Ω) (hd : 2 < n + 1)

@@ -18,16 +18,16 @@ Hölder representative of each member separately. `u ∈ C^{k-1-⌊n/p⌋,γ}(cl
 function, differentiable to order `k - 1 - ⌊n/p⌋` on `Ω`, whose derivatives are the members
 themselves and whose top derivatives are `γ`-Hölder on `closure Ω`. This file supplies that.
 
-The representatives are chosen once, before any of them is read, so a single family `v` serves
-every index. Each `v i` is continuous on `closure Ω`, hence on `Ω`, and integrable there, and
-it has the weak gradient `fun k => v (nxt i k)` because a weak gradient sees only the
+Since the representatives are chosen once, before any of them is read, one family `v` serves every
+index. Each `v i` is continuous on `closure Ω` and therefore on `Ω`, and integrable there. It has
+the weak gradient `fun k => v (nxt i k)` because a weak gradient sees only the
 almost-everywhere class.
 `EllipticPdes.Embedding.hasFDerivAt_of_continuousOn_hasWeakGradOn` then makes the weak
-gradient a classical one at every point of `Ω`, and an induction on the order remaining reads
+gradient a classical one at every point of `Ω`. An induction on the order remaining reads
 `ContDiffOn` off the chain.
 
-The estimate is the one the clause states: the constant is quantified before the family, and it
-bounds the supremum and the Hölder seminorm of every member on `closure Ω` by a uniform
+The estimate is that of the clause: the constant is quantified before the family and bounds the
+supremum and the Hölder seminorm of every member on `closure Ω` by a uniform
 `L^{p₀}` bound.
 
 ## References

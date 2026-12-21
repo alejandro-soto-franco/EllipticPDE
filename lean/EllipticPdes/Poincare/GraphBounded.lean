@@ -10,12 +10,12 @@ public import EllipticPdes.Poincare.Slab
 public import EllipticPdes.Sobolev.Graph
 
 /-!
-# Poincaré inequality on `H₀¹` of a bounded set, over a general inner product space
+# Poincaré inequality on `H₀¹` of a bounded set over a general inner product space
 
 For a bounded `Ω` in a nontrivial finite-dimensional real inner product space `E` with an
 additive Haar measure `μ`, the function part of every `U ∈ H1Graph.H01 μ Ω` is controlled by its
 gradient part. A unit vector `v` and the functional `ℓ = ⟪v, ·⟫` put `Ω` in a slab
-`a < ℓ x < b`, the slab inequality bounds `∫ φ²` for test functions, and the inequality extends
+`a < ℓ x < b`, the slab inequality bounds `∫ φ²` for test functions and the inequality extends
 to `H₀¹(Ω)` because it defines a closed condition on the graph space.
 
 ## Main declarations

@@ -17,14 +17,14 @@ for the cut-off derivative whose datum is a fixed list of shapes. Each is the mi
 the tower, or one of its first two partial derivatives, against a coefficient of the operator or
 one of its derivatives, against a derivative of the solution of order at most two.
 
-This file builds that datum as a single `L²(Ω)` class, with its order-`k` family, its bound and
-its pairing. Nothing here knows how the list arose: the expansion of the bilinear form and the
+This file builds that datum as a single `L²(Ω)` class together with its order-`k` family, its bound
+and its pairing. Nothing here knows how the list arose: the expansion of the bilinear form and the
 differentiated equation both live in `EllipticPdes.Regularity.HigherInterior`, and what they
 need of the datum is exactly the three conclusions below.
 
 The constant is quantified before the solution, the datum and the direction of differentiation.
-The shapes that differentiate a coefficient in the direction the equation is differentiated
-depend on that direction, so their constants are collected over it.
+Since the shapes that differentiate a coefficient in the direction the equation is differentiated
+depend on that direction, their constants are collected over it.
 
 ## Main declarations
 
@@ -101,7 +101,7 @@ namespace HasCutoffDatum
 
 variable {Ω N : Set (EuclideanSpace ℝ (Fin (n + 1)))} {k : ℕ}
 
-/-- Datum pairings add, with the constants. -/
+/-- Datum pairings and their constants add. -/
 theorem add {T T' : Fin (n + 1) → ∀ {uN : L2D N}, L2D N →
       HasIteratedWeakDerivOn N (k + 2) uN → (EuclideanSpace ℝ (Fin (n + 1)) → ℝ) → ℝ}
     (h : HasCutoffDatum Ω N k T) (h' : HasCutoffDatum Ω N k T') :
@@ -190,12 +190,12 @@ theorem hasCutoffDatum_grad (Op : FullEllipticOp (n + 1))
   simp [cutoffDatumPairingGrad, Fintype.sum_prod_type]
 
 /-- **Datum of the induction step.** For a cutoff `ξ` supported in the collar `N ⊆ Ω`, there
-is a constant such that every family of derivatives of the solution on `N` bounded by `B`, and
-every derivative of the datum bounded by `B`, produce an `L²(Ω)` class with `k` weak derivatives
+is a constant such that every family of derivatives of the solution on `N` bounded by `B` and every
+derivative of the datum bounded by `B` produce an `L²(Ω)` class with `k` weak derivatives
 bounded by `K·B` and pairing against a test function as the twelve shapes.
 
 The two shapes with the zeroth-order coefficient against the differentiated solution cancel
-between the differentiated equation and the zeroth-order block, and are absent. The two with the
+between the differentiated equation and the zeroth-order block and are absent. The two with the
 transport coefficient do not, because the equation names one order of differentiation and the
 block the other, and only the symmetry of the mixed second derivatives identifies them. -/
 theorem exists_cutoffDatum (Op : FullEllipticOp (n + 1))

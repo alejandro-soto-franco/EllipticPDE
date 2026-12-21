@@ -15,19 +15,18 @@ public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 We treat the symmetric, transport-free, zeroth-order-free case first: the bilinear
 form of the Laplacian, `B[U, V] = ∑ᵢ ⟪∂ᵢu, ∂ᵢv⟫_{L²}`, i.e. the coefficient matrix is
 the identity and `c = 0`. In the graph encoding of `Sobolev/Basic.lean` the `i`-th weak
-partial of `U ∈ H₀¹(Ω)` is the coordinate `U (i.succ)`, so
+partial of `U ∈ H₀¹(Ω)` is the coordinate `U (i.succ)`. The form is therefore
 
   `B[U, V] = ∑ i, ⟪(↑U) i.succ, (↑V) i.succ⟫`.
 
 * **Continuity** (`β = d`): each coordinate norm is bounded by the ambient `H¹` norm.
-* **Coercivity** (`α = 1 / (C_P + 1)`): `B[U, U] = ∑ᵢ ‖∂ᵢu‖²` is the Dirichlet energy,
-  and the density Poincaré inequality `poincare_H01` controls the function part `‖u‖²`
-  by that energy, so `B` dominates the full `H¹` norm.
+* **Coercivity** (`α = 1 / (C_P + 1)`): `B[U, U] = ∑ᵢ ‖∂ᵢu‖²` is the Dirichlet energy. Since the
+  density Poincaré inequality `poincare_H01` controls the function part `‖u‖²` by that energy, `B`
+  dominates the full `H¹` norm.
 
-This is the `γ = 0` case of the coercivity examples closing Evans §6.2.2: coercivity is
-immediate from the energy identity plus Poincaré, with no Gårding absorption. It is
-exactly the hypothesis the
-Lax-Milgram theorem (M6) consumes. The general elliptic matrix `A` and `c ≥ 0` follow the
+This case is the `γ = 0` case of the coercivity examples closing Evans §6.2.2: coercivity is
+immediate from the energy identity plus Poincaré without Gårding absorption. The Lax-Milgram theorem
+(M6) consumes exactly this hypothesis. The general elliptic matrix `A` and `c ≥ 0` follow the
 same shape with `A`'s ellipticity constant in place of `1` (cf. DeGiorgi
 `WeakFormulation/CoefficientOperator.lean`).
 -/
@@ -60,8 +59,8 @@ def laplaceBilinₗ (Ω : Set (EuclideanSpace ℝ (Fin d))) :
     (by intro c U V; simp only [Submodule.coe_smul, PiLp.smul_apply, real_inner_smul_right,
           smul_eq_mul, Finset.mul_sum])
 
-/-- The bilinear form of the Laplacian on `H₀¹(Ω)` as a bounded (continuous) bilinear form,
-with operator-norm bound `d`. -/
+/-- The bilinear form of the Laplacian on `H₀¹(Ω)` as a bounded (continuous) bilinear form with
+operator-norm bound `d`. -/
 def laplaceBilin (Ω : Set (EuclideanSpace ℝ (Fin d))) :
     (H01 Ω) →L[ℝ] (H01 Ω) →L[ℝ] ℝ :=
   (laplaceBilinₗ Ω).mkContinuous₂ (d : ℝ) (by
@@ -93,8 +92,8 @@ lemma laplaceBilin_self (Ω : Set (EuclideanSpace ℝ (Fin d))) (U : H01 Ω) :
 /-- **Quantitative coercivity of the bilinear form of the Laplacian.** Given the
 test-function Poincaré bound with constant `C_P ≥ 0`, that form dominates the full
 `H¹` norm with the explicit constant `1 / (C_P + 1)`: the density Poincaré
-inequality controls the function part by the Dirichlet energy. This is the constant-level form of
-[`laplaceBilin_coercive`]; the explicit constant feeds the Lax-Milgram a-priori
+inequality controls the function part by the Dirichlet energy. This statement is the constant-level
+form of [`laplaceBilin_coercive`]. The explicit constant feeds the Lax-Milgram a-priori
 estimate [`norm_weak_solution_le`]. -/
 theorem laplaceBilin_coercive_const (Ω : Set (EuclideanSpace ℝ (Fin d)))
     (CP : ℝ) (hCP : 0 ≤ CP)
@@ -107,8 +106,8 @@ theorem laplaceBilin_coercive_const (Ω : Set (EuclideanSpace ℝ (Fin d)))
 
 /-- **Coercivity of the bilinear form of the Laplacian.** Given the test-function
 Poincaré bound with constant `C_P ≥ 0`, that form is coercive on `H₀¹(Ω)` with constant
-`1 / (C_P + 1)`: the density Poincaré inequality controls the function part by the
-Dirichlet energy, so `B[U, U]` dominates the full `H¹` norm. -/
+`1 / (C_P + 1)`. Since the density Poincaré inequality controls the function part by the Dirichlet
+energy, `B[U, U]` dominates the full `H¹` norm. -/
 theorem laplaceBilin_coercive (Ω : Set (EuclideanSpace ℝ (Fin d)))
     (CP : ℝ) (hCP : 0 ≤ CP)
     (hbase : ∀ {φ : EuclideanSpace ℝ (Fin d) → ℝ} (h : IsTestFn Ω φ),
@@ -123,7 +122,7 @@ real Hilbert space `H` and `f` is a continuous linear functional on `H`, then th
 `u ∈ H` with `B u v = f v` for all `v ∈ H`.
 
 Mathlib's `IsCoercive.continuousLinearEquivOfBilin` supplies the equivalence `B♯` with
-`⟪B♯ u, v⟫ = B u v`; the step taken here is from that equivalence to solvability against a
+`⟪B♯ u, v⟫ = B u v`. The step taken here is from that equivalence to solvability against a
 functional, by Riesz representation of `f`. -/
 theorem _root_.IsCoercive.existsUnique_apply_eq {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] {B : H →L[ℝ] H →L[ℝ] ℝ} (hB : IsCoercive B)
@@ -137,13 +136,13 @@ theorem _root_.IsCoercive.existsUnique_apply_eq {H : Type*} [NormedAddCommGroup 
     refine ext_inner_right (𝕜 := ℝ) (fun w => ?_)
     rw [hB.continuousLinearEquivOfBilin_apply, hu w, ← hgrep w]
 
-/-- **Lax-Milgram Theorem.** If `(H, (·, ·))` is a Hilbert space and `B : H × H → ℝ` is a
-bounded coercive (i.e. `B(u, u) ≥ β‖u‖²_H`) bilinear form, and `f` is a continuous linear
+/-- **Lax-Milgram Theorem.** If `(H, (·, ·))` is a Hilbert space, `B : H × H → ℝ` is a bounded
+coercive (i.e. `B(u, u) ≥ β‖u‖²_H`) bilinear form and `f` is a continuous linear
 functional on `H`, then there is a unique `u ∈ H` such that `B(u, v) = ⟪f, v⟫` for all
 `v ∈ H`.
 
-Evans §6.2.1 Theorem 1. The two hypotheses are boundedness and coercivity, and `B` is otherwise
-arbitrary, as in the closing remark there. This is `IsCoercive.existsUnique_apply_eq`. -/
+Evans §6.2.1 Theorem 1. The two hypotheses are boundedness and coercivity and `B` is otherwise
+arbitrary, as in the closing remark there. This theorem is `IsCoercive.existsUnique_apply_eq`. -/
 theorem lax_milgram {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] {B : H →L[ℝ] H →L[ℝ] ℝ} (hB : IsCoercive B) (f : H →L[ℝ] ℝ) :
     ∃! u : H, ∀ v : H, B u v = f v :=
@@ -154,7 +153,7 @@ theorem lax_milgram {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 /-- **Lax-Milgram a-priori estimate.** If the bilinear form `B` satisfies the
 quantitative coercivity bound `α ‖U‖² ≤ B[U, U]` with `α > 0`, then any weak solution
 `u` of `B[u, v] = f v` obeys `‖u‖ ≤ α⁻¹ ‖f‖`: coercivity gives
-`α ‖u‖² ≤ B[u, u] = f u ≤ ‖f‖ ‖u‖`, and dividing by `‖u‖` gives the bound. This is the
+`α ‖u‖² ≤ B[u, u] = f u ≤ ‖f‖ ‖u‖`, and dividing by `‖u‖` gives the bound. This bound is the
 Hilbert-space a-priori estimate underlying the Lax-Milgram theorem (Evans §6.2.1,
 Theorem 1, step 3): `β ‖u‖ ≤ ‖Au‖`. -/
 theorem norm_weak_solution_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -177,7 +176,7 @@ theorem norm_weak_solution_le {H : Type*} [NormedAddCommGroup H] [InnerProductSp
 /-! ### `L²` right-hand sides as functionals on `H₀¹` -/
 
 /-- A right-hand side `f ∈ L²(Ω)` as a continuous linear functional on `H₀¹(Ω)`:
-`v ↦ ⟪f, v₀⟫_{L²}`, the weak pairing `⟨f, v⟩ = ∫_Ω f · v₀`. This is the embedding
+`v ↦ ⟪f, v₀⟫_{L²}`, the weak pairing `⟨f, v⟩ = ∫_Ω f · v₀`. This pairing is the embedding
 `L²(Ω) ⊆ H⁻¹(Ω)` (Evans §5.9.1, Theorem 1(iii)) through which the classical Dirichlet problem
 `Lu = f`, `f ∈ L²(Ω)`, enters the abstract Lax-Milgram statement. -/
 def l2Functional (Ω : Set (EuclideanSpace ℝ (Fin d))) (f : L2D Ω) : (H01 Ω) →L[ℝ] ℝ :=

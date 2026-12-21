@@ -14,8 +14,8 @@ public import EllipticPdes.Form.DivForm
 
 For a `FullEllipticOp μ` on a real inner product space `E`, the full form on
 `H1Graph.H01 μ Ω` satisfies the Gårding inequality
-`λ/2 ‖U‖² ≤ B[U, U] + γ ‖u‖²`, where `γ = Op.gardingγ` involves neither the dimension nor the
-domain. Adding `m ⟪u, v⟫` with `m ≥ γ` gives a coercive form, and Lax-Milgram then solves the
+`λ/2 ‖U‖² ≤ B[U, U] + γ ‖u‖²`, where `γ = Op.gardingγ` is independent of the dimension and of the
+domain. Adding `m ⟪u, v⟫` with `m ≥ γ` gives a coercive form and Lax-Milgram then solves the
 shifted problem for every continuous functional on `H₀¹`.
 
 ## Main declarations
@@ -116,7 +116,7 @@ lemma shiftedForm_apply (Ω : Set E) (m : ℝ)
   simp [shiftedForm]
 
 /-- **Shifted coercivity.** For `m ≥ γ` the shifted form is coercive on `H₀¹(Ω)` with constant
-`λ/2`; the Gårding inequality already controls the graph norm, so no Poincaré inequality is
+`λ/2`. Since the Gårding inequality already controls the graph norm, no Poincaré inequality is
 needed. -/
 theorem shiftedForm_coercive (Ω : Set E) {m : ℝ}
     (hm : Op.gardingγ ≤ m) : IsCoercive (Op.shiftedForm Ω m) := by

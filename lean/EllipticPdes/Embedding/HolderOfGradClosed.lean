@@ -14,26 +14,26 @@ public import EllipticPdes.Embedding.ClassicalDeriv
 # Hölder regularity of finite order from a bounded supply of weak derivatives
 
 The Sobolev embedding of Evans §5.6.3 Theorem 6 has two cases.
-The first raises the exponent, and `EllipticPdes.Embedding.memLp_of_gradClosed_fullStep` runs it.
+The first raises the exponent and `EllipticPdes.Embedding.memLp_of_gradClosed_fullStep` runs it.
 The second reads a bounded supply of weak derivatives as classical ones: for `u ∈ W^{m,p}(Ω)`
 with `m > n/p`, the conclusion is `u ∈ C^{m-1-⌊n/p⌋, γ}(Ω)`. This file proves the second case at
 `p = 2`, locally, for a family closed under weak differentiation as far as `m`.
 
 ## Order the supply pays for
 
-The supply is spent in three places. Morrey asks for the weak gradient, so one order goes there;
-the ladder takes `⌊d/2⌋` more raising that gradient from `L²` to `L^{2d}`; and reading the `n`-th
+The supply is spent in three places. Since Morrey asks for the weak gradient, one order goes there.
+The ladder takes `⌊d/2⌋` more raising that gradient from `L²` to `L^{2d}`. Reading the `n`-th
 classical derivative asks the same of every index `n` levels up. So an index of depth `dep i`
-reaches `C^n` while `dep i + n + 1 + ⌊d/2⌋ ≤ m`, and at `dep i = 0` that is
-`n = m - 1 - ⌊d/2⌋`, which is the order of Evans §5.6.3 Theorem 6 exactly.
+reaches `C^n` while `dep i + n + 1 + ⌊d/2⌋ ≤ m`. At `dep i = 0` that is `n = m - 1 - ⌊d/2⌋`, the
+order of Evans §5.6.3 Theorem 6 exactly.
 
 ## Hölder exponent
 
-The ladder lands on `L^{2d}` and `EllipticPdes.Embedding.morrey_ball` reads off `1 - d/(2d)`, so the
-exponent is `1/2` in every dimension. For `d` odd this is the `⌊d/2⌋ + 1 - d/2` of that theorem on
-the nose. For `d` even `d/2` is an integer, the theorem leaves `γ` free in `(0, 1)`, and `1/2` is
-one admissible choice: the ladder's landing reciprocal is `0` there, so every finite exponent is
-reached and `2d` is the one this file fixes.
+Since the ladder lands on `L^{2d}` and `EllipticPdes.Embedding.morrey_ball` reads off `1 - d/(2d)`,
+the exponent is `1/2` in every dimension. For `d` odd this is the `⌊d/2⌋ + 1 - d/2` of that theorem
+on the nose. For `d` even `d/2` is an integer and the theorem leaves `γ` free in `(0, 1)`. Here
+`1/2` is one admissible choice: since the ladder's landing reciprocal is `0` there, every finite
+exponent is reached and this file fixes `2d`.
 
 ## Main declarations
 
@@ -64,18 +64,18 @@ function to each index of `ι`, let `nxt i k` name a weak `k`-derivative of `F i
 `Metric.ball c R`, and let `dep` record how far an index sits above the root. If every index of
 depth at most `m` lies in `L²` there and every index of depth below `m` has its weak gradient in
 the family, then on any smaller concentric ball each index has a representative of class `C^n`
-whenever `dep i + n + 1 + ⌊d/2⌋ ≤ m`, and that representative is Hölder-`1/2` as soon as
+whenever `dep i + n + 1 + ⌊d/2⌋ ≤ m`. That representative is Hölder-`1/2` as soon as
 `dep i + 1 + ⌊d/2⌋ ≤ m`.
 
 The proof is the one `EllipticPdes.Embedding.contDiffOn_of_gradClosed` takes, run against a
-supply that runs out. The ladder raises the weak gradient of a qualifying index to `L^{2d}`,
-Morrey converts that into a Hölder representative, and a continuous function with a continuous
-weak gradient is classically differentiable, so an induction on the order reads the family as
-`C^n` with no further shrinking of the ball. Each induction step spends one order, which is what
-the depth condition records.
+supply that runs out. The ladder raises the weak gradient of a qualifying index to `L^{2d}` and
+Morrey converts that into a Hölder representative. Since a continuous function with a continuous
+weak gradient is classically differentiable, an induction on the order reads the family as `C^n`
+with no further shrinking of the ball. Each induction step spends one order, as the depth condition
+records.
 
 The last component states what the family means: on the inner ball the classical derivative of
-`v i` is the tuple of the `v (nxt i k)`, so an entry of depth `n` is the order-`n` classical
+`v i` is the tuple of the `v (nxt i k)`. An entry of depth `n` is therefore the order-`n` classical
 partial derivative of the root and the Hölder bound above is a bound on that derivative. -/
 theorem contDiffOn_holder_of_gradClosed (hd : 0 < d) (c : EuclideanSpace ℝ (Fin d)) {r R : ℝ}
     (hr : 0 < r) (hrR : r < R) {ι : Type*} {F : ι → EuclideanSpace ℝ (Fin d) → ℝ}
@@ -120,10 +120,9 @@ theorem contDiffOn_holder_of_gradClosed (hd : 0 < d) (c : EuclideanSpace ℝ (Fi
 /-! ### Hölder estimate with its constant -/
 
 /-- **Clause (ii) of Evans §5.6.3 Theorem 6 with its constant against the `L²` data.** Composing the
-ladder's
-constant with Morrey's gives one constant, depending on the dimension, the rung count, the
-exponent and the two radii, bounding the Hölder seminorm of every member by a uniform `L²` bound
-on the family over the outer ball. This is the shape of the estimate
+ladder's constant with Morrey's gives one constant that depends on the dimension, the rung count,
+the exponent and the two radii and bounds the Hölder seminorm of every member by a uniform `L²`
+bound on the family over the outer ball. The estimate has the shape of
 `‖u‖_{C^{k-1-⌊n/p⌋,γ}} ≤ C‖u‖_{W^{k,p}}` at `p = 2`. -/
 theorem exists_const_holderOnWith_of_gradClosed_of_bound (hd : 0 < d)
     (c : EuclideanSpace ℝ (Fin d)) {r R : ℝ} (hr : 0 < r) (hrR : r < R) (ι : Type*)

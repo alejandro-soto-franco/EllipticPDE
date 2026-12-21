@@ -15,8 +15,8 @@ public import EllipticPdes.Regularity.CutoffTower
 
 Shared scaffolding for the modules under `EllipticPdes.Regularity.Interior`. These declarations
 are internal: they are exposed only because Lean's `private` modifier is file-scoped and
-the interior estimate spans several modules. Each lemma here is stated and proved once but
-consumed in more than one of them, so no single module can keep it private.
+the interior estimate spans several modules. Since each lemma here is stated and proved once but
+consumed in more than one of them, no single module can keep it private.
 
 Consumers should use `interior_H2_estimate` and its siblings from
 `EllipticPdes.Regularity.Interior`.

@@ -17,10 +17,9 @@ given the Poincaré inequality, coercive (`laplaceBilin_coercive`). Mathlib's La
 theorem `IsCoercive.continuousLinearEquivOfBilin` then yields for every continuous linear
 functional `f` on `H₀¹(Ω)` a unique weak solution `u` of `B[u, v] = f v` for all `v`.
 
-This is the abstract existence-and-uniqueness statement. The elliptic right-hand side
-`f ∈ L²(Ω)` enters as the continuous functional `v ↦ ∫_Ω f · v` (continuous by
-Cauchy-Schwarz, the `L² ⊂ H⁻¹` embedding), so the classical Poisson-Dirichlet problem is
-the instance with that functional.
+This result is the abstract existence-and-uniqueness statement. Since the elliptic right-hand side
+`f ∈ L²(Ω)` enters as the continuous functional `v ↦ ∫_Ω f · v` (continuous by Cauchy-Schwarz, the
+`L² ⊂ H⁻¹` embedding), the classical Poisson-Dirichlet problem is the instance with that functional.
 -/
 
 @[expose] public section
@@ -42,9 +41,9 @@ bound in squared form with constant `C ≥ 0`, for every continuous linear funct
 `B[u, v] = f v` for all `v ∈ H₀¹(Ω)`, where `B` is the bilinear form of the Laplacian
 `B[u, v] = ∑ᵢ ⟪∂ᵢu, ∂ᵢv⟫`.
 
-This is [`lax_milgram`] at that form: boundedness is the type, and the test-function
-bound supplies coercivity through [`laplaceBilin_coercive`], with constant
-`1 / (C + 1)`. The unsquared Poincaré constant is the square root of `C`. -/
+The statement is [`lax_milgram`] at that form: boundedness is the type and the test-function bound
+supplies coercivity through [`laplaceBilin_coercive`] with constant `1 / (C + 1)`. The unsquared
+Poincaré constant is the square root of `C`. -/
 theorem poisson_weak_solution
     (Ω : Set (EuclideanSpace ℝ (Fin d))) (C : ℝ) (hC : 0 ≤ C)
     (hbase : ∀ {φ : EuclideanSpace ℝ (Fin d) → ℝ} (h : IsTestFn Ω φ),
@@ -67,15 +66,15 @@ theorem poisson_weak_solution_bound
     (laplaceBilin_coercive_const Ω CP hCP hbase) hu
   rwa [one_div, inv_inv] at h
 
-/-- **Unconditional existence, uniqueness, and a-priori bound on an open coordinate box.**
+/-- **Unconditional existence, uniqueness and a-priori bound on an open coordinate box.**
 Specialising `poisson_weak_solution` to the box `∏ₖ (aₖ, bₖ)`, the test-function Poincaré
 hypothesis is discharged from the box geometry: the per-direction slice bound
 `Poincare.slice_bound_euclBox` (which rests on the one-dimensional/Fubini bound
 `Poincare.poincare_box_dir`) is averaged by `Poincare.poincare_testfn` into the graph-coordinate
 bound with constant `C_P = C / (n + 1)`. So for every continuous functional `f` on `H₀¹` of the
-box there is a unique weak solution of `B[u, v] = f v`, satisfying the Lax-Milgram estimate
-`‖u‖_{H₀¹} ≤ α⁻¹ ‖f‖` with coercivity constant `α = 1 / (C / (n + 1) + 1)`, with no abstract
-Poincaré input. -/
+box there is a unique weak solution of `B[u, v] = f v` that satisfies the Lax-Milgram estimate
+`‖u‖_{H₀¹} ≤ α⁻¹ ‖f‖` with coercivity constant `α = 1 / (C / (n + 1) + 1)`. The statement uses no
+abstract Poincaré input. -/
 theorem poisson_weak_solution_euclBox {n : ℕ} (a b : Fin (n + 1) → ℝ)
     (hab : ∀ k, a k ≤ b k) (C : ℝ) (hC : ∀ i, (b i - a i) ^ 2 / 2 ≤ C)
     (f : H01 (euclBox a b) →L[ℝ] ℝ) :

@@ -17,7 +17,7 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 
 A coordinate operator `Sobolev.FullEllipticOp d` has matrix, drift and potential given by
 coordinates. `FullEllipticOp.ofCoord` reads it as a `DivForm.FullEllipticOp` for the Lebesgue
-measure on `EuclideanSpace ℝ (Fin d)`, and the forms correspond under `H1Graph.h01Equiv`:
+measure on `EuclideanSpace ℝ (Fin d)` and the forms correspond under `H1Graph.h01Equiv`:
 
 * `EllipticCoeff.form_h01Equiv`: the principal forms agree.
 * `FullEllipticOp.lowerForm_h01Equiv`, `FullEllipticOp.form_h01Equiv`: the lower-order and the
@@ -73,7 +73,7 @@ lemma inner_coordMatrix (A : Sobolev.EllipticCoeff d) (x ξ η : EuclideanSpace 
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
-/-- The coordinate coefficient matrix read as a field of endomorphisms of `ℝᵈ`, with
+/-- The coordinate coefficient matrix read as a field of endomorphisms of `ℝᵈ` with
 `(a ξ)ⱼ = ∑ᵢ aᵢⱼ ξᵢ`. -/
 def EllipticCoeff.ofCoord (A : Sobolev.EllipticCoeff d) :
     EllipticCoeff (volume : Measure (EuclideanSpace ℝ (Fin d))) where

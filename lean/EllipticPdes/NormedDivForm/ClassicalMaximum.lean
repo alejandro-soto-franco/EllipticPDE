@@ -14,14 +14,14 @@ public import EllipticPdes.Existence.StrongMaximum
 # Classical maximum principles on a normed space
 
 A non-divergence-form operator `L u = -tr (D²u(x) ∘ A x) + Du(x)(b x) + c u` on a
-finite-dimensional real normed space `E`, with coefficient `A x : StrongDual ℝ E →L[ℝ] E`. The
+finite-dimensional real normed space `E` with coefficient `A x : StrongDual ℝ E →L[ℝ] E`. The
 trace is that of `D²u(x) ∘ A x` as an endomorphism of `StrongDual ℝ E`, and needs no inner
-product. Ellipticity reads `θ ‖ξ‖² ≤ ξ (A x ξ)`, and a transport bound is a bound on `ℓ (b x)`
+product. Ellipticity reads `θ ‖ξ‖² ≤ ξ (A x ξ)` and a transport bound is a bound on `ℓ (b x)`
 for a nonzero covector `ℓ`.
 
 Each theorem is proved by transfer along `toEuclidean : E ≃L[ℝ] F` to the inner-product twin of
-`Existence/ClassicalMaximum.lean`. The coefficient goes to `transferMat`, the function `u` to
-`u ∘ L.symm`, and `traceHessian_transfer` identifies the two traces.
+`Existence/ClassicalMaximum.lean`. The coefficient goes to `transferMat` and the function `u` to
+`u ∘ L.symm`. The lemma `traceHessian_transfer` identifies the two traces.
 
 ## Main declarations
 
@@ -34,11 +34,11 @@ Each theorem is proved by transfer along `toEuclidean : E ≃L[ℝ] F` to the in
   `weak_minimum_principle_of_nonneg`, `comparison_principle`, `abs_le_of_eq_zero`,
   `dirichlet_unique`, `not_isLocalMax_of_neg`.
 * `EllipticPdes.NormedClassical.nondivOperator.strong_maximum_principle` and
-  `strong_maximum_principle_of_nonneg`, with an operator-norm bound on the coefficient in place
+  `strong_maximum_principle_of_nonneg` with an operator-norm bound on the coefficient in place
   of the trace bound of the inner-product twin.
 
-Hopf's lemma stays on inner product spaces: its barrier `exp (-λ ‖x - y‖²)` needs a smooth norm,
-and its interior ball would transfer to an ellipsoid.
+Hopf's lemma stays on inner product spaces: its barrier `exp (-λ ‖x - y‖²)` needs a smooth norm and
+its interior ball would transfer to an ellipsoid.
 -/
 
 @[expose] public section
@@ -225,7 +225,7 @@ theorem trace_transferCoeff_le {A : E → StrongDual ℝ E →L[ℝ] E} {U : Set
   exact Internal.trace_le_of_norm_le ((norm_transferMat_le _).trans (by
     simp only [ContinuousLinearEquiv.symm_apply_apply]; gcongr; exact hΛ x hx))
 
-/-- **Drift bound transfer**, with the factor `‖L‖`. -/
+/-- **Drift bound transfer** with the factor `‖L‖`. -/
 theorem norm_transferDrift_le {b : E → E} {U : Set E} {B : ℝ} (hb : ∀ x ∈ U, ‖b x‖ ≤ B) :
     ∀ y ∈ 𝓛 '' U, ‖transferDrift b y‖ ≤ ‖(𝓛 : E →L[ℝ] 𝔽)‖ * B := by
   rintro _ ⟨x, hx, rfl⟩
@@ -478,8 +478,8 @@ theorem dirichlet_unique (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hUne : U
 /-- **Strong maximum principle** (Evans §6.4.2 Theorem 3, Gilbarg and Trudinger Theorem 3.5), on
 a finite-dimensional real normed space. A subsolution, `C²` on a connected open set, that attains
 its maximum over the set at an interior point is constant on the set. The coefficient is bounded
-in operator norm, the drift and the zeroth-order coefficient are bounded, `c ≥ 0`, and `c` times
-the maximum is nonnegative, which covers the clause `c = 0` and the clause `c ≥ 0` with a
+in operator norm, the drift and the zeroth-order coefficient are bounded, `c ≥ 0` and `c` times the
+maximum is nonnegative. These conditions cover the clause `c = 0` and the clause `c ≥ 0` with a
 nonnegative maximum. -/
 theorem strong_maximum_principle (hU : IsOpen U) (hUc : IsPreconnected U)
     (hA : IsUniformlyElliptic A U θ) {Λ : ℝ} (hΛ : ∀ x ∈ U, ‖A x‖ ≤ Λ)
@@ -521,8 +521,8 @@ lemma Internal.inner_transferMat_self_nonneg {M : StrongDual ℝ E →L[ℝ] E}
   (Internal.inner_transferMat_self M w).symm ▸ h _
 
 /-- **Strict maximum principle** (first step of the proof of Gilbarg and Trudinger Theorem 3.1),
-on a finite-dimensional real normed space. A strict subsolution, meaning `L u < 0` at a point, has
-no local maximum there whenever `c u ≥ 0` at the point. -/
+on a finite-dimensional real normed space. A strict subsolution at a point (`L u < 0` there) has no
+local maximum there whenever `c u ≥ 0` at the point. -/
 theorem not_isLocalMax_of_neg {x₀ : E}
     (hsymm : ∀ ξ η : StrongDual ℝ E, η (A x₀ ξ) = ξ (A x₀ η))
     (hpsd : ∀ ξ : StrongDual ℝ E, 0 ≤ ξ (A x₀ ξ)) {u : E → ℝ} (hu : ContDiffAt ℝ 2 u x₀)

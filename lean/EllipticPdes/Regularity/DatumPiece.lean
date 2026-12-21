@@ -14,10 +14,10 @@ public import EllipticPdes.Regularity.IteratedSum
 # One piece of the differentiated datum
 
 Every term of the datum of Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 2
-step 3 has the same shape: a cutoff, a `W^{k,∞}` coefficient, and a derivative of the solution
+step 3 has the same shape: a cutoff, a `W^{k,∞}` coefficient and a derivative of the solution
 of order at most two. The cutoff is the middle cutoff of the tower or one of its first two
-partial derivatives, and it is what confines the term to the collar and lets it be extended by
-zero to the whole domain.
+partial derivatives. It confines the term to the collar and lets it be extended by zero to the whole
+domain.
 
 This file turns that shape into a single lemma. Given the cutoff and the coefficient, there is a
 constant such that every derivative with `k` weak derivatives on the collar produces a class on
@@ -25,13 +25,13 @@ the domain that has `k` weak derivatives, is bounded by the constant times the b
 derivative, and pairs against a test function as the product of the three factors.
 
 The three conclusions are produced together because they are produced by the same construction:
-`exists_iteratedWeakDeriv_mul` puts the coefficient in, `exists_iteratedWeakDeriv_extend_mulTest`
-puts the cutoff in and moves the result to the domain, and the pairing is read off the
-almost-everywhere description both of them are stated against.
+`exists_iteratedWeakDeriv_mul` puts the coefficient in and `exists_iteratedWeakDeriv_extend_mulTest`
+puts the cutoff in and moves the result to the domain. The pairing is read off the almost-everywhere
+description both of them are stated against.
 
 ## Main declarations
 
-* `exists_datum_piece`: the class, its family, its bound, and its pairing.
+* `exists_datum_piece`: the class, its family, its bound and its pairing.
 * `exists_datum_of_pieces`: a finite family of pieces, assembled.
 -/
 
@@ -51,11 +51,11 @@ variable {d : ℕ}
 coefficient `a`, there is a constant `K` such that every `p` with `k` weak derivatives on `N`
 bounded by `M` yields a class `q` on `Ω` with
 
-* `k` weak derivatives on `Ω`, bounded by `K·M`;
+* `k` weak derivatives on `Ω`, bounded by `K·M`.
 * `∫_Ω q·v = ∫_N χ·a·p·v` for every `v`.
 
-The constant depends on the cutoff, the coefficient and the order alone, which is what keeps
-the estimate of the induction step quantified before the solution and the datum. -/
+The constant depends on the cutoff, the coefficient and the order alone. That dependence keeps the
+estimate of the induction step quantified before the solution and the datum. -/
 theorem exists_datum_piece {Ω N : Set (EuclideanSpace ℝ (Fin d))}
     (hNm : MeasurableSet N) (hNΩ : N ⊆ Ω) (k : ℕ)
     {χ : EuclideanSpace ℝ (Fin d) → ℝ} (hχ : IsTestFn N χ)
@@ -117,8 +117,8 @@ theorem exists_datum_piece {Ω N : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- **Pairing of a datum with `k` weak derivatives.** The functional `T` on test functions is
 the pairing against an `L²(Ω)` class that has `k` weak derivatives with `L²` norms at most `B`.
-Pairings of this kind are closed under signed sums, which is how the datum of an induction step
-is assembled from its pieces. -/
+Pairings of this kind are closed under signed sums. The datum of an induction step is assembled from
+its pieces in that way. -/
 def IsDatumPairing (Ω : Set (EuclideanSpace ℝ (Fin d))) (k : ℕ) (B : ℝ)
     (T : (EuclideanSpace ℝ (Fin d) → ℝ) → ℝ) : Prop :=
   ∃ (F : L2D Ω) (HF : HasIteratedWeakDerivOn Ω k F), IteratedL2Bound HF B ∧
@@ -142,7 +142,7 @@ theorem congr (h : IsDatumPairing Ω k B T)
   obtain ⟨F, HF, hFB, hF⟩ := h
   exact ⟨F, HF, hFB, fun v hvc hvcs => (hF v hvc hvcs).trans (hT v hvc hvcs)⟩
 
-/-- The pairings add, with the bounds. -/
+/-- The pairings and the bounds add. -/
 theorem add (h : IsDatumPairing Ω k B T) (h' : IsDatumPairing Ω k B' T') :
     IsDatumPairing Ω k (B + B') fun v => T v + T' v := by
   obtain ⟨F, HF, hFB, hF⟩ := h
@@ -150,7 +150,7 @@ theorem add (h : IsDatumPairing Ω k B T) (h' : IsDatumPairing Ω k B' T') :
   exact ⟨F + F', HF.add HF', hFB.add hFB', fun v hvc hvcs => by
     rw [setIntegral_add_mul_testFn _ _ hvc hvcs, hF v hvc hvcs, hF' v hvc hvcs]⟩
 
-/-- The pairings subtract, with the bounds adding. -/
+/-- The pairings subtract and the bounds add. -/
 theorem sub (h : IsDatumPairing Ω k B T) (h' : IsDatumPairing Ω k B' T') :
     IsDatumPairing Ω k (B + B') fun v => T v - T' v := by
   obtain ⟨F, HF, hFB, hF⟩ := h
@@ -162,11 +162,11 @@ end IsDatumPairing
 
 /-- **Finite family of pieces assembled.** The datum of the induction step is a fixed finite
 list of shapes, each a cutoff against a coefficient against a derivative, and only the
-derivatives depend on the solution. Quantifying the constant before the derivatives is what
-makes that work: the cutoffs and coefficients are data of the operator and the tower, so
-their constants are summed once.
+derivatives depend on the solution. Quantifying the constant before the derivatives makes that work.
+Since the cutoffs and coefficients are data of the operator and the tower, their constants are
+summed once.
 
-The pairing is asked of a test function rather than of an arbitrary weight, since splitting the
+The pairing is asked of a test function, since splitting the
 integral of the sum into the sum of the integrals is where integrability enters. -/
 theorem exists_datum_of_pieces {Ω N : Set (EuclideanSpace ℝ (Fin d))}
     (hNm : MeasurableSet N) (hNΩ : N ⊆ Ω) (k : ℕ) {ι : Type*} [Fintype ι]
@@ -187,9 +187,9 @@ theorem exists_datum_of_pieces {Ω N : Set (EuclideanSpace ℝ (Fin d))}
     exact Finset.sum_congr rfl fun t _ => hqpair t v
 
 /-- **Pieces whose coefficients depend on a direction.** The constant of
-`exists_datum_of_pieces` for a family of coefficients indexed by a finite set of directions can
-be taken to serve every direction at once, which is what lets the constant of the induction step
-be quantified before the direction of differentiation. The bound `M` is nonnegative so that
+`exists_datum_of_pieces` for a family of coefficients indexed by a finite set of directions can be
+taken to serve every direction at once. The constant of the induction step can therefore be
+quantified before the direction of differentiation. The bound `M` is nonnegative so that
 enlarging the constant enlarges the bound. -/
 theorem exists_datum_of_pieces_dir {Ω N : Set (EuclideanSpace ℝ (Fin d))}
     (hNm : MeasurableSet N) (hNΩ : N ⊆ Ω) (k : ℕ) {σ ι : Type*} [Finite σ] [Fintype ι]

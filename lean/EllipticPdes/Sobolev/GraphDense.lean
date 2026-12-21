@@ -16,11 +16,11 @@ public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 For an open set `Ω` in a finite-dimensional real inner product space and a measure finite on
 compact sets, the inclusion `H₀¹(Ω) → L²(Ω)` has dense range. Its range contains the classes of the
 test functions. A class orthogonal to all of them integrates to zero against every smooth function
-with compact support in `Ω`, and the fundamental lemma of the calculus of variations makes it vanish
+with compact support in `Ω`. The fundamental lemma of the calculus of variations makes it vanish
 almost everywhere on `Ω`.
 
-The graph space is second countable. The Borel σ-algebra of `E` is countably generated, and a
-measure finite on compact sets of a σ-compact space is σ-finite. Mathlib's
+The graph space is second countable. The Borel σ-algebra of `E` is countably generated. A measure
+finite on compact sets of a σ-compact space is σ-finite. Mathlib's
 `Lp.SecondCountableTopology` then applies to `L²(Ω)` and `L²(Ω; E)`. Second countability passes
 to their product and to every subspace of it.
 
@@ -52,7 +52,7 @@ instance secondCountableTopology : SecondCountableTopology (H1Graph μ Ω) :=
     (SecondCountableTopology (WithLp 2 (Lp ℝ 2 (μ.restrict Ω) × Lp E 2 (μ.restrict Ω))))
 
 variable (μ Ω) in
-/-- **`H₀¹(Ω)` is second countable**, hence separable. -/
+/-- **`H₀¹(Ω)` is second countable** and hence separable. -/
 instance secondCountableTopology_H01 : SecondCountableTopology (H01 μ Ω) :=
   TopologicalSpace.Subtype.secondCountableTopology _
 

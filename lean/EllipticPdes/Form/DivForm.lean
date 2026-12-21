@@ -15,10 +15,9 @@ public import Mathlib.MeasureTheory.Function.Holder
 
 For a measure `μ` on a finite-dimensional real inner product space `E`, a bounded measurable
 uniformly elliptic coefficient field `a : E → E →L[ℝ] E` gives the principal form
-`⟪a ∇u, ∇v⟫` on the graph space `H1Graph μ Ω`, and a drift `b` and a potential `c` add the
-lower-order terms `⟪b, ∇u⟫ v + c u v`. Coefficients enter as `L^∞` classes and act on `L²` by
-Hölder multiplication, so each form is a continuous bilinear map on `H1Graph μ Ω` by
-construction.
+`⟪a ∇u, ∇v⟫` on the graph space `H1Graph μ Ω`. A drift `b` and a potential `c` add the lower-order
+terms `⟪b, ∇u⟫ v + c u v`. Since coefficients enter as `L^∞` classes and act on `L²` by Hölder
+multiplication, each form is a continuous bilinear map on `H1Graph μ Ω` by construction.
 
 ## Main declarations
 
@@ -44,8 +43,8 @@ namespace DivForm
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
 
-/-- A bounded measurable uniformly elliptic coefficient field `a`, with ellipticity constant
-`lam` and bound `Λ`. -/
+/-- A bounded measurable uniformly elliptic coefficient field `a` with ellipticity constant `lam`
+and bound `Λ`. -/
 structure EllipticCoeff (μ : Measure E) where
   /-- The coefficient field. -/
   a : E → E →L[ℝ] E
@@ -342,8 +341,8 @@ lemma abs_form_le (U V : H1Graph μ Ω) :
     mul_le_mul (norm_fnL_le U) (norm_fnL_le V) (norm_nonneg _) (norm_nonneg _)]
 
 /-- The diagonal of the full form is bounded below by
-`λ ‖∇u‖² - Bsup ‖∇u‖ ‖u‖ - Csup ‖u‖²`. This is the pointwise form of the Gårding bound before
-the shift is chosen. -/
+`λ ‖∇u‖² - Bsup ‖∇u‖ ‖u‖ - Csup ‖u‖²`. This lower bound is the pointwise form of the Gårding bound
+before the shift is chosen. -/
 lemma form_self_ge (U : H1Graph μ Ω) :
     Op.lam * ‖gradL U‖ ^ 2 - Op.Bsup * ‖gradL U‖ * ‖fnL U‖ - Op.Csup * ‖fnL U‖ ^ 2
       ≤ Op.form Ω U U := by

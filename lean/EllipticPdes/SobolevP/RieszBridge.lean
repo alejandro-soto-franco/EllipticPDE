@@ -12,7 +12,7 @@ public import EllipticPdes.SobolevP.Graph
 # `W^{1,2}_0` and `H^1_0` on an inner product space
 
 On a finite-dimensional real inner product space `F` the gradient of `W1pGraph 2 ν Ω` takes values
-in `StrongDual ℝ F`, and the gradient of `H1Graph ν Ω` takes values in `F`. The Riesz map
+in `StrongDual ℝ F` and the gradient of `H1Graph ν Ω` takes values in `F`. The Riesz map
 `(toDual ℝ F).symm` identifies the two, and postcomposition with it is an isometry of the `L²`
 gradient components.
 
@@ -138,7 +138,7 @@ def toH1Graph : W1pGraph 2 ν Ω ≃L[ℝ] H1Graph ν Ω :=
 @[simp] lemma toH1Graph_symm_apply (U : H1Graph ν Ω) :
     (toH1Graph (ν := ν) (Ω := Ω)).symm U = RieszBridge.toH1GraphBwd U := rfl
 
-/-- The function part of `toH1Graph U` is the function part of `U`. -/
+/-- The function part of `toH1Graph U` equals the function part of `U`. -/
 lemma fnL_toH1Graph (U : W1pGraph 2 ν Ω) : H1Graph.fnL (toH1Graph U) = fnL U := rfl
 
 /-- The gradient part of `toH1Graph U` is the Riesz image of the gradient part of `U`. -/

@@ -18,13 +18,13 @@ neighbourhoods and glues the local
 extensions with a partition of unity. This file supplies the partition, and bundles it with the
 cover into the data that step consumes.
 
-Mathlib states its smooth partitions of unity for a manifold, and a normed space is a manifold
-over itself, so the statement applies here once the smoothness of a bundled map is read back as
-`ContDiff`. `exists_smooth_partition` does that reading, so nothing downstream of this file meets
+Since Mathlib states its smooth partitions of unity for a manifold and a normed space is a manifold
+over itself, the statement applies here once the smoothness of a bundled map is read back as
+`ContDiff`. `exists_smooth_partition` does that reading and so nothing downstream of this file meets
 a manifold.
 
-The index of the partition is an `Option`: the piece indexed `none` sits inside the domain, away
-from the boundary, and the piece indexed `some x` sits in the ball of the chart at the boundary
+The index of the partition is an `Option`. The piece indexed `none` sits inside the domain away from
+the boundary and the piece indexed `some x` sits in the ball of the chart at the boundary
 point `x`. The pieces add to one on the closure of the domain, as the sum of the local
 extensions requires.
 
@@ -38,7 +38,7 @@ extensions requires.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations* (2nd ed.), §5.4 Theorem 1 (p. 268), gluing step of
+L. C. Evans, *Partial Differential Equations* (2nd ed.), §5.4 Theorem 1 (p. 268), the gluing step of
 the proof.
 -/
 
@@ -53,9 +53,8 @@ namespace EllipticPdes.Extension
 
 variable {d : ℕ}
 
-/-- **Smooth partition of unity subordinate to a finite open cover**, with the smoothness of
-each piece stated as `ContDiff` rather than through the manifold structure Mathlib proves it
-in. -/
+/-- **Smooth partition of unity subordinate to a finite open cover** with the smoothness of each
+piece stated as `ContDiff` rather than through the manifold structure Mathlib proves it in. -/
 theorem exists_smooth_partition {ι : Type} [Fintype ι]
     {s : Set (EuclideanSpace ℝ (Fin d))} (hs : IsClosed s)
     (U : ι → Set (EuclideanSpace ℝ (Fin d))) (ho : ∀ i, IsOpen (U i)) (hU : s ⊆ ⋃ i, U i) :
@@ -75,9 +74,9 @@ theorem exists_smooth_partition {ι : Type} [Fintype ι]
 
 
 /-- **Data the gluing step uses.** A finite family of boundary charts whose balls
-cover the boundary, and a smooth partition of unity subordinate to those balls together with the
-domain itself. The index `none` is the piece supported inside the domain, away from the
-boundary; each `some x` is the piece supported in the ball of the chart at `x`. -/
+cover the boundary and a smooth partition of unity subordinate to those balls together with the
+domain itself. The index `none` is the piece supported inside the domain, away from the boundary.
+Each `some x` is the piece supported in the ball of the chart at `x`. -/
 structure BoundaryPartition (d : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin d))) where
   /-- The boundary points the charts are taken at. -/
   centres : Finset (EuclideanSpace ℝ (Fin d))

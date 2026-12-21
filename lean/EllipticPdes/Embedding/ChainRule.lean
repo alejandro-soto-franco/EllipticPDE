@@ -15,12 +15,12 @@ public import EllipticPdes.Embedding.WeakGradUnique
 The statements are the coordinate forms, on `EuclideanSpace ℝ (Fin d)`, of the results for a
 weak Fréchet derivative on any finite-dimensional normed space proved in
 `EllipticPdes.Embedding.WeakDerivChain`: the chain rule, the positive and negative parts, the
-absolute value and the vanishing of the weak gradient on level sets. A weak gradient on an open
-set is a weak Fréchet derivative with the gradient functional `gradCLM`, and the results transfer
+absolute value and the vanishing of the weak gradient on level sets. Since a weak gradient on an
+open set is a weak Fréchet derivative with the gradient functional `gradCLM`, the results transfer
 through that bridge.
 
-Integrability is asked for locally on the domain throughout, which is the class the sources
-state the results for, and the domain is open.
+Integrability is asked for locally on the open domain throughout. The sources state the results for
+that class.
 
 ## Main declarations
 
@@ -62,7 +62,7 @@ theorem HasWeakGradOn.neg {B : Set (EuclideanSpace ℝ (Fin d))}
   have key := h φ hφc hφcs hφB k
   simp only [neg_mul, integral_neg, key, neg_neg]
 
-/-- **Additivity of a weak gradient**, with local integrability on an open set. -/
+/-- **Additivity of a weak gradient** with local integrability on an open set. -/
 theorem HasWeakGradOn.add_of_locallyIntegrableOn
     {u v : EuclideanSpace ℝ (Fin d) → ℝ} {g h : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
     (hu : LocallyIntegrableOn u Ω volume) (hv : LocallyIntegrableOn v Ω volume)
@@ -102,8 +102,8 @@ theorem hasWeakGradOn_of_hasWeakFDerivOn {Ω : TopologicalSpace.Opens (Euclidean
 
 /-- **Chain rule for weak gradients** (Gilbarg and Trudinger Lemma 7.5, Evans §5.10 Problem
 17). A `C¹` function with bounded derivative, composed with a class with a locally integrable
-weak gradient on an open set, has the weak gradient `f'(u) ∇u` there. This is the coordinate
-form of `HasWeakFDerivOn.comp_contDiff`. -/
+weak gradient on an open set, has the weak gradient `f'(u) ∇u` there. The statement is the
+coordinate form of `HasWeakFDerivOn.comp_contDiff`. -/
 theorem hasWeakGradOn_comp (hΩ : IsOpen Ω) {u : EuclideanSpace ℝ (Fin d) → ℝ}
     {g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ} (hu : LocallyIntegrableOn u Ω volume)
     (hg : ∀ k, LocallyIntegrableOn (g k) Ω volume) (hwg : HasWeakGradOn Ω u g)

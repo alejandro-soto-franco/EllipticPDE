@@ -18,11 +18,11 @@ must be constant to contradict its unit norm. The `W_0^{1,p}` form of the Poinca
 (Evans §5.6.1 Theorem 3) does not need it.
 
 The proof runs in three steps. On a ball whose double lies in the set, the mollifications of
-the class have zero classical gradient, since the mollified weak gradient is the gradient of
-the mollification, so each is constant on the ball, and an `L¹` limit of constants on a set of
-positive finite measure is constant, the constants spanning a closed line in `L¹`. The constant
-attached to each ball is locally constant in the centre, two overlapping balls sharing it on
-their intersection, so on a preconnected set it is one constant. A countable subcover of the
+the class have zero classical gradient, since the mollified weak gradient is the gradient of the
+mollification. Each is therefore constant on the ball. Since the constants span a closed line in
+`L¹`, an `L¹` limit of constants on a set of positive finite measure is constant. The constant
+attached to each ball is locally constant in the centre, since two overlapping balls share it on
+their intersection. On a preconnected set it is therefore one constant. A countable subcover of the
 set by such balls then puts the class equal to that constant almost everywhere.
 
 ## Main declarations
@@ -55,9 +55,9 @@ variable {d : ℕ}
 
 /-! ### The limit of constants -/
 
-/-- **Constancy of an `L¹` limit of constants.** On a set of positive finite measure the
-constants span a line in `L¹`, which is closed, so a limit of almost-everywhere constant
-functions is almost-everywhere constant. -/
+/-- **Constancy of an `L¹` limit of constants.** Since the constants span a closed line in `L¹` on a
+set of positive finite measure, a limit of almost-everywhere constant functions is almost-everywhere
+constant. -/
 theorem ae_const_of_tendsto_ae_const {α : Type*} {m : MeasurableSpace α} {μ : Measure α}
     [IsFiniteMeasure μ] {f : α → ℝ} (hf : MemLp f 1 μ) {fn : ℕ → α → ℝ} {c : ℕ → ℝ}
     (hfn : ∀ n, fn n =ᵐ[μ] fun _ => c n)
@@ -99,7 +99,7 @@ theorem ae_const_of_tendsto_ae_const {α : Type*} {m : MeasurableSpace α} {μ :
 
 /-- **A mollification of a class with zero weak gradient has zero derivative.** Where the
 mollifier's ball lies in `Ω`, the partial derivatives of the mollification of the extension by
-zero are the mollified weak gradient, which is zero. -/
+zero are the mollified weak gradient. That gradient is zero. -/
 theorem fderiv_convolution_eq_zero_of_hasWeakGradOn_zero {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (hΩm : MeasurableSet Ω) {u : EuclideanSpace ℝ (Fin d) → ℝ} (hu : IntegrableOn u Ω volume)
     (hwg : HasWeakGradOn Ω u fun _ _ => 0) (ρ : ContDiffBump (0 : EuclideanSpace ℝ (Fin d)))
@@ -118,10 +118,10 @@ theorem fderiv_convolution_eq_zero_of_hasWeakGradOn_zero {Ω : Set (EuclideanSpa
     simp only [partialD] at this
     rw [this]; ring
 
-/-- **Constancy on a ball whose double lies in the set.** The mollifications of the class
-have zero gradient on the ball, since the mollified weak gradient is the classical gradient of
-the mollification, so each is constant there; they converge to the class in `L¹`, and the limit
-of constants is constant. -/
+/-- **Constancy on a ball whose double lies in the set.** Since the mollified weak gradient is the
+classical gradient of the mollification, the mollifications of the class have zero gradient on the
+ball and each is constant there. They converge to the class in `L¹` and the limit of constants is
+constant. -/
 theorem ae_const_on_ball_of_hasWeakGradOn_zero {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (hΩm : MeasurableSet Ω) {u : EuclideanSpace ℝ (Fin d) → ℝ} (hu : IntegrableOn u Ω volume)
     (hwg : HasWeakGradOn Ω u fun _ _ => 0) {x : EuclideanSpace ℝ (Fin d)} {r : ℝ}
@@ -170,10 +170,10 @@ theorem ae_const_on_ball_of_hasWeakGradOn_zero {Ω : Set (EuclideanSpace ℝ (Fi
 /-! ### Constancy on a preconnected open set -/
 
 /-- **Constancy of a class with zero weak gradient on a preconnected open set** (Evans,
-Chapter 5 Problem 11). The constant attached to each ball whose double lies in the set is
-locally constant in the centre, two overlapping balls sharing it on their intersection, so it
-is one constant on the set; a countable subcover by such balls then puts the class equal to it
-almost everywhere. -/
+Chapter 5 Problem 11). The constant attached to each ball whose double lies in the set is locally
+constant in the centre, since two overlapping balls share it on their intersection. The constant is
+therefore the same over the whole set. A countable subcover by such balls then puts the class equal
+to it almost everywhere. -/
 theorem ae_const_of_hasWeakGradOn_zero {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (hΩopen : IsOpen Ω) (hΩconn : IsPreconnected Ω) {u : EuclideanSpace ℝ (Fin d) → ℝ}
     (hu : IntegrableOn u Ω volume) (hwg : HasWeakGradOn Ω u fun _ _ => 0) :

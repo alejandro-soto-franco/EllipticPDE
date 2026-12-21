@@ -13,23 +13,23 @@ public import EllipticPdes.Existence.ClassicalMaximum
 
 Hopf's lemma: a `C²` subsolution on a ball, continuous on the closed ball, that is strictly
 below its value at a boundary point `x₀` throughout the ball, has positive outward normal
-derivative at `x₀`. The barrier `v = exp(-λ|x - y|²) - exp(-λ r²)` is a subsolution on the
-annulus `r/2 < |x - y| < r` for `λ` large, vanishes on the outer sphere and is positive on the
-inner one, so `u + ε v - u(x₀)` is nonpositive on the boundary of the annulus for `ε` small and,
+derivative at `x₀`. Since the barrier `v = exp(-λ|x - y|²) - exp(-λ r²)` is a subsolution on the
+annulus `r/2 < |x - y| < r` for `λ` large, vanishes on the outer sphere and is positive on the inner
+one, `u + ε v - u(x₀)` is nonpositive on the boundary of the annulus for `ε` small and,
 by the weak maximum principle, on the annulus. Along the inward radius through `x₀` the
-function `u + ε v` is therefore at most its value at `x₀`, and its one-sided derivative there,
-which is `-∂_ν u(x₀) + ε ∂_ν(-v)(x₀)`, is nonpositive. The normal derivative of `v` is negative,
-which gives the strict inequality.
+function `u + ε v` is therefore at most its value at `x₀`. Its one-sided derivative there, namely
+`-∂_ν u(x₀) + ε ∂_ν(-v)(x₀)`, is nonpositive. The normal derivative of `v` is negative and gives the
+strict inequality.
 
 The strong maximum principle: a `C²` subsolution on a connected open set that attains its
 maximum at an interior point is constant. If not, the set where the function is below the
-maximum is open, nonempty, and has a frontier point inside the set; a small ball about a
+maximum is open, nonempty, and has a frontier point inside the set. A small ball about a
 nearby point of it, of radius the distance to the level set of the maximum, lies in it and
-touches the level set at a point where Hopf's lemma gives a nonzero gradient, though the point
-is an interior maximum.
+touches the level set at a point where Hopf's lemma gives a nonzero gradient, though that point is
+an interior maximum.
 
 The statements are made on a finite-dimensional real inner product space `E` for the operator
-`nondivOperator` of `EllipticPdes.Existence.NondivOperator`; the Euclidean statements with a
+`nondivOperator` of `EllipticPdes.Existence.NondivOperator`. The Euclidean statements with a
 coefficient matrix are the wrappers at the end of the file.
 
 ## Main declarations
@@ -283,7 +283,7 @@ theorem nondivOperator_barrier_nonpos {A : E → E →L[ℝ] E} {b : E → E} {c
 
 omit [FiniteDimensional ℝ E] in
 /-- **The perturbed function is below `u x₀` on the boundary of the annulus.** On the outer
-sphere `v` vanishes and `u ≤ u x₀`; on the inner sphere `u ≤ u x₀ - δ` and `ε v ≤ δ / 2`. -/
+sphere `v` vanishes and `u ≤ u x₀`. On the inner sphere `u ≤ u x₀ - δ` and `ε v ≤ δ / 2`. -/
 theorem add_mul_barrier_le_of_mem_frontier {u : E → ℝ} {y x₀ z : E} {r lam δ ε : ℝ} (hr : 0 < r)
     (hlam : 0 ≤ lam) (hδ : 0 ≤ δ) (hε : 0 ≤ ε) (hεv : ε * barrierMax lam r ≤ δ / 2)
     (huc : ContinuousOn u (closedBall y r)) (hlt : ∀ x ∈ ball y r, u x < u x₀)
@@ -300,7 +300,7 @@ theorem add_mul_barrier_le_of_mem_frontier {u : E → ℝ} {y x₀ z : E} {r lam
 
 omit [FiniteDimensional ℝ E] in
 /-- **From the barrier bound to the normal derivative.** If `u + ε v ≤ u x₀` on the annulus
-`r/2 < ‖x - y‖ < r`, with `v` the barrier, and `x₀` is on the outer sphere, a function
+`r/2 < ‖x - y‖ < r` for the barrier `v` and `x₀` is on the outer sphere, a function
 differentiable at `x₀` has positive derivative in the outward radial direction. -/
 theorem fderiv_pos_of_add_barrier_le {u : E → ℝ} {y x₀ : E} {r lam ε : ℝ} (hr : 0 < r)
     (hlam : 0 < lam) (hε : 0 < ε) (hx₀ : dist x₀ y = r) (hdiff : DifferentiableAt ℝ u x₀)
@@ -457,7 +457,7 @@ theorem exists_add_barrier_le {y : E} {r : ℝ} (hr : 0 < r)
 subsolution on a ball, continuous on the closed ball, strictly below its value at a point `x₀`
 of the sphere throughout the ball, and differentiable at `x₀`, has positive derivative at `x₀`
 in the outward radial direction `x₀ - y`. The zeroth-order coefficient is nonnegative and
-bounded, and `c u(x₀) ≥ 0`, which covers the clause `c = 0` and the clause `c ≥ 0` with
+bounded and `c u(x₀) ≥ 0`. This hypothesis covers the clause `c = 0` and the clause `c ≥ 0` with
 `u(x₀) ≥ 0`. -/
 theorem hopf_lemma_ball {y : E} {r : ℝ} (hr : 0 < r)
     (hA : IsUniformlyElliptic A (ball y r) θ) (hT : ∀ x ∈ ball y r, LinearMap.trace ℝ E
@@ -475,7 +475,7 @@ theorem hopf_lemma_ball {y : E} {r : ℝ} (hr : 0 < r)
 open set, continuous on its closure, strictly below its value at a point `x₀` throughout the
 set, and differentiable at `x₀`, has positive derivative at `x₀` in the outward direction of any
 ball inside the set whose sphere passes through `x₀`. The zeroth-order coefficient is
-nonnegative and bounded with `c u(x₀) ≥ 0`, which covers both clauses of the sources. -/
+nonnegative and bounded with `c u(x₀) ≥ 0`. This hypothesis covers both clauses of the sources. -/
 theorem hopf_lemma {U : Set E} (hA : IsUniformlyElliptic A U θ) (hT : ∀ x ∈ U, LinearMap.trace ℝ E
       (A x : E →ₗ[ℝ] E) ≤ T) (hb : ∀ x ∈ U, ‖b x‖ ≤ B) (hc0 : ∀ x ∈ U, 0 ≤ c x)
     (hcC : ∀ x ∈ U, c x ≤ C) {u : E → ℝ} (hu : ContDiffOn ℝ 2 u U)
@@ -503,8 +503,8 @@ theorem exists_mem_closure_diff_of_isPreconnected {X : Type*} [TopologicalSpace 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
 /-- **A ball below the maximum that touches the level set.** If a continuous function on a
 connected open set attains its maximum at an interior point and is below it at another point,
-there is a closed ball inside the set, whose interior lies strictly below the maximum, with a
-point of its sphere on the level set of the maximum. -/
+there is a closed ball inside the set whose interior lies strictly below the maximum and whose
+sphere has a point on the level set of the maximum. -/
 theorem exists_ball_below_touching [ProperSpace E] {U : Set E} (hU : IsOpen U)
     (hUc : IsPreconnected U) {u : E → ℝ} (hu : ContinuousOn u U) {x₀ : E} (hx₀ : x₀ ∈ U)
     (hmax : ∀ x ∈ U, u x ≤ u x₀) {x₁ : E} (hx₁U : x₁ ∈ U) (hx₁ : u x₁ ≠ u x₀) :
@@ -542,8 +542,8 @@ theorem exists_ball_below_touching [ProperSpace E] {U : Set E} (hU : IsOpen U)
 /-- **Strong maximum principle** (Evans §6.4.2 Theorem 3, Gilbarg and Trudinger Theorem 3.5).
 A subsolution, `C²` on a connected open set, that attains its maximum over the set at an
 interior point is constant on the set. The zeroth-order coefficient is nonnegative and bounded
-with `c` times the maximum nonnegative, which covers the clause `c = 0` and the clause `c ≥ 0`
-with a nonnegative maximum. -/
+with `c` times the maximum nonnegative. This hypothesis covers the clause `c = 0` and the clause
+`c ≥ 0` with a nonnegative maximum. -/
 theorem strong_maximum_principle {U : Set E} (hU : IsOpen U) (hUc : IsPreconnected U)
     (hA : IsUniformlyElliptic A U θ) (hT : ∀ x ∈ U, LinearMap.trace ℝ E
       (A x : E →ₗ[ℝ] E) ≤ T) (hb : ∀ x ∈ U, ‖b x‖ ≤ B) (hc0 : ∀ x ∈ U, 0 ≤ c x)
@@ -579,7 +579,7 @@ variable {d : ℕ}
 subsolution on a ball, continuous on the closed ball, strictly below its value at a point
 `x₀` of the sphere throughout the ball, and differentiable at `x₀`, has positive derivative
 at `x₀` in the outward radial direction `x₀ - y`. The zeroth-order coefficient is nonnegative
-and bounded, and `c u(x₀) ≥ 0`, which covers the clause `c = 0` and the clause `c ≥ 0` with
+and bounded and `c u(x₀) ≥ 0`. This hypothesis covers the clause `c = 0` and the clause `c ≥ 0` with
 `u(x₀) ≥ 0`. -/
 theorem hopf_lemma_ball (hd : 0 < d) {y : EuclideanSpace ℝ (Fin d)} {r : ℝ} (hr : 0 < r)
     {a : EuclideanSpace ℝ (Fin d) → Fin d → Fin d → ℝ} {b : EuclideanSpace ℝ (Fin d) → Fin d → ℝ}
@@ -606,7 +606,7 @@ theorem hopf_lemma_ball (hd : 0 < d) {y : EuclideanSpace ℝ (Fin d)} {r : ℝ} 
 an open set, continuous on its closure, strictly below its value at a point `x₀` throughout the
 set, and differentiable at `x₀`, has positive derivative at `x₀` in the outward direction of any
 ball inside the set whose sphere passes through `x₀`. The zeroth-order coefficient is
-nonnegative and bounded with `c u(x₀) ≥ 0`, which covers both clauses of the sources. -/
+nonnegative and bounded with `c u(x₀) ≥ 0`. This hypothesis covers both clauses of the sources. -/
 theorem hopf_lemma (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
     {a : EuclideanSpace ℝ (Fin d) → Fin d → Fin d → ℝ} {b : EuclideanSpace ℝ (Fin d) → Fin d → ℝ}
     {θ A B : ℝ} (hθ : 0 < θ) (hsymm : ∀ x ∈ U, ∀ i j, a x i j = a x j i)
@@ -631,8 +631,8 @@ theorem hopf_lemma (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
 /-- **Strong maximum principle** (Evans §6.4.2 Theorem 3, Gilbarg and Trudinger Theorem 3.5).
 A subsolution, `C²` on a connected open set, that attains its maximum over the set at an
 interior point is constant on the set. The zeroth-order coefficient is nonnegative and bounded
-with `c` times the maximum nonnegative, which covers the clause `c = 0` and the clause `c ≥ 0`
-with a nonnegative maximum. -/
+with `c` times the maximum nonnegative. This hypothesis covers the clause `c = 0` and the clause
+`c ≥ 0` with a nonnegative maximum. -/
 theorem strong_maximum_principle (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
     (hU : IsOpen U) (hUc : IsPreconnected U)
     {a : EuclideanSpace ℝ (Fin d) → Fin d → Fin d → ℝ} {b : EuclideanSpace ℝ (Fin d) → Fin d → ℝ}

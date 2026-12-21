@@ -14,8 +14,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 A linear map on functions that respects almost-everywhere equality on a submodule of
 representatives, and bounds its image in `L²`, descends to a continuous linear map between spaces
-of classes. This file proves that for vectors of `L²` classes, which is how an operator on
-representatives becomes an operator on a Sobolev space.
+of classes. This file proves that for vectors of `L²` classes. An operator on representatives
+becomes an operator on a Sobolev space in this way.
 
 ## Main declarations
 

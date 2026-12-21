@@ -339,7 +339,7 @@ theorem HasWeakFDerivOn.comp_contDiff {u : E → ℝ} {G : E → E →L[ℝ] ℝ
 /-- The `C¹` approximation of the positive part, `√((t⁺)² + ε²) - ε`. -/
 private def posPartApprox (ε t : ℝ) : ℝ := Real.sqrt ((max t 0) ^ 2 + ε ^ 2) - ε
 
-/-- The square of the positive part is differentiable, with derivative `2 t⁺`. -/
+/-- The square of the positive part is differentiable and has derivative `2 t⁺`. -/
 private theorem hasDerivAt_max_sq (t : ℝ) :
     HasDerivAt (fun s : ℝ => (max s 0) ^ 2) (2 * max t 0) t := by
   rcases lt_trichotomy t 0 with ht | rfl | ht

@@ -14,9 +14,9 @@ public import Mathlib.Analysis.Normed.Lp.ProdLp
 
 For a finite-dimensional real normed space `E`, a measure `μ` on `E`, a set `Ω ⊆ E` and an
 exponent `p`, `W1pGraph p μ Ω` is `L^p(Ω) × L^p(Ω; E*)` with the `ℓ^p` product norm. A vector
-`U` has a function part `fnL U` and a gradient part `gradL U`. The gradient takes values in the
-dual `E* = StrongDual ℝ E`, so no inner product is needed. A test function `φ` embeds as the
-graph `(φ, Dφ)`, and `W1p0 p μ Ω` is the closure of those graphs.
+`U` has a function part `fnL U` and a gradient part `gradL U`. Since the gradient takes values in
+the dual `E* = StrongDual ℝ E`, no inner product is needed. A test function `φ` embeds as the
+graph `(φ, Dφ)`. The space `W1p0 p μ Ω` is the closure of those graphs.
 
 The inner-product space `E` of `Sobolev/Graph.lean` is the case `p = 2` with `E*` identified with
 `E` by the Riesz map. The identification of `W1pGraph 2 μ Ω` with `H1Graph μ Ω` is a follow-up.
@@ -27,9 +27,9 @@ The inner-product space `E` of `Sobolev/Graph.lean` is the case `p = 2` with `E*
 * `EllipticPdes.W1pGraph.fnL`, `EllipticPdes.W1pGraph.gradL`: the continuous projections.
 * `EllipticPdes.testFunctionsNormed`: test functions over a normed space, equal to
   `EllipticPdes.testFunctions` over an inner-product space.
-* `EllipticPdes.W1pGraph.testGraphₗ`: the linear map `φ ↦ (φ, Dφ)` on test functions, with the
+* `EllipticPdes.W1pGraph.testGraphₗ`: the linear map `φ ↦ (φ, Dφ)` on test functions with the
   pointwise form `EllipticPdes.W1pGraph.testGraph`.
-* `EllipticPdes.W1p0`: the closure of the test graphs, with `EllipticPdes.isClosed_W1p0`.
+* `EllipticPdes.W1p0`: the closure of the test graphs together with `EllipticPdes.isClosed_W1p0`.
 * `EllipticPdes.W1p0.fnL`, `EllipticPdes.W1p0.gradL`: the continuous projections on `W1p0`.
 -/
 
@@ -44,9 +44,9 @@ namespace EllipticPdes
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Smooth compactly supported real functions with support in `Ω`, over a normed space. This is
-the normed-space form of `EllipticPdes.testFunctions` that the domain generalisation will make
-canonical. -/
+/-- Smooth compactly supported real functions with support in `Ω`, over a normed space. This
+submodule is the normed-space form of `EllipticPdes.testFunctions` that the domain generalisation
+will make canonical. -/
 def testFunctionsNormed (Ω : Set E) : Submodule ℝ (E → ℝ) where
   carrier := {φ | ContDiff ℝ (⊤ : ℕ∞) φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ Ω}
   add_mem' := by

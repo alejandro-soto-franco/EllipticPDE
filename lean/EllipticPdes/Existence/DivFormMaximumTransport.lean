@@ -14,23 +14,23 @@ public import EllipticPdes.Sobolev.GraphIsometry
 public import EllipticPdes.Sobolev.GraphLattice
 
 /-!
-# Weak maximum principle with a transport term, over a finite-dimensional inner product space
+# Weak maximum principle with a transport term over a finite-dimensional inner product space
 
 Gilbarg and Trudinger's Theorem 8.1 with the transport term present, in dimension at least
 two. The transport-free case tests the subsolution inequality against `(u - k)⁺` and finds the
 energy of the truncation nonpositive. With a transport term the energy is bounded by the
 transport coefficient times the gradient norm of the truncation times its `L²` norm over the
 set `Γ_k` where `u > k` and the gradient does not vanish. Ellipticity, a Sobolev inequality on
-`H₀¹` at an exponent above `2`, which is the critical one in dimension at least three and the
-embedding into `L⁴` in dimension two, and Hölder's inequality then bound the measure of `Γ_k`
+`H₀¹` at an exponent above `2` (the critical one in dimension at least three and the embedding into
+`L⁴` in dimension two) and Hölder's inequality then bound the measure of `Γ_k`
 below by a constant independent of `k`, at every level whose superlevel set has positive
 measure.
 
 The bound is contradicted as `k` increases to the supremum `T` of the levels at which the
-superlevel set has positive measure: the sets `Γ_k` decrease to a subset of `{u ≥ T}` on which
-the gradient does not vanish, and this set is null because `{u > T}` is null by the choice of
-`T` and the gradient vanishes almost everywhere on `{u = T}`. So no level above the boundary
-value has a nonzero truncation, which is the conclusion.
+superlevel set has positive measure: the sets `Γ_k` decrease to a subset of `{u ≥ T}` on which the
+gradient does not vanish. This set is null because `{u > T}` is null by the choice of
+`T` and the gradient vanishes almost everywhere on `{u = T}`. So the conclusion holds: no level
+above the boundary value has a nonzero truncation.
 
 The membership of `(u - k)⁺` in `H₀¹(μ, Ω)` for every `k` above the boundary value comes from
 the truncation lemma of `EllipticPdes.H1Graph.exists_mem_H01_posPart_sub_const`. The Sobolev
@@ -176,7 +176,7 @@ theorem measure_superlevel_inter_eq_zero {μ : Measure α} {u : α → ℝ} {g :
   · exact Or.inr ⟨h.symm, hx.2⟩
 
 /-- **Impossibility of a uniform lower bound on the measure of `Γ_k`.** If the measure of `Γ_k`
-is at least `c > 0` at every level `k ≥ k₀` whose superlevel set has positive measure, and the
+is at least `c > 0` at every level `k ≥ k₀` whose superlevel set has positive measure and the
 gradient vanishes almost everywhere on every level set, then the superlevel set of `k₀` is
 null. -/
 theorem measure_superlevel_eq_zero {μ : Measure α} [IsFiniteMeasure μ]
@@ -319,7 +319,7 @@ theorem ite_lt_max_sub {F : Type*} [Zero F] {k₀ k : ℝ} (hk : k₀ ≤ k) (a 
 
 namespace H1Graph
 
-/-- **Truncations at every level above the boundary value in `H₀¹`.** If `(u - k₀)⁺` is the
+/-- **Truncations at every level above the boundary value in `H₀¹`.** If `(u - k₀)⁺` equals the
 function part of an element of `H₀¹(μ, Ω)`, then for every `k ≥ k₀` there is an element of
 `H₀¹(μ, Ω)` with function part `(u - k)⁺` and gradient part that of `u` on `{u > k}` and zero
 elsewhere. -/
@@ -515,10 +515,10 @@ def TruncSupportBound (Ω : Set E) (Op : FullEllipticOp μ) (c : ℝ) : Prop :=
     c ≤ ((μ.restrict Ω) (truncSupport u g k)).toReal
 
 /-- **Uniform lower bound on the measure of `Γ_k`**, from a Sobolev inequality on `H₀¹(μ, Ω)` at
-an exponent above `2`. On a bounded set there is `c > 0`, depending on the operator and the
-Sobolev constant alone, such that, whenever the truncation `(u - k)⁺` is the function part of an
-element `V` of `H₀¹(μ, Ω)` whose superlevel set has positive measure and satisfies the energy
-estimate, the set `Γ_k` has measure at least `c`. -/
+an exponent above `2`. On a bounded set there is a constant `c > 0` such that, whenever the
+truncation `(u - k)⁺` equals the function part of an element `V` of `H₀¹(μ, Ω)` whose superlevel set
+has positive measure and satisfies the energy estimate, the set `Γ_k` has measure at least `c`. The
+constant depends on the operator and the Sobolev constant alone. -/
 theorem exists_measure_truncSupport_ge_of_sobolev (hΩb : Bornology.IsBounded Ω)
     {q : ℝ≥0} (hq2 : 2 < q) {C : ℝ} (hC : 0 ≤ C)
     (hsobolev : ∀ V : H01 μ Ω, MemLp (⇑(fnL (V : H1Graph μ Ω))) q (μ.restrict Ω) ∧
@@ -570,9 +570,9 @@ theorem exists_measure_truncSupport_ge_of_sobolev (hΩb : Bornology.IsBounded Ω
 
 /-- **Weak maximum principle with a transport term, given a Sobolev inequality.** Let `Ω` be a
 bounded open set, `L` a divergence-form operator with bounded transport term and nonnegative
-zeroth-order coefficient, and suppose `H₀¹(μ, Ω)` embeds into `L^q(Ω)` for some `q > 2`, with
-`‖v‖_q ≤ C ‖∇v‖₂`. If `U ∈ H¹(Ω)` is a weak subsolution, meaning the bilinear pairing of `U`
-against every nonnegative `V ∈ H₀¹(Ω)` is nonpositive, if `k ≥ 0` and if `(u - k)⁺` is the
+zeroth-order coefficient, and suppose `H₀¹(μ, Ω)` embeds into `L^q(Ω)` for some `q > 2` such that
+`‖v‖_q ≤ C ‖∇v‖₂`. If `U ∈ H¹(Ω)` is a weak subsolution (that is, the bilinear pairing of `U`
+against every nonnegative `V ∈ H₀¹(Ω)` is nonpositive), if `k ≥ 0` and if `(u - k)⁺` equals the
 function part of some element of `H₀¹(Ω)`, then `u ≤ k` almost everywhere on `Ω`. -/
 theorem weak_maximum_principle_transport_of_sobolev (hΩ : IsOpen Ω)
     (hΩb : Bornology.IsBounded Ω) (hc : ∀ᵐ x ∂μ, 0 ≤ Op.c x)
@@ -615,8 +615,8 @@ section SobolevCoordinate
 open EllipticPdes.Embedding
 
 /-- **Sobolev inequality on `H₀¹` of a bounded set in coordinates, at an exponent above `2`.**
-In dimension at least three the exponent is `2n/(n - 1)`, below the critical one; in dimension
-two it is `4`. -/
+In dimension at least three the exponent `2n/(n - 1)` is below the critical one and in dimension two
+the exponent is `4`. -/
 theorem exists_eLpNorm_le_of_mem_H01_coord {n : ℕ} (hn : 2 ≤ n)
     {Ω : Set (EuclideanSpace ℝ (Fin n))} (hΩm : MeasurableSet Ω)
     (hΩb : Bornology.IsBounded Ω) :
@@ -664,7 +664,7 @@ theorem sum_enorm_le_ofReal_card_mul {ι E' : Type*} [Fintype ι] [SeminormedAdd
           ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast]
 
 /-- **Sobolev inequality on `H₀¹` of a bounded set.** In dimension at least two, on a bounded
-measurable set, `H₀¹(Ω)` embeds into `L^q(Ω)` for some `q > 2`, with `‖v‖_q ≤ C ‖∇v‖₂`. -/
+measurable set, `H₀¹(Ω)` embeds into `L^q(Ω)` for some `q > 2` with the bound `‖v‖_q ≤ C ‖∇v‖₂`. -/
 theorem exists_eLpNorm_le_of_mem_H01 (hn : 2 ≤ Module.finrank ℝ E) (hΩm : MeasurableSet Ω)
     (hΩb : Bornology.IsBounded Ω) :
     ∃ q : ℝ≥0, 2 < q ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ V : H01 (volume : Measure E) Ω,
@@ -738,7 +738,7 @@ open H1Graph
 /-- **Weak maximum principle with a transport term** (Gilbarg and Trudinger Theorem 8.1, in
 dimension at least two). Let `Ω` be a bounded open set in a space of dimension at least two,
 `L` a divergence-form operator for the volume measure with bounded transport term and
-nonnegative zeroth-order coefficient, and `U ∈ H¹(Ω)` a weak subsolution, meaning the bilinear
+nonnegative zeroth-order coefficient, and `U ∈ H¹(Ω)` a weak subsolution: the bilinear
 pairing of `U` against every nonnegative `V ∈ H₀¹(Ω)` is nonpositive. If `k ≥ 0` and `(u - k)⁺`
 is the function part of some element of `H₀¹(Ω)`, then `u ≤ k` almost everywhere on `Ω`. -/
 theorem weak_maximum_principle_transport (Op : FullEllipticOp (volume : Measure E))

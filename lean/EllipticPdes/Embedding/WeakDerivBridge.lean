@@ -21,14 +21,14 @@ directions), under the local integrability those carry:
   (`EllipticPdes.Embedding.hasWeakGradOn_iff_hasWeakFDerivOn`, in `Embedding/WeakGradient`);
 * `HasWeakDerivAlong` is `HasWeakLineDerivOn`
   (`EllipticPdes.Embedding.hasWeakDerivAlong_iff_hasWeakLineDerivOn`, same file);
-* the `L²` predicates `Regularity.HasWeakDerivOn` and `Regularity.HasWeakDeriv`, and the pointwise
-  `Regularity.HasWeakPartial`, are `HasWeakDerivAlong` along a coordinate direction, on the set
+* the `L²` predicates `Regularity.HasWeakDerivOn` and `Regularity.HasWeakDeriv` and the pointwise
+  `Regularity.HasWeakPartial` are `HasWeakDerivAlong` along a coordinate direction, on the set
   and on the whole space respectively (this file).
 
 
-The `L²` weak derivatives produced by `interior_H2_estimate` are pointwise weak
-gradients in the sense of the embedding layer, so the Morrey inequality consumes them
-directly at `p = 2`, hence in dimension one.
+Since the `L²` weak derivatives produced by `interior_H2_estimate` are pointwise weak gradients in
+the sense of the embedding layer, the Morrey inequality consumes them directly at `p = 2` and
+therefore in dimension one.
 
 Higher dimensions need an `Lᵖ` bootstrap first, since Morrey asks for `p > d`. Dimensions two and
 three are covered in `EllipticPdes.Embedding.GagliardoNirenberg`, where the
@@ -38,8 +38,8 @@ estimates are `EllipticPdes.Embedding.interior_holder_estimate_one`,
 `EllipticPdes.Embedding.interior_holder_estimate_two` and
 `EllipticPdes.Embedding.interior_holder_estimate`.
 
-Dimension four and above needs the step iterated, which uses a weak derivative per rung and so
-asks for more than the `H²` estimate supplies. `EllipticPdes.Embedding.memLp_of_gradClosed` runs
+Dimension four and above needs the step iterated. That iteration uses a weak derivative per rung and
+so asks for more than the `H²` estimate supplies. `EllipticPdes.Embedding.memLp_of_gradClosed` runs
 that ladder on a family closed under differentiation.
 -/
 

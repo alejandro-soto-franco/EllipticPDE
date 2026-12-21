@@ -16,9 +16,9 @@ public import EllipticPdes.Regularity.CoeffBridge
 The interior second-derivative estimate (Evans, *Partial Differential Equations* (2nd ed.),
 §6.3.1; Gilbarg-Trudinger, *Elliptic PDE of Second Order*, Theorem 8.8) proceeds by testing
 the weak formulation of `L u = f` with the difference-quotient test element
-`v_h = -Dₖ^{-h}(ξ² Dₖ^h u)`, using discrete integration by parts to move the outer difference
-quotient onto the coefficient factor, uniform ellipticity from below to control the leading
-term, and Cauchy-Schwarz together with the Peter-Paul (Young) inequality to absorb the
+`v_h = -Dₖ^{-h}(ξ² Dₖ^h u)` and by using discrete integration by parts to move the outer difference
+quotient onto the coefficient factor, uniform ellipticity from below to control the leading term and
+Cauchy-Schwarz together with the Peter-Paul (Young) inequality to absorb the
 commutator, cross, zeroth-order, and right-hand terms.
 
 ## Main declarations
@@ -50,7 +50,7 @@ variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- **Admissible Evans test element** `v_h = -Dₖ^{-h}(ξ² Dₖ^h u) ∈ H₀¹(Ω)`. The inner
 cutoff `ξ²` and the outer cutoff `θ` (which is `≡ 1` on `tsupport ξ`) localise the two
-difference quotients so that the composite stays inside `H₀¹(Ω)`; membership is two
+difference quotients so that the composite stays inside `H₀¹(Ω)`. Membership is two
 applications of the crux admissibility lemma `cutoffMul_diffQuotG_mem_H01`, together with
 closure of the submodule under negation. -/
 noncomputable def evansTest (hΩm : MeasurableSet Ω) (hξ : IsTestFn Ω ξ) (hθ : IsTestFn Ω θ)
@@ -99,7 +99,7 @@ private lemma diffQuotD_ae_eq_zero_off (hΩm : MeasurableSet Ω) (k : Fin d) {h 
 
 /-- **θ-chop invisibility.** If `g`'s extension is a.e. supported in `S` and the outer cutoff
 `θ ≡ 1` on the part of `Ω` reachable into `S` by the shift, then multiplying `θ` onto the
-interior difference quotient of `g` is invisible: `θ · Dₖʰ g = Dₖʰ g`. This is what lets the
+interior difference quotient of `g` is invisible: `θ · Dₖʰ g = Dₖʰ g`. This invisibility lets the
 outer cutoff of the Evans test element drop out of the energy identity (Evans, *Partial
 Differential Equations* (2nd ed.), §6.3.1). -/
 private lemma mulTest_theta_diffQuotD (hΩm : MeasurableSet Ω) (hθ : IsTestFn Ω θ)
@@ -119,8 +119,8 @@ private lemma mulTest_theta_diffQuotD (hΩm : MeasurableSet Ω) (hθ : IsTestFn 
 
 /-- **θ-cross-term vanishing.** Under the same support and `θ ≡ 1` conditions (so that
 `∂ⱼθ = 0` on the reachable part of `Ω`), the partial-cutoff multiplier annihilates the
-interior difference quotient: `(∂ⱼθ) · Dₖʰ g = 0`. This kills the outer-cutoff cross term of
-the Evans test element, which would otherwise be a second-order (double difference-quotient)
+interior difference quotient: `(∂ⱼθ) · Dₖʰ g = 0`. This kills the outer-cutoff cross term of the
+Evans test element. The term would otherwise be a second-order (double difference-quotient)
 object beyond the reach of the data bound (Evans, *Partial Differential Equations* (2nd ed.),
 §6.3.1). -/
 private lemma mulTestPartial_theta_diffQuotD (hΩm : MeasurableSet Ω) (hθ : IsTestFn Ω θ)
@@ -146,7 +146,7 @@ extension stays supported inside `Ω` after the backward shift, the restricted-d
 of the coefficient action against the backward interior difference quotient of `p` transfers,
 via the extension isometry and the whole-space adjoint relation `diffQuot_inner_adjoint`,
 into minus the whole-space pairing of the *forward* difference quotient of the coefficient
-action against `extendL2 p`. This is the discrete analogue of moving the derivative off the
+action against `extendL2 p`. This transfer is the discrete analogue of moving the derivative off the
 test factor onto the coefficient factor (Evans, *Partial Differential Equations* (2nd ed.),
 §6.3.1, proof of Theorem 1). -/
 private lemma actL_diffQuotD_ibp (A : EllipticCoeff d) (hΩm : MeasurableSet Ω)
@@ -192,8 +192,8 @@ private lemma diffQuotG_cutoffSq_supp (hξ : IsTestFn Ω ξ) (hΩm : MeasurableS
 
 /-- **Evans test element at the successor coordinate.** Under the outer-cutoff reachability
 conditions, the `j+1` coordinate of the admissible test element reduces to a single backward
-difference quotient of the inner block: `(v_h)_{j+1} = -Dₖ^{-h}((ξ²·Dₖ^h u)_{j+1})`. This is the
-θ-chop invisibility together with the vanishing of the outer-cutoff cross term. -/
+difference quotient of the inner block: `(v_h)_{j+1} = -Dₖ^{-h}((ξ²·Dₖ^h u)_{j+1})`. This reduction
+is the θ-chop invisibility together with the vanishing of the outer-cutoff cross term. -/
 private lemma evansTest_succ_eq (hΩm : MeasurableSet Ω) (hξ : IsTestFn Ω ξ) (hθ : IsTestFn Ω θ)
     {k : Fin d} {h : ℝ} (hS : ShiftAdmissible Ω ξ θ k h) (u : H01 Ω) (j : Fin d) :
     (evansTest hΩm hξ hθ hS u : H1amb Ω) j.succ
@@ -258,8 +258,8 @@ whole-space extension by zero of the function value `u₀` has whole-space `L²`
 vanishes at the boundary (it lies in the closure of the compactly supported test functions), no
 boundary term appears when integrating against an arbitrary whole-space test function `φ`: the
 identity `∫ (extendL2 u₀) ∂ₖφ = -∫ (extendL2 u_{k+1}) φ` is closed under `L²` limits and holds
-on every test-function graph by classical integration by parts, hence on all of `H₀¹(Ω)` (Evans,
-*Partial Differential Equations* (2nd ed.), §5.8.2). -/
+on every test-function graph by classical integration by parts. It therefore holds on all of
+`H₀¹(Ω)` (Evans, *Partial Differential Equations* (2nd ed.), §5.8.2). -/
 theorem hasWeakDeriv_extendL2_of_mem_H01 (hΩm : MeasurableSet Ω) (k : Fin d)
     {U : H1amb Ω} (hU : U ∈ H01 Ω) :
     HasWeakDeriv k (extendL2 hΩm (U 0)) (extendL2 hΩm (U k.succ)) := by
@@ -349,7 +349,7 @@ theorem norm_diffQuotD_le_grad (hΩm : MeasurableSet Ω) (k : Fin d) (u : H01 Ω
 /-- **`L²(Ω)` norm bound on the coefficient difference-quotient commutator.** The interior
 difference quotient of a coefficient-multiplied field splits into the translated coefficient
 acting on the field's difference quotient plus a commutator whose `L²(Ω)` norm is controlled
-by the Lipschitz constant `A₁`: `‖Dₖʰ(aᵢⱼ g) − (τ_{h eₖ}aᵢⱼ) Dₖʰ g‖ ≤ A₁ ‖g‖`. This is the
+by the Lipschitz constant `A₁`: `‖Dₖʰ(aᵢⱼ g) − (τ_{h eₖ}aᵢⱼ) Dₖʰ g‖ ≤ A₁ ‖g‖`. This bound is the
 discrete Leibniz split `coeFn_diffQuot_mul_coeff` measured at the restricted-domain level,
 its commutator coefficient bounded pointwise by `IsLipCoeff.abs_diffQuot_coeff_le` (Evans,
 *Partial Differential Equations* (2nd ed.), §6.3.1). -/
@@ -401,8 +401,8 @@ private lemma norm_cutoffSq_block_le (hξ : IsTestFn Ω ξ) (j : Fin d) (g p : L
 
 /-- **Function value of the Evans element.** `‖(v_h)₀‖ ≤ ‖ξ‖∞ ‖ξ Dₖ^h ∂ₖu‖
 + ‖∂ₖ(ξ²)‖∞ ‖Dₖ^h u₀‖`: the function value is a backward difference quotient of the inner
-block, which the weak-gradient bound `norm_diffQuotD_le_grad` controls by the `k`-th gradient
-coordinate of the block. -/
+block. The weak-gradient bound `norm_diffQuotD_le_grad` controls that quotient by the `k`-th
+gradient coordinate of the block. -/
 private lemma norm_evansTest_zero_le (hΩm : MeasurableSet Ω) (hξ : IsTestFn Ω ξ)
     (hθ : IsTestFn Ω θ) {k : Fin d} {h : ℝ} (hS : ShiftAdmissible Ω ξ θ k h) (u : H01 Ω) :
     ‖(evansTest hΩm hξ hθ hS u : H1amb Ω) 0‖
@@ -533,7 +533,7 @@ private lemma evans_lower_bound (Op : FullEllipticOp d) (hΩm : MeasurableSet Ω
 /-! ### Master interior difference-quotient energy estimate -/
 
 /-- The data norm `N = ‖f‖ + ‖u₀‖ + ∑ᵢ ‖∂ᵢu‖` of a weak solution satisfies
-`N² ≤ κ (‖f‖² + ‖u₀‖²)`, with `κ` depending on `d`, `λ` and the Gårding shift alone. The
+`N² ≤ κ (‖f‖² + ‖u₀‖²)`, where `κ` depends on `d`, `λ` and the Gårding shift alone. The
 first-order energy estimate `firstOrder_energy_le` bounds the gradient. -/
 private lemma sq_dataNorm_le (Op : FullEllipticOp d) (u : H01 Ω) (f : L2D Ω)
     (hu : ∀ w : H01 Ω, Op.fullBilin Ω u w
@@ -703,8 +703,8 @@ shift-reachable part of `tsupport ξ²`, the cutoff-weighted energy of the inter
 quotient of the gradient is bounded by the data, uniformly in the step `h`:
 `(λ/2) ∑ᵢ ‖ξ · Dₖ^h ∂ᵢu‖² ≤ C (‖f‖² + ‖u₀‖²)`. The constant is quantified before the solution
 and the datum. Testing the weak formulation with the Evans element `v_h = -Dₖ^{-h}(ξ² Dₖ^h u)`
-bounds the energy by `K₁ N e + K₂ N²` with `e² = ∑ᵢ ‖ξ Dₖ^h ∂ᵢu‖²` and `N` the data norm, and
-absorption (`absorb_energy`) removes `e` (Evans, *Partial Differential Equations* (2nd ed.),
+bounds the energy by `K₁ N e + K₂ N²` with `e² = ∑ᵢ ‖ξ Dₖ^h ∂ᵢu‖²` and `N` the data norm. Absorption
+(`absorb_energy`) removes `e` (Evans, *Partial Differential Equations* (2nd ed.),
 §6.3.1; Gilbarg-Trudinger, *Elliptic PDE of Second Order*, Theorem 8.8). -/
 theorem interior_diffQuot_energy_bound (Op : FullEllipticOp d) (hΩm : MeasurableSet Ω)
     (hA : IsLipCoeff Op.toEllipticCoeff)

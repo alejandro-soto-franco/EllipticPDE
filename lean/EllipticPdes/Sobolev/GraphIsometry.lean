@@ -11,12 +11,12 @@ public import EllipticPdes.Sobolev.Graph
 /-!
 # Linear isometries and the graph space
 
-A linear isometry equivalence `e : E ≃ₗᵢ[ℝ] E'` of finite-dimensional inner product spaces
-preserves the canonical volume, so it transports `L²` classes by composition with `e.symm`. On the
+Since a linear isometry equivalence `e : E ≃ₗᵢ[ℝ] E'` of finite-dimensional inner product spaces
+preserves the canonical volume, it transports `L²` classes by composition with `e.symm`. On the
 graph space this is `U ↦ (fnL U ∘ e.symm, e ∘ gradL U ∘ e.symm)`, a linear isometry from
-`H1Graph volume Ω` into `H1Graph volume (e.symm ⁻¹' Ω)`. It sends the graph of a test function
-`φ` to the graph of `φ ∘ e.symm`, since `∇(φ ∘ e.symm) y = e (∇φ (e.symm y))`, and therefore maps
-`H₀¹(Ω)` into `H₀¹(e.symm ⁻¹' Ω)`.
+`H1Graph volume Ω` into `H1Graph volume (e.symm ⁻¹' Ω)`. As `∇(φ ∘ e.symm) y = e (∇φ (e.symm y))`,
+it sends the graph of a test function `φ` to the graph of `φ ∘ e.symm` and therefore maps `H₀¹(Ω)`
+into `H₀¹(e.symm ⁻¹' Ω)`.
 
 ## Main declarations
 
@@ -43,8 +43,8 @@ variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finite
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [FiniteDimensional ℝ E'] [BorelSpace E']
   [MeasurableSpace E] [MeasurableSpace E'] in
-/-- Composition with a smooth linear isometry equivalence preserves test functions, with the
-support moved to the preimage. -/
+/-- Composition with a smooth linear isometry equivalence preserves test functions and moves the
+support to the preimage. -/
 lemma comp_mem_testFunctions (e : E ≃ₗᵢ[ℝ] E') {Ω : Set E} {φ : E → ℝ}
     (h : φ ∈ testFunctions Ω) : (φ ∘ e.symm) ∈ testFunctions (e.symm ⁻¹' Ω) := by
   obtain ⟨h1, h2, h3⟩ := h
@@ -89,7 +89,7 @@ lemma measurePreserving_restrict :
     (e.symm ⁻¹' Ω)
   simpa [Set.preimage_preimage] using this
 
-/-- Composition of `L²(Ω)` classes with `e.symm`, landing in `L²(e.symm ⁻¹' Ω)`. -/
+/-- Composition of `L²(Ω)` classes with `e.symm` into `L²(e.symm ⁻¹' Ω)`. -/
 def pullFn : Lp ℝ 2 (volume.restrict Ω) →ₗᵢ[ℝ] Lp ℝ 2 (volume.restrict (e.symm ⁻¹' Ω)) :=
   Lp.compMeasurePreservingₗᵢ ℝ e.symm (measurePreserving_symm_restrict e Ω)
 

@@ -13,14 +13,14 @@ public import EllipticPdes.Existence.Garding
 # Solvability and interior smoothness composed
 
 Existence supplies a weak solution and the interior theory supplies a smooth representative of
-it. This file puts the two together, which is the regularity half of classical solvability: for
+it. This file puts the two together as the regularity half of classical solvability: for
 coefficients and a datum of every order, the Dirichlet problem has a weak solution with a
 representative that is `C^∞` on the interior of every compact subset of the domain.
 
-The pointwise equation is the step this file does not take. A `C^∞` representative on the
-interior satisfies the equation there by the fundamental lemma of the calculus of variations,
-which `EllipticPdes.Regularity.PointwiseEquation` proves and
-`EllipticPdes.Regularity.exists_weakSolution_interior_classical` composes with this result.
+This file does not take the step to the pointwise equation. A `C^∞` representative on the interior
+satisfies the equation there by the fundamental lemma of the calculus of variations. The module
+`EllipticPdes.Regularity.PointwiseEquation` proves that lemma and
+`EllipticPdes.Regularity.exists_weakSolution_interior_classical` composes it with this result.
 
 ## Main declarations
 

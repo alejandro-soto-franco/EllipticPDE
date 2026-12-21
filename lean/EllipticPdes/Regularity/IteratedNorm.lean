@@ -16,22 +16,22 @@ Evans, *Partial Differential Equations* (2nd ed.), §5.2.2 (p. 259) defines
 `‖u‖_{W^{k,p}(U)} = (Σ_{|α| ≤ k} ∫_U |D^α u|^p dx)^{1/p}`
 
 for multi-indices `α`. A family `HasIteratedWeakDerivOn V k u` indexes derivatives by lists of
-directions, one list per ordered sequence of differentiations, so a multi-index of order `j`
+directions, one list per ordered sequence of differentiations. A multi-index of order `j` therefore
 corresponds to as many lists as it has orderings. `iteratedNorm` is the same sum taken over
 lists:
 
 `iteratedNorm H = (Σ_{j ≤ k} Σ_{α ∈ (Fin d)^j} ‖D_α u‖²_{L²(V)})^{1/2}`.
 
-Weak derivatives commute, so each multi-index contributes its `L²` norm squared with the
-multiplicity of its orderings, between `1` and `j!`; the two norms are equivalent with constants
-depending on `d` and `k` alone. Weak derivatives on an open set are unique, so the value does
-not depend on the family chosen.
+Since weak derivatives commute, each multi-index contributes its `L²` norm squared with the
+multiplicity of its orderings, between `1` and `j!`. The two norms are equivalent with constants
+depending on `d` and `k` alone. Since weak derivatives on an open set are unique, the value does not
+depend on the family chosen.
 
 ## Main declarations
 
 * `iteratedNorm`: the norm.
 * `norm_D_le_iteratedNorm`: every entry of the family is bounded by it.
-* `iteratedNorm_le`: a uniform bound on the entries bounds it, with a constant in `d` and `k`.
+* `iteratedNorm_le`: a uniform bound on the entries bounds it with a constant in `d` and `k`.
 -/
 
 @[expose] public section
@@ -80,7 +80,7 @@ def listCount (d k : ℕ) : ℝ := ∑ m ∈ Finset.range (k + 1), (d : ℝ) ^ m
 theorem listCount_nonneg (d k : ℕ) : 0 ≤ listCount d k :=
   Finset.sum_nonneg fun _ _ => pow_nonneg (Nat.cast_nonneg d) _
 
-/-- **Norm bound from a uniform bound on the family**, with the factor `√N` for `N` the number
+/-- **Norm bound from a uniform bound on the family** with the factor `√N` for `N` the number
 of lists of length at most `k`. -/
 theorem iteratedNorm_le {H : HasIteratedWeakDerivOn V k u} {C : ℝ} (hC : IteratedL2Bound H C) :
     iteratedNorm H ≤ Real.sqrt (listCount d k) * C := by

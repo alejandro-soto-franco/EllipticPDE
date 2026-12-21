@@ -19,7 +19,7 @@ public import EllipticPdes.Spectrum.RellichDischarge
 # Weak convergence and compact embedding
 
 Evans defines weak convergence `u_k ⇀ u` of a sequence in a Banach space by convergence of
-`f(u_k)` for every bounded linear functional `f`, and a compact embedding `X ⊂⊂ Y` by an
+`f(u_k)` for every bounded linear functional `f`. He defines a compact embedding `X ⊂⊂ Y` by an
 injective bounded inclusion that maps bounded sequences to sequences with a convergent
 subsequence. This file states each notion as Evans does. The characterising theorems relate
 them to Mathlib's `StrongDual` and `IsCompactOperator`, and to the Hilbert-space form of weak
@@ -98,8 +98,8 @@ theorem weakConverges_iff_inner {H : Type*} [NormedAddCommGroup H] [InnerProduct
 
 /-- **Compact embedding.** `ι : X → Y` is a compact embedding when it is injective, bounded, and
 maps every bounded sequence to a sequence with a convergent subsequence. Evans §5.7 (Definition
-of compact embedding, p. 286) writes `X ⊂ Y`, and the definition here takes that as an injective
-linear map. -/
+of compact embedding, p. 286) writes `X ⊂ Y`. The definition here takes that as an injective linear
+map. -/
 def CompactlyEmbedded (ι : X →ₗ[ℝ] Y) : Prop :=
   Function.Injective ι ∧ (∃ C, ∀ u, ‖ι u‖ ≤ C * ‖u‖) ∧
     ∀ u : ℕ → X, BddAbove (Set.range fun k => ‖u k‖) →
@@ -107,7 +107,7 @@ def CompactlyEmbedded (ι : X →ₗ[ℝ] Y) : Prop :=
 
 /-- **Compact embeddings are the injective compact operators.** A bounded linear inclusion is a
 compact embedding in Evans's sense iff it is injective and a compact operator. Evans §5.7
-(p. 286) gives the definition, and the equivalence is proved here in both directions. -/
+(p. 286) gives the definition. The equivalence is proved here in both directions. -/
 theorem compactlyEmbedded_iff (ι : X →L[ℝ] Y) :
     CompactlyEmbedded (ι : X →ₗ[ℝ] Y) ↔ Function.Injective ι ∧ IsCompactOperator ι := by
   constructor
@@ -175,8 +175,7 @@ theorem embL2_injective (hΩ : IsOpen Ω) : Function.Injective (embL2 Ω) := by
 /-- **Rellich-Kondrachov as a compact embedding.** For bounded open `Ω`, `H₀¹(Ω)` is compactly
 embedded in `L²(Ω)` in the sense of Evans §5.7 (p. 286). The compactness is `embL2_isCompact`,
 the `H₀¹` case of the Rellich compactness that Evans states in the Remark after the proof of
-Theorem 1 in §5.7 (p. 289) on any bounded open set, and the
-injectivity is `embL2_injective`. -/
+Theorem 1 in §5.7 (p. 289) on any bounded open set. The injectivity is `embL2_injective`. -/
 theorem compactlyEmbedded_embL2 (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) :
     Analysis.CompactlyEmbedded (embL2 Ω : H01 Ω →ₗ[ℝ] L2D Ω) :=
   (Analysis.compactlyEmbedded_iff (embL2 Ω)).2

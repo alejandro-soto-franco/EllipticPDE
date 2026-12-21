@@ -72,9 +72,9 @@ namespace nondivOperator
 
 /-- **Hopf's lemma at a zero boundary value** (Gilbarg and Trudinger Lemma 3.4). With the
 zeroth-order
-coefficient bounded in absolute value and of any sign, a subsolution strictly negative on the
-ball, vanishing at a point `x₀` of the sphere and differentiable there, has positive derivative
-at `x₀` in the outward radial direction. -/
+coefficient bounded in absolute value and of any sign, if a subsolution is strictly negative on the
+ball, vanishes at a point `x₀` of the sphere and is differentiable there, then it has positive
+derivative at `x₀` in the outward radial direction. -/
 theorem hopf_lemma_of_zero (hA : IsUniformlyElliptic A U θ) (hT : ∀ x ∈ U, LinearMap.trace ℝ E
       (A x : E →ₗ[ℝ] E) ≤ T) (hb : ∀ x ∈ U, ‖b x‖ ≤ B) (hc : ∀ x ∈ U, |c x| ≤ C)
     {u : E → ℝ} (hu : ContDiffOn ℝ 2 u U) (huc : ContinuousOn u (closure U))
@@ -102,9 +102,8 @@ theorem strong_maximum_principle_of_zero (hU : IsOpen U) (hUc : IsPreconnected U
     hx₀ hmax (fun x _ => by rw [hu0, mul_zero])
 
 /-- **Avoidance principle** (the strong maximum principle applied to `u - v`). On a connected open
-set, with the
-zeroth-order coefficient bounded in absolute value, two functions with `L u ≤ L v` and `u ≤ v`
-either agree everywhere or satisfy `u < v` everywhere. -/
+set and with the zeroth-order coefficient bounded in absolute value, two functions with `L u ≤ L v`
+and `u ≤ v` either agree everywhere or satisfy `u < v` everywhere. -/
 theorem avoidance_principle (hU : IsOpen U) (hUc : IsPreconnected U)
     (hA : IsUniformlyElliptic A U θ) (hT : ∀ x ∈ U, LinearMap.trace ℝ E
       (A x : E →ₗ[ℝ] E) ≤ T) (hb : ∀ x ∈ U, ‖b x‖ ≤ B) (hc : ∀ x ∈ U, |c x| ≤ C)
@@ -127,7 +126,7 @@ theorem avoidance_principle (hU : IsOpen U) (hUc : IsPreconnected U)
     exact (hle x hx).lt_of_ne fun h1 => h ⟨x, hx, h1⟩
 
 /-- **Tangency at a boundary point forces equality** (a consequence of Hopf's lemma and the
-avoidance principle, with the interior sphere condition at the point in place of a `C²`
+avoidance principle under the interior sphere condition at the point in place of a `C²`
 boundary). On a connected open set, two
 functions with `L u ≤ L v`, `u ≤ v` on the set, equal with equal derivatives at a point `x₀`
 of the frontier that is on the sphere of a ball inside the set, agree on the set. -/
@@ -188,7 +187,7 @@ theorem eq_const_of_neumann_aux (hU : IsOpen U) (hUc : IsPreconnected U)
 
 /-- **Uniqueness for the Neumann problem** (Gilbarg and Trudinger Theorem 3.6). On a bounded
 connected open
-set with an interior sphere at every frontier point, with `c ≥ 0` bounded, two functions with
+set with an interior sphere at every frontier point and with `c ≥ 0` bounded, two functions with
 the same image under `L`, differentiable at every frontier point and with the same derivative
 there along the radius of an interior sphere, differ by a constant on the closure. -/
 theorem neumann_unique (hU : IsOpen U) (hUc : IsPreconnected U) (hUb : Bornology.IsBounded U)
@@ -291,9 +290,9 @@ theorem euclid_hyps {U : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- **Hopf's lemma at a zero boundary value** (Gilbarg and Trudinger Lemma 3.4). With the
 zeroth-order
-coefficient bounded in absolute value and of any sign, a subsolution strictly negative on the
-ball, vanishing at a point `x₀` of the sphere and differentiable there, has positive derivative
-at `x₀` in the outward radial direction. -/
+coefficient bounded in absolute value and of any sign, if a subsolution is strictly negative on the
+ball, vanishes at a point `x₀` of the sphere and is differentiable there, then it has positive
+derivative at `x₀` in the outward radial direction. -/
 theorem hopf_lemma_of_zero (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
     {a : EuclideanSpace ℝ (Fin d) → Fin d → Fin d → ℝ} {b : EuclideanSpace ℝ (Fin d) → Fin d → ℝ}
     {θ A B : ℝ} (hθ : 0 < θ) (hsymm : ∀ x ∈ U, ∀ i j, a x i j = a x j i)
@@ -336,9 +335,8 @@ theorem strong_maximum_principle_of_zero (hd : 0 < d) {U : Set (EuclideanSpace �
     (fun x hx => by rw [← nondivOp_eq_of_contDiffOn hU hu hx]; exact hsub x hx) hx₀ hmax hu0
 
 /-- **Avoidance principle** (the strong maximum principle applied to `u - v`). On a connected open
-set, with the
-zeroth-order coefficient bounded in absolute value, two functions with `L u ≤ L v` and `u ≤ v`
-either agree everywhere or satisfy `u < v` everywhere. -/
+set and with the zeroth-order coefficient bounded in absolute value, two functions with `L u ≤ L v`
+and `u ≤ v` either agree everywhere or satisfy `u < v` everywhere. -/
 theorem avoidance_principle (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
     (hU : IsOpen U) (hUc : IsPreconnected U)
     {a : EuclideanSpace ℝ (Fin d) → Fin d → Fin d → ℝ} {b : EuclideanSpace ℝ (Fin d) → Fin d → ℝ}
@@ -357,7 +355,7 @@ theorem avoidance_principle (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
       exact hL x hx) hle
 
 /-- **Tangency at a boundary point forces equality** (a consequence of Hopf's lemma and the
-avoidance principle, with the interior sphere condition at the point in place of a `C²`
+avoidance principle under the interior sphere condition at the point in place of a `C²`
 boundary). On a connected open set, two
 functions with `L u ≤ L v`, `u ≤ v` on the set, equal with equal derivatives at a point `x₀`
 of the frontier that is on the sphere of a ball inside the set, agree on the set. -/
@@ -384,7 +382,7 @@ theorem eq_of_eq_of_fderiv_eq (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))
 
 /-- **Uniqueness for the Neumann problem** (Gilbarg and Trudinger Theorem 3.6). On a bounded
 connected open
-set with an interior sphere at every frontier point, with `c ≥ 0` bounded, two functions with
+set with an interior sphere at every frontier point and with `c ≥ 0` bounded, two functions with
 the same image under `L`, differentiable at every frontier point and with the same derivative
 there along the radius of an interior sphere, differ by a constant on the closure. -/
 theorem neumann_unique (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}

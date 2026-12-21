@@ -14,9 +14,9 @@ public import EllipticPdes.Sobolev.GraphEuclidean
 # Poincaré inequality on arbitrary bounded domains (chain step 5)
 
 The Poincaré inequality on `H₀¹(Ω)` for bounded `Ω` is the transport, along `h01Equiv`, of the
-inequality on the graph space `H1Graph.H01 volume Ω` (`H1Graph.poincare_H01_of_bounded`). This is
-the `p = q = 2` Friedrichs inequality, and it gives the coercivity of the Dirichlet form of the
-Laplacian on a bounded domain (`laplaceBilin_coercive_of_bounded`).
+inequality on the graph space `H1Graph.H01 volume Ω` (`H1Graph.poincare_H01_of_bounded`). This
+inequality is the `p = q = 2` Friedrichs inequality and gives the coercivity of the Dirichlet form
+of the Laplacian on a bounded domain (`laplaceBilin_coercive_of_bounded`).
 -/
 
 @[expose] public section
@@ -42,8 +42,9 @@ This declaration is its `p = q = 2` case, proved on a different route and conseq
 dimension: the hypothesis `p ∈ [1, n)`
 reads `n > 2` at `p = 2`, excluding `n = 1` and `n = 2`, because the GNS route needs a
 finite Sobolev conjugate. The route here goes through the slab Poincaré inequality
-`integral_sq_le_of_tsupport_subset_slab`, which asks nothing of the dimension, with a constant
-depending only on the radius of a ball containing `Ω`, in place of the sharp one. -/
+`integral_sq_le_of_tsupport_subset_slab`. That inequality asks nothing of the dimension. Its
+constant depends only on the radius of a ball containing `Ω` and takes the place of the sharp
+one. -/
 theorem poincare_H01_of_bounded {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     (hΩb : Bornology.IsBounded Ω) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (U : H1amb Ω), U ∈ H01 Ω →
@@ -53,11 +54,10 @@ theorem poincare_H01_of_bounded {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))}
   have := h _ (H1Graph.h01Equiv Ω ⟨U, hU⟩).2
   rwa [H1Graph.fnL_h01Equiv, H1Graph.norm_gradL_h01Equiv_sq] at this
 
-/-- **Coercivity of the bilinear form of the Laplacian on a bounded domain**, with no abstract
-Poincaré
-hypothesis. `poincare_H01_of_bounded` names the constant, so the only input is boundedness of
-`Ω`. This is the form of coercivity the direct method uses, where the domain is a ball and no
-box structure is at hand. -/
+/-- **Coercivity of the bilinear form of the Laplacian on a bounded domain** with no abstract
+Poincaré hypothesis. Since `poincare_H01_of_bounded` names the constant, the only input is
+boundedness of `Ω`. The direct method uses this form of coercivity, where the domain is a ball and
+no box structure is at hand. -/
 theorem laplaceBilin_coercive_of_bounded {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     (hΩb : Bornology.IsBounded Ω) : IsCoercive (EllipticPdes.laplaceBilin Ω) := by
   obtain ⟨C, hC, hpoin⟩ := poincare_H01_of_bounded hΩb

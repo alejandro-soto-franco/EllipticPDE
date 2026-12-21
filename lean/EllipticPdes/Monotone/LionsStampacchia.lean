@@ -89,7 +89,7 @@ theorem IsHemicontinuousOp.sub_const (hA : IsHemicontinuousOp K A) (f : StrongDu
   refine this.congr (fun t _ => ?_)
   simp [sub_apply]
 
-/-- Subtracting a datum `f` keeps coercivity, with the same base point. -/
+/-- Subtracting a datum `f` keeps coercivity with the same base point. -/
 theorem IsCoerciveOp.sub_const (hA : IsCoerciveOp K A) (f : StrongDual ℝ X) :
     IsCoerciveOp K (fun v => A v - f) := by
   obtain ⟨v₀, hv₀, h⟩ := hA

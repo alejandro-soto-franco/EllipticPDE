@@ -13,25 +13,25 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 # Weak sequential compactness in a Hilbert space
 
 A bounded sequence in a real Hilbert space has a subsequence along which every inner product
-converges, to the inner product against one fixed vector. This is the sequential form of
-Banach-Alaoglu on a reflexive space. The direct method of the calculus of variations runs on
-this compactness, with `EllipticPdes.Embedding.rellichEmbL_isCompact_of_lt` supplying the
-strong compactness at the lower exponent.
+converges, to the inner product against one fixed vector. This statement is the sequential form of
+Banach-Alaoglu on a reflexive space. The direct method of the calculus of variations runs on this
+compactness together with the strong compactness at the lower exponent that
+`EllipticPdes.Embedding.rellichEmbL_isCompact_of_lt` supplies.
 
 Mathlib has Banach-Alaoglu as `WeakDual.isCompact_closedBall` and the weak topology as
-`WeakSpace`, and stops short of the sequential statement, which needs the ball to be metrisable
-and so the space to be separable. The proof here avoids separability of the whole space by
-working inside the closed span of the sequence.
+`WeakSpace`, and stops short of the sequential statement. That statement needs the ball to be
+metrisable and so the space to be separable. The proof here avoids separability of the whole space
+by working inside the closed span of the sequence.
 
 ## Three steps
 
-* the diagonal: `⟪u n, u m⟫` lies in a fixed compact box for each `m`, so the sequence of
-  functions `m ↦ ⟪u n, u m⟫` lies in a compact subset of `ℕ → ℝ`, which is metrisable, and a
-  subsequence converges pointwise;
-* the extension: the vectors against which the inner products converge form a closed submodule,
-  since the bound `M` makes the convergence uniform in the direction, and it contains the
-  sequence, hence the closed span, hence everything by orthogonal decomposition;
-* the limit: the resulting functional is linear and bounded by `M`, so Riesz representation names
+* The diagonal: since `⟪u n, u m⟫` lies in a fixed compact box for each `m`, the sequence of
+  functions `m ↦ ⟪u n, u m⟫` lies in a compact subset of the metrisable space `ℕ → ℝ`. A subsequence
+  converges pointwise.
+* The extension: the vectors against which the inner products converge form a closed submodule,
+  since the bound `M` makes the convergence uniform in the direction. That submodule contains the
+  sequence and therefore the closed span. By orthogonal decomposition it contains everything.
+* The limit: since the resulting functional is linear and bounded by `M`, Riesz representation names
   the weak limit.
 
 ## Main declarations
@@ -62,7 +62,7 @@ variable {u : ℕ → H} {M : ℝ}
 omit [CompleteSpace H] in
 /-- **Diagonal subsequence.** A bounded sequence has a subsequence along which the inner product
 with each term of the sequence converges. The inner products `⟪u n, u m⟫` lie in a compact box of
-`ℕ → ℝ`, which is metrisable. -/
+the metrisable space `ℕ → ℝ`. -/
 lemma exists_strictMono_tendsto_inner_self (hM : ∀ n, ‖u n‖ ≤ M) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ m, ∃ l, Tendsto (fun k => ⟪u (φ k), u m⟫) atTop (𝓝 l) := by
   have hbox : ∀ n m, ⟪u n, u m⟫ ∈ Set.Icc (-(M * ‖u m‖)) (M * ‖u m‖) := fun n m => by

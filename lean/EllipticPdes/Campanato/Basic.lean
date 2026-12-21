@@ -23,17 +23,17 @@ additive Haar measure: the mean
 
   `u_{x,r} = ⨍_{B(x,r)} u`
 
-written `ballAverage u x r`, and the decay hypothesis
+written `ballAverage u x r` and the decay hypothesis
 
-  `∫_{B(x,r)} |u - u_{x,r}|² ≤ M² r^{d + 2α}` for every ball `B(x,r) ⊆ Ω`, with `d = dim E`,
+  `∫_{B(x,r)} |u - u_{x,r}|² ≤ M² r^{d + 2α}` for every ball `B(x,r) ⊆ Ω` where `d = dim E`,
 
-written `CampanatoOn Ω u α M`. The hypothesis quantifies over balls contained in `Ω`, which is
-the form property (H3) of Fernández-Real and Ros-Oton takes, so every mean in sight is a mean
+written `CampanatoOn Ω u α M`. The hypothesis quantifies over balls contained in `Ω` in the form
+that property (H3) of Fernández-Real and Ros-Oton takes. Every mean in sight is therefore a mean
 over a ball and has the exact volume `r^d · |B(0,1)|`.
 
 The rest of the file records what the estimates downstream need: the volume of a ball as a real
-number, and the integrability of `u` and of `(u - c)²` on a ball, both read off from
-`MemLp u 2 (volume.restrict Ω)`. The Euclidean statements, with `d` the number of coordinates,
+number and the integrability of `u` and of `(u - c)²` on a ball, both read off from
+`MemLp u 2 (volume.restrict Ω)`. The Euclidean statements, where `d` is the number of coordinates,
 are the specialisations at the end of `EllipticPdes.Campanato.Converse`.
 -/
 
@@ -50,8 +50,8 @@ namespace EllipticPdes.Campanato.Haar
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasureSpace E] [BorelSpace E] [(volume : Measure E).IsAddHaarMeasure]
 
-/-- The volume of the unit ball of `E`, as a real number. Every ball volume is a multiple of
-it, so it is convenient to name it once. -/
+/-- The volume of the unit ball of `E`, as a real number. Since every ball volume is a multiple of
+it, it is convenient to name it once. -/
 def unitBallVolume : ℝ := volume.real (Metric.ball (0 : E) 1)
 
 variable {E}
@@ -82,15 +82,15 @@ instance isFiniteMeasure_restrict_ball (x : E) (r : ℝ) :
   ⟨by rw [Measure.restrict_apply_univ]; exact measure_ball_lt_top⟩
 
 /-- **Mean of `u` over the ball `B(x, r)`.** Campanato's hypothesis measures the oscillation
-of `u` about this value, and the characterisation produces the Hölder representative as the limit
+of `u` about this value. The characterisation produces the Hölder representative as the limit
 of these means as `r → 0`. -/
 def ballAverage (u : E → ℝ) (x : E) (r : ℝ) : ℝ :=
   ⨍ y in Metric.ball x r, u y
 
 /-- **Campanato decay hypothesis.** The mean oscillation of `u` over every ball contained in
-`Ω` decays at the rate `r^{d + 2α}`, with constant `M`. For `0 < α ≤ 1` this forces `u` to have a
-Hölder representative of exponent `α` on the interior of `Ω`; that is the content of
-`EllipticPdes.Campanato.Haar.campanato_holderOnWith`. -/
+`Ω` decays at the rate `r^{d + 2α}` with constant `M`. For `0 < α ≤ 1` this forces `u` to have a
+Hölder representative of exponent `α` on the interior of `Ω`. The result
+`EllipticPdes.Campanato.Haar.campanato_holderOnWith` states this. -/
 def CampanatoOn (Ω : Set E) (u : E → ℝ) (α M : ℝ) : Prop :=
   ∀ (x : E) (r : ℝ), 0 < r → Metric.ball x r ⊆ Ω →
     ∫ y in Metric.ball x r, (u y - ballAverage u x r) ^ 2 ≤ M ^ 2 * r ^ ((𝔡 : ℝ) + 2 * α)

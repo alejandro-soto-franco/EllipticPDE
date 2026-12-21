@@ -12,7 +12,7 @@ public import EllipticPdes.Extension.Basic
 /-!
 # Translation of a weak gradient
 
-Translation is measure preserving and has the identity as derivative, so it moves a weak gradient
+Since translation is measure preserving and has the identity as derivative, it moves a weak gradient
 with no sign and no Jacobian.
 
 ## Main declarations
@@ -43,8 +43,8 @@ variable {d : ℕ}
 
 /-! ### Derivatives and supports -/
 
-/-- **Partial derivatives of a translate.** Translation has derivative the identity, so a
-partial derivative translates with no factor. -/
+/-- **Partial derivatives of a translate.** Since translation has derivative the identity, partial
+derivatives translate with no factor. -/
 theorem partialD_comp_translate {φ : EuclideanSpace ℝ (Fin d) → ℝ} (hφ : Differentiable ℝ φ)
     (h : EuclideanSpace ℝ (Fin d)) (k : Fin d) (x : EuclideanSpace ℝ (Fin d)) :
     partialD k (fun y => φ (y + h)) x = partialD k φ (x + h) := by

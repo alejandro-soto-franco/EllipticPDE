@@ -17,11 +17,11 @@ Evans Appendix D, Theorem 5.
 
 For a compact operator `K` on a Hilbert space over `ℝ` or `ℂ`
 (`IsCompactOperator.fredholm_alternative`): the kernel of `1 - K` is finite dimensional, the
-range is closed and equals `(ker (1 - K†))ᗮ`, `1 - K` is injective exactly when it is
-surjective, and `dim ker (1 - K) = dim ker (1 - K†)`. Schauder's theorem
+range is closed and equals `(ker (1 - K†))ᗮ`. The operator `1 - K` is injective exactly when it is
+surjective. The equality `dim ker (1 - K) = dim ker (1 - K†)` also holds. Schauder's theorem
 (`IsCompactOperator.adjoint`) supplies compactness of `K†`. The statements are independent of
-any partial differential equation; `GardingForm.lean` instantiates them at the compact part of
-a Gårding form.
+any partial differential equation. The file `GardingForm.lean` instantiates them at the compact part
+of a Gårding form.
 -/
 
 @[expose] public section
@@ -184,7 +184,7 @@ theorem TotallyBounded.image_of_sq_dist_le {α β γ : Type*} [PseudoMetricSpace
     _ < ε ^ 2 := by rw [hδ]; field_simp; linarith [abs_nonneg C]
 
 /-- **Schauder's theorem** on a Hilbert space: the adjoint of a compact operator is compact.
-The proof is `‖K†x - K†y‖² ≤ ‖x - y‖ ‖KK†x - KK†y‖`, so total boundedness of the image of the unit
+The proof is `‖K†x - K†y‖² ≤ ‖x - y‖ ‖KK†x - KK†y‖`: total boundedness of the image of the unit
 ball under `KK†` gives total boundedness of its image under `K†`. -/
 theorem IsCompactOperator.adjoint [CompleteSpace E] {K : E →L[𝕜] E} (hK : IsCompactOperator K) :
     IsCompactOperator (ContinuousLinearMap.adjoint K) := by
@@ -219,8 +219,8 @@ theorem IsCompactOperator.bijective_one_sub_of_ker_eq_bot [CompleteSpace E] {K :
     exact ContinuousLinearMap.isUnit_iff_bijective.mp hr
 
 /-- **Index inequality, surjectivity form.** For a compact operator `K`, every injective linear
-map `Λ : ker(1 - K) → ker(1 - K†)` is surjective. Otherwise `1 - (K + Φ)`, with the finite-rank
-perturbation `Φ = ι ∘ Λ ∘ P`, would be injective but miss a point of `ker(1 - K†)` (Brezis
+map `Λ : ker(1 - K) → ker(1 - K†)` is surjective. Otherwise `1 - (K + Φ)` for the finite-rank
+perturbation `Φ = ι ∘ Λ ∘ P` would be injective but miss a point of `ker(1 - K†)` (Brezis
 Theorem 6.6 adapted to the Hilbert setting). -/
 theorem IsCompactOperator.surjective_of_injective_ker_one_sub [CompleteSpace E] {K : E →L[𝕜] E}
     (hK : IsCompactOperator K)
@@ -323,9 +323,9 @@ lemma ContinuousLinearMap.finrank_ker_adjoint_of_eq_comp_equiv [CompleteSpace E]
   rw [hker, LinearEquiv.finrank_map_eq]
 
 /-- **Fredholm alternative** (Evans Appendix D Theorem 5) for a compact
-operator `K` on a Hilbert space: the kernel of `1 - K` is finite dimensional, the range of
-`1 - K` is closed and is the orthogonal complement of the kernel of `1 - K†`, `1 - K` is
-injective exactly when it is surjective, and the kernels of `1 - K` and `1 - K†` have the same
+operator `K` on a Hilbert space: the kernel of `1 - K` is finite dimensional, the range of `1 - K`
+is closed and is the orthogonal complement of the kernel of `1 - K†`. The operator `1 - K` is
+injective exactly when it is surjective. The kernels of `1 - K` and `1 - K†` have the same
 dimension. -/
 theorem IsCompactOperator.fredholm_alternative [CompleteSpace E] {K : E →L[𝕜] E}
     (hK : IsCompactOperator K) :
@@ -385,11 +385,10 @@ section RieszTheory
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 variable {K : E →L[ℝ] E}
 
-/-- **Fredholm alternative** (Evans Appendix D Theorem 5) for a compact
-operator `K` on a real Hilbert space: the kernel of `1 - K` is finite dimensional, the range of
-`1 - K` is closed and is the orthogonal complement of the kernel of `1 - K†`, `1 - K` is
-injective exactly when it is surjective, and the kernels of `1 - K` and `1 - K†` have the same
-dimension. -/
+/-- **Fredholm alternative** (Evans Appendix D Theorem 5) for a compact operator `K` on a real
+Hilbert space: the kernel of `1 - K` is finite dimensional, the range of `1 - K` is closed and is
+the orthogonal complement of the kernel of `1 - K†`. The operator `1 - K` is injective exactly when
+it is surjective. The kernels of `1 - K` and `1 - K†` have the same dimension. -/
 theorem fredholm_alternative_compact (hK : IsCompactOperator K) :
     FiniteDimensional ℝ (LinearMap.ker ((1 - K : E →L[ℝ] E)).toLinearMap) ∧
     IsClosed (Set.range (1 - K : E →L[ℝ] E)) ∧

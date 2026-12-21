@@ -15,11 +15,11 @@ public import EllipticPdes.Spectrum.CompactSpectrum
 Existence III (Evans §6.2.3, Theorem 5) for a `GardingForm V L` whose compact part `opK` is a
 compact operator. Parametrising the Fredholm alternative by the shift `lam`, the set
 `sigmaSet = {lam | γ/(γ+lam) is an eigenvalue of opK}` is countable with finite intersection with
-every `Set.Iic C`, and `lam ∉ sigmaSet` holds exactly when the weak problem
+every `Set.Iic C`. Also `lam ∉ sigmaSet` holds exactly when the weak problem
 `B[u, v] = lam ⟪emb u, emb v⟫ + ⟪f, emb v⟫` is uniquely solvable for every `f : L`
 (`existence_three`). Off `sigmaSet` the resolvent is bounded (`resolvent_bound`). The reduction
-is the factorisation `opAlam = opE ∘ (1 - ((γ+lam)/γ)·opK)`; eigenvalues of `opK` are positive
-(coercivity of the shifted form), which bounds `sigmaSet` inside `(-γ, ∞)`.
+is the factorisation `opAlam = opE ∘ (1 - ((γ+lam)/γ)·opK)`. Eigenvalues of `opK` are positive
+(coercivity of the shifted form). That positivity bounds `sigmaSet` inside `(-γ, ∞)`.
 -/
 
 @[expose] public section
@@ -34,8 +34,8 @@ namespace EllipticPdes.GardingForm
 variable {V L : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
   [NormedAddCommGroup L] [InnerProductSpace ℝ L] [CompleteSpace L] (G : GardingForm V L)
 
-/-- The exceptional set: the real `lam` for which `γ/(γ+lam)` is an eigenvalue of the compact
-part `opK`; equivalently (see `notMem_sigmaSet_iff_solvable`) the `lam` for which the weak
+/-- The exceptional set: the real `lam` for which `γ/(γ+lam)` is an eigenvalue of the compact part
+`opK`. Equivalently (see `notMem_sigmaSet_iff_solvable`) the `lam` for which the weak
 problem `B[u, ·] = lam ⟪emb u, emb ·⟫ + f` fails to be uniquely solvable for every `f`. -/
 def sigmaSet : Set ℝ :=
   {lam : ℝ | G.γ + lam ≠ 0 ∧ Module.End.HasEigenvalue G.opK.toLinearMap (G.γ / (G.γ + lam))}
@@ -217,8 +217,8 @@ lemma norm_pairing_le (f : L) : ‖G.pairing f‖ ≤ ‖f‖ * ‖G.emb‖ :=
   (ContinuousLinearMap.opNorm_comp_le _ _).trans
     (mul_le_mul_of_nonneg_right (innerSL_apply_norm (𝕜 := ℝ) f).le (norm_nonneg _))
 
-/-- **Existence III.** The exceptional set is countable, has finite intersection with every
-`(-∞, C]` (so an infinite one is a nondecreasing sequence diverging to `+∞`), and `lam` lies
+/-- **Existence III.** The exceptional set is countable and has a finite intersection with every
+`(-∞, C]` (so an infinite one is a nondecreasing sequence diverging to `+∞`). Also `lam` lies
 outside it exactly when `B[u, v] = lam ⟪emb u, emb v⟫ + ⟪f, emb v⟫` has a unique solution for
 every `f : L`. -/
 theorem existence_three (hK : IsCompactOperator G.opK) :

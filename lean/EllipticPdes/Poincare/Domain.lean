@@ -13,10 +13,9 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 Average `n` directional bounds (on a box, `slice_bound_euclBox`) to obtain the
 domain Poincaré inequality. Each coordinate direction `i` of the box contributes
-a bound `∫_Ω u² ≤ c i * ∫_Ω (∂_i u)²`; summing over the `n` directions and
-dividing by `n` gives `∫_Ω u² ≤ (1 / n) * ∑_i c i * ∫_Ω (∂_i u)²`. The resulting
-constant is the domain constant `C_P` (for equal side lengths `c i = L² / 2` this
-is `L² / (2 n)`, matching the diameter-based bound).
+a bound `∫_Ω u² ≤ c i * ∫_Ω (∂_i u)²`. Summing over the `n` directions and dividing by `n` gives
+`∫_Ω u² ≤ (1 / n) * ∑_i c i * ∫_Ω (∂_i u)²`. The resulting constant is the domain constant `C_P`
+(for equal side lengths `c i = L² / 2` this is `L² / (2 n)` and matches the diameter-based bound).
 -/
 
 @[expose] public section
@@ -33,7 +32,7 @@ here requires `d i` to be a derivative of `u`, `Ω` to be a box or a bounded
 domain, or `μ` to be Lebesgue measure. Read on its own this is a statement about
 families of real-valued functions.
 
-All the Poincaré content sits in the caller, which supplies `hslice` with
+All the Poincaré content sits in the caller. The caller supplies `hslice` with
 `d i = ∂_i u` and pays for the geometry: `poincare_H01_euclBox` for a coordinate
 box, `poincare_H01_of_bounded` for a bounded domain. Cite one of those when
 citing the inequality itself. -/

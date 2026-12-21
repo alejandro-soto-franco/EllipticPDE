@@ -12,18 +12,18 @@ public import Mathlib.Analysis.Calculus.Rademacher
 /-!
 # Weak gradient of a `W^{1,infinity}` coefficient
 
-`IsLipCoeff` is the hypothesis the interior estimate reads, and the cutoff reduction that
+`IsLipCoeff` is the hypothesis the interior estimate reads. The cutoff reduction that
 takes the estimate from `H_0^1(Omega)` to `H^1(Omega)` reads one thing more: a weak gradient
 of each coefficient entry, essentially bounded. A `C^1` coefficient supplies it through its
 classical partials (`IsC1Coeff.coeffWeakGrad`) and a `W^{k+1,infinity}` family through its first
-order (`IsWkInftyCoeff.coeffWeakGrad`). This file supplies it from the Lipschitz estimate alone,
-which is what Gilbarg-Trudinger, *Elliptic Partial Differential Equations of
+order (`IsWkInftyCoeff.coeffWeakGrad`). This file supplies it from the Lipschitz estimate alone, the
+hypothesis that Gilbarg-Trudinger, *Elliptic Partial Differential Equations of
 Second Order*, Theorem 8.8 (p. 183) ask of the leading coefficients.
 
-Rademacher's theorem (`LipschitzWith.ae_differentiableAt`) gives a derivative almost
-everywhere, and `fderiv` names it: the total `fderiv` of Mathlib is the derivative where one
-exists and zero elsewhere, so `coeffDa A l i j` below is measurable (`measurable_fderiv`) and
-bounded by the Lipschitz constant (`norm_fderiv_le_of_lipschitz`). It is the weak derivative by
+Rademacher's theorem (`LipschitzWith.ae_differentiableAt`) gives a derivative almost everywhere and
+`fderiv` names it: the total `fderiv` of Mathlib is the derivative where one exists and zero
+elsewhere. Hence `coeffDa A l i j` below is measurable (`measurable_fderiv`) and bounded by the
+Lipschitz constant (`norm_fderiv_le_of_lipschitz`). That function is the weak derivative by
 the integration by parts formula for Lipschitz functions,
 `LipschitzWith.integral_lineDeriv_mul_eq`.
 
@@ -49,9 +49,9 @@ open EllipticPdes.Sobolev
 variable {d : ℕ} {A : EllipticCoeff d}
 
 /-- The chosen representative of the weak partial `∂_l a_{ij}`: the total `fderiv` applied to
-the `l`-th basis vector, which is the classical partial wherever the entry is differentiable
-and zero on the null set where it is not. It is written for the coefficient rather than for a
-bundle over it, no hypothesis being needed to name it. -/
+the `l`-th basis vector. This value is the classical partial wherever the entry is differentiable
+and zero on the null set where it is not. The definition is written for the coefficient alone, since
+no hypothesis is needed to name it. -/
 def coeffDa (A : EllipticCoeff d) (l i j : Fin d) :
     EuclideanSpace ℝ (Fin d) → ℝ :=
   fun x => fderiv ℝ (fun y => A.a y i j) x (EuclideanSpace.single l (1 : ℝ))
@@ -77,8 +77,8 @@ theorem IsLipCoeff.abs_da_le (hA : IsLipCoeff A) (l i j : Fin d)
   rwa [Real.norm_eq_abs, Real.coe_toNNReal _ hA.A1_nonneg] at this
 
 /-- **A Lipschitz entry has the weak partial `coeffDa`.** Integration by parts for Lipschitz
-functions against a smooth compactly supported test function, with the line derivative of the
-entry equal to `fderiv` almost everywhere by Rademacher's theorem. -/
+functions against a smooth compactly supported test function, where the line derivative of the entry
+equals `fderiv` almost everywhere by Rademacher's theorem. -/
 theorem IsLipCoeff.hasWeakPartial (hA : IsLipCoeff A) (l i j : Fin d) :
     HasWeakPartial l (fun x => A.a x i j) (coeffDa A l i j) := by
   intro φ hφ hφc

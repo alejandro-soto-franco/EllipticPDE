@@ -13,22 +13,22 @@ public import EllipticPdes.Regularity.Caccioppoli
 /-!
 # Leibniz rule for a `W^{1,∞}` weight
 
-This file proves the weak-derivative product rule for a weight in `W^{1,∞}`, which has no
+This file proves the weak-derivative product rule for a weight in `W^{1,∞}`. Such a weight has no
 classical derivative.
 
-For a `C^∞` weight `b`, the product `b · φ` is a test function supported where `φ` is, so
+Since the product `b · φ` of a `C^∞` weight `b` is a test function supported where `φ` is,
 `HasWeakDerivOn` applies to it directly and the classical Leibniz rule splits the result
-(`weakDerivOn_smul_test_contDiff`). The mollification `a ⋆ ρ_ε` of a `W^{1,∞}` weight is
-`C^∞`, and its derivative is the mollification of the weak derivative
-(`partialD_convolution_eq_of_hasWeakPartial`), so the identity holds for every `ε`
+(`weakDerivOn_smul_test_contDiff`). Since the mollification `a ⋆ ρ_ε` of a `W^{1,∞}` weight is `C^∞`
+and its derivative is the mollification of the weak derivative
+(`partialD_convolution_eq_of_hasWeakPartial`), the identity holds for every `ε`
 (`weakDerivOn_mul_convolution_normed`). Each term then converges by dominated convergence:
 `a ⋆ ρ_ε → a` almost everywhere by the Lebesgue differentiation theorem
-(`ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable`), and `|a ⋆ ρ_ε|` is at most the
+(`ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable`) and `|a ⋆ ρ_ε|` is at most the
 essential bound of `a` (`abs_convolution_le_of_measurable`).
 
 ## Main declarations
 
-* `weakDerivOn_smul_test_contDiff`: the identity for a `C^∞` weight, with no mollification.
+* `weakDerivOn_smul_test_contDiff`: the identity for a `C^∞` weight with no mollification.
 * `tendsto_setIntegral_mul_convolution_of_measurable`: the mollification limit against an `L²`
   class, for a weight that is measurable and essentially bounded.
 * `HasWeakDerivOn.mul_isWkInfty_left`: the Leibniz rule for a `W^{1,∞}` weight.
@@ -73,8 +73,8 @@ theorem locallyIntegrable_of_ae_bound {f : EuclideanSpace ℝ (Fin d) → ℝ} (
 
 `∫_V g · (b · ∂_ℓφ) = - ∫_V (g' · b + g · ∂_ℓ b) · φ`.
 
-The product `b · φ` is a smooth compactly supported test function supported inside `V`, so
-`HasWeakDerivOn` applies to it directly, and the classical Leibniz rule splits the derivative
+Since the product `b · φ` is a smooth compactly supported test function supported inside `V`,
+`HasWeakDerivOn` applies to it directly and the classical Leibniz rule splits the derivative
 of the product. -/
 theorem weakDerivOn_smul_test_contDiff {V : Set (EuclideanSpace ℝ (Fin d))} (ℓ : Fin d)
     {g g' : Lp ℝ 2 (volume.restrict V)} (hg : HasWeakDerivOn V ℓ g g')
@@ -190,7 +190,7 @@ an `L²(V)` class `h` and a continuous compactly supported `η`,
 `∫_V h · ((c ⋆ ρₙ) · η) → ∫_V h · (c · η)`
 
 along bumps `ρₙ` with `rOut → 0` and `rOut ≤ 2 rIn`. The mollifications converge to `c` almost
-everywhere, are bounded by the essential bound of `c`, and `h · η` is integrable. -/
+everywhere and are bounded by the essential bound of `c`. The product `h · η` is integrable. -/
 theorem tendsto_setIntegral_mul_convolution_of_measurable
     {V : Set (EuclideanSpace ℝ (Fin d))}
     (φ : ℕ → ContDiffBump (0 : EuclideanSpace ℝ (Fin d)))
@@ -223,14 +223,14 @@ theorem tendsto_setIntegral_mul_convolution_of_measurable
     simp only [convolution_lsmul_comm c]
     exact (hx.mul_const _).const_mul _
 
-/-- **Weak-derivative Leibniz with a `W^{1,∞}` weight.** If `g` has weak `ℓ`-derivative `g'` on
-`V`, and `a` is measurable and essentially bounded with an essentially bounded weak `ℓ`-derivative
+/-- **Weak-derivative Leibniz with a `W^{1,∞}` weight.** If `g` has weak `ℓ`-derivative `g'` on `V`
+and `a` is measurable and essentially bounded with an essentially bounded weak `ℓ`-derivative
 `a'`, then `a·g` has weak `ℓ`-derivative `a'·g + a·g'` on `V`.
 
-This is the weight hypothesis of the higher interior regularity theorem (Evans §6.3.1
+This statement is the weight hypothesis of the higher interior regularity theorem (Evans §6.3.1
 Theorem 2 with `W^{k,∞}` coefficients). The identity holds for the mollified weight
-(`weakDerivOn_mul_convolution_normed`), and `tendsto_setIntegral_mul_convolution_of_measurable`
-sends each of the three terms to its limit. -/
+(`weakDerivOn_mul_convolution_normed`) and `tendsto_setIntegral_mul_convolution_of_measurable` sends
+each of the three terms to its limit. -/
 theorem HasWeakDerivOn.mul_isWkInfty_left {V : Set (EuclideanSpace ℝ (Fin d))} (ℓ : Fin d)
     {g g' : Lp ℝ 2 (volume.restrict V)} (hg : HasWeakDerivOn V ℓ g g')
     {a a' : EuclideanSpace ℝ (Fin d) → ℝ} (ham : Measurable a) (ha'm : Measurable a')

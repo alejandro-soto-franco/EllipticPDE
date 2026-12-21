@@ -13,30 +13,30 @@ public import EllipticPdes.Regularity.LeibnizWkInfty
 # Cutoff reduction of a local weak solution to an `H₀¹` problem
 
 Evans, *Partial Differential Equations* (2nd ed.), §6.3.1, Theorem 1, step 1 tests the equation
-against `-D_k^{-h}(ζ² D_k^h u)`, which is admissible for `u ∈ H¹(U)` because the cutoff `ζ`
-removes the boundary. This file uses the same cutoff differently: for a local weak solution
+against `-D_k^{-h}(ζ² D_k^h u)`. That test function is admissible for `u ∈ H¹(U)` because the cutoff
+`ζ` removes the boundary. This file uses the same cutoff differently: for a local weak solution
 `U ∈ W12 Ω` and a test function `η` of `Ω`, the product `η U` lies in `H₀¹(Ω)`
-(`cutoffMul_mem_H01_of_mem_W12`) and solves `B[η U, w] = ∫ F w` for every `w ∈ H₀¹(Ω)`, with
+(`cutoffMul_mem_H01_of_mem_W12`) and solves `B[η U, w] = ∫ F w` for every `w ∈ H₀¹(Ω)`. Here
 
 `F = η f − Σ a_{ij} ∂_j η U_i − Σ ∂_j a_{ij} ∂_i η U_0 − Σ a_{ij} ∂_i η U_j`
 `    − Σ a_{ij} ∂_{ij} η U_0 + Σ b_i ∂_i η U_0`.
 
-Every term of `F` is in `L²(Ω)` with a bound in `‖f‖` and `‖U‖`, so the interior chain for
-`H₀¹` solutions applies to `η U` unchanged, and `η = 1` near the set of interest makes the
+Since every term of `F` is in `L²(Ω)` with a bound in `‖f‖` and `‖U‖`, the interior chain for `H₀¹`
+solutions applies to `η U` unchanged and `η = 1` near the set of interest makes the
 cutoff invisible in its conclusion.
 
 The derivative `∂_j a_{ij}` enters through one integration by parts, the only place a derivative
 of a coefficient appears. `CoeffWeakGrad` records what that step needs: a weak partial derivative
 of each entry, measurable and essentially bounded. Both a `C¹` bundle
-(`IsC1Coeff.coeffWeakGrad`) and a `W^{k+1,∞}` bundle (`IsWkInftyCoeff.coeffWeakGrad`) supply it,
-so one reduction serves the `H²` estimate and the higher-order induction.
+(`IsC1Coeff.coeffWeakGrad`) and a `W^{k+1,∞}` bundle (`IsWkInftyCoeff.coeffWeakGrad`) supply it. One
+reduction therefore serves the `H²` estimate and the higher-order induction.
 
 ## Main declarations
 
 * `CoeffWeakGrad`, `IsC1Coeff.coeffWeakGrad`, `IsWkInftyCoeff.coeffWeakGrad`.
 * `principal_leibniz`: the integration by parts moving `∂_j` off the test function.
 * `reduction_testFn`: the reduced identity against test functions.
-* `redDatum`, `reduction_weakForm`: the datum as an `L²(Ω)` class, and the identity on `H₀¹(Ω)`.
+* `redDatum`, `reduction_weakForm`: the datum as an `L²(Ω)` class and the identity on `H₀¹(Ω)`.
 -/
 
 @[expose] public section
@@ -54,8 +54,8 @@ variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 /-- **Weak gradient of the principal coefficients.** For each direction `l` and entry `(i, j)`,
 a measurable function `da l i j`, essentially bounded by one constant, that is the weak partial
-derivative of `a_{ij}` in direction `l`. This is all the cutoff reduction asks of the principal
-part beyond `FullEllipticOp`. -/
+derivative of `a_{ij}` in direction `l`. The cutoff reduction asks of the principal part nothing
+beyond `FullEllipticOp`. -/
 structure CoeffWeakGrad (A : EllipticCoeff d) where
   /-- The weak partial derivative `∂_l a_{ij}`, indexed as `da l i j`. -/
   da : Fin d → Fin d → Fin d → EuclideanSpace ℝ (Fin d) → ℝ
@@ -76,7 +76,7 @@ theorem IsC1Coeff.abs_partialD_le {A : EllipticCoeff d} (hA : IsC1Coeff A) (i j 
   rw [PiLp.norm_single, norm_one, mul_one] at h
   exact (Real.norm_eq_abs _ ▸ h).trans (hA.grad_bdd i j x)
 
-/-- A partial of a `C¹` coefficient is measurable, being continuous. -/
+/-- A partial of a `C¹` coefficient is measurable because it is continuous. -/
 theorem IsC1Coeff.measurable_partialD {A : EllipticCoeff d} (hA : IsC1Coeff A)
     (i j k : Fin d) : Measurable (partialD k (fun y => A.a y i j)) :=
   (((hA.contDiff i j).continuous_fderiv one_ne_zero).clm_apply continuous_const).measurable
@@ -113,9 +113,9 @@ theorem integrable_weight_L2D_mul {g : L2D Ω} {c : EuclideanSpace ℝ (Fin d) �
   simp only; ring
 
 /-- **Integration by parts on the principal term.** The term `∫ a_{ij} U₀ ∂_i η ∂_j v` with the
-derivative moved off `v`. It is the only place a derivative of a coefficient enters, and it is
-taken in the weak sense through `HasWeakDerivOn.mul_isWkInfty_left`, so the test function stays
-smooth and `Ω` need not have finite measure. -/
+derivative moved off `v`. A derivative of a coefficient enters only here. Since it is taken in the
+weak sense through `HasWeakDerivOn.mul_isWkInfty_left`, the test function stays smooth and `Ω` need
+not have finite measure. -/
 theorem principal_leibniz (Op : FullEllipticOp d) (D : CoeffWeakGrad Op.toEllipticCoeff)
     {U : H1amb Ω} (hU : U ∈ W12 Ω) (i j : Fin d)
     {η v : EuclideanSpace ℝ (Fin d) → ℝ} (hη : IsTestFn Ω η) (hv : IsTestFn Ω v) :
@@ -176,7 +176,7 @@ theorem principal_leibniz (Op : FullEllipticOp d) (D : CoeffWeakGrad Op.toEllipt
 
 /-- **Principal term of the cutoff reduction.** For an element `W` of the ambient space whose
 gradient coordinates are those of `η U`, the principal term `∫ a_{ij} W_i ∂_j v` is the sum of
-the terms of `F`, with the derivative of `a_{ij}` entering through `principal_leibniz`. -/
+the terms of `F`. The derivative of `a_{ij}` enters through `principal_leibniz`. -/
 theorem principal_cutoff_term (Op : FullEllipticOp d) (D : CoeffWeakGrad Op.toEllipticCoeff)
     {U : H1amb Ω} (hU : U ∈ W12 Ω) {η v : EuclideanSpace ℝ (Fin d) → ℝ} (hη : IsTestFn Ω η)
     (hv : IsTestFn Ω v) {W : H1amb Ω}
@@ -237,8 +237,8 @@ theorem transport_cutoff_term (Op : FullEllipticOp d) {U : H1amb Ω}
   rw [hx]; ring
 
 /-- **Cutoff reduction against test functions.** For a local weak solution `U ∈ W12 Ω` and a
-test function `η` of `Ω`, the element `η U ∈ H₀¹(Ω)` satisfies `B[η U, v] = ∫ F v` for every
-test function `v`, with `F` spelled out as separate integrals. -/
+test function `η` of `Ω`, the element `η U ∈ H₀¹(Ω)` satisfies `B[η U, v] = ∫ F v` for every test
+function `v`. The datum `F` is spelled out as separate integrals. -/
 theorem reduction_testFn (Op : FullEllipticOp d) (hΩo : IsOpen Ω)
     (D : CoeffWeakGrad Op.toEllipticCoeff) {U : H1amb Ω} {f : L2D Ω}
     (hsol : IsLocalWeakSolution Op Ω U f) {η : EuclideanSpace ℝ (Fin d) → ℝ} (hη : IsTestFn Ω η)
@@ -349,7 +349,7 @@ def redDatum (U : H1amb Ω) (f : L2D Ω) : L2D Ω :=
         (hη.continuous_partialD i) (hη.hasCompactSupport_partialD i) (U 0))
 
 /-- **Cutoff reduction on `H₀¹(Ω)`.** For a local weak solution `U ∈ W12 Ω` and a test function
-`η` of `Ω`, `B[η U, w] = ∫ F w` for every `w ∈ H₀¹(Ω)`, with `F = redDatum`. -/
+`η` of `Ω`, `B[η U, w] = ∫ F w` for every `w ∈ H₀¹(Ω)`, where `F = redDatum`. -/
 theorem reduction_weakForm (hΩo : IsOpen Ω) {U : H1amb Ω} {f : L2D Ω}
     (hsol : IsLocalWeakSolution Op Ω U f) (w : H01 Ω) :
     Op.fullBilin Ω ⟨cutoffMul hη U, cutoffMul_mem_H01_of_mem_W12 hΩo hη hsol.1⟩ w

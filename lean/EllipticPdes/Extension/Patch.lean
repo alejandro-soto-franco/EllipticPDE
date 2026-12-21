@@ -14,13 +14,13 @@ public import EllipticPdes.Extension.Basic
 
 The proof of Evans §5.4 Theorem 1 finishes by covering the boundary with finitely many chart
 neighbourhoods and gluing the local extensions with a partition of unity. Each piece of that
-partition is a cutoff supported in one chart's ball, and the piece it cuts out has to reach the
+partition is a cutoff supported in one chart's ball. The piece it cuts out has to reach the
 whole region above that chart's graph, where the chart describes the domain only inside the
 ball.
 
 A cutoff `η` supported in `W` sends a class `u` with weak gradient `g` on `B ∩ W` to the class
-`η u` with weak gradient `η gₖ + ∂ₖη u` on all of `B`. This is the linear map `cutOp η` on
-pairs, and the file bounds it in every `Lᵖ` seminorm.
+`η u` with weak gradient `η gₖ + ∂ₖη u` on all of `B`. This operation is the linear map `cutOp η` on
+pairs. The file bounds it in every `Lᵖ` seminorm.
 
 ## Main declarations
 
@@ -34,7 +34,7 @@ pairs, and the file bounds it in every `Lᵖ` seminorm.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations* (2nd ed.), §5.4 Theorem 1 (p. 268), gluing step of
+L. C. Evans, *Partial Differential Equations* (2nd ed.), §5.4 Theorem 1 (p. 268), the gluing step of
 the proof.
 -/
 
@@ -72,7 +72,7 @@ theorem setIntegral_eq_inter {B W : Set (EuclideanSpace ℝ (Fin d))} (hB : Meas
   setIntegral_eq_of_subset_of_forall_sdiff_eq_zero hB Set.inter_subset_left fun x hx =>
     hoff x fun hc => hx.2 ⟨hx.1, hc⟩
 
-/-- A smooth function vanishes, with its partial derivatives, off a set containing its support. -/
+/-- A smooth function and its partial derivatives vanish off a set containing its support. -/
 theorem partialD_eq_zero_of_notMem {W : Set (EuclideanSpace ℝ (Fin d))}
     {η : EuclideanSpace ℝ (Fin d) → ℝ} (hηs : tsupport η ⊆ W) (k : Fin d)
     {x : EuclideanSpace ℝ (Fin d)} (hx : x ∉ W) : partialD k η x = 0 := by
@@ -147,8 +147,8 @@ open EllipticPdes.Sobolev (partialD)
 
 /-- **Cutting a weak gradient off.** If `g` is the weak gradient of `u` on `B` and `η` is a smooth
 function with `tsupport η ⊆ B`, then the extension by zero of `η u` has a weak gradient on the
-whole space, namely `η gₖ + u ∂ₖη`. This is `hasWeakGradOn_mul_cutoff_inter` with the whole space
-in place of `B` and `B` in place of the neighbourhood. -/
+whole space, namely `η gₖ + u ∂ₖη`. The statement is `hasWeakGradOn_mul_cutoff_inter` with the whole
+space in place of `B` and `B` in place of the neighbourhood. -/
 theorem hasWeakGradOn_univ_mul_cutoff {B : Set (EuclideanSpace ℝ (Fin d))}
     (_hB : MeasurableSet B) {η : EuclideanSpace ℝ (Fin d) → ℝ}
     (hηc : ContDiff ℝ (⊤ : ℕ∞) η) (_hηcs : HasCompactSupport η) (hηs : tsupport η ⊆ B)
@@ -229,10 +229,10 @@ theorem cutOp_spec {B W : Set (EuclideanSpace ℝ (Fin d))} (hB : MeasurableSet 
   ⟨hasWeakGradOn_mul_cutoff_inter hB hηc hηs hu hgi h,
     integrableOn_cutOp hB hW hηc hηcs hηs hu hgi⟩
 
-/-- **Seminorm of a class cut off inside a neighbourhood.** The cutoff vanishes off `W`, and on
-`S ∩ W` the class is read on `T`, so the product over `S` is bounded by the supremum of the
-cutoff against the seminorm over `T`. This is what lets an estimate taken over the region above
-a chart's graph be stated against the domain. -/
+/-- **Seminorm of a class cut off inside a neighbourhood.** Since the cutoff vanishes off `W` and on
+`S ∩ W` the class is read on `T`, the product over `S` is bounded by the supremum of the cutoff
+against the seminorm over `T`. The bound allows an estimate taken over the region above a chart's
+graph to be stated against the domain. -/
 theorem eLpNorm_cutoff_mul_le {S W T : Set (EuclideanSpace ℝ (Fin d))}
     (hS : MeasurableSet S) (hT : MeasurableSet T)
     {η v : EuclideanSpace ℝ (Fin d) → ℝ} {C : ℝ} (hC : ∀ y, ‖η y‖ ≤ C)
@@ -278,8 +278,8 @@ theorem eLpNorm_cutOp_snd_le {S W T : Set (EuclideanSpace ℝ (Fin d))}
     ((add_le_add (eLpNorm_cutoff_mul_le hS hT hC hηm hg hoff hSW)
       (eLpNorm_cutoff_mul_le hS hT hCd hdm hu hoffd hSW)).trans_eq (by rw [mul_add]))
 
-/-- **A pair cut off inside a measurable set, on the whole space.** If `(U, G)` has a weak
-gradient on `W`, with integrable components there, and `η` is smooth with compact support inside
+/-- **A pair cut off inside a measurable set, on the whole space.** If `(U, G)` has a weak gradient
+and integrable components on `W` and `η` is smooth with compact support inside
 `W` and bounded together with its partials by `C`, then `cutOp η (U, G)` has a weak gradient on
 the whole space, integrable components, and seminorms bounded by `C` times those of `(U, G)`
 over `W`. -/

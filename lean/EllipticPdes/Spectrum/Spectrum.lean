@@ -33,15 +33,15 @@ complete orthogonal family of eigenfunctions.
   with the elliptic eigenvalue `λ = μ⁻¹`. Letting `μ → 0⁺` gives the Dirichlet eigenvalues
   `λ → +∞`.
 
-The construction is stated first for an arbitrary bounded linear map `emb : V →L[ℝ] L` between
-real Hilbert spaces (namespace `EllipticPdes.Variational`), with the compactness of `emb` as the
-only analytic hypothesis. The abstract form of `solOp_spectral` is
-`Variational.orthogonal_iSup_eigenspace_solOp`; the Euclidean names are the instance
+The construction is stated first for an arbitrary bounded linear map `emb : V →L[ℝ] L` between real
+Hilbert spaces (namespace `EllipticPdes.Variational`) with the compactness of `emb` as the only
+analytic hypothesis. The abstract form of `solOp_spectral` is
+`Variational.orthogonal_iSup_eigenspace_solOp`. The Euclidean names are the instance
 `emb = embL2 Ω`.
 
-Instantiated on the Dirichlet (Poisson) form `laplaceBilin`, giving the eigenvalue theory of
-`-Δ` with Dirichlet boundary data (`dirichlet_spectral`). The compact embedding for bounded `Ω`
-is the single analytic input, threaded as the hypothesis `IsCompactOperator (embL2 Ω)`
+Instantiated on the Dirichlet (Poisson) form `laplaceBilin`, the construction gives the eigenvalue
+theory of `-Δ` with Dirichlet boundary data (`dirichlet_spectral`). The compact embedding for
+bounded `Ω` is the single analytic input, threaded as the hypothesis `IsCompactOperator (embL2 Ω)`
 (Rellich-Kondrachov) exactly as in `Compactness.lean`.
 -/
 
@@ -58,7 +58,8 @@ variable {V L : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Complet
   [NormedAddCommGroup L] [InnerProductSpace ℝ L] [CompleteSpace L]
 
 /-- The **solution operator** on `L` of a coercive form `B` on `V` relative to a bounded linear
-map `emb : V →L[ℝ] L`: `G = emb ∘ (B♯)⁻¹ ∘ emb†`, with `(B♯)⁻¹` the Lax-Milgram inverse of `B`. -/
+map `emb : V →L[ℝ] L`: `G = emb ∘ (B♯)⁻¹ ∘ emb†`, where `(B♯)⁻¹` is the Lax-Milgram inverse of
+`B`. -/
 def solOp (emb : V →L[ℝ] L) (B : V →L[ℝ] V →L[ℝ] ℝ) (hco : IsCoercive B) : L →L[ℝ] L :=
   emb.comp ((hco.continuousLinearEquivOfBilin.symm : V →L[ℝ] V).comp emb.adjoint)
 
@@ -88,7 +89,7 @@ lemma clEquivSymm_symm_form (hco : IsCoercive B) (hsymm : ∀ U V, B U V = B V U
     _ = ⟪T (T.symm u), T.symm v⟫ := (clEquiv_symm_form hco hsymm (T.symm u) (T.symm v)).symm
     _ = ⟪u, T.symm v⟫ := by rw [ContinuousLinearEquiv.apply_symm_apply]
 
-/-! ### Compactness, symmetry, positivity of the solution operator -/
+/-! ### Compactness of the solution operator together with its symmetry and positivity -/
 
 /-- The solution operator is **compact**: it is the compact map `emb` postcomposed with the
 bounded operator `(B♯)⁻¹ ∘ emb†`. -/
@@ -165,8 +166,8 @@ namespace EllipticPdes.Sobolev
 
 variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
-/-- The **solution operator** on `L²(Ω)` of a coercive form `B`: `G = ι ∘ (B♯)⁻¹ ∘ ι†`, with
-`ι = embL2 Ω` the Rellich embedding and `(B♯)⁻¹` the Lax-Milgram inverse of `B`. -/
+/-- The **solution operator** on `L²(Ω)` of a coercive form `B`: `G = ι ∘ (B♯)⁻¹ ∘ ι†`, where
+`(B♯)⁻¹` is the Lax-Milgram inverse of `B` and `ι = embL2 Ω` is the Rellich embedding. -/
 def solOp (B : H01 Ω →L[ℝ] H01 Ω →L[ℝ] ℝ) (hco : IsCoercive B) : L2D Ω →L[ℝ] L2D Ω :=
   Variational.solOp (embL2 Ω) B hco
 

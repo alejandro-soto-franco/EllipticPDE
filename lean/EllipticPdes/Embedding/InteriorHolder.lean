@@ -12,25 +12,25 @@ public import EllipticPdes.Embedding.WeakDerivBridge
 /-!
 # Interior Hölder continuity of a weak solution
 
-The interior `H²` estimate and the Morrey embedding are joined here, so that a weak solution of
-`L u = f` is shown to have a Hölder continuous representative on a ball compactly contained in
-the domain, with the Hölder constant controlled by `‖f‖ + ‖u‖`.
+The interior `H²` estimate and the Morrey embedding are joined here to show that a weak solution of
+`L u = f` has a Hölder continuous representative on a ball compactly contained in the domain with
+the Hölder constant controlled by `‖f‖ + ‖u‖`.
 
 Three dimensions are covered, each with Hölder exponent `1/2`.
 
-* `d = 1`. Morrey applies at `p = 2 > 1 = d` to the first-order weak gradient, so the
-  first-order energy estimate alone suffices and the exponent is `1 - 1/2 = 1/2`.
-* `d = 2`. The Sobolev conjugate of `2` degenerates at `d = 2`, so the bootstrap of
+* `d = 1`. Since Morrey applies at `p = 2 > 1 = d` to the first-order weak gradient, the first-order
+  energy estimate alone suffices and the exponent is `1 - 1/2 = 1/2`.
+* `d = 2`. Since the Sobolev conjugate of `2` degenerates at `d = 2`, the bootstrap of
   `EllipticPdes.Embedding.GagliardoNirenberg` takes its step at `p = 4/3`, whose conjugate is
-  `4`. The ball has finite measure, so the `L²` second derivatives of the interior `H²` estimate
-  are `L^{4/3}` data, and Morrey applies at `p = 4 > 2 = d` with exponent `1 - 2/4 = 1/2`.
-* `d = 3`. Morrey needs `p > 3`, and the interior `H²` estimate supplies second derivatives in
-  `L²`. The bootstrap raises the gradient from `L²` to `L⁶`, and Morrey then applies at `p = 6 >
+  `4`. Since the ball has finite measure, the `L²` second derivatives of the interior `H²` estimate
+  are `L^{4/3}` data. Morrey then applies at `p = 4 > 2 = d` with exponent `1 - 2/4 = 1/2`.
+* `d = 3`. Morrey needs `p > 3` and the interior `H²` estimate supplies second derivatives in
+  `L²`. The bootstrap raises the gradient from `L²` to `L⁶` and Morrey then applies at `p = 6 >
   3 = d` with exponent `1 - 3/6 = 1/2`.
 
 For `d ≥ 4` one Sobolev step from the `L²` second derivatives does not reach Morrey. The
 admissible exponents satisfy `d/2 < p ≤ 2`, since `1/p' = 1/p - 1/d` gives `p' > d` exactly when
-`p > d/2` and the ball turns `L²` data into `Lᵖ` data only for `p ≤ 2`, and that range is empty
+`p > d/2` and the ball turns `L²` data into `Lᵖ` data only for `p ≤ 2`. That range is empty
 once `d ≥ 4`. The iterated ladder of `EllipticPdes.Embedding.exists_const_ladder` is what
 covers those dimensions.
 
@@ -95,10 +95,10 @@ theorem eLpNorm_restrict_le_of_norm_le {S T : Set (EuclideanSpace ℝ (Fin d))} 
 /-- **Interior Hölder estimate in one dimension (Evans, *Partial Differential Equations*
 (2nd ed.), §5.6.2 Thm 5).** A weak solution `u ∈ H₀¹(Ω)` of `L u = f` has, on every ball, a
 representative that is Hölder continuous with exponent `1/2` and constant a multiple of
-`‖f‖ + ‖u‖`, the multiplier being quantified before the solution and the datum, so it depends
-only on the operator and the ball. In one dimension the first-order weak gradient already lies
-in `L²` and `2 > 1`, so Morrey applies to it directly and only the first-order energy estimate
-is used: neither the interior `H²` estimate nor any hypothesis on the geometry of `Ω` is
+`‖f‖ + ‖u‖`, where the multiplier is quantified before the solution and the datum and so depends
+only on the operator and the ball. In one dimension the first-order weak gradient already lies in
+`L²` and `2 > 1`. Morrey therefore applies to it directly and only the first-order energy estimate
+is used. The interior `H²` estimate is not used and no hypothesis on the geometry of `Ω` is
 needed. -/
 theorem interior_holder_estimate_one (Op : FullEllipticOp 1)
     {Ω : Set (EuclideanSpace ℝ (Fin 1))} (hΩm : MeasurableSet Ω)
@@ -147,8 +147,8 @@ Thm 1).** A weak solution `u ∈ H₀¹(Ω)` of `L u = f` with `W^{1,∞}` princ
 every ball `B(c, r)` with `r < R` and `closedBall c R ⊆ Ω`, a representative that is Hölder
 continuous with exponent `1/2` and constant a multiple of `‖f‖ + ‖u‖`, the multiplier being
 quantified before the solution and the datum. The interior `H²` estimate puts the second
-derivatives in `L²`, hence in `Lᵖ` for `p ≤ 2` on the ball. One Sobolev step with
-`1/P = 1/p - 1/(n + 1)` raises the gradient to `L^P`, and `morrey_ball` applies at `P > n + 1`
+derivatives in `L²` and therefore in `Lᵖ` for `p ≤ 2` on the ball. With `1/P = 1/p - 1/(n + 1)` one
+Sobolev step raises the gradient to `L^P`. Then `morrey_ball` applies at `P > n + 1`
 with the exponent `morreyExponent (n + 1) P = 1/2`. -/
 theorem interior_holder_estimate_of_conjugate {n : ℕ} (Op : FullEllipticOp (n + 1))
     {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)
@@ -225,9 +225,9 @@ theorem interior_holder_estimate_of_conjugate {n : ℕ} (Op : FullEllipticOp (n 
 /-- **Interior Hölder estimate in two dimensions (Evans, *Partial Differential Equations*
 (2nd ed.), §5.6.2 Thm 5, applied to the interior `H²` estimate of §6.3.1 Thm 1).** On every ball
 `B(c, r)` with `r < R` and `closedBall c R ⊆ Ω`, a weak solution has a representative that is
-Hölder continuous with exponent `1/2`, with a multiplier quantified before the solution. At
-`d = 2` the Sobolev conjugate of `2` degenerates, so the step is taken at `p = 4/3` and raises the
-gradient from `L²` to `L⁴`; `morrey_ball` then applies at `p = 4 > 2 = d`. -/
+Hölder continuous with exponent `1/2` with a multiplier quantified before the solution. Since the
+Sobolev conjugate of `2` degenerates at `d = 2`, the step is taken at `p = 4/3` and raises the
+gradient from `L²` to `L⁴`. Then `morrey_ball` applies at `p = 4 > 2 = d`. -/
 theorem interior_holder_estimate_two (Op : FullEllipticOp 2)
     {Ω : Set (EuclideanSpace ℝ (Fin 2))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)
     (hA : IsLipCoeff Op.toEllipticCoeff)
@@ -253,11 +253,11 @@ theorem interior_holder_estimate_two (Op : FullEllipticOp 2)
 (2nd ed.), §5.6.2 Thm 5, applied to the interior `H²` estimate of §6.3.1 Thm 1).** A weak
 solution `u ∈ H₀¹(Ω)` of `L u = f` with `W^{1,∞}` principal coefficients has, on every ball
 `B(c, r)` with `r < R` and `closedBall c R ⊆ Ω`, a representative that is Hölder continuous with
-exponent `1/2` and constant a multiple of `‖f‖ + ‖u‖`, the multiplier being quantified before
-the solution and the datum, so it depends only on the operator and the two radii. The interior
+exponent `1/2` and constant a multiple of `‖f‖ + ‖u‖`. The multiplier is quantified before the
+solution and the datum and therefore depends only on the operator and the two radii. The interior
 `H²` estimate puts the second derivatives in `L²`, the Gagliardo-Nirenberg-Sobolev step raises
-the gradient from `L²` to `L⁶`, and `morrey_ball` applies at `p = 6 > 3 = d`, so the weak
-solution is classically differentiable in the Hölder sense. -/
+the gradient from `L²` to `L⁶`, and `morrey_ball` applies at `p = 6 > 3 = d`. The weak solution is
+therefore classically differentiable in the Hölder sense. -/
 theorem interior_holder_estimate (Op : FullEllipticOp 3)
     {Ω : Set (EuclideanSpace ℝ (Fin 3))} (hΩm : MeasurableSet Ω) (hΩo : IsOpen Ω)
     (hA : IsLipCoeff Op.toEllipticCoeff)

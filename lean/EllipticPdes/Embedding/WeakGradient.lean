@@ -27,9 +27,9 @@ public import Mathlib.MeasureTheory.Integral.Average
 
 The `Lᵖ`-scale, pointwise-function analogue of `HasWeakDerivOn`: a function `u` has weak
 gradient `g = (gₖ)` on `B` when the integration by parts identity is satisfied against every
-smooth test function supported in `B`. This is the interface the Morrey embedding consumes; it is
-stated for functions (not `Lp` classes) and for a full gradient tuple so that a
-general exponent `p > d` is expressible, which the `L²`-only `HasWeakDerivOn` cannot do.
+smooth test function supported in `B`. The interface the Morrey embedding consumes is stated for
+functions (not `Lp` classes) and for a full gradient tuple so that a general exponent `p > d` is
+expressible. The `L²`-only `HasWeakDerivOn` cannot do this.
 -/
 
 @[expose] public section
@@ -46,8 +46,8 @@ open EllipticPdes.Sobolev (partialD)
 variable {d : ℕ}
 
 /-- **Integrability against a bounded factor.** An integrable class stays integrable when
-multiplied by a bounded measurable one, which is how every test function and every cutoff of
-this development enters an integral. -/
+multiplied by a bounded measurable one. Every test function and every cutoff of this development
+enters an integral in this way. -/
 theorem integrableOn_mul_bounded {B : Set (EuclideanSpace ℝ (Fin d))}
     {w h : EuclideanSpace ℝ (Fin d) → ℝ} (hw : IntegrableOn w B volume) (hc : Continuous h)
     {C : ℝ} (hC : ∀ x, ‖h x‖ ≤ C) : IntegrableOn (fun x => w x * h x) B volume := by
@@ -66,9 +66,10 @@ def HasWeakGradOn (B : Set (EuclideanSpace ℝ (Fin d)))
 
 /-! ### Gradient tuple as a functional -/
 
-/-- The continuous linear functional whose coordinate values are the entries of `g` at `y`. It is
-the Riesz dual of the vector `(g k y)ₖ` (`gradCLM_eq_toDual`), the coordinate form of the weak
-Fréchet derivative of `EllipticPdes.HasWeakFDerivOn` (`hasWeakGradOn_iff_hasWeakFDerivOn`). -/
+/-- The continuous linear functional whose coordinate values are the entries of `g` at `y`. This
+functional is the Riesz dual of the vector `(g k y)ₖ` (`gradCLM_eq_toDual`), the coordinate form of
+the weak Fréchet derivative of `EllipticPdes.HasWeakFDerivOn`
+(`hasWeakGradOn_iff_hasWeakFDerivOn`). -/
 def gradCLM (g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ) (y : EuclideanSpace ℝ (Fin d)) :
     EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ :=
   ∑ k, g k y • (EuclideanSpace.proj k : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ)
@@ -116,9 +117,9 @@ theorem HasWeakGradOn.const_mul {B : Set (EuclideanSpace ℝ (Fin d))}
   simp only [mul_assoc]
   rw [integral_const_mul, integral_const_mul, e, mul_neg]
 
-/-- **Additivity of a weak gradient.** Two classes with weak gradients on the same set add, and
-so do their gradients. The finite sum of local pieces the extension operator glues is built by
-iterating this. -/
+/-- **Additivity of a weak gradient.** If two classes have weak gradients on the same set, then
+their sum has the sum of those gradients as its weak gradient. The finite sum of local pieces the
+extension operator glues is built by iterating this. -/
 theorem HasWeakGradOn.add {B : Set (EuclideanSpace ℝ (Fin d))}
     {u v : EuclideanSpace ℝ (Fin d) → ℝ} {g h : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
     (hu : IntegrableOn u B volume) (hv : IntegrableOn v B volume)
@@ -152,8 +153,8 @@ theorem hasWeakGradOn_zero {B : Set (EuclideanSpace ℝ (Fin d))} :
   intro φ _ _ _ k
   simp
 
-/-- **Finite sum of classes with weak gradients**, whose gradient is the sum. This is
-what glues the local pieces of the extension operator. -/
+/-- **Finite sum of classes with weak gradients**, whose gradient is the sum. This lemma glues the
+local pieces of the extension operator. -/
 theorem hasWeakGradOn_finsetSum {ι : Type*} (s : Finset ι)
     {B : Set (EuclideanSpace ℝ (Fin d))} {U : ι → EuclideanSpace ℝ (Fin d) → ℝ}
     {G : ι → Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
