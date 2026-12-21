@@ -137,7 +137,7 @@ private theorem test_pair (z : EucL2 d) (u : tests d) :
 
 /-- Calderón–Zygmund estimate on compactly supported smooth functions
 for each mixed Hessian entry in the subquadratic range. -/
-theorem subquadratic_entry_bound {p : ℝ≥0∞} [Fact (1 ≤ p)]
+theorem subquadratic_entry_bound {p : ℝ≥0∞}
     (hp : 1 < p.toReal) (hq : p.toReal < 2) (i j : Fin d) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ u : tests d,
       ‖cls p (deriv i (deriv j u))‖ ≤ B * ‖cls p (lap d u)‖ := by
