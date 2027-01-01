@@ -2,7 +2,7 @@
 
 [![Paper · PDF](https://img.shields.io/badge/Paper-PDF-ad493a?style=flat-square)](https://www.sotofranco.dev/pdfs/elliptic-pde-lean.pdf) ![Lean 4 · Elliptic PDEs](https://img.shields.io/badge/Lean%204-Elliptic%20PDEs-26675f?style=flat-square)
 
-Which parts of the Dirichlet theory need a symmetric coefficient matrix? The weak solvability results here allow a non-symmetric principal part. The spectral results state the symmetry hypothesis separately.
+The Lean proofs of weak solvability allow a non-symmetric coefficient matrix. The spectral results specify where symmetry is needed.
 
 [Paper and authors](https://www.sotofranco.dev/research/elliptic-pde-lean)
 
@@ -10,7 +10,7 @@ Which parts of the Dirichlet theory need a symmetric coefficient matrix? The wea
 
 <img src="docs/readme/skew-flux.png" width="610" alt="The left field points inward. Adding a skew term rotates every arrow through 45 degrees and preserves the divergence.">
 
-On the unit disc, let $u=1-x^2-y^2$ and let $J$ rotate by a quarter turn. With the constant matrix $A=I+J$, the flux turns through 45 degrees. The symmetric Hessian gives $-\nabla\cdot((I+J)\nabla u)=4$. [Figure source](docs/readme/skew-flux.tex)
+On the unit disc, take $u=1-x^2-y^2$ and let $J$ rotate vectors anticlockwise by $90^\circ$. Adding $J\nabla u$ turns the flux through $45^\circ$ and scales its length by $\sqrt{2}$. Since $\nabla\cdot(J\nabla u)=0$, both fields have divergence $-4$. [Figure source](docs/readme/skew-flux.tex)
 
 ## Dirichlet problem
 
