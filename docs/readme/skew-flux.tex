@@ -1,0 +1,48 @@
+% Build with pdflatex, then run pdftocairo -png -singlefile -scale-to 1500 on the PDF.
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\usepackage{amsmath,amssymb}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ResearchBlue}{HTML}{2F5D9E}
+\definecolor{ResearchOrange}{HTML}{B25421}
+\definecolor{ResearchGrid}{HTML}{DEE4EB}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,
+  every node/.style={text=black,inner sep=1pt},
+  title/.style={font=\bfseries\large},
+  arrow/.style={-{Stealth[length=5pt,width=4pt]},line width=1pt},
+  dark/.style={draw=ResearchBlue,line width=1.25pt},
+  warm/.style={draw=ResearchOrange,line width=1.25pt}]
+\path[use as bounding box] (0,0) rectangle (270,187);
+
+\node[title] at (135,176) {Two fluxes, one Dirichlet solution};
+\node at (135,156) {$u=1-x^2-y^2,\qquad -\nabla\!\cdot(A\nabla u)=4$};
+\foreach \x/\r/\a in {67/0/1,203/45/1.41421356}{
+  \begin{scope}[shift={(\x,89)}]
+    \foreach \rad in {56,52,...,4}{
+      \pgfmathtruncatemacro{\tone}{21-19*(\rad/56)^2}
+      \fill[ResearchBlue!\tone] (0,0) circle (\rad pt);
+    }
+    \foreach \rad in {28,39.6,48.5}
+      \draw[ResearchBlue!44,thin] (0,0) circle (\rad pt);
+    \draw[black,line width=.85pt] (0,0) circle (56pt);
+    \foreach \rad/\step/\ini in {18/60/0,33/30/0,50/30/0}{
+      \pgfmathsetmacro{\next}{\ini+\step}
+      \foreach \angle in {\ini,\next,...,359}{
+        \ifnum\r=0
+          \draw[ResearchBlue,-{Stealth[length=3.5pt,width=3.25pt]},line width=.92pt]
+            (\angle:\rad) -- ++({\angle+180}:{.30*\rad});
+        \else
+          \draw[ResearchOrange,-{Stealth[length=3.5pt,width=3.25pt]},line width=.92pt]
+            (\angle:\rad) -- ++({\angle+180+\r}:{.30*\rad*\a});
+        \fi
+      }
+    }
+    \fill (0,0) circle (1.3pt);
+  \end{scope}
+}
+\node at (67,15) {$A=I$};
+\node at (203,15) {$A=I+J$};
+\end{tikzpicture}
+\end{document}

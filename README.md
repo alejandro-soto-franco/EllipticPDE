@@ -1,6 +1,18 @@
 # EllipticPDE
 
-[![Palomar: PALOMAR-2026-10-15-000012](https://img.shields.io/badge/Palomar-PALOMAR--2026--10--15--000012-2b7a78.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-15-000012&version=1)
+[![Paper · PDF](https://img.shields.io/badge/Paper-PDF-ad493a?style=flat-square)](https://www.sotofranco.dev/pdfs/elliptic-pde-lean.pdf) ![Lean 4 · Elliptic PDEs](https://img.shields.io/badge/Lean%204-Elliptic%20PDEs-26675f?style=flat-square)
+
+Which parts of the Dirichlet theory need a symmetric coefficient matrix? The weak solvability results here allow a non-symmetric principal part. The spectral results state the symmetry hypothesis separately.
+
+[Paper and authors](https://www.sotofranco.dev/research/elliptic-pde-lean)
+
+[Build](#build) · [Results](#results) · [Toolchain](#toolchain)
+
+<img src="docs/readme/skew-flux.png" width="610" alt="The left field points inward. Adding a skew term rotates every arrow through 45 degrees and preserves the divergence.">
+
+On the unit disc, let $u=1-x^2-y^2$ and let $J$ rotate by a quarter turn. With the constant matrix $A=I+J$, the flux turns through 45 degrees. The symmetric Hessian gives $-\nabla\cdot((I+J)\nabla u)=4$. [Figure source](docs/readme/skew-flux.tex)
+
+## Dirichlet problem
 
 A Lean 4 formalisation of the solvability theory of linear
 second-order elliptic operators in divergence form on a bounded domain:
@@ -42,6 +54,8 @@ $a^{ij}(x) = a^{ji}(x)$ pointwise because they read the non-divergence operator 
 a symmetric second-derivative matrix. With $A$ non-symmetric the transpose problem the
 Fredholm results state has the formal adjoint $L^{*}$, whose principal part is built
 from $A^{\top}$.
+
+[![Palomar: PALOMAR-2026-10-15-000012](https://img.shields.io/badge/Palomar-PALOMAR--2026--10--15--000012-2b7a78.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-15-000012&version=1)
 
 ## Version 0.13.0
 
@@ -91,6 +105,9 @@ Each declaration in the table is checked against the three classical axioms in
 `lean/AxiomAudit.lean`.
 
 ## Results
+
+<details>
+<summary>Theorem statements and proof dependencies</summary>
 
 The first three rows are weak derivatives and Sobolev spaces on a subset of
 `EuclideanSpace ℝ (Fin d)`. A fourth row identifies the dual of $L^p$.
@@ -808,6 +825,8 @@ open: the half-ball geometry, tangential difference quotients with their $H_0^1$
 admissibility and the weak quotient rule dividing a $C^1$ weight out of a weak derivative.
 The boundary estimate itself is not reached and Schauder
 $C^{k,\alpha}$ estimates remain a roadmap item.
+
+</details>
 
 </details>
 
